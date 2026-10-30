@@ -1,6 +1,6 @@
 # Phase14 UI Libraries — Bàn giao source/local, 30/10/2026
 
-Đã triển khai FE trên `feature/ita-ui-libs`. Source runtime cố định: `f4a49aa6b4fc24291116e1b21f21f417747ab643`. Chưa đóng gói/upload/push/merge; chưa Apache/host/DB. Đây không phải gói cập nhật tích lũy cho host hoặc bản cài độc lập.
+Đã triển khai FE trên `feature/ita-ui-libs`. Mốc kiểm thư viện ban đầu: `f4a49aa6b4fc24291116e1b21f21f417747ab643`. Sau đó user duyệt chữ và source đã cập nhật8đoạn trong3template; xem PHASE14_APPROVED_COPY_VERIFY/PROGRESS cho commit và kiểm mới. Inventory33file vẫn chỉ tham chiếu mốc cũ, không phải hash source cuối hiện tại. Chưa đóng gói/upload/push/merge; chưa Apache/host/DB. Đây không phải gói cập nhật tích lũy cho host hoặc bản cài độc lập.
 
 ## Yêu cầu → thay đổi → commit
 

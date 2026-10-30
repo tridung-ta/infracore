@@ -1,5 +1,15 @@
 # Tiến độ dự án 5
 
+## 30/10/2026 — Phase 14: áp dụng chữ đã duyệt
+
+**Build local xong, chưa Apache/DB/host.** User duyệt bản chữ riêng; áp dụng8đoạn trong3template, không đổi cấu trúc/thuộc tính/Smarty/appJS. L2-D và các câu khác giữ nguyên. Cache key làm ở commit riêng tiếp theo.
+
+|Mã|Chức năng|Vùng|Trạng thái|Commit|Verify|Ghi chú|
+|---|---|---|---|---|---|---|
+|F14UI-copy-approved|Áp dụng chữ login/Focus/L1/L3/G1/G2/G3|FE|[x] source/local|Commit fix(ui) chứa mục này|Smarty14+layout; browser22/37/9/42; cấu trúc3template/syntax/diff-check/review đạt|PHASE14_APPROVED_COPY_VERIFY; detector3warning màu/font có sẵn, không sửa style; Apache/DB/host chưa chạy; không ZIP/upload/push/merge/deploy|
+
+ita_phase02_browser vẫn chưa chạy, chờ HTTP/DBlocal được xác nhận riêng; kết quả user_filters12 trước đó không thay bài auth/DB.
+
 ## 30/10/2026 — Phase 14: build local xong, chưa Apache/DB/host
 
 Trạng thái hiện tại: **build local xong, chưa Apache/DB/host**. Nhánh `feature/ita-ui-libs`; runtime vẫn là sourcef4a49aa. Lượt này chỉ chạy preview/browser và cập nhật hồ sơ; không đổi PHP/DB/.htaccess hoặc chữ trong source, không merge/đóng gói/upload/push/deploy.
