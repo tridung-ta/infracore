@@ -1,6 +1,6 @@
 (() => {
  'use strict';
- const ids=new Set(['edit-department_id','edit-category_id','handover-target','ticket-technician']);
+ const ids=new Set(['edit-department_id','edit-category_id','handover-target','ticket-technician','department-filter','filter-category_id','user-department','lifecycle-department','lifecycle-category','forecast-department','forecast-category','forecast-plan-department','forecast-config-category','dash-department']);
  const records=new Map();
  const limit=()=>Number.isInteger(window.ITA_SELECT_THRESHOLD)&&window.ITA_SELECT_THRESHOLD>=0?window.ITA_SELECT_THRESHOLD:8;
  const visible=n=>n.isConnected&&n.getClientRects().length>0&&location.hash!=='#network';
@@ -34,10 +34,12 @@
   for(const id of ids){const node=document.getElementById(id);if(node)enhance(node);}
  }
  function options(node,children,value){destroy(node);node.replaceChildren(...children);if(value!==undefined)node.value=value;enhance(node);}
+ function sync(node){records.get(node)?.instance.sync();}
  document.addEventListener('reset',event=>{setTimeout(()=>{for(const [node,record] of records)if(node.form===event.target){record.instance.sync();record.instance.control_input.removeAttribute('aria-invalid');}},0);});
  addEventListener('ita:view',refresh);addEventListener('hashchange',refresh);
+ document.addEventListener('toggle',refresh,true);
  addEventListener('pagehide',()=>destroyWithin(document));
  addEventListener('pageshow',refresh);
- window.ItaSelect={destroy,destroyWithin,refresh,options,enhance};
+ window.ItaSelect={destroy,destroyWithin,refresh,options,enhance,sync};
  refresh();
 })();

@@ -1,5 +1,11 @@
 # Tiến độ dự án 5
 
+## 30/10/2026 — Phase14 UI Libraries: bộ lọc dài
+
+|Mã|Chức năng|Vùng|Trạng thái|Commit|Verify|Ghi chú|
+|---|---|---|---|---|---|---|
+|F14UI-tom-filters|10bộ lọc dùng Tom Select khi>8|FE|[x] source/local; còn giới hạn harness|Commit feat(ui) chứa mục này|Fixture32; asset30; lifecycle63; forecast42; dashboard9; syntax/detector/review đạt|PHASE14_UI_TOM_FILTERS_VERIFY; user_filters18767/auth18769 chưa chạy; Apache/DB/host chưa chạy; không gói/upload/push/merge|
+
 ## 30/10/2026 — Phase14 UI Libraries: Tom Select nhóm thử
 
 |Mã|Chức năng|Vùng|Trạng thái|Commit|Verify|Ghi chú|

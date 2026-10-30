@@ -171,8 +171,8 @@
   if(!window.ItaPolicy.can('access.read',window.itaLiveContext.user.role==='admin_it')){
    adminStatus('Bạn không có quyền truy cập chức năng này.');return;
   }
-  $('user-department').replaceChildren(new Option('Tất cả bộ phận',''),...window.itaLiveContext.departments.map(d=>new Option(d.label,d.value)));
-  $('user-department').value=state.filters.department_id||'';users();
+  window.ItaSelect?.destroy($('user-department'));$('user-department').replaceChildren(new Option('Tất cả bộ phận',''),...window.itaLiveContext.departments.map(d=>new Option(d.label,d.value)));
+  $('user-department').value=state.filters.department_id||'';window.ItaSelect?.refresh();users();
  }
  $('access-form').addEventListener('submit',async event=>{
   event.preventDefault();if(accessSaving)return;accessSaving=true;const button=$('access-save');button.disabled=true;feedback.hidden=true;

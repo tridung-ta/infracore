@@ -35,7 +35,7 @@
   return {...source,rows:rows.slice((page-1)*20,page*20),page,total:rows.length,summary:summary(rows),by_category:group('category'),by_department:group('department')};
  }
  function options(id,rows,idKey,nameKey){
-  const node=$(id),current=node.value,first=node.options[0].cloneNode(true);node.replaceChildren(first,...rows.map(r=>new Option(r[nameKey],r[idKey])));node.value=current;
+  const node=$(id),current=node.value,first=node.options[0].cloneNode(true);window.ItaSelect?.destroy(node);node.replaceChildren(first,...rows.map(r=>new Option(r[nameKey],r[idKey])));node.value=current;window.ItaSelect?.refresh();
  }
  function scoreCell(row,scale){
   const cell=el('td',row.score_display===null?'—':row.score_display.replace('.',','));cell.className='lifecycle-score';
@@ -73,7 +73,7 @@
   if(busy||row.group_id===null||row.group_id===undefined)return;
   const select=$(key==='category'?'lifecycle-category':'lifecycle-department'),id=String(row.group_id);
   if(![...select.options].some(o=>o.value===id)){feedback('Nhóm này chưa có trong danh mục bộ lọc. Hãy tải lại dữ liệu.',true);return;}
-  select.value=id;$('lifecycle-more-filters').open=true;page=1;run(async()=>{await load();$('lifecycle-content').scrollIntoView({block:'start',behavior:'instant'});select.focus({preventScroll:true});});
+  select.value=id;window.ItaSelect?.sync(select);$('lifecycle-more-filters').open=true;page=1;run(async()=>{await load();$('lifecycle-content').scrollIntoView({block:'start',behavior:'instant'});if(select.tomselect)select.tomselect.focus();else select.focus({preventScroll:true});});
  }
  function render(data){
   page=data.page;total=data.total;perPage=data.per_page;const s=data.summary,v=data.config.values;

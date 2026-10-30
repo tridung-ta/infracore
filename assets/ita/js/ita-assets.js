@@ -33,7 +33,7 @@
   loadCategories().then(rows=>{
    catalogNotice.hidden=true;
    const select=$('filter-category_id'),value=select.value;
-   select.replaceChildren(new Option('Tất cả loại',''),...rows.map(c=>new Option(c.name+(c.status==='inactive'?' (ngừng sử dụng)':''),c.id)));select.value=value;
+   window.ItaSelect?.destroy(select);select.replaceChildren(new Option('Tất cả loại',''),...rows.map(c=>new Option(c.name+(c.status==='inactive'?' (ngừng sử dụng)':''),c.id)));select.value=value;window.ItaSelect?.refresh();
   }).catch(error=>{catalogNotice.textContent=error.message;catalogNotice.hidden=false;});
  }
  function field(key,label,{type='text',value='',options=[]}={}){

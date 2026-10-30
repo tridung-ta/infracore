@@ -200,8 +200,8 @@
   $('dash-alert-filters').hidden=view!=='alerts';
   $('dash-year-field').hidden=$('dash-plan-field').hidden=view!=='reports'||$('dash-report').value!=='budget';
   const selected=$('dash-department').value;
-  $('dash-department').replaceChildren(new Option('Tất cả trong phạm vi',''),...(window.itaLiveContext.departments||[]).map(d=>new Option(d.label,d.value)));
-  $('dash-department').value=selected;
+  window.ItaSelect?.destroy($('dash-department'));$('dash-department').replaceChildren(new Option('Tất cả trong phạm vi',''),...(window.itaLiveContext.departments||[]).map(d=>new Option(d.label,d.value)));
+  $('dash-department').value=selected;window.ItaSelect?.refresh();
   applied=filters();
   load();
   }

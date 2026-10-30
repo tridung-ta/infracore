@@ -81,7 +81,7 @@ async (page) => {
   await p.locator('#asset-editor-cancel').click();admin.reject(false);
   await details(p);await p.getByRole('button',{name:'Xóa mềm',exact:true}).click();await p.locator('#edit-reason').fill('QA delete');await p.locator('#asset-editor-save').click();await p.locator('#confirm-cancel').click();check(await p.locator('#asset-editor').isVisible(),'Delete cancel preserves editor');
   await p.locator('#asset-editor-save').click();await p.locator('#confirm-accept').click();await saved(p);check(admin.posts.at(-1).operation==='delete','Confirmed soft delete submits');
-  await p.locator('#filter-category_id').selectOption('2');await p.locator('#filter-purchase_year').fill('2026');await p.locator('#filter-purchase_year').dispatchEvent('change');await p.waitForTimeout(300);
+  await p.locator('#filter-category_id-ts-control').fill('Máy tính');await p.locator('#filter-category_id-ts-dropdown [data-value="2"]').click();await p.locator('#filter-purchase_year').fill('2026');await p.locator('#filter-purchase_year').dispatchEvent('change');await p.waitForTimeout(300);
   check(admin.queries.some(q=>q.category_id==='2'&&q.purchase_year==='2026'),'Advanced filters sent to API');
   await p.getByRole('button',{name:'Quản lý loại tài sản',exact:true}).click();await p.locator('#category-list button').first().click();await p.locator('#category-name').fill('QA Category');await p.locator('#category-save').click();await p.locator('#category-message').filter({hasText:'Đã lưu'}).waitFor();
   check(await p.locator('#category-list').textContent().then(t=>t.includes('QA Category')),'Category submit refreshes list');
