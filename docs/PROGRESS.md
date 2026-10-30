@@ -1,5 +1,23 @@
 # Tiến độ dự án 5
 
+## 30/10/2026 — Phase 14: build local xong, chưa Apache/DB/host
+
+Trạng thái hiện tại: **build local xong, chưa Apache/DB/host**. Nhánh `feature/ita-ui-libs`; runtime vẫn là sourcef4a49aa. Lượt này chỉ chạy preview/browser và cập nhật hồ sơ; không đổi PHP/DB/.htaccess hoặc chữ trong source, không merge/đóng gói/upload/push/deploy.
+
+Hai bài còn thiếu ở lượt bàn giao, đối chiếu trạng thái sau hậu kiểm:
+
+| Bài kiểm | Trước hậu kiểm | Kết quả hiện tại | Lý do/giới hạn |
+|---|---|---|---|
+|`tests/ita_user_filters_browser.js`|Chưa chạy: thiếu preview18767|**12checks đạt** bằng `& .tools/pw-ui.ps1 -s=ita-ui-followup run-code --filename=tests/ita_user_filters_browser.js`|Preview tĩnh + API giả RAM trên127.0.0.1:18767; không PHP/DB/auth thật; không sửa test/selector; log `.tmp/phase14-preview18767/ita_user_filters_browser.out.log`|
+|`tests/ita_phase02_browser.js`|Chưa chạy: thiếu HTTP18769/DBlocal|**Chưa chạy**, không thử trong lượt này|Chờ HTTP + DBlocal sau xác nhận riêng đúng schema; không dùng previewRAM để thay bài auth/phân quyền/session thật|
+
+|Mã|Chức năng|Vùng|Trạng thái|Commit|Verify|Ghi chú|
+|---|---|---|---|---|---|---|
+|F14UI-followup|Preview18767 và bài lọc tài khoản|FE/tool|[x] local|Commit hồ sơ chứa mục này|Browser12, nguyên test/selector|Không PHP/DB/host; preview Node không kiểm Apache/ita_mode|
+|F14UI-guide-text|Bản chữ giới thiệu/modal và đối chiếu chức năng|Docs|[~] soạn xong, chờ user duyệt chữ|Commit hồ sơ chứa mục này|Đối chiếu template/JS/source/PROGRESS, không chạy DB|PHASE14_GUIDE_TEXT; chưa thay chữ source|
+|F14UI-apache-check|URL/MIME/CSP/reduced-motion và môi trường lưu trong workspace|Docs|[x] checklist, chưa thực thi|Commit hồ sơ chứa mục này|URL đối chiếu source; **kiểm Apache: chưa chạy**|PHASE14_APACHE_CHECK; origin dự kiến chưa xác nhận|
+|F11.5-clarify|DELTA33file chỉ tham chiếu; gói thật phải cộng dồn/toàn runtime|Docs|[x] đặc tả|Commit hồ sơ chứa mục này|Giữ files/hashsource; release_base_commit=null|Nền phát hành chưa chốt; không tạo ZIP/upload delta|
+
 ## 30/10/2026 — Phase14 UI Libraries: chốt source và allowlist
 
 |Mã|Chức năng|Vùng|Trạng thái|Commit|Verify|Ghi chú|

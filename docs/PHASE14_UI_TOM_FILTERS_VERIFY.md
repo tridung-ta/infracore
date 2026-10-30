@@ -16,10 +16,10 @@ Lệnh: `& .tools/pw-ui.ps1 -s=ita-ui-qa run-code --filename=<test>`; HTML Smart
 - `ita_phase09_browser.js`:42checks, dự báo/query/snapshot/CSRF/version.
 - `ita_phase10_dashboard_browser.js`:9checks đạt, layout/KPI/chart API mock.
 - `ita_phase02_browser.js`: chưa chạy được; cần harness HTTP18769, ECONNREFUSED. Không tự khởi động auth/DB hoặc đánh dấu PASS.
-- `ita_user_filters_browser.js`: chưa chạy được do harness riêng18767 không có (ERR_CONNECTION_REFUSED); không đổi URL/expected hoặc coi là PASS.
+- `ita_user_filters_browser.js`: lượt đầu chưa chạy được do thiếu preview18767 (ERR_CONNECTION_REFUSED). Hậu kiểm30/10 đã khởi động preview18767 và chạy nguyên bài: **12checks đạt, Node/RAM, không DB**; log `.tmp/phase14-preview18767/ita_user_filters_browser.out.log`. Không sửa selector/assertion.
 
 Selector mới sửa thêm: phase03 `#filter-category_id` selectOption → `#filter-category_id-ts-control` và dropdown `[data-value="2"]`, vì fixture9loại đã vượt ngưỡng. Không nới/xóa assertion quyền/CSRF/version/payload. Test32 là fixture adapter, không thay tích hợp DB hoặc nghiệm thu từng bộ lọc với9dòng trên server thật.
 
 F11.5: thêm các JS adapter/business thay đổi vào manifest release sau này; dependency upstream giữ nguyên manifest nhóm thử. Không tạo ZIP/upload/push/merge.
 
-JS syntax7file, diff-check và detector đạt; review độc lập không phát hiện lỗi actionable. Các giới hạn harness nêu trên vẫn mở.
+JS syntax7file, diff-check và detector đạt; review độc lập không phát hiện lỗi actionable. HTTP18769/DB, Apache và host vẫn chưa chạy; preview18767 đã được kiểm bổ sung như trên.

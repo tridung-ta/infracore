@@ -1,5 +1,5 @@
 {
-  "kind": "PHASE14 UI DELTA SPECIFICATION - NO ZIP - NO HOST ACCEPTANCE",
+  "kind": "PHASE14 UI DELTA REFERENCE ONLY - NOT FOR UPLOAD - NO ZIP - NO HOST ACCEPTANCE",
   "base_commit": "78584b51490648f5e96faa0f2fbba6f14fcc8f4b",
   "source_commit": "f4a49aa6b4fc24291116e1b21f21f417747ab643",
   "files": [
@@ -185,6 +185,11 @@
     "Apache/HTTPS/rewrite/ita_mode not tested",
     "Final host MIME/CSP not tested",
     "No DB authorization or integration",
-    "Not a standalone deployment or cumulative host update"
-  ]
+    "Not a standalone deployment or cumulative host update",
+    "Release/host baseline not approved; 33-file delta is reference only and must not be uploaded"
+  ],
+  "base_commit_role": "Diff calculation reference only; NOT an approved release/host baseline",
+  "release_base_commit": null,
+  "approved_for_upload": false,
+  "release_packaging_requirement": "When separately authorized, pin the final source commit, build a CUMULATIVE package with all runtime dependencies and a FULL runtime manifest; never upload this delta or use it as the release manifest."
 }

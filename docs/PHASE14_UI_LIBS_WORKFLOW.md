@@ -270,8 +270,8 @@ Cập nhật PLAN_FINAL bằng mục UI Libraries riêng, DECISIONS với stack/
 - [x] Tom Select giữ native validation/reset và payload trong phạm vi local/mock đã kiểm.
 - [x] Swiper tuân thủ modal/keyboard lifecycle, không áp Three.js/ECharts.
 - [x] Motion tích hợp cờ hiện có, reduced-motion và cleanup.
-- [ ] Nghiệm thu toàn bộ browser/HTTP/host: còn thiếu harness18767/18769 và Apache. Các bài liên quan đã chạy đạt, selector thay đổi ghi riêng; không coi phần chưa chạy là PASS.
-- [x] Allowlist/manifest specification F11.5 bao phủ dependency mới, inventory33file từ sourcef4a49aa; chưa ZIPthật.
+- [ ] Nghiệm thu toàn bộ browser/HTTP/host: preview18767/user_filters đã kiểm bổ sung12checks; còn thiếu HTTP18769/DB và Apache/host. Các bài liên quan đã chạy đạt, selector thay đổi ghi riêng; không coi phần chưa chạy là PASS.
+- [x] Allowlist/manifest specification F11.5 bao phủ dependency mới; inventory33file từ sourcef4a49aa chỉ là DELTA đối chiếu, nền phát hành chưa chốt. Khi được giao đóng gói phải dựng gói CỘNG DỒN từ commit cuối + manifest toàn bộ runtime, không upload delta; chưa ZIPthật.
 - [x] Mỗi thư viện có commit riêng và verify; Tom Select tách pilot/bộ lọc theo yêu cầu.
 - [x] Không đóng gói/upload/push/merge; giới hạn host/DB nêu trong PHASE14_UI_LIBS_HANDOFF.
 

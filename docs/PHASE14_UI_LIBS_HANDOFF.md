@@ -38,13 +38,15 @@ Lượt xác nhận tích hợp cuối trên source cố định: Icons27 + Tom 
 
 Test selector sửa: phase03 category/department/filter-category → TS controls/dropdown; phase05 recipient → TS và đo wrapper; phase07 technician → TS. Fixture tăng9lựa chọn; không nới/xóa assertion quyền/CSRF/version/payload. Phase12screens đổi cơ chế probe forecast sang IOonce, không đổi selector/bảo mật. Các sửa selector được liệt kê trong hồ sơ từng nhóm.
 
-Hai bài chưa chạy được: ita_user_filters_browser cần preview18767; ita_phase02_browser cần HTTP18769. Lần thử trả ERR_CONNECTION_REFUSED/ECONNREFUSED, không PASS. Không tự chạy DB hoặc đổi URL để che thiếu harness.
+Lượt bàn giao ban đầu còn thiếu hai bài do ERR_CONNECTION_REFUSED/ECONNREFUSED. Hậu kiểm30/10: `ita_user_filters_browser.js` đã chạy nguyên bài trên preview18767, **12checks đạt, Node/RAM, không DB**; log tại `.tmp/phase14-preview18767/ita_user_filters_browser.out.log`. `ita_phase02_browser.js` vẫn **chưa chạy**, chờ HTTP18769 và DBlocal được user xác nhận riêng; không đổi URL/assertion để che thiếu môi trường. Xem bảng trạng thái mới nhất ở PROGRESS.
 
 ## F11.5 — allowlist và kiểm ZIP về sau
 
-`PHASE14_UI_RUNTIME_ALLOWLIST.json`:33file delta runtime, hash/size từ Git source cố định, không phải workingtree hoặc ZIP tự khai. Cần user chốt nền host trước khi dùng làm đầu vào gói sau này. Dependency version/path/hash phải khớp bốn manifest riêng. RawCSS Swiper chỉ tham chiếu nguồn, runtime dùng bản dẫn xuất; không gói cảvendorpackage.
+`PHASE14_UI_RUNTIME_ALLOWLIST.json` là **DELTA33file chỉ để đối chiếu source**, hash/size từ Git sourcef4a49aa. `base_commit=78584b5` chỉ là mốc tính chênh lệch; **commit nền phát hành/host chưa chốt** (`release_base_commit=null`). Không dùng delta33file để đóng gói upload hoặc coi là manifest đầy đủ của runtime. `approved_for_upload=false`.
 
-Loại .tools/.tmp/tmp/tests/scripts/MOCK/preview/cache/profile/log/tgz/secret khỏi gói. Validator path đã bổ sung .tools/.tmp ở mọi cấp, không chỉ root. Khi có nhiệm vụ đóng gói mới, ZIP phải đúng tập file/manifestđãreview, không thiếu/font hoặc extrafile, CRC/size/SHAđúng, không pathtraversal/link/duplicate/casecollision; kiểm dependencyCSS/JS. Các testZIP hiện tại chỉ dữ liệu giả trongRAM.
+Khi user giao đóng gói thật: chốt commit cuối cùng tại thời điểm đó và nền/dependency đã duyệt, dựng **gói CỘNG DỒN** từ source cố định cùng đầy đủ dependency runtime, rồi tạo manifest **toàn bộ runtime** theo đặc tả F11.5. Phải kiểm dependency closure, file có sẵn ở nền và thư viện không đổi chứ không chỉ33file mới. Không lấy workingtree, không chỉ ghép delta vào host không rõ nền, không tự coi f4a49aa là commit release cuối. Dependency version/path/hash phải khớp provenance đã duyệt; rawCSS Swiper chỉ tham chiếu source, runtime dùng bản dẫn xuất. Chưa dựng gói hoặc tạo ZIP trong nhiệm vụ này.
+
+Loại .tools/.tmp/tmp/tests/scripts/MOCK/preview/cache/profile/log/tgz/secret khỏi gói. Validator path đã bổ sung .tools/.tmp ở mọi cấp, không chỉ root. Khi có nhiệm vụ đóng gói mới, ZIP cộng dồn phải đúng tập file/manifesttoànruntime đãreview, không thiếu/font hoặc extrafile, CRC/size/SHAđúng, không pathtraversal/link/duplicate/casecollision; kiểm dependencyCSS/JS. Các testZIP hiện tại chỉ dữ liệu giả trongRAM. Không sử dụng trực tiếp manifest delta làm reviewed_manifest cho ZIP phát hành thật.
 
 ## Checklist user thực hiện sau
 
