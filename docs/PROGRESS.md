@@ -1,5 +1,11 @@
 # Tiến độ dự án 5
 
+## 30/10/2026 — Phase14 UI Libraries: Bootstrap Icons
+
+|Mã|Chức năng|Vùng|Trạng thái|Commit|Verify|Ghi chú|
+|---|---|---|---|---|---|---|
+|F14UI-icons|Bootstrap Icons1.13.1 upstream/font cục bộ sidebar/topbar|FE|[x] source/local|Commit feat(ui) chứa mục này|SRI/SHA2563file; Smarty login14+layout; browser27; detector0; diff-check đạt|PHASE14_UI_ICONS_VERIFY; không đổi selector test cũ; Apache/host/DB chưa chạy; chưa gói/upload/push/merge|
+
 ## 30/10/2026 — Rà hoàn thành sau user báo upload
 
 User nguyênvăn **“tôi đã upload thành công”**. Ghi nhận upload theo lời user, không suy sourcehash/hostDBpass. COMPLETION_REVIEW_20261030 đốichiếu10nhóm cósource và BUILDđãduyệt; còn nghiệmthu host/DB/PHP8.3/FPM/EXPLAIN. Lượt rà đọcsource và chạy lại77profile+125permissions+16routes=218checksđạt; ZIP27file hash/bytecommit/CRC/exclusionsđạt. Không chạy lại37browser hoặc kết nốiDB/host, không sửa runtime/gói mới.

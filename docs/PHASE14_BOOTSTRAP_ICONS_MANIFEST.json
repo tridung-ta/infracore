@@ -1,0 +1,37 @@
+{
+  "name": "bootstrap-icons",
+  "version": "1.13.1",
+  "published_at": "2025-05-09T23:03:26Z",
+  "release_url": "https://github.com/twbs/icons/releases/tag/v1.13.1",
+  "artifact_url": "https://registry.npmjs.org/bootstrap-icons/-/bootstrap-icons-1.13.1.tgz",
+  "archive_sha256": "5ec2a52a7de279ac2f26d193dd5748343ec00ba613413bd5ab9202b36d06a8e2",
+  "registry_integrity": "sha512-ijombt4v6bv5CLeXvRWKy7CuM3TRTuPEuGaGKvTV5cz65rQSY8RQ2JcHt6b90cBBAC7s8fsf2EkQDldzCoXUjw==",
+  "integrity_verified": true,
+  "license_path": "package/LICENSE",
+  "license_sha256": "0fb3e11bd57e896c5a512afd64864d28a37de45d19835016c87ca1ad19ead969",
+  "files": [
+    {
+      "path": "assets/ita/vendor/bootstrap-icons/1.13.1/font/bootstrap-icons.min.css",
+      "size": 87008,
+      "sha256": "a5d6387a32ca3baec4d02336b5b3edab50c9dd518355576a011ea3dd9c1d884e",
+      "upstream_member": "package/font/bootstrap-icons.min.css",
+      "modified": false
+    },
+    {
+      "path": "assets/ita/vendor/bootstrap-icons/1.13.1/font/fonts/bootstrap-icons.woff2",
+      "size": 134044,
+      "sha256": "6c75710364a1ca5604267716f6d28997b26319fdb078cf11e0b42ab66ff2ea61",
+      "upstream_member": "package/font/fonts/bootstrap-icons.woff2",
+      "modified": false
+    },
+    {
+      "path": "assets/ita/vendor/bootstrap-icons/1.13.1/LICENSE",
+      "size": 1093,
+      "sha256": "0fb3e11bd57e896c5a512afd64864d28a37de45d19835016c87ca1ad19ead969",
+      "upstream_member": "package/LICENSE",
+      "modified": false
+    }
+  ],
+  "status": "source/local only; Apache not tested",
+  "sha256_basis": "Computed from official npm artifact after verifying registry SHA-512 SRI; no publisher SHA-256 claimed"
+}

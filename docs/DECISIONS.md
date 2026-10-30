@@ -1,5 +1,9 @@
 # Quyết định của dự án 5
 
+## 30/10/2026 — Phase14 UI Libraries
+
+User duyệt stack Smarty4.5.5/Bootstrap5.3.8/JSthuần, không jQuery/build/GSAP. Motion CSS/WAAPI/rAF +IntersectionObserver dùng cờ hiện có. Slide HTML/CSS/SVGinline, không mở extension server. Bootstrap Icons upstream WOFF2; Tom Select thử4ô khi>8lựa chọn rồi mới mở rộng sau commit; Swiper chỉ đăng nhập và modal Hướng dẫn nhanh. Mọi output trong D:/InfraCore, ưu tiên .tools/.tmp đãignore. User sẽ cài D:/laragon sau; tiếp tục local/commit, ghi Apache chưa chạy và chuyển MIME/CSP cuối vào checklist host. Không DB/host/gói/upload/push/merge. Chi tiết PHASE14_UI_LIBS_WORKFLOW.
+
 ## 29/10/2026 — Phạm vi sửa tài khoản và bảo vệ mật khẩu
 
 User chọn: **“Chỉ tài khoản được tạo từ InfraCore, có nhật ký nguồn gốc (khuyến nghị)”**. Server yêu cầu tài khoản nhân viên type=1, mapping ITA, quyền mục tiêu không vượt actor và audit user.create cùng store/entity. Quyền thao tác cần access.manage +scope.store; không cấp quyền sửa mọi tài khoản nền chỉ vì được map ITA.

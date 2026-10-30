@@ -1,0 +1,5 @@
+/* Bootstrap Icons keep the existing navigation footprint and semantic colors. */
+.main-nav .bi,.brand-mark .bi,.icon-button .bi{display:inline-block;flex-shrink:0;width:20px;line-height:1;text-align:center;color:inherit}
+.brand-mark .bi{width:24px;font-size:24px}
+.icon-button .bi{font-size:20px}
+.bi[aria-hidden="true"]{pointer-events:none}

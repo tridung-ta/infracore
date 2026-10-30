@@ -14,6 +14,10 @@ Nguồn: Phần 6 của tài liệu Word ngày 16/10/2026. Giữ nguyên phạm 
 
 ## Các phase và nghiệm thu
 
+### Phase 14 bổ sung — Thư viện UI (30/10/2026)
+
+Theo `PHASE14_UI_LIBS_WORKFLOW.md`: FE-only trên `feature/ita-ui-libs`; Bootstrap Icons → Tom Select thử4ô (ngưỡng>8) → các nhóm bộ lọc sau commit thử → Swiper đăng nhập/Hướng dẫn nhanh → motion native. Không GSAP/jQuery/build; không gói/upload/push/merge. Apache chưa có, kiểm cuối MIME/CSP trong checklist host; không DB nếu chưa duyệt riêng.
+
 6. Kế hoạch theo phase
 
 Quy ước: mỗi mã Fx.y là một chức năng = một commit (Phần 9). Nhãn [FE] làm ngay không hỏi; nhãn [BE] phải qua BE-GATE trước (Phần 7.3). Nhánh mỗi phase: feature/ita-phaseNN-<tên>. Tên skill ghi đúng như đã cài trong Codex (Phần 8).
