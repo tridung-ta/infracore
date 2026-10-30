@@ -1,5 +1,11 @@
 # Tiến độ dự án 5
 
+## 30/10/2026 — Phase14 UI Libraries: motion cuộn native
+
+|Mã|Chức năng|Vùng|Trạng thái|Commit|Verify|Ghi chú|
+|---|---|---|---|---|---|---|
+|F14UI-scroll|IntersectionObserver/rAF dùng ItaMotion cho summary|FE|[x] source/local|Commit feat(motion) chứa mục này|Scroll9; lifecycle63; forecast42; Swiper37; motion21/screens22; syntax/detector/diff-check/review đạt|PHASE14_UI_SCROLL_VERIFY; update probe forecast theo once/IO; Apache/DB/host chưa chạy; không gói/upload/push/merge|
+
 ## 30/10/2026 — Phase14 UI Libraries: Swiper
 
 |Mã|Chức năng|Vùng|Trạng thái|Commit|Verify|Ghi chú|

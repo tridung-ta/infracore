@@ -11,7 +11,8 @@ async(page)=>{
    await p.waitForFunction(()=>location.hash.length>1);
    if(['lifecycle','forecast'].includes(view))await p.locator('#'+view+'-content').waitFor({state:'visible'});
    const id=selector.slice(1);
-   await p.evaluate(selector=>{const n=document.querySelector(selector);let a=n;while(a){if(a.hidden)a.hidden=false;a=a.parentElement;}if(n instanceof HTMLDialogElement&&!n.open)n.showModal();motionCalls.length=0;n.append(document.createComment('motion probe'));},selector);
+   await p.evaluate(selector=>{const n=document.querySelector(selector);let a=n;while(a){if(a.hidden)a.hidden=false;a=a.parentElement;}if(n instanceof HTMLDialogElement&&!n.open)n.showModal();if(selector!=='#forecast-summary')motionCalls.length=0;n.append(document.createComment('motion probe'));},selector);
+   if(view==='forecast')await p.locator(selector).scrollIntoViewIfNeeded();
    await p.waitForFunction(id=>motionCalls.some(c=>c.id===id),id);
    check(await p.evaluate(id=>motionCalls.some(c=>c.id===id&&c.duration===180&&c.keys.join(',')==='opacity,transform'),id),`${view} real target short opacity/transform feedback`);
    await p.evaluate(selector=>{ItaMotion.setEnabled(false);motionCalls.length=0;document.querySelector(selector).append(document.createComment('disabled probe'));},selector);
