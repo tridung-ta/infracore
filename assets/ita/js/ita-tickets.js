@@ -105,8 +105,8 @@
  $('ticket-asset').addEventListener('input',()=>{$('ticket-selected-asset').hidden=true;$('ticket-selected-asset').textContent='';});
  async function technicians(nextPage=1){
   const data=await api('ticket-technicians',{asset_id:current.ticket.asset_id,page:nextPage});techPage=data.page;techTotal=data.total;
-  $('ticket-technician').replaceChildren(new Option('Chọn kỹ thuật viên',''),...data.rows.map(r=>new Option(`${r.fullname||r.username} (#${r.id})`,r.id)));
-  $('ticket-technician').value=String(current.ticket.technician_id||'');$('ticket-tech-page').textContent=`Trang ${techPage} · ${techTotal} người`;
+  window.ItaSelect?.destroy($('ticket-technician'));$('ticket-technician').replaceChildren(new Option('Chọn kỹ thuật viên',''),...data.rows.map(r=>new Option(`${r.fullname||r.username} (#${r.id})`,r.id)));
+  $('ticket-technician').value=String(current.ticket.technician_id||'');window.ItaSelect?.refresh();$('ticket-tech-page').textContent=`Trang ${techPage} · ${techTotal} người`;
  }
  async function detail(id,historyPage=1){
   current=await api('ticket',{id,page:historyPage});stale=false;const t=current.ticket,asset=current.asset;

@@ -1,5 +1,11 @@
 # Tiến độ dự án 5
 
+## 30/10/2026 — Phase14 UI Libraries: Tom Select nhóm thử
+
+|Mã|Chức năng|Vùng|Trạng thái|Commit|Verify|Ghi chú|
+|---|---|---|---|---|---|---|
+|F14UI-tom-pilot|Tom Select2.4.3 cho4ô với ngưỡng>8|FE|[x] source/local|Commit feat(ui) chứa mục này|Adapter22; tài sản30; ticket70; bàn giao35; PDF18mock; syntax/Smarty/detector đạt|PHASE14_UI_TOM_VERIFY;3test đổi selector giữ assertions; Apache/DB/host chưa chạy; chưa mở rộng bộ lọc/gói/upload/push/merge|
+
 ## 30/10/2026 — Phase14 UI Libraries: Bootstrap Icons
 
 |Mã|Chức năng|Vùng|Trạng thái|Commit|Verify|Ghi chú|

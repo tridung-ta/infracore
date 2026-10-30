@@ -1,0 +1,35 @@
+{
+  "name": "tom-select",
+  "version": "2.4.3",
+  "published_at": "2025-02-12T17:10:41Z",
+  "release_url": "https://github.com/orchidjs/tom-select/releases/tag/v2.4.3",
+  "artifact_url": "https://registry.npmjs.org/tom-select/-/tom-select-2.4.3.tgz",
+  "archive_sha256": "6a40f60febcdd909aa8d269ac9efaf7e2e88480c67e24ffe185ddeb7abe148b9",
+  "registry_integrity": "sha512-MFFrMxP1bpnAMPbdvPCZk0KwYxLqhYZso39torcdoefeV/NThNyDu8dV96/INJ5XQVTL3O55+GqQ78Pkj5oCfw==",
+  "integrity_verified": true,
+  "license_path": "package/LICENSE",
+  "license_sha256": "f15dc64ea1f373c8af0ee7c020064360497addf335c9c2bcf27c3a6f56a6f0bd",
+  "files": [
+    {
+      "path": "assets/ita/vendor/tom-select/2.4.3/tom-select.complete.min.js",
+      "size": 50310,
+      "sha256": "b797005cf23378fb38448b80dc57a33313a5c577b841765743bb1f289c4d53e6",
+      "upstream_member": "package/dist/js/tom-select.complete.min.js",
+      "modified": false
+    },
+    {
+      "path": "assets/ita/vendor/tom-select/2.4.3/tom-select.bootstrap5.min.css",
+      "size": 15386,
+      "sha256": "95032d7f381d6c6f2e7cc094e544e15c6eb95acbf90885c690714608703af0c1",
+      "upstream_member": "package/dist/css/tom-select.bootstrap5.min.css",
+      "modified": false
+    },
+    {
+      "path": "assets/ita/vendor/tom-select/2.4.3/LICENSE",
+      "size": 11350,
+      "sha256": "f15dc64ea1f373c8af0ee7c020064360497addf335c9c2bcf27c3a6f56a6f0bd",
+      "upstream_member": "package/LICENSE",
+      "modified": false
+    }
+  ]
+}

@@ -62,11 +62,11 @@
   $('handover-pdf-help').textContent=record.pdf_available?'PDF lấy thông tin hồ sơ hiện tại; mỗi lần tải đều kiểm quyền và ghi nhật ký. Chọn lượt đã thu hồi trong lịch sử để tải biên bản cũ.':'Máy chủ chưa sẵn sàng xuất PDF. Cần bộ thư viện PDF và PHP GD/mbstring; các thao tác bàn giao khác vẫn sử dụng được.';
  }
  async function loadRecipients(page=1){
-  $('handover-target').replaceChildren(new Option('Chọn người/bộ phận nhận',''));
+  window.ItaSelect?.destroy($('handover-target'));$('handover-target').replaceChildren(new Option('Chọn người/bộ phận nhận',''));
   const department=$('handover-target-type').value==='department';$('handover-user-search-group').hidden=department;$('handover-user-pages').hidden=department;
-  if(department){$('handover-target').append(...window.itaLiveContext.departments.map(d=>new Option(d.label,d.value)));return;}
+  if(department){$('handover-target').append(...window.itaLiveContext.departments.map(d=>new Option(d.label,d.value)));window.ItaSelect?.refresh();return;}
   const data=await api('assignment-recipients',{page,q:$('handover-user-search').value});userPage=data.page;userTotal=data.total;
-  $('handover-target').append(...data.rows.map(user=>new Option(`${user.fullname||user.username} · ${user.username}`,user.id)));
+  $('handover-target').append(...data.rows.map(user=>new Option(`${user.fullname||user.username} · ${user.username}`,user.id)));window.ItaSelect?.refresh();
   $('handover-user-page').textContent=`${userPage}/${Math.max(1,Math.ceil(userTotal/20))}`;
  }
  async function save(operation){

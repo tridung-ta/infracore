@@ -1,0 +1,13 @@
+/* Semantic ITA overrides for upstream Bootstrap5 theme; no custom palette. */
+.ts-wrapper{min-width:0;width:100%;color:var(--ita-text)}
+.ts-wrapper .ts-control,.ts-wrapper.single .ts-control,.ts-wrapper.single.input-active .ts-control{background:var(--ita-bg);color:var(--ita-text);border-color:var(--ita-border);box-shadow:none}
+.ts-wrapper .ts-control input{color:var(--ita-text);background:var(--ita-transparent)}
+.ts-wrapper .ts-control input::placeholder{color:var(--ita-text-muted)}
+.ts-wrapper.focus .ts-control{border-color:var(--ita-accent);box-shadow:0 0 0 2px var(--ita-accent-soft)}
+.ts-wrapper .ts-dropdown{background:var(--ita-surface);color:var(--ita-text);border-color:var(--ita-border);z-index:1100}
+.ts-wrapper .ts-dropdown .active,.ts-wrapper .ts-dropdown .selected{background:var(--ita-accent-soft);color:var(--ita-text)}
+.ts-wrapper.disabled .ts-control{background:var(--ita-surface-2);color:var(--ita-text-muted);opacity:1}
+.ts-wrapper.invalid .ts-control,.ts-wrapper .ts-control:has([aria-invalid="true"]){border-color:var(--ita-danger)}
+.ts-wrapper .ts-dropdown .option{overflow-wrap:anywhere}
+.ts-wrapper.single .ts-control{flex-wrap:nowrap}
+.ts-wrapper.single .ts-control>.item{min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

@@ -23,7 +23,7 @@ async(page)=>{
    if(act==='asset')return json(route,{...asset(),code:'QA-7',category:'QA',department:'QA',serial:'QA',specs:'QA',warranty:'QA',location:'QA',fields:asset(),history:[],history_has_more:false});
    if(act==='tickets')return json(route,{rows:ticket?[{...ticket,asset_code:'QA-7'}]:[],page:1,total:ticket?1:0,per_page:20});
    if(act==='ticket')return json(route,{ticket,asset:asset(),history:[{id:1,kind:'status',created_at:'2026-10-20 00:00:00',user_id:111,from_status:null,to_status:'pending',note:'QA <script>'},{id:2,kind:'ticket.assign',created_at:'2026-10-20 01:00:00',user_id:111,before_json:'{"technician_id":null}',after_json:'{"technician_id":222}'}],page:1,total:2,per_page:20});
-   if(act==='ticket-technicians')return json(route,{rows:[{id:222,username:'qa-tech',fullname:'QA Tech'}],page:1,total:1,per_page:20});
+   if(act==='ticket-technicians')return json(route,{rows:Array.from({length:9},(_,i)=>({id:222+i,username:'qa-tech-'+i,fullname:'QA Tech '+i})),page:1,total:9,per_page:20});
    if(act==='ticket-statistics')return json(route,{year:2026,page:1,total:1,per_page:20,summary:{ticket_count:1,cost:statsCost},rows:[{type:'repair',status:'resolved',n:1,cost:statsCost}]});
    if(act==='ticket-save'){
     const body=req.postDataJSON();posts.push({body,csrf:req.headers()['x-csrf-token'],method:req.method()});
@@ -81,7 +81,7 @@ async(page)=>{
     await p.emulateMedia({reducedMotion:'reduce'});
     check(await p.locator('#ticket-feedback').evaluate(n=>getComputedStyle(n).animationName)==='none','Reduced motion suppresses feedback animation');
     await p.emulateMedia({reducedMotion:'no-preference'});
-    await p.locator('#ticket-technician').selectOption('222');await p.locator('#ticket-assign-note').fill('QA assign');await p.locator('#ticket-assign button[type=submit]').click();await p.waitForFunction(()=>document.getElementById('ticket-message').textContent.includes('đọc lại phiếu.'));
+    await p.locator('#ticket-technician-ts-control').fill('QA Tech 0');await p.locator('#ticket-technician-ts-dropdown [data-value="222"]').click();await p.locator('#ticket-assign-note').fill('QA assign');await p.locator('#ticket-assign button[type=submit]').click();await p.waitForFunction(()=>document.getElementById('ticket-message').textContent.includes('đọc lại phiếu.'));
     await p.waitForFunction(()=>document.getElementById('ticket-details').textContent.includes('222')&&!document.getElementById('ticket-live').hasAttribute('aria-busy'));
     check(s.posts.at(-1).body.technician_id==='222','Technician assignment payload');
     await p.locator('#ticket-handled').fill('2026-10-20');await p.locator('#ticket-cost').fill('120.25');await p.locator('#ticket-resolution').fill('QA done');await p.locator('#ticket-transition button').click();await p.locator('#ticket-ready-badge').waitFor({state:'visible'});

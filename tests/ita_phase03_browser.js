@@ -4,7 +4,7 @@ async (page) => {
  async function scenario(role){
   const context=await browser.newContext({viewport:{width:1366,height:1000}}),p=await context.newPage();
   const posts=[],queries=[];let rejectSave=false,categoryFailure=false;
-  let categories=[{id:2,code:'PC',name:'Máy tính',status:'active',version:'c1'}];
+  let categories=Array.from({length:9},(_,i)=>({id:i+2,code:'PC'+i,name:i===0?'Máy tính':'Loại QA '+i,status:'active',version:'c1'}));
   let fields={id:7,asset_code:'QA-7',name:'Thiết bị <script> QA',category_id:2,department_id:10,brand:'QA',model:'',serial_no:'',specs:'QA',os:'',purchase_date:'2026-10-01',purchase_price:'0.00',warranty_end:'2027-10-01',vendor:'',location:'QA',status_reason:''};
   let asset={id:7,code:fields.asset_code,name:fields.name,serial:'QA',category:'Máy tính',department:'QA Department',status:'in_use',warranty:'01/10/2027',specs:'QA',location:'QA',fields,version:'v1',history:[],history_has_more:false};
   const json=(route,data,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(data)});
@@ -21,7 +21,7 @@ async (page) => {
    if(action==='asset')return json(route,{success:true,data:asset});
    if(action==='data'){
     queries.push(Object.fromEntries(url.searchParams));
-    return json(route,{success:true,data:{assets:[asset],departments:[{value:'10',label:'QA Department'}],pagination:{page:1,per_page:5,total:1},user:{id:111,role,display_name:'QA',role_label:role},summary:{total:1,by_status:{in_use:1,maintenance:0,broken:0,retired:0},by_department:[{department:'QA Department',count:1}],alerts:[],alerts_total:0}}});
+    return json(route,{success:true,data:{assets:[asset],departments:Array.from({length:9},(_,i)=>({value:String(i+10),label:'QA Department '+i})),pagination:{page:1,per_page:5,total:1},user:{id:111,role,display_name:'QA',role_label:role},summary:{total:1,by_status:{in_use:1,maintenance:0,broken:0,retired:0},by_department:[{department:'QA Department',count:1}],alerts:[],alerts_total:0}}});
    }
    if(action==='asset-save'){
     const body=request.postDataJSON();posts.push(body);
@@ -54,7 +54,8 @@ async (page) => {
    check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Page no overflow ${width}`);
    check(await p.locator('#asset-editor').evaluate(n=>n.getBoundingClientRect().width<=innerWidth),`Editor fits ${width}`);
    await p.locator('#edit-asset_code').fill('QA-NEW');await p.locator('#edit-name').fill('QA <img src=x onerror=alert(1)>');
-   await p.locator('#edit-category_id').selectOption('2');await p.locator('#edit-department_id').selectOption('10');await p.locator('#edit-purchase_price').fill('0.00');
+   await p.locator('#edit-category_id-ts-control').fill('Máy tính');await p.locator('#edit-category_id-ts-dropdown [data-value="2"]').click();
+   await p.locator('#edit-department_id-ts-control').fill('QA Department 0');await p.locator('#edit-department_id-ts-control').press('ArrowDown');await p.locator('#edit-department_id-ts-control').press('Enter');await p.locator('#edit-purchase_price').fill('0.00');
    if(width===390)await p.screenshot({path:'.playwright-cli/phase03-editor-390.png'});
    await p.locator('#asset-editor-save').click();await saved(p);
    const body=admin.posts.at(-1);check(body.operation==='create'&&body.department_id==='10'&&body.purchase_price==='0.00',`Create form payload ${width}`);

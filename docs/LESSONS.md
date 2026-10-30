@@ -297,3 +297,6 @@ Không nhập transcript/raw log, mật khẩu, token, cookie hoặc dữ liệu
 - Bằng chứng: đo ancestor overflow-x=auto, scrollWidth>clientWidth và khung nằm trong viewport; document không tràn ngang.
 - Sửa: chỉ chấp nhận phần tử ngoài vùng nhìn khi có ancestor cuộn được đo thật, không bỏ qua theo tên class. Giữ kiểm overflow toàn trang và form ngoài bảng.
 - Kiểm: 58 static responsive và14 admin/login mock đạt tại1366/768/390; đã xem ảnh. Không suy thành nghiệm thu mọi dữ liệu host.
+# 30/10/2026 — Select dài đổi chiều cao khi blur làm mất click
+
+Triệu chứng: sau chọn người nhận và chuyển390px, click Sau không phát request dù nút bật. Phân loại: FE integration. Bằng chứng: pointerdown/mousedown trúng handover-user-next nhưng mouseup/click sang node khác, busy=false, request chỉpage1. Nhãn Tom Select dài wrap khi mấtfocus làm nút dịch chuyển. Sửa CSS single control nowrap/ellipsis và đóng dropdown sau chọn. Verify: ita_phase05_browser35checks qua, gồm phân trang/CSRF/version/role, không force click. Áp dụng select single với nhãn dài; không suy mọi timeout click có cùng nguyên nhân.

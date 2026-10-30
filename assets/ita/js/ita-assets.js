@@ -46,7 +46,7 @@
   try{
    if(busy||loadingEditor)return;loadingEditor=true;mode=operation;editing=operation==='create'?null:detail;
    if(['create','update'].includes(mode))await loadCategories();
-   previousFocus=document.activeElement;$('asset-edit-fields').replaceChildren();$('asset-edit-message').hidden=true;
+   previousFocus=document.activeElement;window.ItaSelect?.destroyWithin($('asset-edit-fields'));$('asset-edit-fields').replaceChildren();$('asset-edit-message').hidden=true;
    const titles={create:'Thêm tài sản',update:'Sửa thông tin tài sản',status:'Đổi trạng thái',note:'Ghi chú tài sản',delete:'Xóa mềm tài sản'};
    $('asset-editor-title').textContent=titles[mode];$('asset-editor-save').textContent=mode==='delete'?'Xóa mềm':'Lưu thay đổi';
    if(['create','update'].includes(mode)){
@@ -66,7 +66,7 @@
     }
     const reason=field('reason',mode==='note'?'Ghi chú':'Lý do',{type:'textarea'});reason.required=true;reason.maxLength=4000;
    }
-   if($('asset-dialog').open)$('asset-dialog').close();$('asset-editor').showModal();$('asset-edit-fields').querySelector('input,select,textarea')?.focus();
+   if($('asset-dialog').open)$('asset-dialog').close();$('asset-editor').showModal();window.ItaSelect?.refresh();$('asset-edit-fields').querySelector('input,select,textarea')?.focus();
   }catch(error){message('asset-result',error.message,true);}finally{loadingEditor=false;}
  }
  $('asset-edit-form').addEventListener('submit',async event=>{
@@ -83,7 +83,7 @@
  });
  for(const id of ['asset-editor-close','asset-editor-cancel'])$(id).addEventListener('click',()=>{if(!busy)$('asset-editor').close();});
  $('asset-editor').addEventListener('cancel',event=>{if(busy)event.preventDefault();});
- $('asset-editor').addEventListener('close',()=>{if(previousFocus?.isConnected)previousFocus.focus();});
+ $('asset-editor').addEventListener('close',()=>{window.ItaSelect?.destroyWithin($('asset-edit-fields'));if(previousFocus?.isConnected)previousFocus.focus();});
  function createHistory(initial,dialog,generation){
   const history=node('section',undefined,'asset-history');history.append(node('h3','Lịch sử thao tác'));
   const entries=node('div'),feedback=node('p',undefined,'muted'),paging=node('nav',undefined,'asset-tools');

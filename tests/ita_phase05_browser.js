@@ -22,7 +22,7 @@ async(page)=>{
     if(getFailure){getFailure=false;return json(route,null,503,'QA reload unavailable');}
     return json(route,{asset,active,history,page:1,per_page:20,total:history.length,pdf_available:false});
    }
-   if(action==='assignment-recipients')return json(route,{rows:[{id:111,username:'qa',fullname:'QA <img src=x>'}],page:Number(url.searchParams.get('page')||1),per_page:20,total:21});
+   if(action==='assignment-recipients')return json(route,{rows:Array.from({length:9},(_,i)=>({id:111+i,username:'qa-'+i,fullname:'QA <img src=x> '+i})),page:Number(url.searchParams.get('page')||1),per_page:20,total:21});
    if(action==='assignment-save'){
     const body=request.postDataJSON();posts.push({body,csrf:request.headers()['x-csrf-token']});
     if(failure==='conflict'){failure='';return json(route,null,409,'Bàn giao vừa thay đổi. Hãy tải lại.');}
@@ -53,15 +53,15 @@ async(page)=>{
   check((await p.locator('#dash-output').textContent()).includes('Quá hạn bảo trì: QA'),'Maintenance alert in notification center');
   await p.evaluate(()=>location.hash='assignments');await p.locator('#assignment-live').waitFor({state:'visible'});
   check(await p.locator('#handover-assign').isDisabled(),'Recipient must be selected');
-  await p.locator('#handover-target').selectOption('111');
+  await p.locator('#handover-target-ts-control').fill('qa-0');await p.locator('#handover-target-ts-dropdown [data-value="111"]').click();
   for(const width of [1366,768,390]){
    await p.setViewportSize({width,height:1000});check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Live handover fits ${width}`);
-   check(await p.locator('#handover-target').evaluate(n=>{const r=n.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth;}),`Recipient control fits ${width}`);
+   check(await p.locator('#handover-target').evaluate(n=>{const r=(n.tomselect?.wrapper||n).getBoundingClientRect();return r.width>100&&r.left>=0&&r.right<=innerWidth;}),`Recipient control fits ${width}`);
    if(width!==768)await p.screenshot({path:`.playwright-cli/phase05-live-${width}.png`,fullPage:true});
   }
   await p.locator('#handover-user-next').click();await p.waitForFunction(()=>document.getElementById('handover-user-page').textContent==='2/2');
   check(admin.reads.some(r=>r.action==='assignment-recipients'&&r.query.page==='2'),'Recipients paginated at server');
-  await p.locator('#handover-target').selectOption('111');await p.locator('#handover-create-note').fill('QA note');await p.locator('#handover-assign').click();await p.locator('#handover-message').filter({hasText:'Đã giao thiết bị thành công'}).waitFor();
+  await p.locator('#handover-target-ts-control').fill('qa-0');await p.locator('#handover-target-ts-dropdown [data-value="111"]').click();await p.locator('#handover-create-note').fill('QA note');await p.locator('#handover-assign').click();await p.locator('#handover-message').filter({hasText:'Đã giao thiết bị thành công'}).waitFor();
   check(admin.posts[0].body.asset_version==='v1'&&admin.posts[0].body.target_id==='111'&&admin.posts[0].csrf==='qa-token','Assign payload version/recipient/CSRF');
   check(await p.locator('#handover-create').isHidden()&&await p.locator('#handover-active').isVisible(),'Active handover blocks another assign');
   await p.locator('#handover-acknowledge').click();await p.locator('#handover-message').filter({hasText:'Đã xác nhận bạn nhận thiết bị'}).waitFor();
@@ -82,7 +82,7 @@ async(page)=>{
   await p.locator('#handover-reload').click();await p.locator('#handover-active').waitFor({state:'visible'});
   check(await p.locator('#handover-acknowledge').isHidden(),'Department handover has no self acknowledgement');
   check(await p.locator('#handover-pdf').isDisabled(),'PDF disabled when server reports unavailable');
- }finally{await admin.context.close();}
+ }catch(error){throw new Error(error.message+'; last='+checks.at(-1)+'; recipients='+await admin.p.locator('#handover-user-page').textContent()+'; feedback='+await admin.p.locator('#handover-message').textContent()+'; requests='+JSON.stringify(admin.reads.filter(r=>r.action==='assignment-recipients'))+'; busy='+await admin.p.locator('#assignment-live').getAttribute('aria-busy'));}finally{await admin.context.close();}
  for(const role of ['system_manager','support_technician']){
   const test=await scenario(role);
   try{

@@ -6,3 +6,4 @@ assets/ita/vendor/echarts/6.1.0/NOTICE -text
 assets/ita/vendor/three/0.180.0/* -text
 # Keep Bootstrap Icons upstream bytes stable for manifest checksums.
 assets/ita/vendor/bootstrap-icons/1.13.1/** -text
+assets/ita/vendor/tom-select/2.4.3/** -text
