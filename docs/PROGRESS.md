@@ -1,5 +1,11 @@
 # Tiến độ dự án 5
 
+## 30/10/2026 — Phase14 UI Libraries: Swiper
+
+|Mã|Chức năng|Vùng|Trạng thái|Commit|Verify|Ghi chú|
+|---|---|---|---|---|---|---|
+|F14UI-swiper|Login fade/autoplay có pause và modal Hướng dẫn nhanh topbar|FE|[x] source/local|Commit feat(ui) chứa mục này|Browser37; Smarty14+layout; assetcontract51; syntax/detector/review đạt|PHASE14_UI_SWIPER_VERIFY; rawCSS1datafont gâyCSP đã tái hiện, derivedCSS bỏ đúngfontface; Apache/host/DB chưa chạy; không gói/upload/push/merge|
+
 ## 30/10/2026 — Phase14 UI Libraries: bộ lọc dài
 
 |Mã|Chức năng|Vùng|Trạng thái|Commit|Verify|Ghi chú|

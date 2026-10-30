@@ -1,0 +1,47 @@
+{
+  "name": "swiper",
+  "version": "11.2.10",
+  "published_at": "2025-06-28T15:06:33Z",
+  "release_url": "https://github.com/nolimits4web/swiper/releases/tag/v11.2.10",
+  "artifact_url": "https://registry.npmjs.org/swiper/-/swiper-11.2.10.tgz",
+  "archive_sha256": "ccad54feffebeb153a8df6a884ccca78230c2c1c3a750bee38a399b94a58db51",
+  "registry_integrity": "sha512-RMeVUUjTQH+6N3ckimK93oxz6Sn5la4aDlgPzB+rBrG/smPdCTicXyhxa+woIpopz+jewEloiEE3lKo1h9w2YQ==",
+  "integrity_verified": true,
+  "license_path": "package/LICENSE",
+  "license_sha256": "99f08e3e3ee0799fe1488fcbcb41dc933b14873e9556693209daf9e1007601d6",
+  "files": [
+    {
+      "path": "assets/ita/vendor/swiper/11.2.10/swiper-bundle.min.js",
+      "size": 154597,
+      "sha256": "985f1224c0eeec99d367a9db35e58e44b21e7eb9ce45831b15b4c108e41fd97f",
+      "modified": false,
+      "runtime": true
+    },
+    {
+      "path": "assets/ita/vendor/swiper/11.2.10/swiper-bundle.min.css",
+      "size": 18454,
+      "sha256": "74ca6aae5468dbc924790c3b4d219a089b90a34bad53a0f7ca3a73e73b6f5ab8",
+      "modified": false,
+      "runtime": false
+    },
+    {
+      "path": "assets/ita/vendor/swiper/11.2.10/LICENSE",
+      "size": 1087,
+      "sha256": "99f08e3e3ee0799fe1488fcbcb41dc933b14873e9556693209daf9e1007601d6",
+      "modified": false,
+      "runtime": true
+    },
+    {
+      "path": "assets/ita/vendor/swiper/11.2.10/swiper-bundle.csp.min.css",
+      "size": 16147,
+      "sha256": "da1aea2feb8d9353d3a22c8323764548418f11990891534b04ad1e6e8e9b70fe",
+      "modified": true,
+      "runtime": true,
+      "derived_from": "package/swiper-bundle.min.css",
+      "transformation": "Remove exactly one unused @font-face swiper-icons containing data:application/font-woff; preserve all other bytes and license header",
+      "upstream_sha256": "74ca6aae5468dbc924790c3b4d219a089b90a34bad53a0f7ca3a73e73b6f5ab8"
+    }
+  ],
+  "css_data_uri_count": 1,
+  "css_data_uri_kind": "application/font-woff; embedded swiper-icons font used by default navigation selectors; not used by custom buttons"
+}

@@ -178,6 +178,7 @@ hidden.bs.modal → destroy → bỏ tham chiếu
 - Nút trước/sau dùng button với Bootstrap Icons và nhãn truy cập; vô hiệu hóa mũi tên mặc định không cần thiết.
 - Chỉ dải giới thiệu đăng nhập dùng fade/autoplay: dừng khi hover/focus, có nút dừng rõ ràng; motion off/reduced-motion thì tĩnh. Modal Hướng dẫn nhanh không autoplay; thời gian chuyển bằng 0 khi motion off/reduced-motion.
 - Tìm và ghi chuỗi `data:` trong CSS Swiper 11.2.10; nút tự vẽ không dùng `.swiper-button-next`/`.swiper-button-prev`; kiểm Console không có cảnh báo CSP.
+- Kết quả triển khai local: rawCSS có1datafont và browser vẫn báo CSP dù không dùng mũi tên mặc định. Giữ raw upstream làm source đối chiếu; runtime dùng CSS dẫn xuất bỏ đúng font-face đó, có transform/hash/runtimeflag trong SWIPERmanifest. Không đổi CSP/server. Verify37browser/51assetcontract; Apache chưa chạy.
 - Kiểm resize, nội dung thay đổi, focus, Escape, cleanup và modal mở lại.
 - Không dùng trên trang Three.js và không bọc ECharts.
 
