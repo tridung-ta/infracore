@@ -1,5 +1,15 @@
 # Tiến độ dự án 5
 
+## 30/10/2026 — Phase 14: bổ sung điều kiện kiểm Apache
+
+**Build local xong, chưa Apache/DB/host.** Chưa nhận kết quả Apache từ user. Khi user gửi, sẽ ghi nguyên văn dưới nhãn chính xác **«kiểm trên Apache local, DB chưa dùng»**, tách phần nhận xét của agent; không tự chuyển kết quả user thành nghiệm thu DB/production.
+
+|Mã|Chức năng|Vùng|Trạng thái|Commit|Verify|Ghi chú|
+|---|---|---|---|---|---|---|
+|F14UI-apache-isolation|Require local, probe workspace403/404 và vhost2 từ gói|Docs|[x] checklist; thực thi chưa chạy|Commit docs(repo) chứa mục này|Đối chiếu source/path, diff-check/review|PHASE14_APACHE_CHECK mục6–8; không áp server config, không gọi probe/PHP/DB, không ZIP/giải nén/vhost2/upload/push/merge/deploy|
+
+Hai commit runtime mới: `c1ca1c0` áp dụng chữ đã duyệt và `16af511` gộp key CSS; inventory33file sourcef4a49aa vẫn là tham chiếu lịch sử, không dùng upload. Khi được giao đóng gói phải chốt commit cuối và manifest toàn runtime. ita_phase02_browser vẫn **chưa chạy** do chờ HTTP/DBlocal xác nhận riêng.
+
 ## 30/10/2026 — Phase 14: cache key motion CSS dùng chung
 
 |Mã|Chức năng|Vùng|Trạng thái|Commit|Verify|Ghi chú|

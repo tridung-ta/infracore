@@ -4,7 +4,7 @@ Ngày: 30/10/2026. **Chỉ soạn checklist; kiểm Apache/HTTPS/MIME/CSP/DB/hos
 
 ## 1. Điều kiện và địa chỉ kiểm
 
-Vhost dự kiến: **`https://infracore.test`**, DocumentRoot `D:\InfraCore`, chỉ loopback. Đây là tên đã đề xuất trong LOCAL_RUN, **chưa được xác nhận đang tồn tại**. User sẽ cài Laragon tại `D:\laragon`; agent không cài hoặc đổi cấu hình. Khi user chọn tên khác, thay origin trong checklist, giữ nguyên path/query và ghi origin thật vào kết quả.
+Vhost dự kiến: **`https://infracore.test`**, DocumentRoot `D:\InfraCore`, chỉ local và phải có **`Require local`** hiệu lực cho vhost/Directory. Đây là tên đã đề xuất trong LOCAL_RUN, **chưa được xác nhận đang tồn tại**. User sẽ cài Laragon tại `D:\laragon`; agent không cài hoặc đổi cấu hình. Khi user chọn tên khác, thay origin trong checklist, giữ nguyên path/query và ghi origin thật vào kết quả.
 
 Trước khi kiểm: xác nhận process/cổng Apache, đúng DocumentRoot/source commit và certificate được tin cậy. Không dùng `ignoreHTTPSErrors` để che certificate sai. Xác nhận PHP/Smarty/session/temp của môi trường local ghi trong `D:\InfraCore` trước khi mở HTML; môi trường shell dưới đây không tự đổi biến của một Apache đã chạy sẵn. Không đọc/dùng credential host hoặc mở login bằng tài khoản thật.
 
@@ -112,3 +112,62 @@ Không lưu cookie, CSRF, password hoặc raw HAR chứa dữ liệu phiên vào
 | Từng URL ở mục3, mỗi URL một dòng | Chưa xác nhận | Chưa chạy | Chưa chạy | Chưa chạy | Chưa chạy | Chưa có | Chưa chạy |
 
 Ghi HEAD riêng nếu đã chạy, không suy từ GET. Nếu thiếu extension/MIME/CSP cần đổi: dừng phần phụ thuộc, báo user; riêng extension ảnh chỉ lập BE-GATE khi user nhắn riêng. Checklist không cấp quyền sửa host/server/config, chạy DB, đóng gói hoặc deploy.
+
+## 6. Require local và bảo vệ DocumentRoot là workspace
+
+**Chưa cấu hình/chưa kiểm.** Workspace chứa docs/tests/Git/cache/cấu hình riêng nên việc mở được trang đăng nhập chưa đủ chứng minh vhost an toàn. Trước khi user bắt đầu kiểm, cần xác nhận đúng Apache/vhost/Directory đang áp `Require local`, TLS đúng tên và không bị rule permissive khác làm rộng quyền truy cập.
+
+Ví dụ phạm vi cần user review trong cấu hình Apache2.4 riêng của vhost; đây là minh họa, **không phải cấu hình agent đã ghi hoặc được phép tự áp**:
+
+```apache
+<Directory "D:/InfraCore">
+    Require local
+</Directory>
+```
+
+`Require local` giới hạn người truy cập, **không tự chặn file nhạy cảm đối với request local**. Cần kiểm thêm các URL dưới đây, không dùng quyền local để kết luận mọi file trong workspace đều được phép phục vụ. Xác nhận không có directory listing. Một GET loopback200 không đủ chứng minh client ngoài local bị chặn; ghi rõ phần kiểm truy cập từ ngoài local chưa chạy nếu chưa có bằng chứng.
+
+### Probe bắt buộc khi DocumentRoot là D:\InfraCore
+
+Các URL sau là tiêu chí kiểm **trên Apache**, chưa gửi request trong nhiệm vụ này. Dùng file đại diện có thật để kiểm policy;404 của một tên ngẫu nhiên không chứng minh file hiện hữu đã được bảo vệ. Không tạo/copy credential hoặc file private giả vào webroot để làm probe.
+
+| Nhóm | URL đại diện | Kết quả bắt buộc | Trạng thái |
+|---|---|---|---|
+|docs|`https://infracore.test/docs/PHASE14_GUIDE_TEXT.md`|403 hoặc404; không lộ nội dung tài liệu|Chưa chạy |
+|tests|`https://infracore.test/tests/ita_ui_swiper_browser.js`|403 hoặc404; không lộ source test|Chưa chạy |
+|Git|`https://infracore.test/.git/HEAD`|403 hoặc404; không lộ ref/Git metadata|Chưa chạy |
+|tmp cũ|`https://infracore.test/tmp/ui-libs-preflight/verified-packages.json`|403 hoặc404; không lộ artifact/metadata|Chưa chạy |
+|.tmp|`https://infracore.test/.tmp/phase14-preview18767/index.html`|403 hoặc404; không phục vụ bản mock/private preview qua Apache|Chưa chạy |
+|.tools|`https://infracore.test/.tools/pw-ui.ps1`|403 hoặc404; không lộ helper source|Chưa chạy |
+|Cấu hình riêng|`https://infracore.test/includes/config.inc.php`|403 hoặc404; không lộ hoặc thực thi trực tiếp file cấu hình|Chưa chạy |
+|Hằng số/cấu hình riêng|`https://infracore.test/includes/constant.inc.php`|403 hoặc404; không lộ hoặc thực thi trực tiếp file cấu hình|Chưa chạy |
+|Cấu hình local ITA, nếu hiện hữu|`https://infracore.test/includes/ita_database.local.php`|403 hoặc404; không lộ hoặc thực thi trực tiếp file riêng|Chưa chạy; không giả định file có thật |
+|Môi trường private, nếu hiện hữu|`https://infracore.test/.env`|403 hoặc404; không lộ secret|Chưa chạy; không tạo file để thử |
+
+Kiểm cấu hình deny hiệu lực trước khi probe endpoint/file PHP riêng: không coi HEAD là cách tránh thực thi PHP. Nếu chưa xác nhận được đường dẫn bị chặn trước khi chạy file riêng thì ghi bị chặn và nhờ user review cấu hình, không tự gọi hoặc sửa rule/PHP. Lượt kiểm này không được mở kết nối DB.
+
+Với các probe sensitive, **200, directory listing hoặc redirect30x đều không PASS**, kể cả redirect sang login. Body lỗi403/404 có thể là trang lỗi chung nhưng không được chứa file/source/secret. Nếu gặp200 hoặc lộ file, ghi status/URL và loại lỗi, dừng phần kiểm liên quan; không lưu body cấu hình hoặc cookie vào tài liệu/Git. Không tự sửa `.htaccess`, PHP, marker hoặc server config. Policy source hiện có không được mặc định là đã phủ hết các thư mục này; nếu thiếu deny thì báo để xử lý qua phạm vi server/BE được duyệt riêng.
+
+## 7. Vhost thứ hai từ thư mục giải nén gói F11.5
+
+**Chỉ thực hiện sau khi có gói CỘNG DỒN F11.5 được user cho phép tạo và kiểm, kèm manifest toàn bộ runtime đã review. Hiện chưa có quyền tạo gói, chưa tạo ZIP, chưa giải nén hoặc cấu hình vhost này.** Không dùng delta33file để giả lập một bản runtime đầy đủ.
+
+Quy trình khi được giao riêng:
+
+1. Chốt commit release cuối, provenance/dependency, manifest toàn runtime và hash gói được phép. Kiểm ZIP/paths/CRC/size/SHA theo F11.5 trước khi giải nén; không mang config/credential/dump/session/log/test/cache từ workspace sang runtime.
+2. Chọn thư mục mới trong workspace, ví dụ `D:\InfraCore\.tmp\f11.5-host-sim\runtime`, chưa có dữ liệu cần giữ. Xác minh đường dẫn tuyệt đối/link và không ghi đè thư mục cũ. Chỉ giải nén gói được phép, giữ nguyên cấu trúc root theo manifest.
+3. User review/cấu hình vhost HTTPS local thứ hai, tên dự kiến `https://infracore-package.test`, DocumentRoot trỏ đúng thư mục runtime vừa giải nén, **không trỏ lại source workspace**. Có `Require local` hiệu lực, certificate hợp lệ và không directory listing. Không tự đổi server config từ checklist này.
+4. Đối chiếu lại inventory/hash trên cây giải nén với manifest toàn runtime. Các file docs/tests/.git/tmp/.tools/private phải bị loại khỏi gói theo đặc tả; không thêm chúng vào runtime chỉ để test deny.
+5. Chạy lại các URL asset/login ở mục3 với origin thứ hai, giữ nguyên path/query; ghi process/source/gói/hash thực. Kiểm MIME, CSP và reduced-motion như mục4, không dùng kết quả vhost source thay thế.
+6. Probe lại các nhóm sensitive ở mục6 trên origin thứ hai: phải403/404. Với file không nằm trong gói,404 chỉ chứng minh không có file đó, không tự chứng minh deny policy nếu file xuất hiện về sau. Ghi riêng bằng chứng cấu hình và kiểm file hiện hữu phù hợp, không chèn secret để thử.
+7. Chỉ kiểm tài nguyên/giao diện không DB nếu chưa có xác nhận DBlocal riêng. Không tự chạy migration/seed/đăng nhập bằng tài khoản thật hoặc dùng cấu hình host. Record mọi bước chưa chạy; không gọi đây là nghiệm thu production.
+
+Đây là mô phỏng host bằng source đã đóng gói có kiểm chứng. Nó không cấp quyền đóng gói, upload hoặc deploy, và không thay thế smoke test host thực khi user triển khai sau này.
+
+## 8. Ghi kết quả Apache do user gửi
+
+Hiện **chưa nhận kết quả Apache**; không điền PASS hoặc tạo đoạn trích dẫn kết quả giả. Khi user gửi, ghi nguyên văn vào PROGRESS dưới nhãn chính xác:
+
+**«kiểm trên Apache local, DB chưa dùng»**
+
+Giữ nguyên câu chữ, status/error, URL và thời điểm user cung cấp trong khối trích dẫn; phần nhận xét/đối chiếu của agent đặt riêng, không viết lại đoạn gốc thành “đã nghiệm thu”. Ghi đây là kết quả user cung cấp, không suy thành agent đã tự chạy, đã kiểm DB hoặc đã nghiệm thu host production. Nếu có mục chưa kiểm thì tiếp tục giữ trạng thái chưa chạy cho mục đó.
