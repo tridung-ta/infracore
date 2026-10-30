@@ -76,8 +76,7 @@ Không nạp `swiper-bundle.min.css` raw để chạy app: bản này chỉ gi�
 | `https://infracore.test/assets/ita/js/ita-swiper.js?v=20261030-1` |200|text/javascript hoặc application/javascript|Khởi tạo ngoài template, không HTML/redirect |
 | `https://infracore.test/assets/ita/js/motion/ita-scroll.js?v=20261030-1` |200|text/javascript hoặc application/javascript|IntersectionObserver/rAF, không HTML/redirect; có trên shell, không bắt buộc trên login |
 | `https://infracore.test/assets/ita/js/motion/ita-core.js?v=20261027-themes` |200|text/javascript hoặc application/javascript|Cờ/motion hiện có, không HTML/redirect |
-| `https://infracore.test/assets/ita/css/ita-motion.css?v=20261021-life-ui2` |200|text/css|Cache key đang dùng ở layout; không HTML/redirect |
-| `https://infracore.test/assets/ita/css/ita-motion.css?v=20261023-12` |200|text/css|Cùng file, cache key ở login; không HTML/redirect |
+| `https://infracore.test/assets/ita/css/ita-motion.css?v=20261030-motion1` |200|text/css|Cache key dùng chung layout/login; không HTML/redirect. Key mới khác cả hai key cũ, query v không bị bỏ |
 
 ### 3.3. Dependency nền và HTML đăng nhập
 

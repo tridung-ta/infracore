@@ -1,5 +1,11 @@
 # Tiến độ dự án 5
 
+## 30/10/2026 — Phase 14: cache key motion CSS dùng chung
+
+|Mã|Chức năng|Vùng|Trạng thái|Commit|Verify|Ghi chú|
+|---|---|---|---|---|---|---|
+|F14UI-motion-cache|Layout/login cùng v=20261030-motion1|FE|[x] source/local|Commit fix(ui) chứa mục này|Smarty14/render; browsercache9; Swiper37; chỉ2href, CSS không đổi|PHASE14_MOTION_CACHE_VERIFY; cacheheader Apache/host chưa kiểm; không PHP/DB/server/ZIP/upload/push/merge/deploy|
+
 ## 30/10/2026 — Phase 14: áp dụng chữ đã duyệt
 
 **Build local xong, chưa Apache/DB/host.** User duyệt bản chữ riêng; áp dụng8đoạn trong3template, không đổi cấu trúc/thuộc tính/Smarty/appJS. L2-D và các câu khác giữ nguyên. Cache key làm ở commit riêng tiếp theo.
