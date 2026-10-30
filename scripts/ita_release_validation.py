@@ -19,7 +19,7 @@ def validate_path(path, sha256, exceptions=None):
         raise ValueError('Ambiguous release path')
     lowered = [p.casefold() for p in parts]
     base = lowered[-1]
-    if set(lowered) & {'tmp', 'tests', '.git', '.playwright-cli', 'artifacts', 'scripts', 'node_modules', 'templates_c'}:
+    if set(lowered) & {'tmp', '.tmp', '.tools', 'tests', '.git', '.playwright-cli', 'artifacts', 'scripts', 'node_modules', 'templates_c'}:
         raise ValueError('Excluded development path: ' + path)
     if any(lowered[i:i+3] in [['assets', 'ita', 'mock'], ['assets', 'ita', 'preview']] for i in range(len(lowered))):
         raise ValueError('Excluded MOCK/preview path: ' + path)

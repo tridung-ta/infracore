@@ -29,7 +29,7 @@ def rejected(work, label):
         raise AssertionError('Expected rejection: ' + label)
 
 
-for path in ['tmp/x', 'runtime/TMP/Host-Inventory/listing.txt', 'runtime/tests/t.php', 'handoff/artifacts/a',
+for path in ['tmp/x', '.tmp/cache', 'runtime/.TMP/profile/file', '.tools/tool.exe', 'handoff/.TOOLS/cache', 'runtime/TMP/Host-Inventory/listing.txt', 'runtime/tests/t.php', 'handoff/artifacts/a',
              'runtime/.GIT/HEAD', '.playwright-cli/a', 'runtime/scripts/x.php', 'runtime/assets/ita/MOCK/x.json',
              'runtime/assets/ita/preview/a', 'nested/Dashboard.HTML', 'handoff/reports.html',
              'runtime/other/login-preview.html', 'runtime/.ITA-LEGACY-ENABLED', 'handoff/.ita-legacy-enabled',
@@ -38,7 +38,11 @@ for path in ['tmp/x', 'runtime/TMP/Host-Inventory/listing.txt', 'runtime/tests/t
              'runtime/uploads/a.PHP', 'runtime/staging/sub/a.php', '/absolute', 'C:/drive', '../a',
              'runtime/../a', 'runtime/./a', 'runtime//a', 'runtime/a\\b', 'runtime/a\x00b', 'runtime/a.']:
     rejected(lambda: validate_path(path, sha, {path: sha} if 'legacy-enabled' in path.lower() else None), path)
-for path in ['runtime/templates/dashboard.tpl.html', 'runtime/assets/ita/js/reports.js', 'runtime/classes/services/a.php']:
+for path in ['runtime/templates/dashboard.tpl.html', 'runtime/assets/ita/js/reports.js', 'runtime/classes/services/a.php',
+             'assets/ita/vendor/bootstrap-icons/1.13.1/font/fonts/bootstrap-icons.woff2',
+             'assets/ita/vendor/tom-select/2.4.3/tom-select.complete.min.js',
+             'assets/ita/vendor/swiper/11.2.10/swiper-bundle.csp.min.css',
+             'assets/ita/vendor/bootstrap/5.3.8/bootstrap.bundle.min.js']:
     validate_path(path, sha)
     check(True, path)
 for path in ['manual-review/.htaccess', 'manual-review/.user.ini', 'runtime/.ita-enabled', 'handoff/sql/006.sql']:

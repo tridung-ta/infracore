@@ -36,7 +36,7 @@ Chưa thấy select danh sách giấy phép trong source đã rà: danh sách gi
 
 ### Preflight dependency đã thực hiện
 
-Đã tải gói chính thức về `tmp/ui-libs-preflight/`, kiểm SRI SHA-512 với metadata registry chính thức, tính SHA-256 archive và đọc LICENSE thực. Chưa tích hợp runtime; chưa kiểm Apache/Network/browser.
+Giai đoạn đầu tải gói chính thức về `tmp/ui-libs-preflight/`, kiểm SRI SHA-512 với metadata registry, tính SHA-256 archive và đọc LICENSE thực. File phát sinh mới sau quy định lưu trữ dùng `.tmp/`/`.tools/`; không tự di chuyển/xóa dữ liệu sẵn có. Hiện đã tích hợp và kiểm browser local theo PHASE14_UI_LIBS_HANDOFF; Apache/host chưa chạy.
 
 | Thư viện | Phiên bản | Ngày phát hành UTC từ GitHub release | LICENSE trong gói |
 |---|---|---|---|
@@ -264,16 +264,16 @@ Cập nhật PLAN_FINAL bằng mục UI Libraries riêng, DECISIONS với stack/
 
 ## 7. Điều kiện kết thúc và bàn giao
 
-- [ ] Preflight extension/path/dependency đạt hoặc phần bị chặn có gate rõ ràng.
-- [ ] Ba thư viện có phiên bản ghim, nguồn, license và checksum.
-- [ ] Không inline initializer, jQuery, GSAP hoặc bước build mới.
-- [ ] Tom Select giữ native validation/reset và payload.
-- [ ] Swiper tuân thủ modal/keyboard lifecycle, không tác động Three.js/ECharts.
-- [ ] Motion tích hợp cờ hiện có, reduced-motion và cleanup.
-- [ ] Browser hồi quy không suy giảm; selector thay đổi được ghi riêng.
-- [ ] Allowlist/manifest specification F11.5 bao phủ đúng dependency mới.
-- [ ] Mỗi thư viện có commit riêng và kết quả verify thật.
-- [ ] Không đóng gói/upload/push/merge; giới hạn host/DB chưa kiểm được nêu rõ.
+- [x] Preflight source extension/path/dependency đạt; không sửa server.
+- [x] Ba thư viện có phiên bản ghim, nguồn, license và checksum; Bootstrap bundle cùng phiên bản nền cũng có manifest.
+- [x] Không inline initializer, jQuery, GSAP hoặc bước build mới.
+- [x] Tom Select giữ native validation/reset và payload trong phạm vi local/mock đã kiểm.
+- [x] Swiper tuân thủ modal/keyboard lifecycle, không áp Three.js/ECharts.
+- [x] Motion tích hợp cờ hiện có, reduced-motion và cleanup.
+- [ ] Nghiệm thu toàn bộ browser/HTTP/host: còn thiếu harness18767/18769 và Apache. Các bài liên quan đã chạy đạt, selector thay đổi ghi riêng; không coi phần chưa chạy là PASS.
+- [x] Allowlist/manifest specification F11.5 bao phủ dependency mới, inventory33file từ sourcef4a49aa; chưa ZIPthật.
+- [x] Mỗi thư viện có commit riêng và verify; Tom Select tách pilot/bộ lọc theo yêu cầu.
+- [x] Không đóng gói/upload/push/merge; giới hạn host/DB nêu trong PHASE14_UI_LIBS_HANDOFF.
 
 Bàn giao ghi commit, file thay đổi, test đã chạy/chưa chạy, điểm bị gate và việc user phải kiểm trên host. Tài liệu quy trình này không tự cấp quyền sửa BE/server hoặc xác nhận phase hoàn tất.
 

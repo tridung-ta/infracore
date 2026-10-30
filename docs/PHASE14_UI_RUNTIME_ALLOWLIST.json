@@ -1,0 +1,190 @@
+{
+  "kind": "PHASE14 UI DELTA SPECIFICATION - NO ZIP - NO HOST ACCEPTANCE",
+  "base_commit": "78584b51490648f5e96faa0f2fbba6f14fcc8f4b",
+  "source_commit": "f4a49aa6b4fc24291116e1b21f21f417747ab643",
+  "files": [
+    {
+      "path": "assets/ita/css/ita-icons.css",
+      "size_bytes": 343,
+      "sha256": "8e8b0cd90a863d25b5001596a709549054eb78bb5db28856331718da4a83f116"
+    },
+    {
+      "path": "assets/ita/css/ita-swiper.css",
+      "size_bytes": 1842,
+      "sha256": "06b282e2acfc8095a494dc4e4b13bf9fb99940191fa2a6d8b1c5675a53fe6499"
+    },
+    {
+      "path": "assets/ita/css/ita-tom-select.css",
+      "size_bytes": 1291,
+      "sha256": "144a06ac8d9d53f4a2b7cb9454271587872a2aa35f909b7d9f62bf296bdd34c7"
+    },
+    {
+      "path": "assets/ita/js/ita-admin.js",
+      "size_bytes": 24653,
+      "sha256": "26eb67fe1f0d7ef4cecd850f08751ea707752dea0f466d59553f4d3e346ed8c0"
+    },
+    {
+      "path": "assets/ita/js/ita-assets.js",
+      "size_bytes": 18603,
+      "sha256": "b2225edbe206ce635752f6d1ee8956c624d8b43d6a480f189933faae61b4aada"
+    },
+    {
+      "path": "assets/ita/js/ita-assignments-live.js",
+      "size_bytes": 13691,
+      "sha256": "1208e8410c2c9589259b78292a31520d3ba0451d4ee4460c21ddafc7a052bf53"
+    },
+    {
+      "path": "assets/ita/js/ita-dashboard.js",
+      "size_bytes": 16776,
+      "sha256": "1fb07cee92848450f4cd976f86aeac94e8fd58e73cec620570fc104009c34325"
+    },
+    {
+      "path": "assets/ita/js/ita-forecast.js",
+      "size_bytes": 12353,
+      "sha256": "61b2aa5f93bbb7a9d73a27bcffe72944a6c4633e581cd98efbc5e50f87768a06"
+    },
+    {
+      "path": "assets/ita/js/ita-lifecycle.js",
+      "size_bytes": 16417,
+      "sha256": "bf570e8fc637c1de19f6a73b294ab1fd16ac4280c3a13e8bd14a2a5dca0cc220"
+    },
+    {
+      "path": "assets/ita/js/ita-shell.js",
+      "size_bytes": 21419,
+      "sha256": "84d088813367a81f788b92ce67be0e5bf60ec6029f8df4fdbb38433bc658551a"
+    },
+    {
+      "path": "assets/ita/js/ita-swiper.js",
+      "size_bytes": 3674,
+      "sha256": "1f544ea89b1c5105b84c9801ef0601e9e484dbc0404e448dc8a48dac122ca577"
+    },
+    {
+      "path": "assets/ita/js/ita-tickets.js",
+      "size_bytes": 23789,
+      "sha256": "9cb478ae1ebce788ac329d19ecd0379c2732f29b5ac07b1789513c26f329fcbb"
+    },
+    {
+      "path": "assets/ita/js/ita-tom-select.js",
+      "size_bytes": 3176,
+      "sha256": "cb2ba12ddf75f83508fb3d90ee00c45962f8da3ec37dc1f6b06f518cf2de68ef"
+    },
+    {
+      "path": "assets/ita/js/motion/ita-forecast.js",
+      "size_bytes": 138,
+      "sha256": "793f54d65eaa00d61a8d9a37b0a6c2bbd69f7154e6ace88d1cd126af8d077e6e"
+    },
+    {
+      "path": "assets/ita/js/motion/ita-scroll.js",
+      "size_bytes": 1288,
+      "sha256": "68828632d69af3eed850987161d51fd58d8e2437635e08657e7c60caf0ed2f96"
+    },
+    {
+      "path": "assets/ita/vendor/bootstrap-icons/1.13.1/LICENSE",
+      "size_bytes": 1093,
+      "sha256": "0fb3e11bd57e896c5a512afd64864d28a37de45d19835016c87ca1ad19ead969"
+    },
+    {
+      "path": "assets/ita/vendor/bootstrap-icons/1.13.1/font/bootstrap-icons.min.css",
+      "size_bytes": 87008,
+      "sha256": "a5d6387a32ca3baec4d02336b5b3edab50c9dd518355576a011ea3dd9c1d884e"
+    },
+    {
+      "path": "assets/ita/vendor/bootstrap-icons/1.13.1/font/fonts/bootstrap-icons.woff2",
+      "size_bytes": 134044,
+      "sha256": "6c75710364a1ca5604267716f6d28997b26319fdb078cf11e0b42ab66ff2ea61"
+    },
+    {
+      "path": "assets/ita/vendor/bootstrap/5.3.8/bootstrap.bundle.min.js",
+      "size_bytes": 80496,
+      "sha256": "e4fd49181388c48ec5040bd3fe66f57c29c8e67fcd8502b3354b96ec7ab47cc7"
+    },
+    {
+      "path": "assets/ita/vendor/swiper/11.2.10/LICENSE",
+      "size_bytes": 1087,
+      "sha256": "99f08e3e3ee0799fe1488fcbcb41dc933b14873e9556693209daf9e1007601d6"
+    },
+    {
+      "path": "assets/ita/vendor/swiper/11.2.10/swiper-bundle.csp.min.css",
+      "size_bytes": 16147,
+      "sha256": "da1aea2feb8d9353d3a22c8323764548418f11990891534b04ad1e6e8e9b70fe"
+    },
+    {
+      "path": "assets/ita/vendor/swiper/11.2.10/swiper-bundle.min.js",
+      "size_bytes": 154597,
+      "sha256": "985f1224c0eeec99d367a9db35e58e44b21e7eb9ce45831b15b4c108e41fd97f"
+    },
+    {
+      "path": "assets/ita/vendor/tom-select/2.4.3/LICENSE",
+      "size_bytes": 11350,
+      "sha256": "f15dc64ea1f373c8af0ee7c020064360497addf335c9c2bcf27c3a6f56a6f0bd"
+    },
+    {
+      "path": "assets/ita/vendor/tom-select/2.4.3/tom-select.bootstrap5.min.css",
+      "size_bytes": 15386,
+      "sha256": "95032d7f381d6c6f2e7cc094e544e15c6eb95acbf90885c690714608703af0c1"
+    },
+    {
+      "path": "assets/ita/vendor/tom-select/2.4.3/tom-select.complete.min.js",
+      "size_bytes": 50310,
+      "sha256": "b797005cf23378fb38448b80dc57a33313a5c577b841765743bb1f289c4d53e6"
+    },
+    {
+      "path": "templates/admin/ita/layout.tpl.html",
+      "size_bytes": 7079,
+      "sha256": "33da1973460ac11bd1da17fe7c3a2dc080829d414b12924cf7203ed1439ea856"
+    },
+    {
+      "path": "templates/admin/ita/login.tpl.html",
+      "size_bytes": 5383,
+      "sha256": "750e2bb76163f7106aab7751b21f3769c4c3700332eb1a20131355d8dec57b00"
+    },
+    {
+      "path": "templates/admin/ita/partials/forecast.tpl.html",
+      "size_bytes": 6017,
+      "sha256": "b065a281f66fa9fccea094d8d775ab8e450bde06c27364d5496898e28b0480cc"
+    },
+    {
+      "path": "templates/admin/ita/partials/lifecycle.tpl.html",
+      "size_bytes": 6419,
+      "sha256": "b7167eedaf34924440664d25344c4a538973a8d67d07d833d3ecc41128dd96c4"
+    },
+    {
+      "path": "templates/admin/ita/partials/login-features.tpl.html",
+      "size_bytes": 1871,
+      "sha256": "75500111350194df86a0a99927924dd56e5b60e48a58e80c80bfe3a454de6da0"
+    },
+    {
+      "path": "templates/admin/ita/partials/quick-guide.tpl.html",
+      "size_bytes": 1924,
+      "sha256": "bd5e03b789351c67fc6e5845f813514c1e4ed0d1c201fb1939fff0af6ade5389"
+    },
+    {
+      "path": "templates/admin/ita/partials/sidebar.tpl.html",
+      "size_bytes": 4087,
+      "sha256": "7408b83e029424d2b7af3ba8e33f2b7b42cda8db9874a217996b79623ed0a64c"
+    },
+    {
+      "path": "templates/admin/ita/partials/topbar.tpl.html",
+      "size_bytes": 1238,
+      "sha256": "bf0d3dbb52cd5ff820882b878489fcd8a98fa763c3231635c158e357bf8256fd"
+    }
+  ],
+  "excluded_source_references": [
+    "assets/ita/vendor/swiper/11.2.10/swiper-bundle.min.css"
+  ],
+  "excluded_development": [
+    ".tools/",
+    ".tmp/",
+    "tmp/",
+    "tests/",
+    "scripts/",
+    "assets/ita/mock/",
+    "assets/ita/preview/"
+  ],
+  "limitations": [
+    "Apache/HTTPS/rewrite/ita_mode not tested",
+    "Final host MIME/CSP not tested",
+    "No DB authorization or integration",
+    "Not a standalone deployment or cumulative host update"
+  ]
+}
