@@ -1,5 +1,35 @@
 # Tiến độ dự án 5
 
+## 02/11/2026 — User chọn UAT host, cho phép đóng gói sau kiểm
+
+User bỏ dựng fixture DB local, tự kiểm host bằng dữ liệu hiện có; không chạy Gói L trên host. User giao agent rà/kiểm trong phạm vi no-DB và chuẩn bị ZIP để user tự upload. Quyền này thay giới hạn chưa đóng gói trước đó, không cấp quyền agent upload/deploy/hostDB/push/merge.
+
+Đã chạy lại PHP8.3.36 16/16 no-DB,0deprecation; Smartylogin14+layout đạt; asset51/inventory80/validator74/SQLstatic1939/cumulative9 đạt. Browser fixtures: Icons27,Tom22+32,Swiper37,scroll9; hồi quy asset30/assign35/ticket70/lifecycle63/forecast42 đạt. Không sửa selector/assertion bảo mật. Lỗi fixture18766 chưa chạy đã được xác định và khắc phục bằng khởi động đúng server; không coi là lỗi sản phẩm hoặc retry mù. Xem PHASE14_RELEASE_VERIFY.md.
+
+Review phát hiện và sửa công cụ đóng gói broadvendor/delta: exact vendor theo manifest và bắt buộc tập runtime cộng dồn1431path. Gói chỉ cập nhật ITA trên nền Derasoft/config/entrypoint có sẵn, không là bộ cài độc lập. Chưa ghi ZIP đạt trước khi tạo/đọc lại; host/DB UAT vẫn chờ user. PHASE14_HOST_HANDOFF.md hướng dẫn backup/upload/smoke/rollback, không upload SQL hoặc config.
+
+## 02/11/2026 — Đã nhận xác nhận chạy DB local; thực thi vẫn bị chặn
+
+User đã gửi đúng câu «Tôi xác nhận cho chạy trên DB local infracore_local_uat», sau yêu cầu agent tự kết nối/chạy thử và cung cấp URL. Đây là thay đổi quyền so với quy tắc chỉ user chạy SQL trước đó, chỉ áp dụng local127.0.0.1:3307; không áp host/3306.
+
+Đã đọc Database Safety và rà gói L. Liệt kê tên file tại D:/laragon/private và .tmp/private chưa thấy bản export chỉ cấu trúc dc_users; chưa đọc cấu hình host cách ly hoặc nội dung credential. Không tự dựng schema native theo giả định.
+
+Lệnh dự kiến khởi động riêng MariaDB3307, dùng client credential local có sẵn để SELECT thông tin instance/schema và dừng lại đã bị automatic approval review từ chối, với lý do quy tắc trước đây cấm agent kết nối DB/dùng credential/SQL. Lệnh không thực thi, không chạy vòng qua chặn. Chưa tạo schema/account/grant/migration/seed hoặc URL UAT có dữ liệu. Cần giải quyết chặn quyền thực thi và có đầu vào cấu trúc dc_users hợp lệ trước khi tiếp tục Gói L. Không đụng host/mysqld3306; không đóng gói/upload/push/merge.
+
+## 02/11/2026 — Đã cấu hình temp/session PHP theo ủy quyền
+
+User cho phép tự thực hiện phần hướng dẫn temp PHP. Đã backup ini PHP Laragon 8.3.36, đặt sys_temp_dir/upload_tmp_dir ngoài DocumentRoot tại D:/laragon/tmp/infracore-app, session riêng D:/laragon/tmp/sessions. ACL thư mục PC-only, probe đọc/ghi bằng PC đạt cả hai; không thay đệ quy ACL riêng của file cũ. CLI --ini/-i xác nhận giá trị thực; httpd -t trả Syntax OK. Chi tiết backup/lệnh/giới hạn trong LOCAL_PHP_TEMP_MANUAL.md.
+
+Apache đã dừng từ trước và không khởi động trong lượt này. Chưa HTTP/import; không SQL/DB/credential, không sửa PHP dự án/.htaccess, không đóng gói/upload/push/merge. Kiểm quyền thực tế cho Apache chạy bằng tài khoản khác PC còn chưa chạy.
+
+## 02/11/2026 — Chỉnh hướng dẫn phiên SQL và fixture sạch
+
+Đã sửa README và ghi quy tắc phiên ở mọi file SQL L/H: Gói L dùng HeidiSQL/mariadb.exe bền vững; phpMyAdmin host không kết nối loopback DB local. Gói H DDL tự commit dùng phpMyAdmin được; DML qua phpMyAdmin nếu có phải trọn một Go, SET SESSION/transaction cùng khối, bản thử ROLLBACK rồi SELECT kiểm trước bản COMMIT. Không thử rollback trên MyISAM/DDL/global/grants.
+
+Thêm hướng dẫn dump sạch ngay sau L10, import vào schema mới để rerun, đổi vhost/bản test private/ack và xác nhận mới; bổ sung SELECT đối chiếu ID fixture và thứ tự baseline trước L12, native-inactive sau. Hướng dẫn PHP temp thêm tạo sessions và kiểm quyền ghi bằng tài khoản chạy Apache. L11 isolation đã dùng tx_isolation và có khôi phục REPEATABLE READ, không đổi lệnh.
+
+Verify: chỉ rà nội dung tĩnh; theo yêu cầu user không chạy test, SQL, DB, browser, dump hoặc thay php.ini/vhost. Không sửa PHP/SQL gốc/.htaccess; không đóng gói/upload/push/merge. Các file ngoài phạm vi giữ nguyên.
+
 ## 02/11/2026 — Gói SQL thủ công L/H và browser fixture mới, chưa chạy
 
 User yêu cầu **tự chạy mọi SQL bằng phpMyAdmin/HeidiSQL**; agent không kết nối DB, không chạy SQL và không đọc/dùng credential. Quy tắc này thay mọi dự kiến agent chạy DB trong các kế hoạch cũ.

@@ -12,14 +12,36 @@ EXACT = {'project-start.php', 'includes/ita_bootstrap.inc.php', 'includes/ita_mo
 PREFIXES = ('assets/ita/css/', 'assets/ita/js/', 'assets/ita/vendor/',
             'classes/dao/ita', 'classes/security/ita', 'classes/services/ita',
             'classes/database/ita', 'templates/admin/ita/')
-HANDOFF = ['docs/PREUPLOAD_SECURITY_VERIFY.md', 'docs/PHASE13_SQL_HOST_GUIDE.md', 'docs/PHASE13_BE_VERIFY.md',
+UI_MANIFESTS = ['docs/PHASE14_BOOTSTRAP_ICONS_MANIFEST.json',
+                'docs/PHASE14_TOM_SELECT_MANIFEST.json', 'docs/PHASE14_SWIPER_MANIFEST.json',
+                'docs/PHASE14_BOOTSTRAP_BUNDLE_MANIFEST.json']
+BASE_VENDOR = {
+    'assets/ita/vendor/bootstrap/5.3.8/LICENSE', 'assets/ita/vendor/bootstrap/5.3.8/bootstrap.min.css',
+    'assets/ita/vendor/echarts/6.1.0/LICENSE', 'assets/ita/vendor/echarts/6.1.0/NOTICE',
+    'assets/ita/vendor/echarts/6.1.0/echarts.min.js', 'assets/ita/vendor/three/0.180.0/LICENSE',
+    'assets/ita/vendor/three/0.180.0/three.core.min.js', 'assets/ita/vendor/three/0.180.0/three.module.min.js'}
+
+
+def vendor_inventory(commit):
+    """Exact runtime files; verify pinned artifact hashes against fixed Git bytes."""
+    allowed = set(BASE_VENDOR)
+    for path in UI_MANIFESTS:
+        manifest = json.loads(git('show', commit + ':' + path))
+        for item in manifest['files']:
+            if item.get('runtime', True) is False:
+                continue
+            data = git('show', commit + ':' + item['path'])
+            if digest(data) != item['sha256'] or len(data) != item['size']:
+                raise ValueError('Pinned vendor differs from provenance: ' + item['path'])
+            allowed.add(item['path'])
+    return allowed
+HANDOFF = ['docs/PHASE14_HOST_HANDOFF.md', 'docs/PHASE14_RELEASE_VERIFY.md',
+           *UI_MANIFESTS, 'docs/PREUPLOAD_SECURITY_VERIFY.md', 'docs/PHASE13_SQL_HOST_GUIDE.md', 'docs/PHASE13_BE_VERIFY.md',
            'docs/PHASE11_HOST_TEST.md', 'docs/PHASE09_HOST_TEST.md',
            'docs/PHASE10_HOST_TEST.md', 'docs/HOST_SOURCE_IDENTIFICATION_RESULT.md',
            'docs/HOST_UPLOAD_20261026.md', 'docs/S26_AUTH_VERIFY.md',
            'docs/BE_GATE_HOST_MIGRATIONS_005_006.md']
-SQL = ['database/migrations/006_ita_network_links.sql', 'database/host/phase13_preflight.sql',
-       'database/host/phase13_verify.sql', 'docs/PHASE08_EXPLAIN.sql',
-       'docs/PHASE09_EXPLAIN.sql', 'docs/PHASE10_EXPLAIN.sql', 'docs/PHASE13_EXPLAIN.sql']
+SQL = []  # SQL is reviewed/executed separately; never imply a migration batch is required.
 
 
 def git(*args):
@@ -50,6 +72,27 @@ def dependency_files(folder):
     return sorted(found, key=lambda p: p.relative_to(folder).as_posix())
 
 
+def required_runtime_paths(commit):
+    vendor = vendor_inventory(commit)
+    tracked = git('ls-tree', '-r', '--name-only', commit).decode().splitlines()
+    required = {name for name in tracked if (name in EXACT or name.startswith(PREFIXES))
+                and '-preview.' not in name
+                and (not name.startswith('assets/ita/vendor/') or name in vendor)}
+    required.update({'classes/ita-pdf/composer.json', 'classes/ita-pdf/composer.lock'})
+    for folder in ('classes/ita-pdf/vendor', 'classes/PhpSpreadSheet', 'assets/fonts/inter'):
+        for path in dependency_files(ROOT / folder):
+            relative = path.relative_to(ROOT).as_posix()
+            if '/tmp/' not in relative and not relative.endswith('/Calculation/locale/Translations.xlsx'):
+                required.add(relative)
+    return required
+
+
+def require_complete_runtime(files, commit):
+    selected = {row['path'][len('runtime/'):] for row in files if row['path'].startswith('runtime/')}
+    if selected != required_runtime_paths(commit):
+        raise ValueError('Runtime is not cumulative: missing/extra files compared with fixed source and dependencies')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', required=True)
@@ -65,8 +108,11 @@ def main():
         if exceptional:
             exceptions[path] = digest(data)
     tracked = git('ls-tree', '-r', '--name-only', commit).decode().splitlines()
+    vendor = vendor_inventory(commit)
     for name in tracked:
         if (name.startswith(PREFIXES) or name in EXACT) and '-preview.' not in name:
+            if name.startswith('assets/ita/vendor/') and name not in vendor:
+                continue
             add('runtime/' + name, git('show', commit + ':' + name), 'git', commit)
     for name in ['classes/ita-pdf/composer.json', 'classes/ita-pdf/composer.lock']:
         add('runtime/' + name, git('show', commit + ':' + name), 'git', commit)
@@ -104,10 +150,11 @@ def main():
         if digest(safe_read(ROOT / 'assets/fonts/inter' / name)) != expected:
             raise ValueError('Font differs from documented baseline')
     files.sort(key=lambda f: f['path'])
+    require_complete_runtime(files, commit)
     validate_inventory(files, exceptions)
     plan = {'kind': 'REVIEW INVENTORY ONLY - NOT A RELEASE/ZIP', 'source_commit': commit,
-            'host_baseline_evidence': '4 sample files match Phase8; full host source/dependencies unverified',
-            'requires_existing': ['admin.php/ajax.php project_gate entrypoints', 'native Derasoft runtime and Smarty4.5.5', 'private DB/auth/license configuration', 'existing ITA schema plus approved migration006 applied by user'],
+            'host_baseline_evidence': 'Current host inventory unverified; cumulative ITA update on existing Derasoft site, not standalone installer',
+            'requires_existing': ['admin.php/ajax.php project_gate entrypoints', 'native Derasoft runtime and Smarty4.5.5', 'private DB/auth/license configuration', 'existing ITA schema including migrations001-007, verify missing parts before any DDL'],
             'special_path_hashes_for_review': exceptions, 'dependencies': dependency_counts,
             'files': files, 'payload_files': len(files), 'payload_bytes': sum(f['size_bytes'] for f in files)}
     target.parent.mkdir(parents=True, exist_ok=True)

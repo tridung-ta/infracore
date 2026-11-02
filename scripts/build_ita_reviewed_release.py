@@ -6,7 +6,7 @@ import re
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
-from prepare_ita_release import ROOT, EXACT, PREFIXES, HANDOFF, SQL, git, safe_read
+from prepare_ita_release import ROOT, EXACT, PREFIXES, HANDOFF, SQL, git, safe_read, vendor_inventory, require_complete_runtime
 from ita_release_validation import checksums, digest, validate_inventory, validate_zip
 
 
@@ -30,6 +30,12 @@ def build(review, output, php_version):
     if commit != plan['source_commit']:
         raise ValueError('Full fixed commit required')
     exceptions = plan['special_path_hashes_for_review']
+    vendor = vendor_inventory(commit)
+    require_complete_runtime(plan['files'], commit)
+    selected_vendor = {row['path'][len('runtime/'):] for row in plan['files']
+                       if row['path'].startswith('runtime/assets/ita/vendor/')}
+    if selected_vendor != vendor:
+        raise ValueError('Vendor payload differs from exact pinned runtime allowlist')
     validate_inventory(plan['files'], exceptions)
     source_map = {'manual-review/.htaccess': '.htaccess'}
     source_map.update({'handoff/' + Path(p).name: p for p in HANDOFF})
@@ -59,7 +65,9 @@ def build(review, output, php_version):
     manifest = dict(plan, kind='CUMULATIVE HOST TEST UPDATE - NOT DB/HOST ACCEPTANCE',
                     release_id=target.stem, built_at_utc=datetime.now(timezone.utc).isoformat(),
                     build_environment={'os': platform.system(), 'python': platform.python_version(),
-                                       'php_cli_verified_separately': php_version, 'php83_tested': False})
+                                       'php_cli_verified_separately': php_version,
+                                       'php83_tested': php_version == '8.3.36',
+                                       'php83_scope': 'CLI no-DB only; see handoff verification'})
     manifest_bytes = (json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
     sums = checksums(manifest['files'])
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -79,7 +87,7 @@ def build(review, output, php_version):
     result.update(source_commit=commit, zip=output, zip_size_bytes=target.stat().st_size,
                   zip_sha256=zip_hash, review_sha256=digest(safe_read(review_path)),
                   validation='actual ZIP reread: allowlist/path/CRC/size/SHA256/metadata passed',
-                  uploaded=False, php83_tested=False, database_tested=False)
+                  uploaded=False, php83_tested=php_version == '8.3.36', database_tested=False)
     report.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(json.dumps(result))
 
