@@ -35,7 +35,7 @@ def vendor_inventory(commit):
                 raise ValueError('Pinned vendor differs from provenance: ' + item['path'])
             allowed.add(item['path'])
     return allowed
-HANDOFF = ['docs/PHASE14_HOST_HANDOFF.md', 'docs/PHASE14_RELEASE_VERIFY.md',
+HANDOFF = ['docs/PHASE14_HOST_HANDOFF.md', 'docs/PHASE14_RELEASE_VERIFY.md', 'docs/PHASE14_LIVE_MOTION_FIX.md',
            *UI_MANIFESTS, 'docs/PREUPLOAD_SECURITY_VERIFY.md', 'docs/PHASE13_SQL_HOST_GUIDE.md', 'docs/PHASE13_BE_VERIFY.md',
            'docs/PHASE11_HOST_TEST.md', 'docs/PHASE09_HOST_TEST.md',
            'docs/PHASE10_HOST_TEST.md', 'docs/HOST_SOURCE_IDENTIFICATION_RESULT.md',
