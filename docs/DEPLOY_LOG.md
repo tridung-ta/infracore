@@ -396,6 +396,12 @@ User gửi ảnh SHOW TABLES FROM dung_infracore LIKE 'ita%': liệt kê đủ 1
 Gói local đã tạo và đọc lại toàn bộ 710 mục từ commit `5f1e6ea4f5fafef08e51be4b9a08641b5dbf34e0`: `artifacts/ita-phase05/ita-pdf-5f1e6ea4f5fa.zip`. SHA-256: `7d0149bcd1c89aad417a526522a3ab2d1bfcde84c9259ed5e09ba2da43443dec`. Gói chỉ lưu local, chưa upload/deploy.
 # 30/10/2026 — Dependency UI Libraries (chưa đóng gói)
 
+## 02/11/2026 — Gói bd4272b: phản hồi lưu tài sản và slide nhanh hơn
+
+Thay gói641e4f3 bằng `artifacts/ita-phase14/infracore-through-phase14-bd4272b.zip`,sourcebd4272bc11066555e936c3cceb3f4b7260d698b0;49.627.983bytes,SHA256 `bb1c5404adc7536a91809b7363c7828e76e2bda39fbb7d4d7ed41ca1568247eb`. ZIP1450payload/1431runtime đọc lại exactinventory/path/CRC/size/SHA/metadatađạt. Nội dungfix: asset-result ra khỏipanelnguồnẩn, cachekeymới; login delay5giây/fade300ms, giữpause/reduced-motion/modal. Commit riêng371d356 vàbd4272b.
+
+Verify: assettestmới3checks táihiệnfailtrước/passsau, hồiquyasset30,Swiper37 vàSmartyđạt; noDB/hostwrite. User đãbáo autoplayhost «đã có chuyển động» trước sửa tốc độ, không suy thànhnghiệmthumọi hiệuứng/thôngbáo. Saubackup, userchỉuploadnộidungruntime/,Ctrl+F5; kiểmlưu thiếtbị cónhậnphảnhồi dưới tiêuđềtrang4giây vàloginchuyển mỗi5giây. Không uploadSQL/config/handoff/manual-review,khôngtựdeploy.
+
 ## 02/11/2026 — Gói sửa motion641e4f3 thay gói4de5b06
 
 Sau báo lỗi host của user, đã sửa điểm đăng ký motion Tổng quan live (dash-output) và thu gọn thẻ login tĩnh khi Focus; cachekeys mới. Source `641e4f34628fc1af9225f0d8ecb7f40db5dc78ba`, ZIP `artifacts/ita-phase14/infracore-through-phase14-641e4f3.zip`,49.626.550bytes,SHA256 `fcdcc5863fb9f83da073dea80f123cc67d6880352061df411e361b0281bfea65`. ZIP đọc lại1449payload/1431runtime CRC/hash/inventory đạt. Dùng gói mới này thay4de5b06, vẫn chỉ upload nội dungruntime/ sau backup; không upload SQL/config/manual-review.

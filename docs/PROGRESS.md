@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 02/11/2026 — Gói bd4272b đã kiểm, chờ user upload
+
+Gói cộng dồn artifacts/ita-phase14/infracore-through-phase14-bd4272b.zip thay641e4f3; sourcebd4272bc11066555e936c3cceb3f4b7260d698b0,49.627.983bytes,SHA256 bb1c5404adc7536a91809b7363c7828e76e2bda39fbb7d4d7ed41ca1568247eb. ZIP1450payload/1431runtime đọc lạiCRC/size/hash/inventoryđạt. Bao gồm sửa thôngbáo lưu asset vàslide5s/fade300ms đãkiểmfixture; hostUAT chờuser, chưaupload/deploy/push/merge/DB.
+
 ## 02/11/2026 — Tăng tốc dải giới thiệu theo user
 
 LoginSwiper mỗi thẻ5giây thay6, fade300ms thay350; pausehover/focus/nútDừng/reduced-motion giữ nguyên, modal200ms không đổi. Bump cachekeyadapter tronglayout/login và mangcachekeyassetfix. Swiper37checks hồi quyfixtuređạt. Không đổiPHP/DB/hostconfig hoặc tựdeploy.
