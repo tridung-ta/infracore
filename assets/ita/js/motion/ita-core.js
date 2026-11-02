@@ -5,11 +5,16 @@
  try{preference=localStorage.getItem('ita.motion')!=='off';}catch(error){}
  const enabled=()=>window.UI_MOTION_ENABLED!==false&&preference&&!reduced.matches&&!document.hidden;
  function cancel(){for(const animation of animations)animation.cancel();animations.clear();for(const record of registrations){cancelAnimationFrame(record.frame);record.queued=false;}}
- function play(target){
+ function animate(target,frames,options){
+  if(!enabled()||!target?.isConnected||!target.getClientRects().length||typeof target.animate!=='function')return null;
+  const animation=target.animate(frames,options);animations.add(animation);
+  animation.finished.catch(()=>{}).finally(()=>animations.delete(animation));return animation;
+ }
+ function play(target,options={}){
   if(!enabled()||!target?.isConnected||!target.getClientRects().length||typeof target.animate!=='function')return;
   for(const animation of animations)if(animation.effect?.target===target){animation.cancel();animations.delete(animation);}
-  const animation=target.animate([{opacity:.65,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:180,easing:'ease-out'});
-  animations.add(animation);animation.finished.catch(()=>{}).finally(()=>animations.delete(animation));
+  const duration=options.duration??180,offset=options.offset??5,delay=options.delay??0;
+  return animate(target,[{opacity:.65,transform:`translateY(${offset}px)`},{opacity:1,transform:'translateY(0)'}],{duration,delay,easing:'cubic-bezier(.16,1,.3,1)'});
  }
  function active(record){return !record.view||location.hash==='#'+record.view||(!location.hash&&record.view==='overview');}
  function refresh(){
@@ -36,9 +41,9 @@
   if(active(record))play(target);
  }
  function setEnabled(value){preference=Boolean(value);try{localStorage.setItem('ita.motion',preference?'on':'off');}catch(error){}refresh();
-  if(!reduced.matches&&window.UI_MOTION_ENABLED!==false){for(const button of document.querySelectorAll('[data-motion-toggle]')){const animation=button.animate(preference?[{transform:'scale(.96)',opacity:.65},{transform:'scale(1)',opacity:1}]:[{transform:'translateX(0)',opacity:1},{transform:'translateX(-5px)',opacity:.7},{transform:'translateX(0)',opacity:1}],{duration:preference?260:160,easing:'ease-out'});animations.add(animation);animation.finished.catch(()=>{}).finally(()=>animations.delete(animation));}}
+  if(enabled()){for(const button of document.querySelectorAll('[data-motion-toggle]'))animate(button,[{transform:'scale(.96)',opacity:.65},{transform:'scale(1)',opacity:1}],{duration:260,easing:'ease-out'});}
  }
- window.ItaMotion={register,play,cancel,setEnabled,enabled,refresh};
+ window.ItaMotion={register,play,animate,cancel,setEnabled,enabled,refresh};
  document.querySelectorAll('[data-motion-toggle]').forEach(button=>button.addEventListener('click',()=>setEnabled(!preference)));
  reduced.addEventListener('change',refresh);
  document.addEventListener('visibilitychange',refresh);

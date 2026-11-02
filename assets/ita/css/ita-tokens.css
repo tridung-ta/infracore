@@ -7,6 +7,9 @@
  --ita-surface:#0e1f36;--ita-surface-2:#16294a;--ita-text:#e6eef8;--ita-text-muted:#9eb0c8;
  --ita-border:#263b55;--ita-accent-soft:#102e40;--ita-success-soft:#10372f;--ita-warning-soft:#352c1d;--ita-danger-soft:#382331;
  --ita-on-accent:#041721;--ita-scrim:#020b18cc;--ita-grid:#152a41;--ita-transparent:transparent;
+ --ita-chrome:#0a1626;--ita-heading-surface:#132740;--ita-table-heading:#13243a;
+ --ita-outline:#5a7592;--ita-elevation:0 18px 46px #020b184d;
+ --ita-control-hover:#1c3452;--ita-feedback-success:#153d35;
  --bs-body-bg:var(--ita-bg);--bs-body-color:var(--ita-text);--bs-border-color:var(--ita-border);--bs-primary:var(--ita-accent);
  --bs-secondary-color:var(--ita-text-muted);--bs-link-color:var(--ita-accent);--bs-link-hover-color:var(--ita-text);
  --bs-body-font-family:Inter,system-ui,sans-serif;--bs-tertiary-bg:var(--ita-surface-2);
@@ -18,6 +21,9 @@ html[data-ui-theme="focus"],body[data-ui-theme="focus"]{
  --ita-accent:#005f89;--ita-on-accent:#ffffff;--ita-accent-soft:#e2eff7;
  --ita-success:#146e50;--ita-success-soft:#e3f3eb;--ita-warning:#855000;--ita-warning-soft:#fff0d2;
  --ita-danger:#b12c43;--ita-danger-soft:#fce7eb;--ita-grid:#d7e1eb;--ita-scrim:#192d4566;
+ --ita-chrome:#ffffff;--ita-heading-surface:#e8eef5;--ita-table-heading:#e8eef5;
+ --ita-outline:#71869c;--ita-elevation:0 18px 46px #192d4526;
+ --ita-control-hover:#dce7f1;--ita-feedback-success:#e3f3eb;
  --ita-ticket-shadow:0 12px 32px #192d4520;
  --ita-focus-shadow:0 2px 12px #192d4510;--ita-focus-row:#f6f8fb;
  --ita-device-violet:#7854b7;--ita-device-blue:#326db4;--ita-device-pink:#b94482;--ita-device-lime:#547c1d;--ita-device-orange:#b85e17;
