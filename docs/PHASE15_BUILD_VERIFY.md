@@ -21,3 +21,9 @@ Smarty thật render shell/login với dữ liệu giả, không DB: đạt. Bro
 Hồi quy `tests/ita_experience_browser.js` chạy nguyên bản: **23/23 đạt**, gồm backdrop mobile, cancellation, reduced-motion và bounds. Review phát hiện selector input quá rộng; đã loại checkbox/radio/hidden/input nội bộ Tom Select khỏi rule chiều cao field. Chạy lại bộ theme: **19/19 đạt**. Chưa kiểm đủ form có select dài sau thay đổi này; ghi ở lượt kiểm màn tương ứng.
 
 Các màn cụ thể và hồi quy cuối ghi bổ sung khi thực hiện; chưa gọi toàn Phase15 hoàn tất.
+
+## Đăng nhập A
+
+CSS riêng scoped theme A; vùng giới thiệu có ánh sáng tĩnh, chữ lớn, card form nền đặc, responsive đưa form lên trước ở mobile. Thêm nút theme/giảm kính; không thay nội dung đã duyệt, action/method, field name, CSRF, autocomplete hoặc Swiper initializer. Cache key token đồng bộ layout/login.
+
+Smarty render thật đạt. `tests/ita_redesign_swiper_browser.js` là bản test mới từ bộ Swiper hiện có, chỉ thêm preference A và đường dẫn ảnh riêng; **37/37 đạt**: autoplay/pause hover/focus/stop, bounds1366/768/390, reduced-motion, CSRF, modal keyboard/update/destroy/focus, không Swiper ở mạng/biểu đồ, không CSP/error. Test gốc không đổi. Ảnh `.tmp/phase15-build/a-swiper-*`; đã xem desktop/mobile. Có ảnh chụp giữa fade, không dùng ảnh đó để suy lỗi chữ nhân đôi. Chưa POST đăng nhập/DB/host.

@@ -1,0 +1,27 @@
+/* A login: isolated from auth, native validation and Swiper lifecycle. */
+html[data-ita-theme="a"] .login-page{min-height:100dvh;background:var(--ita-bg)}
+html[data-ita-theme="a"] .login-content{width:100%;max-width:1440px;min-height:100dvh;margin:0 auto;padding:64px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(360px,.9fr);gap:80px;align-items:center}
+html[data-ita-theme="a"] .login-hero{padding:32px 0;position:relative;background:radial-gradient(ellipse at 35% 35%,var(--ita-next-light),var(--ita-transparent) 70%)}
+html[data-ita-theme="a"] .login-hero .brand{padding:0;margin-bottom:42px}
+html[data-ita-theme="a"] .login-hero #login-intro-title{font-size:clamp(34px,4vw,56px);line-height:1.12;letter-spacing:-.035em;max-width:16ch;margin-bottom:24px;font-weight:720}
+html[data-ita-theme="a"] .login-intro{max-width:54ch;font-size:15px;line-height:1.8;color:var(--ita-text-muted);margin-bottom:30px}
+html[data-ita-theme="a"] .login-form-panel{min-width:0;align-self:center}
+html[data-ita-theme="a"] .login-card{width:100%;max-width:none;padding:40px;border:1px solid var(--ita-outline);border-radius:20px;background:var(--ita-surface);box-shadow:var(--ita-elevation)}
+html[data-ita-theme="a"] .login-card h1{font-size:30px;letter-spacing:-.03em;line-height:1.2;margin-bottom:12px}
+html[data-ita-theme="a"] .login-card>.muted{font-size:14px;line-height:1.7;margin-bottom:30px}
+html[data-ita-theme="a"] #login-form label{font-size:13px;font-weight:600;margin:20px 0 8px}
+html[data-ita-theme="a"] #login-form input:not([type="hidden"]){min-height:48px;font-size:16px;padding:12px 14px}
+html[data-ita-theme="a"] .login-submit{min-height:48px;margin-top:28px;font-size:14px}
+html[data-ita-theme="a"] .login-help{font-size:12px;line-height:1.8;margin-top:24px}
+html[data-ita-theme="a"] .login-footer{font-size:12px;margin-top:24px}
+html[data-ita-theme="a"] .login-topology{margin:28px 0;max-height:220px;opacity:1}
+html[data-ita-theme="a"] .ita-login-features .ita-feature{background:var(--ita-surface);border:1px solid var(--ita-border);border-radius:16px;padding:24px}
+html[data-ita-theme="a"] .ita-feature h3{font-size:19px;margin-bottom:10px;letter-spacing:-.02em}
+html[data-ita-theme="a"] .ita-feature p{font-size:14px;line-height:1.75;color:var(--ita-text-muted)}
+html[data-ita-theme="a"] .ita-feature svg{height:92px;margin-bottom:20px}
+html[data-ita-theme="a"] .login-hero-foot{font-size:12px;color:var(--ita-text-muted)}
+html[data-ita-theme="a"] .login-mode-toggle{margin-bottom:12px}
+html[data-ita-theme="a"] .login-theme-controls{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+html[data-ita-theme="a"] .login-theme-controls button{margin:0}
+@media(max-width:1100px){html[data-ita-theme="a"] .login-content{padding:36px;gap:36px;grid-template-columns:minmax(0,1fr) minmax(320px,1fr)}html[data-ita-theme="a"] .login-card{padding:28px}html[data-ita-theme="a"] .login-topology{max-height:160px}}
+@media(max-width:767px){html[data-ita-theme="a"] .login-content{display:flex;flex-direction:column;gap:28px;padding:28px 20px}html[data-ita-theme="a"] .login-form-panel{order:0;width:100%}html[data-ita-theme="a"] .login-hero{order:1;width:100%;padding:28px 0;border-top:1px solid var(--ita-border)}html[data-ita-theme="a"] .login-card{padding:28px 22px}html[data-ita-theme="a"] .login-hero .brand{margin-bottom:28px}html[data-ita-theme="a"] .login-card h1{font-size:27px}html[data-ita-theme="a"] .ita-feature svg{height:48px;margin:0}html[data-ita-theme="a"] .ita-feature h3{font-size:17px}html[data-ita-theme="a"] .ita-feature p{font-size:13px}html[data-ita-theme="a"] .login-topology{max-height:200px}}

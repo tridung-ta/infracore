@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 02/11/2026 — Phase 15 A: đăng nhập
+
+Khung commit `4e32304`; đăng nhập A dùng CSS scoped riêng, form mobile lên trước, giữ contract login/Swiper. Smarty render đạt; bài mới ita_redesign_swiper_browser **37/37 đạt**, không đổi test cũ. Chưa login/DB/host; xem PHASE15_BUILD_VERIFY. Tiếp tục dashboard và các màn, chưa đóng toàn phase.
+
 ## 02/11/2026 — Bắt đầu BUILD Phase 15 A theo user
 
 Khung opt-in A đã triển khai: token, sidebar/topbar và controls chung; theme mặc định tắt, bật/tắt riêng với motion, giữ Command/Focus. Smarty render thật và browser19/19 trên fixture local đạt; xem PHASE15_BUILD_VERIFY. Không sửa PHP/DB/API/server/.htaccess. Các màn và hồi quy tiếp tục theo thứ tự; chưa nghiệm thu toàn phase/host. Không push/merge/đóng gói/deploy.
