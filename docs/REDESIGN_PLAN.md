@@ -1,6 +1,15 @@
 # Phase 15 — Kế hoạch xây lại lớp giao diện
 
-02/11/2026. **Chỉ khảo sát và preview MOCK trong lượt này.** Mốc `backup/pre-phase15-20261102` → nhánh `feature/ita-redesign`. Bản live tại tag được giữ nguyên; chưa có quyết định chọn A/B/C, chưa bật theme mới hoặc tích hợp routing thật.
+02/11/2026. **User đã chọn A — Kính mờ / Ánh sáng.** Mốc `backup/pre-phase15-20261102` → nhánh `feature/ita-redesign`. Lựa chọn này chốt định hướng thiết kế; phạm vi hiện tại vẫn là khảo sát và preview MOCK, chưa bật theme mới hoặc tích hợp routing thật.
+
+### Định hướng A đã chốt
+
+- Giữ nhận diện navy/cyan và Inter cục bộ. Chế độ sử dụng chính: Operate — đọc nhanh dữ liệu và hoàn thành thao tác.
+- Kính mờ có giới hạn ở sidebar/topbar và vùng giới thiệu login/dashboard; bảng, ô nhập và nội dung modal dùng nền đủ đặc, tương phản rõ. Không phủ glow lên dữ liệu.
+- Khác biệt đến từ bố cục, phân cấp chữ, chiều sâu khung và chuyển màn có chủ đích; không chỉ thay màu hoặc thêm animation vào giao diện cũ.
+- Motion chỉ transform/opacity: chuyển vùng nội dung, phản hồi nút, mở modal và một điểm nhấn sơ đồ. Không lặp nền, không animate từng dòng bảng. Giữ motion off, reduced-motion và fallback nền đặc khi giảm tải.
+- Trước tích hợp thật cần xử lý chữ phụ nhỏ đã ghi trong báo cáo preview, kiểm focus/control, Tom Select, Swiper và biểu đồ theo contract hiện có. Không coi kết quả MOCK là nghiệm thu nghiệp vụ.
+- B/C giữ làm bản đối chiếu, không phải theme sẽ triển khai. Theme thật vẫn mặc định tắt; thứ tự triển khai dự kiến ở mục 6 không đổi.
 
 ## 1. Ba hướng để so sánh
 
@@ -10,7 +19,7 @@
 | B — SaaS tối giản + điểm nhấn A | Mặt phẳng sáng, hierarchy và mật độ ổn định, điểm nhấn sáng ở login/dashboard | Tác vụ bảng/form thường xuyên, dễ triển khai đồng bộ | Ít cảm giác HUD hơn; phải đo light-mode và semantic trạng thái |
 | C — HUD điều khiển | Navy sâu, cấu trúc thiết bị, đường viền mảnh/góc chuẩn, số đo tabular | Không gian điều khiển hạ tầng | Quá nhiều trang trí dễ giảm scanability; tránh chữ quá nhỏ/loop nền |
 
-Chỉ chọn hướng sau khi user xem cả4màn ở3viewport. B là phương án nền để so sánh đúng yêu cầu, không phải quyết định đã duyệt thay A/C. Không thêm library. CSS/SVG/WAAPI và API có sẵn đáp ứng prototype này.
+User đã chọn A sau khi bàn giao ba preview. B/C chỉ giữ để đối chiếu. Không thêm library; CSS/SVG/WAAPI và API có sẵn đáp ứng prototype này. Chưa suy rằng user đã nghiệm thu riêng mọi màn hoặc mọi viewport.
 
 ## 2. Token đề xuất và tương thích
 

@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 02/11/2026 — User chọn hướng A cho Phase 15
+
+Chốt **A — Kính mờ / Ánh sáng**, giữ navy/cyan, kính có giới hạn ở khung/điểm nhấn; bảng/form rõ và đủ đặc. Đã cập nhật REDESIGN_PLAN. Chỉ thay tài liệu, không đổi preview/runtime; kết quả browser của commit `2b5d25f` giữ nguyên, không chạy lại và không ghi thêm PASS. Phạm vi vẫn khảo sát/preview; chưa triển khai theme thật, chưa push/merge/đóng gói/deploy.
+
 ## 02/11/2026 — Phase 15: khảo sát và ba hướng preview tĩnh
 
 Baseline user duyệt: tag local `backup/pre-phase15-20261102` → `31f89e1`; nhánh `feature/ita-redesign`. Giữ 80 file tracked thay đổi cũ ngoài commit Phase 15. Không đổi giao diện thật, PHP/DB/API/.htaccess/server; không thư viện mới, không merge/push/đóng gói/deploy.
@@ -7,9 +11,9 @@ Baseline user duyệt: tag local `backup/pre-phase15-20261102` → `31f89e1`; nh
 | Mã | Chức năng | Vùng | Trạng thái | Commit | Verify | Ghi chú |
 |---|---|---|---|---|---|---|
 | P15.1 | Khảo sát màn/component/token/motion/test | FE/docs | [x] khảo sát | Commit chứa mục này | REDESIGN_AUDIT + source-audit.json | Không đổi assertion cũ |
-| P15.2 | Kế hoạch theme mới mặc định tắt | FE/docs | [x] đề xuất | Commit chứa mục này | REDESIGN_PLAN | Chưa duyệt hướng, chưa tích hợp |
+| P15.2 | Kế hoạch theme mới mặc định tắt | FE/docs | [x] đề xuất, đã chọn A | Commit chứa cập nhật này | REDESIGN_PLAN | Đã chọn hướng, chưa tích hợp |
 | P15.3 | A kính, B SaaS, C HUD; mỗi hướng 4 màn | FE/MOCK | [x] prototype | Commit chứa mục này | 66/66 browser static; 36 ảnh 1366/768/390; 33 cặp contrast ≥5.255; CPU4x 164–183ms tới DOM dashboard | Chưa phải kiểm app/DB; chi tiết REDESIGN_PREVIEW_VERIFY |
-| P15.4 | Triển khai theme vào runtime thật | FE | [ ] chưa làm | Không có | Chưa chạy | Chờ user chọn hướng và duyệt triển khai |
+| P15.4 | Triển khai theme vào runtime thật | FE | [ ] chưa làm | Không có | Chưa chạy | Đã chọn A; chưa mở rộng phạm vi preview sang runtime |
 
 Review độc lập phát hiện ripple tab; đã sửa và xác nhận. Lượt browser đầu phát hiện overflow bảng ở 768/390; lượt cuối hết 6 trường hợp. Detector còn cảnh báo chữ phụ nhỏ và một số mẫu style; không ghi PASS sạch. Chưa kiểm Firefox/Safari, screen reader, GPU yếu, auth/CSRF/version/payload thật. Ba preview tại `http://127.0.0.1:18770/{a,b,c}/index.html`; chỉ loopback, dữ liệu giả, không API. File `design/` ngoài runtime/deploy.
 
