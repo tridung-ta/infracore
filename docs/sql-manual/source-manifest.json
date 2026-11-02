@@ -1,0 +1,71 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "sources": [
+    {
+      "source": "database/migrations/001_ita_foundation.sql",
+      "sha256": "51c64d5b1b02377187d4e3039cd7c2eb6cd9ab5cf516f99dcb220fd1af4e24c0",
+      "tables": [
+        "ita_departments",
+        "ita_asset_categories",
+        "ita_settings"
+      ],
+      "sha256_lf": "51c64d5b1b02377187d4e3039cd7c2eb6cd9ab5cf516f99dcb220fd1af4e24c0"
+    },
+    {
+      "source": "database/migrations/002_ita_assets.sql",
+      "sha256": "d01f25b79d121c441f14bf11bee1b9dbf07fd20450d256768700c5eb951731c7",
+      "tables": [
+        "ita_assets"
+      ],
+      "sha256_lf": "d01f25b79d121c441f14bf11bee1b9dbf07fd20450d256768700c5eb951731c7"
+    },
+    {
+      "source": "database/migrations/003_ita_allocations_licenses.sql",
+      "sha256": "2d1ff7fcc99ff6730c7ccbf02215d33fa889ac260ba5708b8fdd187491ef2be4",
+      "tables": [
+        "ita_licenses",
+        "ita_license_allocations",
+        "ita_assignments"
+      ],
+      "sha256_lf": "2d1ff7fcc99ff6730c7ccbf02215d33fa889ac260ba5708b8fdd187491ef2be4"
+    },
+    {
+      "source": "database/migrations/004_ita_operations.sql",
+      "sha256": "3efbb41b7f96b4965194594430633aa167f9b83299d54696414e6ed5a53354a6",
+      "tables": [
+        "ita_tickets",
+        "ita_ticket_events",
+        "ita_audit_logs",
+        "ita_budget_plans",
+        "ita_import_batches"
+      ],
+      "sha256_lf": "3efbb41b7f96b4965194594430633aa167f9b83299d54696414e6ed5a53354a6"
+    },
+    {
+      "source": "database/migrations/005_ita_auth.sql",
+      "sha256": "29008ae88f597a29e198958668263686d48921235bfe8c9d5958fef3d1092043",
+      "tables": [
+        "ita_user_roles",
+        "ita_user_scopes",
+        "ita_login_limits"
+      ],
+      "sha256_lf": "29008ae88f597a29e198958668263686d48921235bfe8c9d5958fef3d1092043"
+    },
+    {
+      "source": "database/migrations/006_ita_network_links.sql",
+      "sha256": "4bf5576a053ed2731da4dad7b39a22187b840b86cd9fe153723cd47e224b043f",
+      "tables": [
+        "ita_network_links"
+      ],
+      "sha256_lf": "4bf5576a053ed2731da4dad7b39a22187b840b86cd9fe153723cd47e224b043f"
+    },
+    {
+      "source": "database/migrations/007_ita_user_permissions.sql",
+      "sha256": "42683310510e148605ea86891d6d272df4025f76c3d6702554a99266a05a2ac2",
+      "tables": [
+        "ita_user_permissions"
+      ],
+      "sha256_lf": "55a1edb4d628492344ea5a5685fd4391583ba9914995f1e121c59f3edff7e55c"
+    }
+  ]
+}

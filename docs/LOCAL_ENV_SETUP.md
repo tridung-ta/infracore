@@ -2,6 +2,10 @@
 
 Ngày kiểm: 31/10/2026. Nhánh `feature/ita-ui-libs`.
 
+## Điều chỉnh02/11/2026 — mọi SQL do user tự chạy
+
+Agent không kết nối DB, không chạy SQL hoặc dùng credential. [sql-manual/README.md](sql-manual/README.md) là bộ copy-paste thủ công L/H, chưa thực thi; browserfixture mới cũng chưa chạy. Hướng dẫn đổi temp ở [LOCAL_PHP_TEMP_MANUAL.md](LOCAL_PHP_TEMP_MANUAL.md), chưa sửa ini. User đã chấp nhận directory303 không body/không listing, khác kỳ vọng403/404; không đổi rawstatus hoặc rule. Kết quả PHP83 16/16,0deprecation là bằng chứng lượt trước, không chạy lại trong lượt soạn này.
+
 ## Cập nhật02/11/2026 — bổ sung no-DB
 
 User xác nhận IP LAN172.17.11.124, mask255.255.0.0, gateway172.17.11.1. Kết nối IP này:443 bị từ chối; chỉ bằng chứng gián tiếp Listen127.0.0.1, chưa kiểm HTTPRequire local từ máy khác. Không coi26.76.97.158 được host enumeration trả về là IP LAN chính.

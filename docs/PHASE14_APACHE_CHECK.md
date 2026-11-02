@@ -1,5 +1,7 @@
 # Phase 14 — Checklist Apache Laragon, đã kiểm một phần
 
+**Quyết định user02/11/2026:** chấp nhận directory303 trong trạng thái đã đo: không body/không listing, khác kỳ vọng403/404. Không gọi đây là đã đo403/404 hoặc sửa assertion/rule để đổi kết quả. Các mục DB sau đây user tự chạy SQL theo docs/sql-manual; agent không kết nối/chạySQL/dùngcredential.
+
 **Bổ sung02/11/2026:** đã có HEAD3asset/body0 và conditionalGET304cho1asset. DirectoryGET vendor/css trả303, khônglisting nhưng **chưa đạt403/404**, không sửa rule. LANchính172.17.11.124:443 connectionrefused khi chỉListen127.0.0.1; chưa kiểm trực tiếp Require local bằngHTTPtừmáykhác. Report [PHASE14_APACHE_EXTRA_VERIFY.md](PHASE14_APACHE_EXTRA_VERIFY.md). Không dùng trạng thái HEAD/cache “chưa chạy” lịch sử để thay kết quả mới.
 
 **Cập nhật mới nhất 31/10/2026:** sau user cho phép giữ riêng private config, đã GET login200 và Playwright **29/29 đạt** trên Apache HTTPS thật: CSP không warning, WOFF2, Swiper pause/autoplay, reduced-motion tĩnh, bounds1366/768/390. Không bypass browser certificate, không POST/DB ứng dụng. Chạy lại20asset+10probe vẫn đạt; Apache/browser đã dừng. **Shell modal/Tom Select/session/quyền/DB/host production chưa kiểm.** Báo cáo chi tiết dùng link bên dưới; không áp các trạng thái “login chưa chạy/PHP tạm chặn” lịch sử cho lượt mới nhất.

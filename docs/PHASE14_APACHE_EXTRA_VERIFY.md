@@ -1,5 +1,7 @@
 # Apache local — HEAD, thư mục, cache và IP LAN
 
+**Quyết định user02/11/2026 sau báo cáo:** directory303 «không body, không lộ listing, khác kỳ vọng 403/404, chấp nhận». Đây là chấp nhận sai khác, không thay status303 thành403/404 hoặc thay raw evidence; các dòng “chưa đạt status yêu cầu” bên dưới giữ lịch sử trước quyết định này. Không sửa server rule/.htaccess.
+
 Ngày: 02/11/2026. Source HEAD `ca9dcefc33feba928b64489dc71d1edbeba6cc56` cùng working diff tài liệu. Apache2.4.69/PHP8.3.36 portable, DocumentRoot `D:/InfraCore`, vhost `https://infracore.test`, chỉ Listen127.0.0.1:443. Không DB ứng dụng, POST/login, thay PHP/SQL/.htaccess hoặc rule server trong lượt bổ sung này.
 
 ## Lệnh và cách đo

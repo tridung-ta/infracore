@@ -1,5 +1,26 @@
 # Tiến độ dự án 5
 
+## 02/11/2026 — Gói SQL thủ công L/H và browser fixture mới, chưa chạy
+
+User yêu cầu **tự chạy mọi SQL bằng phpMyAdmin/HeidiSQL**; agent không kết nối DB, không chạy SQL và không đọc/dùng credential. Quy tắc này thay mọi dự kiến agent chạy DB trong các kế hoạch cũ.
+
+Kết quả được ghi nhận theo yêu cầu user:
+
+- PHP **8.3.36: 16/16 bộ unit/scripted/export đạt, 0 E_DEPRECATED và 0 E_USER_DEPRECATED** trong phạm vi no-DB đã báo trước; không chạy lại các bộ đó trong lượt soạn SQL này.
+- Probe thư mục trả **303: «không body, không lộ listing, khác kỳ vọng 403/404, chấp nhận»** theo quyết định mới của user. Giữ nguyên kết quả raw và lịch sử “khác kỳ vọng”; không đổi thành HTTP403/404, không sửa rule/.htaccess để lấy PASS.
+
+| Mã | Phạm vi | Trạng thái | Verify thật | Giới hạn |
+|---|---|---|---|---|
+| MANUAL-SQL-LH | docs/sql-manual: L0–L12, H0–H3 | [x] soạn để review; [ ] user chạy | 1928staticchecks/71SQLfile +7sourcehash/DDLreadback, không SQL execution | H2 chỉ ứng viên theo H1, chưa biết phần thiếu host; DDL có pre/post và điểm dừng |
+| LOCAL-UAT-NEW | tests/ita_local_uat_browser.js | [x] soạn; [ ] chạy | node --check; guard default từ chối trước request | 4user/6asset/scope3; không sửa bài cũ; native-inactive tách SQL user/restore; chưa test cross-store-row thật hoặc TomSelect>8 |
+| LOCAL-TEMP-MANUAL | Hướng dẫn sys_temp_dir ngoài webroot | [x] tài liệu; [ ] user áp dụng | LOCAL_PHP_TEMP_MANUAL.md | Chưa sửa php.ini/PHP dự án hoặc chạy import/DB |
+
+Không tạo schema/account/grant/seed hoặc bật capabilities. Seed SQL007 dùng18bảng, không gọi LocalFixture cũ17bảng; key giấy phép NULL có chủ ý, chưa kiểm revealGCM. SQL L12 khoảng5KB thêm4994 để tổng5000, có pre/post, COMMIT riêng; chưa nạp. Fault audit/isolation/CHECK chỉ LOCAL, có file phục hồi riêng; HOST không có các bài này. Không dùng SHOW GRANTS có auth hash làm dữ liệu gửi lại.
+
+Source PHP/migration gốc/.htaccess và bài ita_phase02_browser giữ nguyên. Không build BE, ZIP/upload/push/merge/deploy. Hồ sơ chi tiết/giới hạn tại docs/sql-manual/README.md.
+
+Review đọc đã sửa3finding trước bàn giao: browser phải điều hướngTài sản trướcchờbảngvisible; L0phảihiểnthịhostname/datadir; nativeRESTOREphảixácnhậnstatus1. Có L11-06phục hồi mappingnếu browserdừng, khôngxóaaudit/limiter. Commit thuộc hồ sơ docs(db) chứa mục này, không phải commit nghiệm thu SQL/runtimeDB.
+
 ## 02/11/2026 — User ghi nhận Apache local, kiểm bổ sung và PHP83
 
 **kiểm trên Apache local, DB chưa dùng**

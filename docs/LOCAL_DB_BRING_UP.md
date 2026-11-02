@@ -1,5 +1,7 @@
 # DB local — kế hoạch bring-up để duyệt, CHƯA CHẠY
 
+**Điều chỉnh02/11/2026:** user tự chạy mọi SQL bằng phpMyAdmin/HeidiSQL; agent không kết nối DB, không chạy SQL hoặc dùng credential, kể cả sau khi đọc bản kế hoạch này. Bộ mới [sql-manual/README.md](sql-manual/README.md) thay cách thực thi bên dưới: L0–L12 gồm001–007/seed SQL thủ công18bảng, H0–H3 host chỉ metadata/DDL thiếu. Không gọi LocalFixture PHP cũ17bảng hoặc chạy lệnh CLI seed trong tài liệu lịch sử này. Browser mới chỉ soạn cho user tự chạy trên fixture đã review; mặc định chặn trước request.
+
 Ngày: 02/11/2026. Source tham chiếu: `ca9dcefc33feba928b64489dc71d1edbeba6cc56` cùng working diff ghi trong báo cáo PHP. Tài liệu này **không cấp quyền kết nối, tạo schema/user/grant, import, migration hoặc seed**.
 
 Chỉ bắt đầu sau câu user gửi trong chat:

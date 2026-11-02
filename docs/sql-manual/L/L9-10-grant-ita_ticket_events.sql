@@ -1,0 +1,22 @@
+-- LOCAL ONLY — MariaDB LOCAL 127.0.0.1:3307; chọn infracore_local_uat trong GUI.
+-- Grant runtime riêng ita_ticket_events
+-- Tài khoản: root local. Agent CHƯA CHẠY, không kết nối DB.
+-- Chỉ chọn và chạy từng phần A/B/C; KHÔNG import cả thư mục/cả file liên tiếp.
+-- Nếu A khác kỳ vọng hoặc bất kỳ lỗi nào: DỪNG. DDL implicit commit, không tự retry.
+-- Không gửi password/hash/key/JSON private, hoặc nguyên văn SHOW GRANTS có xác thực.
+-- A. TRƯỚC — CHỈ ĐỌC. Kỳ vọng: bảng tồn tại đúng cấu trúc; runtime không có global/schema quyền ghi hoặc role rộng; đúng root/3307
+SELECT DATABASE() AS schema_dang_chon, @@port AS server_port, VERSION() AS server_version, CURRENT_USER() AS account_thuc;
+SELECT TABLE_NAME,ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='ita_ticket_events';
+SELECT GRANTEE,PRIVILEGE_TYPE FROM information_schema.USER_PRIVILEGES;
+SELECT GRANTEE,PRIVILEGE_TYPE FROM information_schema.SCHEMA_PRIVILEGES WHERE TABLE_SCHEMA=DATABASE();
+
+-- B. LỆNH — chỉ chạy sau khi A khớp, đúng môi trường ghi ở đầu file.
+GRANT SELECT,INSERT ON `<<SCHEMA_DANG_CHON>>`.`ita_ticket_events` TO 'ita_local_runtime'@'127.0.0.1';
+
+-- C. SAU — CHỈ ĐỌC. Kỳ vọng: chỉ quyền như lệnhB; không grantable/quyền DDL/DELETE, audit/events không UPDATE
+SELECT GRANTEE,TABLE_NAME,PRIVILEGE_TYPE,IS_GRANTABLE FROM information_schema.TABLE_PRIVILEGES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='ita_ticket_events';
+SELECT GRANTEE,TABLE_NAME,COLUMN_NAME,PRIVILEGE_TYPE FROM information_schema.COLUMN_PRIVILEGES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='ita_ticket_events';
+-- D. DÁN KẾT QUẢ: mã L9-10-grant-ita_ticket_events.sql; LOCAL/HOST; schema/port/version; kết quả A/C;
+--    thông báo số dòng/errno/tên constraint, thời điểm; không gửi dữ liệu bí mật.
+
+-- Chỉ root kiểm SHOW GRANTS FOR ita_local_runtime@127.0.0.1 bằng file L9-99; không copy auth/hash về chat.
