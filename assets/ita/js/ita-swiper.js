@@ -14,7 +14,7 @@
   const node=$('login-features');if(!node)return;
   const active=motion();$('login-feature-controls').hidden=!active;
   if(!active){if(login){login.destroy(true,true);login=null;}return;}
-  if(!login)login=new Swiper(node,{effect:'fade',fadeEffect:{crossFade:true},speed:350,loop:true,autoplay:{delay:6000,disableOnInteraction:false},keyboard:{enabled:false},a11y,navigation:{prevEl:$('login-feature-prev'),nextEl:$('login-feature-next')}});
+  if(!login)login=new Swiper(node,{effect:'fade',fadeEffect:{crossFade:true},speed:300,loop:true,autoplay:{delay:5000,disableOnInteraction:false},keyboard:{enabled:false},a11y,navigation:{prevEl:$('login-feature-prev'),nextEl:$('login-feature-next')}});
   autoplay();
  }
  if($('login-features')){

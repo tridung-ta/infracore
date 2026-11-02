@@ -13,3 +13,5 @@ Host user cung cấp https://infracore.dung.derasoft.com/admin.php?op=ita&act=lo
 Sau upload bản sửa: Ctrl+F5, bật Command, mở Tổng quan/Làm mới để thấy chuyển động xuất hiện ngắn; mở Hướng dẫn nhanh bằng nút dấu hỏi để kiểm slide. Nếu vẫn không chạy, cần Console/Network đã lọc hoặc certificate hợp lệ để agent kiểm anonymous assets. Không nói mọi màn đã có hiệu ứng liên tục hoặc đã nghiệm thuhost.
 
 Bài mới tests/ita_motion_login_focus_browser.js:18checks đạt cho Focus/Command/reduced-motion tại1366/768/390, đủ3thẻ và khôngoverflow; đã mở xem screenshotFocus1366. Review lại không phát hiện blocker trong diff này. Gói mới phải dựng từ commitfix mới, không dùng lại checksum4de5b06.
+
+Theo yêu cầu user tiếp theo, autoplaylogin giảm thời gian mỗi thẻ6→5giây, fade350→300ms. Modalgiữ200ms. Cachekey adapterSwiper đổi ở layout/login; bản template cũng mang cachekeyfixassetđể đồng bộ khi bàn giao. Hồi quySwiper37checks chạy lại đạt (hover/focus/pause/reduced-motion/modal/bounds), không thay assertion. Đây là điều chỉnh tốc độ, không phải kết luận nguyên nhân autoplay từng dừng trên host.

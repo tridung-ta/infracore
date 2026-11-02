@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 02/11/2026 — Tăng tốc dải giới thiệu theo user
+
+LoginSwiper mỗi thẻ5giây thay6, fade300ms thay350; pausehover/focus/nútDừng/reduced-motion giữ nguyên, modal200ms không đổi. Bump cachekeyadapter tronglayout/login và mangcachekeyassetfix. Swiper37checks hồi quyfixtuređạt. Không đổiPHP/DB/hostconfig hoặc tựdeploy.
+
 ## 02/11/2026 — User xác nhận autoplay và sửa phản hồi lưu tài sản
 
 User báo «đã có chuyển động» sau Dừng→Tiếp tục và đưachuột/focus ra ngoài; ghi nhận autoplayhost hoạt động trong thao tác đó, chưa xác định nguyên nhân dừngbanđầu hoặc nghiệm thu mọi motion/modal. User tiếp báo không thấy thông báo sau lưu thiết bị. Đã tái hiện asset-result bị ẩn cùng assets-panel nguồn, chuyển ra vùng main chung; cachekey mới. Testmới3checks fail trước/pass sau, hồi quyasset30đạt; giữ payload/CSRF/version, không DB/hostwrite. Chi tiết PHASE14_ASSET_FEEDBACK_FIX.md. Chưa xác nhận rootcausehost đầy đủ.
