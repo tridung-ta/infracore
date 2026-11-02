@@ -396,6 +396,18 @@ User gửi ảnh SHOW TABLES FROM dung_infracore LIKE 'ita%': liệt kê đủ 1
 Gói local đã tạo và đọc lại toàn bộ 710 mục từ commit `5f1e6ea4f5fafef08e51be4b9a08641b5dbf34e0`: `artifacts/ita-phase05/ita-pdf-5f1e6ea4f5fa.zip`. SHA-256: `7d0149bcd1c89aad417a526522a3ab2d1bfcde84c9259ed5e09ba2da43443dec`. Gói chỉ lưu local, chưa upload/deploy.
 # 30/10/2026 — Dependency UI Libraries (chưa đóng gói)
 
+## 02/11/2026 — Nâng cấp UI toàn hệ thống, bản vá7file
+
+Theo yêu cầu Impeccable giữ navy/cyan nhưng khác biệt rõ, source `98787c3563d377e09cd4685dcb624d196385cf27`. Gói `artifacts/ita-phase14/infracore-ui-upgrade-98787c3-7files.zip`,17.413bytes; SHA256 `129da147d2329912e97c3fac39f37086d1bca087ba4f291b9eaa5dc3bbf59b3a`. Đây làPATCH7file so runtimebd4272b,khôngphảigóicộngdồn/bộcài,khônggửi vendor. ZIPđọclại7path/CRC/size/hash/duplicate/template-dependencyđạt;manifestsidecarriêng ngoàiZIP.
+
+Backup7file hiện có (hai fileexperience mới thì ghi nhận chưa có). Upload thư mục assets/ trước, rồi templates/; giữ đúngđườngdẫn dưới documentroot,khôngtạothưmụcruntime. Khônguploadmanifest/docs/SQL/config hoặc toànworkspace. Ctrl+F5, bậtCommand: kiểmnav/chuyểnmàn/ripple/KPI/modal/thôngbáo; Focus/reduced-motion phải tĩnh vàdùngđược. Nếu lỗi rollbackđồngbộ5filecũ từbackup; fileexperience mới có thể để lại khôngđượctemplatecũgọi,khôngxóahàngloạt hoặcđụngDB.
+
+19suitebrowserfixtuređạt,Smarty/asset/contrastđạt;giới hạn vàdetectorwarningsghi PHASE14_EXPERIENCE_VERIFY.md. Chưa upload/deploy/DB/hostUAT,pushhoặcmerge.
+
+## 02/11/2026 — Theo user: chỉ gửi4file vừa sửa
+
+User yêu cầu thay gói cộng dồn bằng bản vá nhỏ. Đã tạo `artifacts/ita-phase14/infracore-patch-bd4272b-4files.zip` (11.209bytes),chỉ4file đúng diff runtime641e4f3→bd4272b: assets/ita/js/ita-assets.js,ita-swiper.js và templates/admin/ita/layout.tpl.html,login.tpl.html. Giữ cấu trúc assets/templates ngayrootZIP, không có runtime/ hoặc manifest trongZIP. Manifest/checksum là sidecar riêng, khônguploadwebroot. SHA256ZIP9eaa8bd76ecea151e303c637baa361c85c32791e692f576bc2c2b61a1c110832; đãđọclại4path/CRC/size/hashđạt. Source/test nhưgói bd4272b, không thay code hoặc cần cài lại vendor. Chỉ áp trên host đã có runtime/dependencyPhase14; đây làPATCH, khônggọilàcộngdồn/bộcài. Userbackup4file,uploadđúngđườngdẫn,Ctrl+F5; agentchưaupload.
+
 ## 02/11/2026 — Gói bd4272b: phản hồi lưu tài sản và slide nhanh hơn
 
 Thay gói641e4f3 bằng `artifacts/ita-phase14/infracore-through-phase14-bd4272b.zip`,sourcebd4272bc11066555e936c3cceb3f4b7260d698b0;49.627.983bytes,SHA256 `bb1c5404adc7536a91809b7363c7828e76e2bda39fbb7d4d7ed41ca1568247eb`. ZIP1450payload/1431runtime đọc lại exactinventory/path/CRC/size/SHA/metadatađạt. Nội dungfix: asset-result ra khỏipanelnguồnẩn, cachekeymới; login delay5giây/fade300ms, giữpause/reduced-motion/modal. Commit riêng371d356 vàbd4272b.

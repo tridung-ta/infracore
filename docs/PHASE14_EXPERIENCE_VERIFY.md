@@ -62,3 +62,5 @@ Detector exit1 có8findings:5warningInter,2warninggray-on-color trên tokentext 
 ## Bàn giao và giới hạn
 
 Chỉ gửi các file runtime mới/sửa, không thư viện, config, SQL, docs hoặc cache. User backup đúngfile, upload giữ đường dẫn, Ctrl+F5. Màn hình cần giữ các tệp trong cùng bản vì template tham chiếu CSS/adapter mới. Host/DB do user kiểm, không tự đăng nhập/đọc dữ liệu host; không coi kiểm fixture là nghiệm thu toàn chức năng.
+
+Gói đã tạo vàđọclại: artifacts/ita-phase14/infracore-ui-upgrade-98787c3-7files.zip,17.413bytes,source98787c3563d377e09cd4685dcb624d196385cf27. SHA256129da147d2329912e97c3fac39f37086d1bca087ba4f291b9eaa5dc3bbf59b3a. Chỉ7runtimepathsđúngGitdiffso bd4272b, khôngmetadatatrongZIP; kiểmCRC/size/hash/duplicatevàthamchiếuhaiassetmớiđạt. Manifestlàsidecarriêng,khôngupload. Đây làPATCHtrênPhase14đãcódependency,khôngcộngdồn/bộcài.
