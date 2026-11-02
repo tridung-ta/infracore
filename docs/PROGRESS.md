@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 02/11/2026 — Bắt đầu BUILD Phase 15 A theo user
+
+Khung opt-in A đã triển khai: token, sidebar/topbar và controls chung; theme mặc định tắt, bật/tắt riêng với motion, giữ Command/Focus. Smarty render thật và browser19/19 trên fixture local đạt; xem PHASE15_BUILD_VERIFY. Không sửa PHP/DB/API/server/.htaccess. Các màn và hồi quy tiếp tục theo thứ tự; chưa nghiệm thu toàn phase/host. Không push/merge/đóng gói/deploy.
+
 ## 02/11/2026 — User chọn hướng A cho Phase 15
 
 Chốt **A — Kính mờ / Ánh sáng**, giữ navy/cyan, kính có giới hạn ở khung/điểm nhấn; bảng/form rõ và đủ đặc. Đã cập nhật REDESIGN_PLAN. Chỉ thay tài liệu, không đổi preview/runtime; kết quả browser của commit `2b5d25f` giữ nguyên, không chạy lại và không ghi thêm PASS. Phạm vi vẫn khảo sát/preview; chưa triển khai theme thật, chưa push/merge/đóng gói/deploy.

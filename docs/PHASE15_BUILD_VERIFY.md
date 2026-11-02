@@ -1,0 +1,23 @@
+# Phase 15 A — triển khai theo màn
+
+Ngày 02/11/2026. User đã yêu cầu BUILD sau khi chọn A. Nhánh `feature/ita-redesign`; mốc `backup/pre-phase15-20261102`. Chỉ FE; không PHP/DB/API/server/.htaccess, không push/merge/gói/deploy.
+
+## Khung và thành phần chung
+
+Theme A opt-in bằng nút **Giao diện A** trong sidebar. Mặc định tắt; preference riêng `ita.redesign=a`, không chứa dữ liệu hay quyền. Nút Kính mờ tắt blur; reduced-motion cũng dùng nền đặc. Command/Focus vẫn do công tắc hiệu ứng hiện có điều khiển. Tắt theme A trả lại CSS/token cũ; không xóa file cũ.
+
+File: ita-redesign.js (head, khôi phục preference trước paint, bind sau DOMContentLoaded), ita-redesign.css (mọi rule scope html[data-ita-theme=a]), token A trong ita-tokens.css, hai nút sidebar, references layout. Giữ ID/form/name/value và điều khiển nghiệp vụ hiện có.
+
+Lệnh thực:
+
+```powershell
+& 'D:\laragon\bin\php\php-8.3.36-Win32-vs16-x64\php.exe' -d sys_temp_dir=D:/InfraCore/.tmp/process .tmp/render-ui.php
+node --check assets/ita/js/ita-redesign.js
+& '.tools/pw-ui.ps1' -s=redesign run-code --filename=tests/ita_redesign_browser.js
+```
+
+Smarty thật render shell/login với dữ liệu giả, không DB: đạt. Browser **19/19** theme default off/on/persistence/rollback, Command/Focus tại1366/768/390 không overflow, input44px, blur off, không pageerror. Ảnh `.tmp/phase15-build/shell-*.png`; đã xem desktop Command và mobile Focus. Đây là fixture Node18768, không chứng minh Apache/host/session quyền. Test cũ không sửa selector/assertion.
+
+Hồi quy `tests/ita_experience_browser.js` chạy nguyên bản: **23/23 đạt**, gồm backdrop mobile, cancellation, reduced-motion và bounds. Review phát hiện selector input quá rộng; đã loại checkbox/radio/hidden/input nội bộ Tom Select khỏi rule chiều cao field. Chạy lại bộ theme: **19/19 đạt**. Chưa kiểm đủ form có select dài sau thay đổi này; ghi ở lượt kiểm màn tương ứng.
+
+Các màn cụ thể và hồi quy cuối ghi bổ sung khi thực hiện; chưa gọi toàn Phase15 hoàn tất.
