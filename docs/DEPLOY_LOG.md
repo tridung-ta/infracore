@@ -396,6 +396,20 @@ User gửi ảnh SHOW TABLES FROM dung_infracore LIKE 'ita%': liệt kê đủ 1
 Gói local đã tạo và đọc lại toàn bộ 710 mục từ commit `5f1e6ea4f5fafef08e51be4b9a08641b5dbf34e0`: `artifacts/ita-phase05/ita-pdf-5f1e6ea4f5fa.zip`. SHA-256: `7d0149bcd1c89aad417a526522a3ab2d1bfcde84c9259ed5e09ba2da43443dec`. Gói chỉ lưu local, chưa upload/deploy.
 # 30/10/2026 — Dependency UI Libraries (chưa đóng gói)
 
+## 02/11/2026 — Gói cộng dồn Phase14 để user tự upload
+
+User đã cho phép đóng gói sau rà/kiểm và tự UAT bằng dữ liệu host hiện có. Quyền này thay giới hạn chưa tạo ZIP, không cho agent upload/deploy/hostDB/push/merge. Không chạy Gói L trên host.
+
+- Gói: `artifacts/ita-phase14/infracore-through-phase14-4de5b06.zip`,49.623.917bytes.
+- Source cố định: `4de5b0698528745546de96218a038616920710a9`;1431runtimefiles cộng dồn ITA +dependency, không phải delta33 hoặc bộ cài Derasoft độc lập.
+- SHA-256: `dd9bde98fe8e6e380ccbfbfb07ada43750a323e9f8eaafe7b0bf8fc0532a2842`.
+- Inventory1448payloadfiles được review riêng trước build; ZIP đọc lại exactpath/CRC/size/SHA/metadata đạt;81tham chiếu template/CSS đủ dependency. Runtime không có SQL/config/secret/mock/test/cache. .htaccess chỉ manual-review, không upload tự động.
+- PHP8.3noDB16/16zeroDep,Smarty và browser/API-mock đạt; bổ sung account125/139/77/13 và browser22/28/21/12. Chi tiết PHASE14_RELEASE_VERIFY.md; chưa HTTP/DB UAT shell/host.
+- User backup DB/source/config/keys trước; giải nén và upload **nội dung runtime/** vào documentroot giữ đường dẫn. Không upload ZIP/handoff/manual-review/manifest/SQL. Giữ config/keys/nativeentrypoints host. Không tự bật capabilities hoặc import lại migration.
+- Hướng dẫn backup, kiểm schema thiếu, FileZilla, login/asset/MIME/CSP/Swiper/TomSelect/quyền, rollbacksource tại PHASE14_HOST_HANDOFF.md. Nếu lỗi dừng ghi, rollback source đồng bộ từ backup; không DROP/reset/restore đè DB để chữa FE.
+
+Agent chưa upload/deploy hoặc nhận kết quả UAT host. Các ghi nhận ngày30/10 phía dưới giữ làm lịch sử trước khi user giao đóng gói.
+
 Sau phê duyệt chữ: `c1ca1c0` cập nhật3template chỉ chữ, `16af511` thống nhất motion CSS key. Không tái dùng hash33file cũ để đại diện source cuối. Checklist Apache mục6–8 bổ sung Require local, sensitive probes403/404 và vhost thứ hai từ cây giải nén gói cộng dồn F11.5; **chỉ làm vhost2 khi có gói được phép**, chưa tạoZIP/giải nén/config/deploy. Khi user gửi kết quả, PROGRESS ghi nguyên văn với nhãn «kiểm trên Apache local, DB chưa dùng»; hiện chưa có kết quả đó.
 
 **Làm rõ theo user,30/10:** allowlist33file là **DELTA đối chiếu**, không dùng để upload. Mốc78584b5 là tham chiếu tính diff, **không phải commit nền phát hành đã duyệt**; nền release/host chưa chốt. Khi user giao đóng gói, phải khóa commit cuối tại thời điểm đó, gom đầy đủ dependency và dựng gói **CỘNG DỒN + manifest TOÀN BỘ runtime**, kiểm ZIP theo manifest đãreview. Không dùng manifestdelta làm manifest phát hành hoặc chỉ chép33file vào host không rõ nền. Chưa tạo ZIP/gói mới. `PHASE14_APACHE_CHECK.md` là checklist chưa chạy. Ở lượt107b101, `PHASE14_GUIDE_TEXT.md` còn chờ user duyệt và source chưa đổi; trạng thái đó đã được thay bằng phê duyệt và áp dụng chữ tại `c1ca1c0` như ghi nhận phía trên.

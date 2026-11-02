@@ -1,5 +1,11 @@
 # Tiến độ dự án 5
 
+## 02/11/2026 — Đã tạo và kiểm ZIP Phase14, chưa upload
+
+Gói `artifacts/ita-phase14/infracore-through-phase14-4de5b06.zip` từ commit4de5b0698528745546de96218a038616920710a9:1431runtimefiles cộng dồn ITA trên nền Derasoft có sẵn,49.623.917bytes; SHA256 dd9bde98fe8e6e380ccbfbfb07ada43750a323e9f8eaafe7b0bf8fc0532a2842. Inventory độc lậpreview, ZIP thật đọc lại path/CRC/size/hash/metadata đạt;81template/CSSrefs đủ. Không dùng delta33file, không ship rawSwiperCSS/config/SQL/mock/cache trong runtime.
+
+Bổ sung accountnoDB PHP125/139/77/13 và browser22/28/21/12 đạt sau đóng băng source runtime. Chi tiết test/lỗi fixture/giới hạn tại PHASE14_RELEASE_VERIFY.md. User tự backup và upload nội dung runtime theo PHASE14_HOST_HANDOFF.md, rồi gửi UAT host; agent chưa upload/deploy/push/merge/hostDB. Phase14 buildlocal và gói bàn giao xong, DB/host chưa nghiệm thu.
+
 ## 02/11/2026 — User chọn UAT host, cho phép đóng gói sau kiểm
 
 User bỏ dựng fixture DB local, tự kiểm host bằng dữ liệu hiện có; không chạy Gói L trên host. User giao agent rà/kiểm trong phạm vi no-DB và chuẩn bị ZIP để user tự upload. Quyền này thay giới hạn chưa đóng gói trước đó, không cấp quyền agent upload/deploy/hostDB/push/merge.

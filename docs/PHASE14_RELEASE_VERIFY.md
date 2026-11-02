@@ -19,4 +19,12 @@ Gói yêu cầu nền Derasoft/Smarty/entrypoint/config/schema host hiện có. 
 
 ## Giới hạn
 
+## Kết quả bổ sung và ZIP thật
+
+Source gói cố định `4de5b0698528745546de96218a038616920710a9`. Sau commit đóng băng, chạy thêm các test account không đổi source runtime: PHP8.3 capability125,create139,profile77,filter13 (file filter chạy lại125 nền, không đếm lặp); browser RAM18767 capability22,create28,profile21,filter12 đạt. Không DB/host.
+
+ZIP `artifacts/ita-phase14/infracore-through-phase14-4de5b06.zip`:49.623.917bytes, SHA-256 `dd9bde98fe8e6e380ccbfbfb07ada43750a323e9f8eaafe7b0bf8fc0532a2842`. Inventory riêng được reviewer kiểm trước build:1448payloadfiles=1431runtime+16handoff+1manual-review; ZIP thêm MANIFEST.json và SHA256SUMS.txt. Builder đã đọc lại ZIP kiểm exact inventory/path/case/CRC/size/hash/metadata đạt. Kiểm riêng dependency81tham chiếu template/CSS đạt; WOFFfallback upstream là tùy chọn không ship, WOFF2 đã kiểm browser. Không gọi đây là host UAT.
+
+Review inventory SHA-256 `27cd90b2b35c55b039243db039be0633bfab6d1ee57044c807b643e7b13637b4`. Sidecar `.checksums.txt`, `.verify.json`, `closure-4de5b06.json` nằm cạnh ZIP. Gói handoff chứa bản báo cáo tại source4de5b06 trước khi có kết quả ZIP; mục kết quả bổ sung này là hồ sơ sau build, không sửa nội dung ZIP đã hash.
+
 Auth/CSRF/version/payload browser là API-mock; HTTP/DB integration và dữ liệu host chưa nghiệm thu. Không chạy ita_phase02_browser hoặc ita_local_uat_browser (cần DB/fixture). User đã chọn tự kiểm dữ liệu host. Không có quyền tự upload, push hoặc merge. Chi tiết ZIP/source/hash thực chỉ ghi sau khi tạo và đọc lại ZIP, không lấy kiểm RAM làm bằng chứng gói thật.
