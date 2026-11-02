@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 02/11/2026 — Gói sửa motion đã tạo, chờ user upload và kiểm lại
+
+Source641e4f34628fc1af9225f0d8ecb7f40db5dc78ba, gói artifacts/ita-phase14/infracore-through-phase14-641e4f3.zip thay4de5b06;SHA256 fcdcc5863fb9f83da073dea80f123cc67d6880352061df411e361b0281bfea65. ZIP1449payload/1431runtime đọc lạiCRC/size/hash/inventory đạt. Fix/TLSgiới hạn ghi PHASE14_LIVE_MOTION_FIX.md; chưa nghiệm thu host. Không upload/deploy/DB/push/merge.
+
 ## 02/11/2026 — Sửa thiếu motion trên Tổng quan live
 
 User báo fullruntime đã upload nhưng chưa thấy chuyển động. Đã xác định source đăng ký motion ở kpi-grid cũ, thiếu dash-output live; sửa adapter overview dùng ItaMotion hiện có. Thu gọn ba thẻ login khi Focus/reducedmotion; bump cachekeys template. Smarty đạt; browser70assertions dashboard livefakeAPI giữ nguyên và ghi nhận7WAAPI dash-output,Swiper37đạt. Không đổi PHP/DB/.htaccess hoặc thêm chuyển động nền vô hạn. Chi tiết PHASE14_LIVE_MOTION_FIX.md. Đọc anonymoushost bị certificate COMMON_NAME_INVALID, không bypassTLS; chưa kết luận nguyên nhân host hoặc nghiệm thuhost.

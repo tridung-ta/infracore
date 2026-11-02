@@ -396,6 +396,12 @@ User gửi ảnh SHOW TABLES FROM dung_infracore LIKE 'ita%': liệt kê đủ 1
 Gói local đã tạo và đọc lại toàn bộ 710 mục từ commit `5f1e6ea4f5fafef08e51be4b9a08641b5dbf34e0`: `artifacts/ita-phase05/ita-pdf-5f1e6ea4f5fa.zip`. SHA-256: `7d0149bcd1c89aad417a526522a3ab2d1bfcde84c9259ed5e09ba2da43443dec`. Gói chỉ lưu local, chưa upload/deploy.
 # 30/10/2026 — Dependency UI Libraries (chưa đóng gói)
 
+## 02/11/2026 — Gói sửa motion641e4f3 thay gói4de5b06
+
+Sau báo lỗi host của user, đã sửa điểm đăng ký motion Tổng quan live (dash-output) và thu gọn thẻ login tĩnh khi Focus; cachekeys mới. Source `641e4f34628fc1af9225f0d8ecb7f40db5dc78ba`, ZIP `artifacts/ita-phase14/infracore-through-phase14-641e4f3.zip`,49.626.550bytes,SHA256 `fcdcc5863fb9f83da073dea80f123cc67d6880352061df411e361b0281bfea65`. ZIP đọc lại1449payload/1431runtime CRC/hash/inventory đạt. Dùng gói mới này thay4de5b06, vẫn chỉ upload nội dungruntime/ sau backup; không upload SQL/config/manual-review.
+
+Verifyfix: dashboard70checks+7WAAPI đúnglivecontainer,Swiper37,Focus18 tại3width,Smarty/asset51đạt. Không đăng nhập host/DB hoặc deploy. Anonymous HTTPS host bị certificate COMMON_NAME_INVALID; chưa kiểm được thực tếhost và không bypasscertificate. Hiệu ứng xuất hiện ngắn theo tải/đổi màn, không chuyển động nền liên tục. Chi tiết PHASE14_LIVE_MOTION_FIX.md.
+
 ## 02/11/2026 — Gói cộng dồn Phase14 để user tự upload
 
 User đã cho phép đóng gói sau rà/kiểm và tự UAT bằng dữ liệu host hiện có. Quyền này thay giới hạn chưa tạo ZIP, không cho agent upload/deploy/hostDB/push/merge. Không chạy Gói L trên host.
