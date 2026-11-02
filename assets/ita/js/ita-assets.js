@@ -24,7 +24,7 @@
   input.setAttribute('form','filter-form');input.addEventListener('change',()=>dispatchEvent(new Event('ita:refresh')));group.append(caption,input);extra.append(group);
  }
  $('filter-form').after(extra);
- const result=node('p',undefined,'admin-message');result.id='asset-result';result.tabIndex=-1;result.hidden=true;tools.after(result);
+ const result=node('p',undefined,'admin-message');result.id='asset-result';result.tabIndex=-1;result.hidden=true;$('main').querySelector('.page-heading').after(result);
  async function loadCategories(){categories=await api('categories');return categories;}
  function refresh(){dispatchEvent(new Event('ita:refresh'));}
  function updateContext(){

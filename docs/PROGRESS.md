@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 02/11/2026 — User xác nhận autoplay và sửa phản hồi lưu tài sản
+
+User báo «đã có chuyển động» sau Dừng→Tiếp tục và đưachuột/focus ra ngoài; ghi nhận autoplayhost hoạt động trong thao tác đó, chưa xác định nguyên nhân dừngbanđầu hoặc nghiệm thu mọi motion/modal. User tiếp báo không thấy thông báo sau lưu thiết bị. Đã tái hiện asset-result bị ẩn cùng assets-panel nguồn, chuyển ra vùng main chung; cachekey mới. Testmới3checks fail trước/pass sau, hồi quyasset30đạt; giữ payload/CSRF/version, không DB/hostwrite. Chi tiết PHASE14_ASSET_FEEDBACK_FIX.md. Chưa xác nhận rootcausehost đầy đủ.
+
 ## 02/11/2026 — Gói sửa motion đã tạo, chờ user upload và kiểm lại
 
 Source641e4f34628fc1af9225f0d8ecb7f40db5dc78ba, gói artifacts/ita-phase14/infracore-through-phase14-641e4f3.zip thay4de5b06;SHA256 fcdcc5863fb9f83da073dea80f123cc67d6880352061df411e361b0281bfea65. ZIP1449payload/1431runtime đọc lạiCRC/size/hash/inventory đạt. Fix/TLSgiới hạn ghi PHASE14_LIVE_MOTION_FIX.md; chưa nghiệm thu host. Không upload/deploy/DB/push/merge.
