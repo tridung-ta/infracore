@@ -1,5 +1,88 @@
 # Tiến độ dự án 5
 
+## 02/11/2026 — User ghi nhận Apache local, kiểm bổ sung và PHP83
+
+**kiểm trên Apache local, DB chưa dùng**
+
+Kết quả user ghi nhận, giữ nguyên văn (trạng thái chưa kiểm trong câu là tại thời điểm user giao lượt này):
+
+> Đã xem báo cáo «Phase 14 — Apache HTTPS local». Ghi nhận: 20 asset đạt, 10 probe 403, login browser 29/29 trong phạm vi GET/curl trên Apache local; chưa HEAD, chưa truy cập ngoài loopback, chưa directory listing, chưa cache 304, chưa shell/modal/Tom Select (cần DB).
+
+Thông tin IP mới user cung cấp nguyên văn:
+
+```text
+IPv4 Address. . . . . . . . . . . : 172.17.11.124
+   Subnet Mask . . . . . . . . . . . : 255.255.0.0
+   Default Gateway . . . . . . . . . : 172.17.11.1
+```
+
+Phần agent chạy bổ sung, không viết lại đoạn user thành kết quả khác:
+
+| Mã | Phạm vi | Trạng thái | Verify thật | Giới hạn |
+|---|---|---|---|---|
+| LOCAL-HEAD | CSS/JS/WOFF2 | [x] | 3HEAD200, MIME đúng, raw body0byte | Chỉ3URL; khôngHEADlogin |
+| LOCAL-DIR | vendor/ và css/ | [!] | GET303, Location legacy_hidden, body0, không thấy listing | **Chưa đạt403/404**; không sửa rule/assertion để PASS |
+| LOCAL-CACHE | ita-icons.css | [x] | GET200 + If-None-Match304 + If-Modified-Since304,304body0 | Chỉ1asset/local, khôngCDN/cachebustproduction |
+| LOCAL-LAN | IP user172.17.11.124:443 | [x] bằng chứng bind gián tiếp | WinError10061 connection refused; Apache Listen127.0.0.1 | Chưa HTTPtest từ client ngoài máy, chưa chứng minh trực tiếp Require local403;26.76.97.158 không gọi IP LAN chính |
+| PHP83-NODB | S26 trước,16unit/scripted/export | [x] trong phạm viCLI | S26756dummy/defaultbcryptcost10;14bộ2048checks +2export,16exit0,counters0/0; đối chiếu85cùngsource16exit0,counter219/0 | PHP85Phase04185/export0916/export1018; khôngDB/FPM/host; PHP83_RETEST_20261102 |
+| LOCAL-DB-PLAN | schema/grants/migration/env/seed | [x] tài liệu; [ ] thực thi | LOCAL_DB_BRING_UP soạn để duyệt | Chưa schema/user/grant/import/seed/DBapp; nền001–006 chưa có007capabilities |
+
+Apache dừng sau kiểm, browser PDF đóng cuối lượt. Chỉ liệt kê tên backup `D:\laragon\private\ita_database.local.php.saved-20261031`, không đọc nội dung; đây là bản chuyển từ file local workspace, **không xác minh loại credential bằng tên**. User không gửi nội dung file. Mục chưa kiểm hiện tại: directory status403/404; Require local từ client ngoài máy; shell/modal/Tom Select/session/quyền; DBapp/ita_phase02_browser; HTTPdownload/FPM/production; cache rộng/CDN/tải lớn. HEAD3URL và conditionalGET1asset đã có kết quả ở lượt này, không còn ghi chung là chưa chạy.
+
+Review Agent chỉ đọc phát hiện thêm điểm dừng cho ita_phase02_browser: fixture cũ origin18769/admin-manager-support/13asset(scope6) khác seed mới test-admin/test-manager-a/test-manager-b/test-support/6asset(scope3). LOCAL_DB_BRING_UP đã ghi cần review harness/contract riêng; không sửa test/expected/assertion để PASS, không coi chỉ xác nhận DB là bài cũ chạy được ngay.
+
+Report PHASE14_APACHE_EXTRA_VERIFY và PHP83_RETEST_20261102 ghi lệnh/log/lỗi harness/temp/GD cùng giới hạn; không đổi PHP/vendor/test gốc/SQL/.htaccess, không ZIP/upload/push/merge. Thay đổi riêng PHASE11_SECURITY_TEST_20 giữ nguyên. Hồ sơ thuộc commit docs(repo) chứa mục này; không đánh dấu directory403/404 hoặc DB ứng dụng đã đạt.
+
+## 31/10/2026 — Phase 14: login/CSP/reduced-motion trên Apache thật
+
+**kiểm trên Apache local, DB chưa dùng** — ở đây DB là DB ứng dụng; MariaDB mới chỉ từng khởi tạo bảng hệ thống và ping/shutdown riêng, không nghiệm thu nghiệp vụ DB.
+
+|Mã|Chức năng|Vùng|Trạng thái|Commit|Verify|Ghi chú|
+|---|---|---|---|---|---|---|
+|F14UI-apache-login|Login/Swiper/CSP/font trên Apache HTTPS|FE verify + môi trường được duyệt|[x] login/browser; shell/DB/host chưa kiểm|Chưa commit|GETlogin200HTML; `.tools/pw-ui.ps1 -s=ita-apache run-code --filename=.tmp/apache-login-browser.js`:29/29; static/probe kiểm lại30/30; screenshots1366/768/390 đã mở xem|Chrome contextẩn danh ignoreHTTPSErrors:false, Console0warning/error; khôngPOST/auth/DB; private config chuyển nguyên file theo quyền user; Apache/browser đã dừng|
+
+Private config cũ giữ tại D:\laragon\private\ita_database.local.php.saved-20261031, không đọc/in nội dung, ACL chỉPC; không tracked Git, không sửa PHP/DB/.htaccess dự án. Vhost D riêng bỏ deny PHP tạm nhưng giữ deny sensitive; host127.0.0.1/port3307/user rỗng, không credential app. UI cảnh báo chưa cấu hình DB đúng dự kiến. Không sửa selector hoặc nới assertion test cũ; bài QA browser mới kiểm CSRF thực có mặt mà không log giá trị. Lần callback CLI đầu sai chữ ký đã sửa trong helper, không phải lỗi sản phẩm hoặc retry che lỗi gián đoạn.
+
+Nguồn: PHASE14_APACHE_STATIC_VERIFY và LOCAL_ENV_SETUP. Chưa modal Hướng dẫn nhanh/Tom Select trong session Apache; ita_phase02_browser vẫn chưa chạy vì chưa có đúng xác nhận DBlocal với tênDB. Không tạo ZIP/upload/push/merge/deploy hoặc đóng phase như đã nghiệm thu DB/host.
+
+## 31/10/2026 — Apache HTTPS local: tài nguyên và probe
+
+**kiểm trên Apache local, DB chưa dùng**
+
+User gửi ảnh kết quả script hosts/CA; chép nguyên văn dòng kết quả từ ảnh:
+
+> Hosts mapping and exact InfraCore local CA are installed. No server was started.
+
+Phần này chỉ là kết quả user cài hosts/CA, không phải user báo HTTP/browser PASS. Agent sau đó tự kiểm DNS và Windows root store, chạy Apache console loopback443: 20 asset GET200 đúng MIME và SHA-256 body khớp source; 10 probe sensitive GET403; dừng Apache bằng Ctrl+C, xác nhận không còn listener443/3307/httpd. Không đăng nhập hoặc DB ứng dụng; MariaDB chỉ từng kiểm bảng hệ thống instance riêng ở lượt trước, không gọi đây là chưa từng khởi tạo MariaDB.
+
+|Mã|Chức năng|Vùng|Trạng thái|Commit|Verify|Ghi chú|
+|---|---|---|---|---|---|---|
+|LOCAL-apache-static|HTTPS/MIME/static/probe local|Môi trường được duyệt|[x] curl/static/probe; browser/login chưa chạy|Chưa commit|`.tools/check-apache-static.ps1`: 30 kết quả,0 lỗi; PHASE14_APACHE_STATIC_VERIFY có từng URL|Curl cần --ssl-revoke-best-effort cho CA local thiếu CRL/OCSP; không -k hoặc tắt TLS; không kiểm thu hồi đầy đủ; private app config vẫn chặn login/CSP/Swiper|
+
+Không đọc/sửa/di chuyển private config hoặc PHP/DB/.htaccess dự án. Chưa HEAD/ngoài-local/browser/CSP/reduced-motion/production. ita_phase02_browser vẫn chưa chạy, chờ HTTP ứng dụng và đúng câu xác nhận DB riêng. Không ZIP/upload/push/merge/deploy.
+
+## 31/10/2026 — Môi trường portable local, chưa kiểm HTTP ứng dụng
+
+|Mã|Chức năng|Vùng|Trạng thái|Commit|Verify|Ghi chú|
+|---|---|---|---|---|---|---|
+|LOCAL-env-runtime|Laragon portable, Apache/PHP/TLS, instance MariaDB riêng|Môi trường local được duyệt|[~] runtime sẵn sàng; chờ hosts/trust và HTTP|Chưa commit|PHP8.3.36 -v/-m đủ extension; Apache2.4.69 -t Syntax OK/-M đủ module; MariaDB10.6.28 bootstrap exit0, 127.0.0.1:3307 PID24444, mysqladmin ping/shutdown đạt; đã dừng|Không DB ứng dụng/migration/seed, không 3306; Apache chưa khởi động; LOCAL_ENV_SETUP có lệnh user tự chạy hosts/trust và điểm chặn private config trước login|
+
+Bằng chứng ACL user gửi (không phải kết quả kiểm Apache):
+
+```text
+User Name          SID
+================== ==============================================
+laptop-re9j73a8\pc S-1-5-21-1129229399-3213012311-3838746566-1001
+D:\InfraCore\.tmp\private LAPTOP-RE9J73A8\PC:(OI)(CI)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+D:\laragon\etc\ssl\private LAPTOP-RE9J73A8\PC:(OI)(CI)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+```
+
+Agent đọc lại protected DACL đúng một user SID này, giữ nguyên quyền; root credential chỉ lưu file private ignored. Chưa nhận kết quả Apache HTTP từ user, nên chưa ghi nhãn «kiểm trên Apache local, DB chưa dùng». Không suy kiểm cú pháp/module thành MIME/CSP/browser đạt. `ita_phase02_browser` vẫn chưa chạy, chờ HTTP và đúng xác nhận DB local riêng. Không PHP/DB/.htaccess dự án, ZIP/upload/push/merge/deploy.
+
 ## 30/10/2026 — Phase 14: bổ sung điều kiện kiểm Apache
 
 **Build local xong, chưa Apache/DB/host.** Chưa nhận kết quả Apache từ user. Khi user gửi, sẽ ghi nguyên văn dưới nhãn chính xác **«kiểm trên Apache local, DB chưa dùng»**, tách phần nhận xét của agent; không tự chuyển kết quả user thành nghiệm thu DB/production.

@@ -1,4 +1,10 @@
-# Phase 14 — Checklist Apache Laragon, chưa chạy
+# Phase 14 — Checklist Apache Laragon, đã kiểm một phần
+
+**Bổ sung02/11/2026:** đã có HEAD3asset/body0 và conditionalGET304cho1asset. DirectoryGET vendor/css trả303, khônglisting nhưng **chưa đạt403/404**, không sửa rule. LANchính172.17.11.124:443 connectionrefused khi chỉListen127.0.0.1; chưa kiểm trực tiếp Require local bằngHTTPtừmáykhác. Report [PHASE14_APACHE_EXTRA_VERIFY.md](PHASE14_APACHE_EXTRA_VERIFY.md). Không dùng trạng thái HEAD/cache “chưa chạy” lịch sử để thay kết quả mới.
+
+**Cập nhật mới nhất 31/10/2026:** sau user cho phép giữ riêng private config, đã GET login200 và Playwright **29/29 đạt** trên Apache HTTPS thật: CSP không warning, WOFF2, Swiper pause/autoplay, reduced-motion tĩnh, bounds1366/768/390. Không bypass browser certificate, không POST/DB ứng dụng. Chạy lại20asset+10probe vẫn đạt; Apache/browser đã dừng. **Shell modal/Tom Select/session/quyền/DB/host production chưa kiểm.** Báo cáo chi tiết dùng link bên dưới; không áp các trạng thái “login chưa chạy/PHP tạm chặn” lịch sử cho lượt mới nhất.
+
+**Cập nhật 31/10/2026:** user cài hosts/CA, agent kiểm Apache HTTPS local bằng curl: **20 asset đạt200/MIME/body khớp source, 10 probe nhạy cảm403**, Apache đã dừng. Chi tiết từng URL và giới hạn: [PHASE14_APACHE_STATIC_VERIFY.md](PHASE14_APACHE_STATIC_VERIFY.md). Curl dùng `--ssl-revoke-best-effort` cho CA local thiếu CRL/OCSP, không -k. **Login/Console CSP/reduced-motion/DB ứng dụng/host production chưa kiểm.** Các dòng “chưa chạy” trong checklist gốc bên dưới giữ bối cảnh trước lượt này; không dùng làm báo cáo kết quả hiện tại. Vhost đã dựng theo quyền cài local mới, không sửa .htaccess/ita_mode dự án; PHP ứng dụng tạm chặn để tránh đọc cấu hình private có sẵn.
 
 Ngày: 30/10/2026. **Chỉ soạn checklist; kiểm Apache/HTTPS/MIME/CSP/DB/host: chưa chạy.** Không sửa PHP, DB, `.htaccess` hoặc server config trong nhiệm vụ này.
 
