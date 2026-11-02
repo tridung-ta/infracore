@@ -1,0 +1,682 @@
+{
+  "base_commit": "31f89e1",
+  "token_count": 33,
+  "source_files": [
+    {
+      "path": "assets/ita/css/ita-admin-refine.css",
+      "lines": 28,
+      "color_candidates": 0,
+      "px_literals": 59,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/css/ita-dashboard-preview.css",
+      "lines": 5,
+      "color_candidates": 0,
+      "px_literals": 118,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/css/ita-dashboard.css",
+      "lines": 3,
+      "color_candidates": 0,
+      "px_literals": 31,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/css/ita-error-page.css",
+      "lines": 1,
+      "color_candidates": 0,
+      "px_literals": 20,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/css/ita-errors.css",
+      "lines": 1,
+      "color_candidates": 0,
+      "px_literals": 21,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/css/ita-experience.css",
+      "lines": 110,
+      "color_candidates": 0,
+      "px_literals": 195,
+      "motion_time_candidates": 2
+    },
+    {
+      "path": "assets/ita/css/ita-focus.css",
+      "lines": 19,
+      "color_candidates": 0,
+      "px_literals": 10,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/css/ita-forecast.css",
+      "lines": 1,
+      "color_candidates": 0,
+      "px_literals": 29,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/css/ita-icons.css",
+      "lines": 5,
+      "color_candidates": 0,
+      "px_literals": 4,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/css/ita-import-refine.css",
+      "lines": 9,
+      "color_candidates": 0,
+      "px_literals": 34,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/css/ita-licenses.css",
+      "lines": 21,
+      "color_candidates": 0,
+      "px_literals": 3,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/css/ita-lifecycle.css",
+      "lines": 102,
+      "color_candidates": 0,
+      "px_literals": 153,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/css/ita-login.css",
+      "lines": 30,
+      "color_candidates": 0,
+      "px_literals": 63,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/css/ita-motion.css",
+      "lines": 13,
+      "color_candidates": 0,
+      "px_literals": 9,
+      "motion_time_candidates": 3
+    },
+    {
+      "path": "assets/ita/css/ita-network.css",
+      "lines": 7,
+      "color_candidates": 0,
+      "px_literals": 41,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/css/ita-refinements.css",
+      "lines": 50,
+      "color_candidates": 0,
+      "px_literals": 72,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/css/ita-reports-preview.css",
+      "lines": 3,
+      "color_candidates": 0,
+      "px_literals": 34,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/css/ita-shell.css",
+      "lines": 68,
+      "color_candidates": 0,
+      "px_literals": 551,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/css/ita-swiper.css",
+      "lines": 23,
+      "color_candidates": 0,
+      "px_literals": 31,
+      "motion_time_candidates": 1
+    },
+    {
+      "path": "assets/ita/css/ita-tickets.css",
+      "lines": 156,
+      "color_candidates": 0,
+      "px_literals": 219,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/css/ita-tokens.css",
+      "lines": 33,
+      "color_candidates": 64,
+      "px_literals": 12,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/css/ita-tom-select.css",
+      "lines": 13,
+      "color_candidates": 0,
+      "px_literals": 1,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-admin.js",
+      "lines": 227,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-appearance.js",
+      "lines": 6,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-assets.js",
+      "lines": 191,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-assignments-live.js",
+      "lines": 115,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-assignments.js",
+      "lines": 54,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-audit-view.js",
+      "lines": 24,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-audit.js",
+      "lines": 51,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-components.js",
+      "lines": 30,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-dashboard-preview.js",
+      "lines": 100,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-dashboard.js",
+      "lines": 273,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-errors.js",
+      "lines": 32,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-forecast.js",
+      "lines": 76,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-form-guidance.js",
+      "lines": 72,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-import-live.js",
+      "lines": 108,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-import.js",
+      "lines": 56,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-licenses.js",
+      "lines": 101,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-lifecycle.js",
+      "lines": 133,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-login.js",
+      "lines": 14,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-network-3d.js",
+      "lines": 25,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-network-live.js",
+      "lines": 104,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-network-motion.js",
+      "lines": 21,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 2
+    },
+    {
+      "path": "assets/ita/js/ita-network-scene.js",
+      "lines": 97,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-network.js",
+      "lines": 55,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-notifications.js",
+      "lines": 26,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-permissions-preview.js",
+      "lines": 14,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-permissions.js",
+      "lines": 52,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-reports-preview.js",
+      "lines": 69,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-shell.js",
+      "lines": 260,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-swiper.js",
+      "lines": 54,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 2
+    },
+    {
+      "path": "assets/ita/js/ita-tickets.js",
+      "lines": 198,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/ita-tom-select.js",
+      "lines": 45,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/motion/ita-alerts.js",
+      "lines": 5,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/motion/ita-asset-detail.js",
+      "lines": 1,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/motion/ita-assets.js",
+      "lines": 1,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/motion/ita-core.js",
+      "lines": 54,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 1
+    },
+    {
+      "path": "assets/ita/js/motion/ita-experience.js",
+      "lines": 71,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 7
+    },
+    {
+      "path": "assets/ita/js/motion/ita-forecast.js",
+      "lines": 2,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/motion/ita-lifecycle.js",
+      "lines": 1,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/motion/ita-login.js",
+      "lines": 1,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/motion/ita-overview.js",
+      "lines": 8,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/motion/ita-scroll.js",
+      "lines": 27,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "assets/ita/js/motion/ita-tickets.js",
+      "lines": 5,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "templates/admin/ita/error.tpl.html",
+      "lines": 5,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "templates/admin/ita/handoverpdf.tpl.html",
+      "lines": 13,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "templates/admin/ita/layout.tpl.html",
+      "lines": 99,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "templates/admin/ita/login.tpl.html",
+      "lines": 41,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "templates/admin/ita/partials/access.tpl.html",
+      "lines": 52,
+      "color_candidates": 4,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "templates/admin/ita/partials/asseteditor.tpl.html",
+      "lines": 20,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "templates/admin/ita/partials/assignments.tpl.html",
+      "lines": 35,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "templates/admin/ita/partials/audit.tpl.html",
+      "lines": 14,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "templates/admin/ita/partials/dashboard.tpl.html",
+      "lines": 9,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "templates/admin/ita/partials/dialogs.tpl.html",
+      "lines": 2,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "templates/admin/ita/partials/errors.tpl.html",
+      "lines": 4,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "templates/admin/ita/partials/forecast.tpl.html",
+      "lines": 17,
+      "color_candidates": 6,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "templates/admin/ita/partials/icons.tpl.html",
+      "lines": 23,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "templates/admin/ita/partials/import.tpl.html",
+      "lines": 26,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "templates/admin/ita/partials/licenses.tpl.html",
+      "lines": 34,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "templates/admin/ita/partials/lifecycle.tpl.html",
+      "lines": 19,
+      "color_candidates": 7,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "templates/admin/ita/partials/login-features.tpl.html",
+      "lines": 8,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "templates/admin/ita/partials/network.tpl.html",
+      "lines": 32,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "templates/admin/ita/partials/overview.tpl.html",
+      "lines": 20,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "templates/admin/ita/partials/quick-guide.tpl.html",
+      "lines": 11,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "templates/admin/ita/partials/sidebar.tpl.html",
+      "lines": 23,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "templates/admin/ita/partials/tickets.tpl.html",
+      "lines": 28,
+      "color_candidates": 5,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    },
+    {
+      "path": "templates/admin/ita/partials/topbar.tpl.html",
+      "lines": 4,
+      "color_candidates": 0,
+      "px_literals": 0,
+      "motion_time_candidates": 0
+    }
+  ],
+  "browser_tests": [
+    "tests/ita_access_feedback.js",
+    "tests/ita_access_race_browser.js",
+    "tests/ita_access_remove_browser.js",
+    "tests/ita_account_feedback_browser.js",
+    "tests/ita_admin_readability_browser.js",
+    "tests/ita_alert_session_browser.js",
+    "tests/ita_asset_feedback_browser.js",
+    "tests/ita_audit_formatter_browser.js",
+    "tests/ita_experience_browser.js",
+    "tests/ita_local_concurrency_browser.js",
+    "tests/ita_manual_review_browser.js",
+    "tests/ita_motion_login_focus_browser.js",
+    "tests/ita_permission_layout_browser.js",
+    "tests/ita_phase02_browser.js",
+    "tests/ita_phase03_browser.js",
+    "tests/ita_phase04_browser.js",
+    "tests/ita_phase04_preview.js",
+    "tests/ita_phase05_browser.js",
+    "tests/ita_phase05_pdf_browser.js",
+    "tests/ita_phase05_preview.js",
+    "tests/ita_phase06_browser.js",
+    "tests/ita_phase07_browser.js",
+    "tests/ita_phase08_browser.js",
+    "tests/ita_phase09_browser.js",
+    "tests/ita_phase10_alerts_browser.js",
+    "tests/ita_phase10_browser.js",
+    "tests/ita_phase10_dashboard_browser.js",
+    "tests/ita_phase10_preview_browser.js",
+    "tests/ita_phase10_report_browser.js",
+    "tests/ita_phase10_reports_browser.js",
+    "tests/ita_phase11_admin_browser.js",
+    "tests/ita_phase11_asset_history_browser.js",
+    "tests/ita_phase11_category_pagination_browser.js",
+    "tests/ita_phase11_dashboard_tables_browser.js",
+    "tests/ita_phase11_error_page_browser.js",
+    "tests/ita_phase11_errors_browser.js",
+    "tests/ita_phase11_forecast_rows_browser.js",
+    "tests/ita_phase11_lifecycle_groups_browser.js",
+    "tests/ita_phase11_responsive_browser.js",
+    "tests/ita_phase11_ticket_statistics_browser.js",
+    "tests/ita_phase12_login_motion_browser.js",
+    "tests/ita_phase12_motion_browser.js",
+    "tests/ita_phase12_screens_browser.js",
+    "tests/ita_phase13_3d_browser.js",
+    "tests/ita_phase13_flow_browser.js",
+    "tests/ita_phase13_fullscreen_browser.js",
+    "tests/ita_phase13_live_browser.js",
+    "tests/ita_phase13_network_browser.js",
+    "tests/ita_phase13_orbit_browser.js",
+    "tests/ita_phase13_pointer_browser.js",
+    "tests/ita_phase14_approved_copy_browser.js",
+    "tests/ita_phase14_browser.js",
+    "tests/ita_phase14_user_create_browser.js",
+    "tests/ita_theme_contrast_browser.js",
+    "tests/ita_theme_login_browser.js",
+    "tests/ita_ui_icons_browser.js",
+    "tests/ita_ui_manual_preview_browser.js",
+    "tests/ita_ui_refine_20261030_browser.js",
+    "tests/ita_ui_refinements_browser.js",
+    "tests/ita_ui_scroll_browser.js",
+    "tests/ita_ui_swiper_browser.js",
+    "tests/ita_ui_tom_browser.js",
+    "tests/ita_ui_tom_filters_browser.js",
+    "tests/ita_user_filters_browser.js",
+    "tests/ita_user_profile_browser.js"
+  ]
+}

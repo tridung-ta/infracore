@@ -1,0 +1,8 @@
+/* Progressive enhancement only. Loaded only while preview motion is enabled. */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(screen){animation:p-leave 160ms ease-out both;mix-blend-mode:normal}
+::view-transition-new(screen){animation:p-arrive var(--p-view) var(--p-ease) both;mix-blend-mode:normal}
+@keyframes p-arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes p-leave{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}::view-transition-old(screen),::view-transition-new(screen){animation:none}}

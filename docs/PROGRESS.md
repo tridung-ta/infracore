@@ -1,5 +1,18 @@
 # Tiến độ dự án 5
 
+## 02/11/2026 — Phase 15: khảo sát và ba hướng preview tĩnh
+
+Baseline user duyệt: tag local `backup/pre-phase15-20261102` → `31f89e1`; nhánh `feature/ita-redesign`. Giữ 80 file tracked thay đổi cũ ngoài commit Phase 15. Không đổi giao diện thật, PHP/DB/API/.htaccess/server; không thư viện mới, không merge/push/đóng gói/deploy.
+
+| Mã | Chức năng | Vùng | Trạng thái | Commit | Verify | Ghi chú |
+|---|---|---|---|---|---|---|
+| P15.1 | Khảo sát màn/component/token/motion/test | FE/docs | [x] khảo sát | Commit chứa mục này | REDESIGN_AUDIT + source-audit.json | Không đổi assertion cũ |
+| P15.2 | Kế hoạch theme mới mặc định tắt | FE/docs | [x] đề xuất | Commit chứa mục này | REDESIGN_PLAN | Chưa duyệt hướng, chưa tích hợp |
+| P15.3 | A kính, B SaaS, C HUD; mỗi hướng 4 màn | FE/MOCK | [x] prototype | Commit chứa mục này | 66/66 browser static; 36 ảnh 1366/768/390; 33 cặp contrast ≥5.255; CPU4x 164–183ms tới DOM dashboard | Chưa phải kiểm app/DB; chi tiết REDESIGN_PREVIEW_VERIFY |
+| P15.4 | Triển khai theme vào runtime thật | FE | [ ] chưa làm | Không có | Chưa chạy | Chờ user chọn hướng và duyệt triển khai |
+
+Review độc lập phát hiện ripple tab; đã sửa và xác nhận. Lượt browser đầu phát hiện overflow bảng ở 768/390; lượt cuối hết 6 trường hợp. Detector còn cảnh báo chữ phụ nhỏ và một số mẫu style; không ghi PASS sạch. Chưa kiểm Firefox/Safari, screen reader, GPU yếu, auth/CSRF/version/payload thật. Ba preview tại `http://127.0.0.1:18770/{a,b,c}/index.html`; chỉ loopback, dữ liệu giả, không API. File `design/` ngoài runtime/deploy.
+
 ## 02/11/2026 — Bàn giao bản nâng cấp UI7file
 
 Đã tạo/đọclại gói artifacts/ita-phase14/infracore-ui-upgrade-98787c3-7files.zip từ98787c3563d377e09cd4685dcb624d196385cf27,17.413bytes,SHA256129da147d2329912e97c3fac39f37086d1bca087ba4f291b9eaa5dc3bbf59b3a. Exact7runtimepaths/CRC/size/hash/duplicatevànewCSS+adapterđủđạt. GửiPATCHnhỏtheoyêucầuuser,khôngvendor/config/SQL/DB. Userbackupvàuploadassetsrồitemplates,Ctrl+F5/bậtCommand. Hostchưanghiệmthu;agentkhôngdeploy/push/merge.
