@@ -1,0 +1,130 @@
+{
+  "kind": "PHASE15_RUNTIME_DELTA_NOT_UPLOAD_PACKAGE",
+  "created_local_date": "2026-11-03",
+  "base_commit": "31f89e17dc655a43992e9d4f6a46f963661a54fe",
+  "source_commit": "df2442a9c9ba745296d4af2fca7c562a3ba91eec",
+  "file_count": 17,
+  "package_created": false,
+  "files": [
+    {
+      "path": "assets/ita/css/ita-redesign-assets.css",
+      "size": 3141,
+      "sha256_worktree": "952e03f675f0a45457f3332637752f9326f0b3bd359949801cf053f6d59395ee",
+      "sha256_git_blob": "952e03f675f0a45457f3332637752f9326f0b3bd359949801cf053f6d59395ee",
+      "note": "Git blob/worktree may differ only by configured LF/CRLF; packaging must pin and hash its chosen source bytes."
+    },
+    {
+      "path": "assets/ita/css/ita-redesign-dashboard.css",
+      "size": 4130,
+      "sha256_worktree": "7ee6e49baa23c3f339c454358c11649a0aeed08cba0d47223b698b135a3f39eb",
+      "sha256_git_blob": "7ee6e49baa23c3f339c454358c11649a0aeed08cba0d47223b698b135a3f39eb",
+      "note": "Git blob/worktree may differ only by configured LF/CRLF; packaging must pin and hash its chosen source bytes."
+    },
+    {
+      "path": "assets/ita/css/ita-redesign-error.css",
+      "size": 1660,
+      "sha256_worktree": "8f02c30b2d7489bcc86ef07838d9abefc048a9e3ac9f229d6e781da965a9185c",
+      "sha256_git_blob": "8f02c30b2d7489bcc86ef07838d9abefc048a9e3ac9f229d6e781da965a9185c",
+      "note": "Git blob/worktree may differ only by configured LF/CRLF; packaging must pin and hash its chosen source bytes."
+    },
+    {
+      "path": "assets/ita/css/ita-redesign-login.css",
+      "size": 3656,
+      "sha256_worktree": "6b9d712fec93b413665485643680e1e4e15ec10a270d4cd0dfb5db23cacbedc0",
+      "sha256_git_blob": "6b9d712fec93b413665485643680e1e4e15ec10a270d4cd0dfb5db23cacbedc0",
+      "note": "Git blob/worktree may differ only by configured LF/CRLF; packaging must pin and hash its chosen source bytes."
+    },
+    {
+      "path": "assets/ita/css/ita-redesign-motion.css",
+      "size": 898,
+      "sha256_worktree": "49322586854252162c09955f6a810bcffeacf27de27f91879743600a87713c54",
+      "sha256_git_blob": "49322586854252162c09955f6a810bcffeacf27de27f91879743600a87713c54",
+      "note": "Git blob/worktree may differ only by configured LF/CRLF; packaging must pin and hash its chosen source bytes."
+    },
+    {
+      "path": "assets/ita/css/ita-redesign-pages.css",
+      "size": 14091,
+      "sha256_worktree": "61f7fa93ed0668452b007fa6423665bcd426b679638db574cbd3dee8f8ce2d91",
+      "sha256_git_blob": "61f7fa93ed0668452b007fa6423665bcd426b679638db574cbd3dee8f8ce2d91",
+      "note": "Git blob/worktree may differ only by configured LF/CRLF; packaging must pin and hash its chosen source bytes."
+    },
+    {
+      "path": "assets/ita/css/ita-redesign-tickets.css",
+      "size": 4925,
+      "sha256_worktree": "3c58fc0f8e463b51597b5efdc857467b8a123a303df4b9a0b37486bc35712e4c",
+      "sha256_git_blob": "3c58fc0f8e463b51597b5efdc857467b8a123a303df4b9a0b37486bc35712e4c",
+      "note": "Git blob/worktree may differ only by configured LF/CRLF; packaging must pin and hash its chosen source bytes."
+    },
+    {
+      "path": "assets/ita/css/ita-redesign.css",
+      "size": 6075,
+      "sha256_worktree": "d9a32fb34dbcbe293465503d542feddd42b3299b878a0d137e9b6e44870b34d0",
+      "sha256_git_blob": "d9a32fb34dbcbe293465503d542feddd42b3299b878a0d137e9b6e44870b34d0",
+      "note": "Git blob/worktree may differ only by configured LF/CRLF; packaging must pin and hash its chosen source bytes."
+    },
+    {
+      "path": "assets/ita/css/ita-tokens.css",
+      "size": 4360,
+      "sha256_worktree": "1c6688ec00987670b8815dfef22369d29d69ee87b857c22e5ed79f029ea5de5d",
+      "sha256_git_blob": "4eed6e5fc08beaea7fb2dfa53cd3fafea44c82f8937bb9c0e4ee15037408bbc8",
+      "note": "Git blob/worktree may differ only by configured LF/CRLF; packaging must pin and hash its chosen source bytes."
+    },
+    {
+      "path": "assets/ita/js/ita-dashboard.js",
+      "size": 16825,
+      "sha256_worktree": "9ab267329a1605853256af16c776f7ce310775511b0ca5670f290984daf8521d",
+      "sha256_git_blob": "9ab267329a1605853256af16c776f7ce310775511b0ca5670f290984daf8521d",
+      "note": "Git blob/worktree may differ only by configured LF/CRLF; packaging must pin and hash its chosen source bytes."
+    },
+    {
+      "path": "assets/ita/js/ita-redesign.js",
+      "size": 3492,
+      "sha256_worktree": "4714021918a73e04e3103275ed3cdfcb5fb837256da4b896179fa1cdde14f125",
+      "sha256_git_blob": "4714021918a73e04e3103275ed3cdfcb5fb837256da4b896179fa1cdde14f125",
+      "note": "Git blob/worktree may differ only by configured LF/CRLF; packaging must pin and hash its chosen source bytes."
+    },
+    {
+      "path": "assets/ita/js/ita-shell.js",
+      "size": 21805,
+      "sha256_worktree": "38fee76fce4ffc0ee8b99d63b0914b0e5f61325da919172dbc93dc69f7b36b2f",
+      "sha256_git_blob": "79c49acea521a3b92110518cf02cfb7c8e05804188250c7fee2db51ac7c7e00c",
+      "note": "Git blob/worktree may differ only by configured LF/CRLF; packaging must pin and hash its chosen source bytes."
+    },
+    {
+      "path": "assets/ita/js/motion/ita-experience.js",
+      "size": 4323,
+      "sha256_worktree": "b8661a8e60bdff0fa36aa96aa9d55384bc692cabc17b282848d4c0ab03b5a00a",
+      "sha256_git_blob": "b8661a8e60bdff0fa36aa96aa9d55384bc692cabc17b282848d4c0ab03b5a00a",
+      "note": "Git blob/worktree may differ only by configured LF/CRLF; packaging must pin and hash its chosen source bytes."
+    },
+    {
+      "path": "templates/admin/ita/error.tpl.html",
+      "size": 1369,
+      "sha256_worktree": "f1d1b7920ee818163c902c32b772ce9319a22731b966d8794cd3e067e6a83e6f",
+      "sha256_git_blob": "f1d1b7920ee818163c902c32b772ce9319a22731b966d8794cd3e067e6a83e6f",
+      "note": "Git blob/worktree may differ only by configured LF/CRLF; packaging must pin and hash its chosen source bytes."
+    },
+    {
+      "path": "templates/admin/ita/layout.tpl.html",
+      "size": 7936,
+      "sha256_worktree": "2c4de574cada833723ddf03514536803b42239680819d61d4f476528186b2065",
+      "sha256_git_blob": "61631e18c76934c16ff44c314e74577ba78eb804cb8af89d2684f70292d0aa66",
+      "note": "Git blob/worktree may differ only by configured LF/CRLF; packaging must pin and hash its chosen source bytes."
+    },
+    {
+      "path": "templates/admin/ita/login.tpl.html",
+      "size": 6119,
+      "sha256_worktree": "33d527b61ebbc72cf629001a8c5151ca7735016c099d066f76c8da1fb1a25fca",
+      "sha256_git_blob": "01985f2f4477d44cafa7076d97dee886c22b2d09eaf52cff0a9440f181d7342f",
+      "note": "Git blob/worktree may differ only by configured LF/CRLF; packaging must pin and hash its chosen source bytes."
+    },
+    {
+      "path": "templates/admin/ita/partials/sidebar.tpl.html",
+      "size": 4335,
+      "sha256_worktree": "3bf3f93dd27f98c321903407ada24e4927983aa4395d96cbd1f9fd9dde45e450",
+      "sha256_git_blob": "3bf3f93dd27f98c321903407ada24e4927983aa4395d96cbd1f9fd9dde45e450",
+      "note": "Git blob/worktree may differ only by configured LF/CRLF; packaging must pin and hash its chosen source bytes."
+    }
+  ],
+  "release_rule": "For an authorized future F11.5 release, build cumulative full runtime from pinned release commit and reviewed whole-runtime manifest, not this delta."
+}

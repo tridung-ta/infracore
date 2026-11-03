@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 03/11/2026 — Bàn giao source Phase15 A
+
+Source tổng kiểm `df2442a`, runtime delta17path có SHA-256 ở PHASE15_RUNTIME_INVENTORY.json; không phải gói upload. Commit theo màn, URL local và toàn bộ giới hạn ở PHASE15_BUILD_HANDOFF. Đã hoàn tất lớp FE/fixture, theme mặc định tắt; chưa Apache/DB/host, chưa push/merge/ZIP/deploy. Rủi ro uncertain sau hard reload vẫn mở. Bảo toàn thay đổi ngoài phạm vi.
+
 ## 03/11/2026 — Phase 15 A: source FE và kiểm fixture hoàn tất
 
 Các màn đã có lớp A opt-in, mặc định tắt. Mỗi màn commit riêng, gần nhất trang lỗi `5e2bb9f`; đang ghi commit tổng kiểm. Matrix98/98 (78ảnh), xác nhận header12/12, transition8/8, theme19/19, motion cũ23/23 đạt; các suite từng màn và giới hạn trong PHASE15_BUILD_VERIFY. Contrast token≥5.255, CPU4×523ms/một mẫu; detector8CSS sau batch sửa không còn finding. Không PHP/SQL/API/server/.htaccess mới trong commitPhase15; giữ thay đổi ngoài phạm vi. Chưa Firefox/Safari/Apache mới/DB/host, chưa nghiệm thu production, chưa đóng gói/push/merge/deploy. Uncertain account warning không bền qua hard reload vẫn là giới hạn hiện hữu. Source/lớp FE hoàn tất không đồng nghĩa nghiệm thu toàn phase.

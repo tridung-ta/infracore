@@ -1,0 +1,52 @@
+# Phase 15 A — bàn giao source/local, 03/11/2026
+
+**Lớp giao diện A đã triển khai, mặc định tắt. Chưa nghiệm thu Apache/DB/host hoặc triển khai production.** Source cố định `df2442a9c9ba745296d4af2fca7c562a3ba91eec` trên `feature/ita-redesign`, baseline `backup/pre-phase15-20261102`.
+
+## Xem ngay trên máy này
+
+- Shell RAM mock: http://127.0.0.1:18767/#overview
+- Login Smarty có guard không gửi tài khoản: http://127.0.0.1:18768/assets/ita/mock/login-preview.html
+
+Bấm **Giao diện A: Tắt** ở sidebar/login để bật A. Chọn Hiệu ứng Bật/Command để xem navy/kính/chuyển động; Focus vẫn là chế độ sáng/giảm chuyển động. **Kính mờ** bỏ blur. Mobile mở menu để thấy các nút. Bản local có nhãn MOCK, chỉ dữ liệu giả; không nhập credential thật. Hai server loopback đã để chạy cho user xem, browser QA đã đóng khi bàn giao. Sau reboot cần chạy lại helper local ignored, không phải dùng server này cho production.
+
+## Commit theo màn
+
+| Phần | Commit | Kiểm trong phạm vi fixture |
+|---|---|---|
+| Khung/token/controls |4e32304|theme19, motion cũ23|
+| Đăng nhập |b513c55|Swiper/login/guide37|
+| Chuyển view |12cc884|native/fallback; bản cuối transition8|
+| Dashboard |23f4c2e|9 +bảng44|
+| Tài sản |85408b9|30 +Tom Select22|
+| Ticket |50c425a|70 +thống kê49|
+| Import/Export |12c581e|38|
+| Phân bổ |682331b|35|
+| Giấy phép |7fa87f3|32|
+| Vòng đời |f9625fb|63 +nhóm30|
+| Dự báo |10e8939|42 +hàng24|
+| Tài khoản/quyền |30d2dc6|quyền15/create28/profile21/filter12|
+| Nhật ký |c3d2d3c|formatter8 +responsive14|
+| Cảnh báo |53d16f8|17|
+| Báo cáo |b04cfc4|15|
+| Khung mạng |229ac6c|live35 +2D12 +3D23|
+| Hướng dẫn nhanh |e5acfb2|37 chạy lại sau CSS guide|
+| Trang lỗi |5e2bb9f|41|
+| Tổng kiểm/hardening |df2442a|matrix98 +confirm12 +theme19 +motion cũ23 +transition8|
+
+Không cộng các số thành một số “test duy nhất”: có assertion được chạy lại qua nhiều suite. Lệnh/log/selector ledger/lỗi đầu và kết quả cuối ở PHASE15_BUILD_VERIFY.md. 78 ảnh matrix và9ảnh xác nhận nằm `.tmp/phase15-build/final`; ảnh login/guide/editor/error nằm thư mục cha. Detector cuối8CSS trả []; contrast16cặp tối thiểu5.255; CPU4× một lượt523ms, không đại diện GPU yếu.
+
+## Giới hạn và bước nghiệm thu tiếp
+
+Chưa Firefox/Safari/screen reader/forced-colors, GPU yếu, background tab thật trên mọi browser; chưa Apache phục vụ tài nguyên Phase15 mới, DB/session/role/CSRF/version thật hoặc host. Không đổi PHP/SQL/API/server/.htaccess. Print/PDF không đổi. Các bài fixture không thay kiểm backend/UAT.
+
+Rủi ro hiện hữu được phát hiện: cảnh báo thao tác tài khoản uncertain giữ trong Set ở document hiện tại, hard reload làm mất. Test mới kiểm rời/quay lại view và giữ assertion khóa gửi lại, không coi hard reload đạt. Summary ngân sách lớn có thể xuống dòng; giá trị đầy đủ giữ ở bảng. Cần user review mức độ đọc với dữ liệu thật.
+
+## F11.5 — chưa đóng gói
+
+`PHASE15_RUNTIME_INVENTORY.json` liệt kê chính xác **17 đường dẫn DELTA** so với baseline, với size/SHA-256 working tree và Git blob tại source trên. Git autocrlf có thể làm byte khác; khi được giao đóng gói phải chọn source cố định và hash đúng byte đưa vào gói. Manifest này không chứa secret/config và **không phải manifest toàn runtime hoặc file upload**.
+
+Khi user giao nhiệm vụ release riêng: cập nhật allowlist/manifest F11.5 theo17path này và toàn bộ dependency runtime đã review; dựng gói CỘNG DỒN từ commit release cuối, kiểm ZIP đọc lại/exact files/CRC/hash/path, không dùng delta17file để upload. Builder/allowlist thực thi chưa thay đổi hoặc chạy trong nhiệm vụ BUILD. Không thêm `vendor/**` hay `design/**` vào allowlist.
+
+Không mang tests/design/docs/PRODUCT/DESIGN/.tmp/.tools/cache/log/mock/private/config vào runtime; giữ dependency pinned hiện có. Kiểm CSS/JS mới trên Apache, WOFF2/CSP và `.htaccess` theo checklist trước triển khai khi được giao. Chưa ZIP/upload/push/merge/deploy.
+
+Hoàn tác FE: tắt Giao diện A để về lớp cũ; không cần thay DB. Tag baseline chỉ bảo toàn source tracked, không khôi phục untracked/config/uploads/DB. Không reset working tree hoặc dùng tag như bản backup toàn bộ hệ thống.
