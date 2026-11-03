@@ -1,4 +1,17 @@
 /* Additional workspaces, progressively enabled through opt-in theme A. */
+html[data-ita-theme="a"] #users-panel #user-filters{padding:24px;margin:0;background:var(--ita-bg);border-block:1px solid var(--ita-border);gap:20px}
+html[data-ita-theme="a"] #users-panel .admin-table-wrap{position:relative}
+html[data-ita-theme="a"] #users-panel :is(th,td){padding:18px 22px;line-height:1.7}
+html[data-ita-theme="a"] #users-panel :is(.access-form,#user-profile-panel){margin:24px;padding:28px;border:1px solid var(--ita-border);border-radius:16px;background:var(--ita-bg)}
+html[data-ita-theme="a"] #users-panel .scope-options{gap:20px}
+html[data-ita-theme="a"] #users-panel :is(label,.field-guidance){font-size:13px;line-height:1.7}
+html[data-ita-theme="a"] #users-panel .permission-modules{gap:16px;align-items:start}
+html[data-ita-theme="a"] #users-panel .permission-modules>details{border:1px solid var(--ita-border);border-radius:12px;background:var(--ita-surface);box-shadow:none}
+html[data-ita-theme="a"] #users-panel .permission-modules summary{min-height:48px;padding:16px;font-size:14px}
+html[data-ita-theme="a"] #users-panel .permission-modules label{padding:10px 16px;min-height:44px;align-items:center}
+html[data-ita-theme="a"] #users-panel input[type="checkbox"]{min-height:0;width:18px;height:18px;accent-color:var(--ita-accent);flex-shrink:0}
+html[data-ita-theme="a"] #users-panel .confirmation-actions{padding-top:24px;border-top:1px solid var(--ita-border);margin-top:24px}
+@media(max-width:767px){html[data-ita-theme="a"] #users-panel #user-filters{padding:20px 16px}html[data-ita-theme="a"] #users-panel :is(.access-form,#user-profile-panel){padding:22px 16px;margin:18px 12px}html[data-ita-theme="a"] #users-panel :is(th,td){padding:16px}}
 html[data-ita-theme="a"] #forecast-panel .forecast-body{padding:28px}
 html[data-ita-theme="a"] #forecast-panel .forecast-form{padding:24px;background:var(--ita-bg);border:1px solid var(--ita-border);border-radius:14px;gap:20px;margin-bottom:24px}
 html[data-ita-theme="a"] #forecast-panel :is(.forecast-source,.forecast-details){padding:20px 24px;background:var(--ita-bg);border:1px solid var(--ita-border);border-radius:12px;line-height:1.8}

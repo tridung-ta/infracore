@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 03/11/2026 — Phase 15 A: tài khoản/quyền
+
+Dự báo commit `10e8939`. Bố cục tài khoản A: quyền15/tạo28/profile21/filter12 kiểm RAM mock đạt. Profile test mới dùng same-shell navigation đúng state Set hiện có; cảnh báo uncertain sau hard reload chưa bền, ghi giới hạn, không coi đã PASS. Không sửa test gốc/BE/DB. Tiếp tục nhật ký/cảnh báo/mạng và hồi quy.
+
 ## 03/11/2026 — Phase 15 A: dự báo
 
 Vòng đời commit `f9625fb`. Dự báo A browser42/42 +hàng ngân sách24/24 API mock đạt; giữ snapshot/version/CSRF/exact money. Chưa DB/host. Tiếp tục tài khoản/quyền và nhật ký.

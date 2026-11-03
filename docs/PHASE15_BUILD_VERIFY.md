@@ -1,5 +1,15 @@
 # Phase 15 A — triển khai theo màn
 
+## 03/11/2026 — Tài khoản/quyền A
+
+Bộ lọc/list/form và nhóm quyền cùng token/spacing A, checkbox18px, label44px, nhóm disclosure không kéo giãn nhóm bên cạnh. Fixture RAM loopback18767 (`.tmp/phase14-preview18767.cjs`), không PHP/DB; CSP fixture này dễ hơn source, không dùng để nghiệm thu CSP host.
+
+Bản mới giữ kiểm quyền/CSRF/version/payload: permissions **15**, tạo user **28**, profile/reset **21**, filters **12** kiểm đạt. Không tạo tài khoản/credential DB thật. Test cũ không sửa. Profile test đầu timeout ở assertion cảnh báo uncertain sau hard reload: controller `profileUncertain` là Set trong memory, reload khởi tạo lại. Bài mới kiểm đúng rời view rồi quay lại trong cùng document; assertion khóa retry giữ nguyên. **Cảnh báo uncertain không bền qua hard reload là giới hạn hiện hữu, chưa sửa/không nghiệm thu.** Log chẩn đoán giữ ở `.tmp/phase15-build`.
+
+| Bài mới | Thao tác cũ | Thao tác mới | Contract và giới hạn |
+|---|---|---|---|
+| ita_redesign_user_profile_browser.js | p.goto(origin/#assets) sau uncertain | đổi hash #assets, chờ page-title, rồi #users | Kiểm giữ cảnh báo/chặn retry khi quay lại view; chưa chứng minh giữ qua reload. Assertion quyền/password clear/POST count giữ nguyên |
+
 ## 03/11/2026 — Dự báo A
 
 Bộ lọc/nguồn số liệu/bảng và form kế hoạch/cấu hình cùng nhịp A; checkbox xác nhận vẫn kích thước native. `ita_redesign_forecast_browser.js` **42/42**, `ita_redesign_forecast_rows_browser.js` **24/24 đạt** API mock/static: exact DECIMAL, snapshot source/id, không gửi client money, confirmation/version/CSRF, lỗi tải/PDF signature và scope. Test cũ/assertion/selector giữ nguyên. Chưa DB/export thật/host.
