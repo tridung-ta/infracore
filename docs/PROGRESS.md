@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 03/11/2026 — Inventory sau bỏ hai nút phụ
+
+Source `39eb625`: A chính, chỉ Command/Focus; inventory `404c64b` thực tế **16file delta**, không phải17 như body commit inventory ghi nhầm. Sidebar đã trở lại byte baseline nên không còn trong delta. Handoff cập nhật số16; chưa gói/upload/push/merge/deploy.
+
 ## 03/11/2026 — A là giao diện chính, bỏ hai nút phụ theo user
 
 Đã bỏ Giao diện A/Kính mờ; giữ nguyên một nút Command/Focus. A có sẵn trong HTML và bỏ preference bật/tắt A/low cũ, không auto đổi theme. Smarty/syntax đạt; browser25/25 +transition8/8 +Swiper37/37 đạt trên fixture, review source không finding chặn. Không PHP/DB/server/ZIP/push/merge/deploy. Các mục mặc định tắt ở lịch sử Phase15 đã được quyết định này thay thế.

@@ -43,9 +43,9 @@ Rủi ro hiện hữu được phát hiện: cảnh báo thao tác tài khoản 
 
 ## F11.5 — chưa đóng gói
 
-`PHASE15_RUNTIME_INVENTORY.json` liệt kê chính xác **17 đường dẫn DELTA** so với baseline, với size/SHA-256 working tree và Git blob tại source trên. Git autocrlf có thể làm byte khác; khi được giao đóng gói phải chọn source cố định và hash đúng byte đưa vào gói. Manifest này không chứa secret/config và **không phải manifest toàn runtime hoặc file upload**.
+`PHASE15_RUNTIME_INVENTORY.json` hiện liệt kê chính xác **16 đường dẫn DELTA** tại source `39eb625` so với baseline, với size/SHA-256 working tree và Git blob. Sau khi bỏ hai nút phụ, sidebar trở lại đúng baseline nên không còn trong delta (trước đó17file). Git autocrlf có thể làm byte khác; khi được giao đóng gói phải chọn source cố định và hash đúng byte đưa vào gói. Manifest này không chứa secret/config và **không phải manifest toàn runtime hoặc file upload**.
 
-Khi user giao nhiệm vụ release riêng: cập nhật allowlist/manifest F11.5 theo17path này và toàn bộ dependency runtime đã review; dựng gói CỘNG DỒN từ commit release cuối, kiểm ZIP đọc lại/exact files/CRC/hash/path, không dùng delta17file để upload. Builder/allowlist thực thi chưa thay đổi hoặc chạy trong nhiệm vụ BUILD. Không thêm `vendor/**` hay `design/**` vào allowlist.
+Khi user giao nhiệm vụ release riêng: cập nhật allowlist/manifest F11.5 theo16path hiện hành và toàn bộ dependency runtime đã review; dựng gói CỘNG DỒN từ commit release cuối, kiểm ZIP đọc lại/exact files/CRC/hash/path, không dùng delta để upload. Builder/allowlist thực thi chưa thay đổi hoặc chạy trong nhiệm vụ BUILD. Không thêm `vendor/**` hay `design/**` vào allowlist.
 
 Không mang tests/design/docs/PRODUCT/DESIGN/.tmp/.tools/cache/log/mock/private/config vào runtime; giữ dependency pinned hiện có. Kiểm CSS/JS mới trên Apache, WOFF2/CSP và `.htaccess` theo checklist trước triển khai khi được giao. Chưa ZIP/upload/push/merge/deploy.
 
