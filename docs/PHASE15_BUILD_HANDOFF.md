@@ -1,5 +1,7 @@
 # Phase 15 A — bàn giao source/local, 03/11/2026
 
+Cập nhật mới nhất: Focus đã đổi thành **Galaxy sáng**, user cho phép nền động nhẹ; Command giữ nguyên, chỉ một nút Command/Focus. Reduced/globaloff/hidden/network tắt nền động. Xem PHASE15_FOCUS_GALAXY_VERIFY.md; các số liệu source/hash hiện hành ở inventory, các commit/bản so sánh cũ bên dưới là lịch sử.
+
 **A đã là giao diện chính theo chốt mới ngày03/11/2026, chỉ giữ Command/Focus; không còn hai nút A/kính mờ. Chưa nghiệm thu Apache/DB/host hoặc triển khai production.** Source ban đầu `df2442a9c9ba745296d4af2fca7c562a3ba91eec` đã được cập nhật theo quyết định này; source hiện hành xem PHASE15_RUNTIME_INVENTORY.json. Nhánh `feature/ita-redesign`, baseline `backup/pre-phase15-20261102`.
 
 ## Xem ngay trên máy này

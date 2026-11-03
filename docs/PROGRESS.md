@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 03/11/2026 — Focus Galaxy sáng theo ảnh và lựa chọn motion của user
+
+Đã làm Focus nền sáng lavender/sky, khung kính nổi; Command giữ nguyên. User duyệt riêng nền động nhẹ: core quản lý2layer CSS, task motion Focus vẫn tắt, reduced/globaloff/hidden/network tắt ambient. Không thêm nút. Browser galaxy23/23, dashboard9/9, Tom22/22, contrast12/12, motion contract23/23, matrix Focus49/49 (39ảnh), Swiper37/37 đạt trên fixture. Review source không finding chặn; detectorCSS[]. Chi tiết PHASE15_FOCUS_GALAXY_VERIFY. Chưa Apache/DB/host/gói/push/merge/deploy.
+
 ## 03/11/2026 — Inventory sau bỏ hai nút phụ
 
 Source `39eb625`: A chính, chỉ Command/Focus; inventory `404c64b` thực tế **16file delta**, không phải17 như body commit inventory ghi nhầm. Sidebar đã trở lại byte baseline nên không còn trong delta. Handoff cập nhật số16; chưa gói/upload/push/merge/deploy.

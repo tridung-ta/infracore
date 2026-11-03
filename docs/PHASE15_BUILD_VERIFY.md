@@ -1,5 +1,9 @@
 # Phase 15 A — triển khai theo màn
 
+## 03/11/2026 — Focus Galaxy sáng (quyết định mới nhất)
+
+User yêu cầu Focus sáng theo ảnh và duyệt riêng nền chuyển động nhẹ, reduced-motion vẫn tắt. Command giữ nguyên. Đã triển khai và kiểm: galaxy23, dashboard9, Tom22, contrast12, motion23, matrix49/39ảnh và Swiper37 đạt. Chi tiết/các lệnh/giới hạn/ledger ở PHASE15_FOCUS_GALAXY_VERIFY.md. Ngoại lệ chỉ cho hai lớp nền CSS; không áp kỳ vọng “Focus không có bất kỳ animation nào” của bản trước cho bản này. Không thêm nút, không thay quyền/CSRF/version/payload hoặc DB/host.
+
 ## 03/11/2026 — Chốt A làm giao diện chính, chỉ giữ Command/Focus
 
 User yêu cầu bỏ đúng hai nút Giao diện A/Kính mờ. Đã bỏ markup và handler/preference tương ứng; A khai báo trực tiếp trên HTML layout/login/error, áp dụng cả trước JS. Bỏ đọc ita.redesign/ita.redesign.low nên trạng thái off/low cũ không làm giao diện sai. Không tự luân phiên theme; Command/Focus/ItaMotion giữ nguyên logic hiện có. Cache key JS/base CSS/login CSS a4.

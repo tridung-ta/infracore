@@ -1,5 +1,9 @@
 # Quyết định của dự án 5
 
+## 03/11/2026 — Focus Galaxy sáng, có nền động theo user duyệt
+
+User chọn “Cho phép nền galaxy chuyển động nhẹ; reduced-motion vẫn tắt”. Command giữ navy/cyan; Focus sáng ngọc trai/lavender/sky, khung kính trắng. Ngoại lệ chỉ cho hai pseudo-layer nền CSS transform/opacity32/46giây; task/view/form animation của Focus vẫn theo ItaMotion.enabled=false. ambientEnabled tích hợp trong core, chặn khi global motion off, reduced, tabẩn/pagehide hoặc mạng. Không thêm nút mới, canvas, ảnh/fileextension hoặc library. Các kiểm zero-animation Focus cũ được thay bằng contract cho phép đúng hai layer nền; không nới assertion quyền/CSRF/version/payload. Chưa DB/host/deploy.
+
 ## 03/11/2026 — A làm giao diện chính, chỉ giữ Command/Focus
 
 User chốt bỏ hai nút Giao diện A/Kính mờ, không bỏ Focus. A khai báo trực tiếp trong HTML layout/login/error, không đọc preference theme/low cũ, không tự luân phiên3/5giây. Giữ nguyên Command/Focus theo ItaMotion. Quyết định này thay thế default-off và nút phụ của bản BUILD trước; không mở rộng quyền DB/server/deploy.

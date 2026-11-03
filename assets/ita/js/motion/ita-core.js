@@ -4,6 +4,9 @@
  let preference=true,lastTheme='';
  try{preference=localStorage.getItem('ita.motion')!=='off';}catch(error){}
  const enabled=()=>window.UI_MOTION_ENABLED!==false&&preference&&!reduced.matches&&!document.hidden;
+ // User-approved exception: Focus keeps task motion off, but may drift its backdrop.
+ const ambientEnabled=()=>document.documentElement.dataset.itaTheme==='a'&&!preference&&window.UI_MOTION_ENABLED!==false&&!reduced.matches&&!document.hidden&&location.hash!=='#network';
+ function syncGalaxy(){document.documentElement.dataset.focusGalaxy=ambientEnabled()?'on':'off';}
  function cancel(){for(const animation of animations)animation.cancel();animations.clear();for(const record of registrations){cancelAnimationFrame(record.frame);record.queued=false;}}
  function animate(target,frames,options){
   if(!enabled()||!target?.isConnected||!target.getClientRects().length||typeof target.animate!=='function')return null;
@@ -20,10 +23,11 @@
  function refresh(){
   cancel();document.body.dataset.itaMotion=enabled()?'on':'off';
   const theme=preference?'command':'focus';document.body.dataset.uiTheme=theme;document.documentElement.dataset.uiTheme=theme;document.documentElement.dataset.bsTheme=preference?'dark':'light';document.documentElement.style.colorScheme=preference?'dark':'light';
+  syncGalaxy();
   document.querySelectorAll('[data-motion-toggle]').forEach(button=>{
-   button.textContent=preference?'Hiệu ứng: Bật · Command':'Hiệu ứng: Tắt · Focus';
+   button.textContent=preference?'Hiệu ứng: Bật · Command':'Focus · Galaxy sáng';
    if(reduced.matches||window.UI_MOTION_ENABLED===false)button.textContent=(preference?'Command':'Focus')+' · Chuyển động đã giảm';
-   button.title=preference?'Chuyển sang Focus: giao diện sáng, không hiệu ứng tự động':'Chuyển sang Command: giao diện tối, hiệu ứng theo cài đặt';
+   button.title=preference?'Chuyển sang Focus: galaxy sáng, nền chuyển động nhẹ theo cài đặt':'Chuyển sang Command: giao diện tối, hiệu ứng theo cài đặt';
    button.setAttribute('aria-label',button.title);button.setAttribute('aria-pressed',String(preference));button.disabled=false;
   });
   for(const record of registrations){record.observer.disconnect();if(enabled())record.observer.observe(record.target,{childList:true,attributes:true,attributeFilter:['hidden','open']});}
@@ -43,12 +47,12 @@
  function setEnabled(value){preference=Boolean(value);try{localStorage.setItem('ita.motion',preference?'on':'off');}catch(error){}refresh();
   if(enabled()){for(const button of document.querySelectorAll('[data-motion-toggle]'))animate(button,[{transform:'scale(.96)',opacity:.65},{transform:'scale(1)',opacity:1}],{duration:260,easing:'ease-out'});}
  }
- window.ItaMotion={register,play,animate,cancel,setEnabled,enabled,refresh};
+ window.ItaMotion={register,play,animate,cancel,setEnabled,enabled,ambientEnabled,refresh};
  document.querySelectorAll('[data-motion-toggle]').forEach(button=>button.addEventListener('click',()=>setEnabled(!preference)));
  reduced.addEventListener('change',refresh);
  document.addEventListener('visibilitychange',refresh);
- addEventListener('pagehide',()=>{cancel();registrations.forEach(record=>record.observer.disconnect());});
+ addEventListener('pagehide',()=>{cancel();document.documentElement.dataset.focusGalaxy='off';registrations.forEach(record=>record.observer.disconnect());});
  addEventListener('pageshow',event=>{if(event.persisted)refresh();});
- addEventListener('ita:view',()=>{cancel();for(const record of registrations)if(active(record))play(record.target);});
+ addEventListener('ita:view',()=>{cancel();syncGalaxy();for(const record of registrations)if(active(record))play(record.target);});
  refresh();
 })();
