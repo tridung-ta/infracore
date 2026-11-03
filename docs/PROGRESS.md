@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 03/11/2026 — Phase 15 A: vòng đời
+
+Giấy phép commit `7fa87f3`. Vòng đời A browser63/63 +nhóm30/30 API mock đạt; giữ score/mẫu số và quyền báo cáo. Chưa DB/host. Tiếp tục dự báo.
+
 ## 03/11/2026 — Phase 15 A: giấy phép
 
 Phân bổ commit `682331b`. Giấy phép A browser32/32 API mock đạt, giữ reauth/CSRF/override/masking/clear key. Chưa DB/host. Tiếp tục vòng đời.

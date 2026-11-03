@@ -1,5 +1,9 @@
 # Phase 15 A — triển khai theo màn
 
+## 03/11/2026 — Vòng đời A
+
+Summary thành dải metric, filter nâng cao và bảng nhóm cùng spacing/token A. `ita_redesign_lifecycle_browser.js` **63/63**, `ita_redesign_lifecycle_groups_browser.js` **30/30 đạt** API mock/static, raw score/mẫu số/bộ lọc/phân trang/escaping, keyboard/focus, Support không gọi báo cáo, lỗi cấu hình và reduced-motion. Giữ nguyên assertion/selector gốc, chưa DB/host.
+
 ## 03/11/2026 — Giấy phép A
 
 Bộ lọc/list/record và các form thông tin/cấp phát/xác thực key phân vùng nền đặc, spacing/typography theo A. Không đổi masking/reveal/storage/permission. `ita_redesign_licenses_browser.js` **32/32 đạt** API mock: validation ngày, metadata/key input clear, CSRF/reauth/override reason, key không vào storage và tự ẩn10giây, lỗi audit không lộ key, ba vai trò và bounds. Chưa key/DB/host thật. Test cũ không sửa.
