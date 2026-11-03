@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 03/11/2026 — Phase 15 A: tài sản
+
+Dashboard commit `23f4c2e`. Tài sản/editor A: browser30/30 và Tom Select22/22 trên mock đạt; giữ payload/quyền/CSRF/version. Có một lỗi payload gián đoạn lượt đầu chưa kết luận root cause; thao tác test mới chọn option10 định danh, assertion giữ nguyên, ledger trong PHASE15_BUILD_VERIFY. Không sửa bài cũ/DB/host. Tiếp tục ticket.
+
 ## 03/11/2026 — Phase 15 A: dashboard
 
 Chuyển view commit `12cc884`. Dashboard A đã dựng bố cục KPI/biểu đồ/bảng theo responsive; giữ series/dữ liệu. Browser dashboard9/9 và bảng44/44 trên API mock đạt; không sửa bài cũ/assertion. Chưa DB/host; tiếp tục tài sản/ticket và các màn còn lại.

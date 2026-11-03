@@ -1,5 +1,17 @@
 # Phase 15 A — triển khai theo màn
 
+## 03/11/2026 — Tài sản và Tom Select A
+
+CSS riêng cho filter/table/editor/detail/danh mục; giữ form và ID. Padding/typography, dialog cuộn trong viewport và trạng thái lưu/lỗi dễ đọc; native source select vẫn giữ giá trị. `ita_redesign_assets_browser.js`: **30/30 đạt**, gồm ba vai trò, create/update version, payload bộ phận10/giá0.00, lỗi409, status required, soft-delete confirmation, advanced filter, escaping. `ita_redesign_tom_browser.js`: **22/22 đạt**, required/reset/disabled/rerender/FormData CSRF/version và Command/Focus1366/768/390. Không DB/host.
+
+Lượt đầu test tài sản lỗi assertion payload ở1366. Lượt diagnostic bật A và đối chiếu tắt A đều đạt; chưa xác định nguyên nhân gián đoạn, không coi retry PASS là root cause. Bài mới đã đổi thao tác chọn bộ phận từ ArrowDown/Enter sang click option10 rõ ràng; assertion payload10 giữ nguyên, lượt cuối30/30. Log assets.log, assets-diagnostic.log, assets-off.log, assets-final.log còn ở `.tmp/phase15-build`.
+
+| File test mới | Thao tác/selector cũ | Selector mới | Lý do | Assertion giữ |
+|---|---|---|---|---|
+| ita_redesign_assets_browser.js | #edit-department_id-ts-control ArrowDown/Enter | #edit-department_id-ts-dropdown [data-value="10"] | Chọn đúng option định danh, tránh phụ thuộc active option sau tìm kiếm | department_id='10', operation=create, giá0.00, quyền/version/lỗi giữ nguyên |
+
+Bài gốc ita_phase03_browser.js/ita_ui_tom_browser.js không sửa. Mẫu ảnh editor mobile và Tom Select Command/Focus đã xem; ảnh editor đang ở vị trí scroll sau nhập giá, không phải header bị xóa.
+
 ## 03/11/2026 — Dashboard A
 
 CSS riêng cho dashboard live: nhóm KPI 2×2 cạnh biểu đồ chính ở desktop, bảng đối chiếu giữ toàn bộ cột và cuộn trong vùng, hai biểu đồ phụ chia cột, mobile xếp một cột. Nền sáng chỉ ở card biểu đồ chính; không thay số/định nghĩa/series hoặc API. Chart recolor lắng nghe ita:redesign để nút theme cập nhật màu ngay.

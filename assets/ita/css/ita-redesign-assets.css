@@ -1,0 +1,24 @@
+/* Asset controls retain their IDs, source select and form semantics. */
+html[data-ita-theme="a"] #assets-panel{overflow:visible;border-radius:16px}
+html[data-ita-theme="a"] #assets-panel>.panel-heading{padding:26px;background:var(--ita-transparent)}
+html[data-ita-theme="a"] #assets-panel .asset-filters{margin:0;padding:24px 26px;gap:20px;border-bottom:1px solid var(--ita-border);background:var(--ita-bg)}
+html[data-ita-theme="a"] #assets-panel :is(.asset-tools,.table-footer){padding:18px 26px;gap:14px;flex-wrap:wrap}
+html[data-ita-theme="a"] #assets-panel label{font-size:13px;margin-bottom:8px}
+html[data-ita-theme="a"] #assets-panel :is(.asset-table-wrap,.table-scroll){position:relative;background:var(--ita-surface)}
+html[data-ita-theme="a"] #assets-panel :is(th,td){padding:18px 24px;line-height:1.7}
+html[data-ita-theme="a"] #assets-panel td:first-child{font-weight:600}
+html[data-ita-theme="a"] #assets-panel .asset-code{font-size:12px;color:var(--ita-text-muted)}
+html[data-ita-theme="a"] #assets-panel .asset-icon{background:var(--ita-accent-soft);border:1px solid var(--ita-border);border-radius:9px;color:var(--ita-accent)}
+html[data-ita-theme="a"] #assets-panel .status-badge{font-size:12px;border-radius:5px;padding:5px 9px}
+html[data-ita-theme="a"] :is(#asset-editor,#category-editor,#asset-dialog){padding:30px;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);overflow:auto;scrollbar-color:var(--ita-outline) var(--ita-surface)}
+html[data-ita-theme="a"] #asset-editor{width:860px}
+html[data-ita-theme="a"] :is(#asset-editor,#category-editor,#asset-dialog) .dialog-heading{padding-bottom:20px;border-bottom:1px solid var(--ita-border);margin-bottom:24px}
+html[data-ita-theme="a"] :is(#asset-editor,#category-editor,#asset-dialog) h2{font-size:25px;letter-spacing:-.025em}
+html[data-ita-theme="a"] .asset-edit-grid{gap:22px 24px}
+html[data-ita-theme="a"] .asset-edit-grid label{font-size:13px;margin-bottom:8px;font-weight:600}
+html[data-ita-theme="a"] :is(#asset-editor,#category-editor) .confirmation-actions{border-top:1px solid var(--ita-border);padding-top:24px;margin-top:28px;gap:12px}
+html[data-ita-theme="a"] :is(#asset-edit-message,#category-message):not(:empty){padding:16px;border:1px solid var(--ita-outline);border-left:4px solid var(--ita-accent);background:var(--ita-bg);border-radius:9px;font-size:14px;line-height:1.75;overflow-wrap:anywhere}
+html[data-ita-theme="a"] .category-list button{border-radius:9px;min-height:44px;font-size:13px}
+html[data-ita-theme="a"] :is(#asset-dialog,.asset-edit-grid) .ts-wrapper{min-width:0}
+html[data-ita-theme="a"] .ts-control input{min-height:0;background:var(--ita-transparent);font-size:14px}
+@media(max-width:767px){html[data-ita-theme="a"] #assets-panel>.panel-heading,html[data-ita-theme="a"] #assets-panel .asset-filters{padding:20px 16px}html[data-ita-theme="a"] #assets-panel :is(.asset-tools,.table-footer){padding:16px}html[data-ita-theme="a"] #assets-panel :is(th,td){padding:16px}html[data-ita-theme="a"] :is(#asset-editor,#category-editor,#asset-dialog){padding:24px 18px}html[data-ita-theme="a"] .asset-edit-grid{gap:18px}html[data-ita-theme="a"] .ts-control input{font-size:16px}}
