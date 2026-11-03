@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 03/11/2026 — Bàn giao Focus Galaxy sáng
+
+Commit source `16e29f8`; inventory delta18file (CSSGalaxy mới +core motion trong tổng Phase15), không phải gói upload. Main A/Command–Focus25/25 vẫn đạt sau Galaxy. Xem PHASE15_FOCUS_GALAXY_VERIFY để phân biệt ambient đã duyệt với task motion vẫn tắt. Chưa Apache/DB/host/gói/push/merge/deploy; giữ thay đổi ngoài phạm vi.
+
 ## 03/11/2026 — Focus Galaxy sáng theo ảnh và lựa chọn motion của user
 
 Đã làm Focus nền sáng lavender/sky, khung kính nổi; Command giữ nguyên. User duyệt riêng nền động nhẹ: core quản lý2layer CSS, task motion Focus vẫn tắt, reduced/globaloff/hidden/network tắt ambient. Không thêm nút. Browser galaxy23/23, dashboard9/9, Tom22/22, contrast12/12, motion contract23/23, matrix Focus49/49 (39ảnh), Swiper37/37 đạt trên fixture. Review source không finding chặn; detectorCSS[]. Chi tiết PHASE15_FOCUS_GALAXY_VERIFY. Chưa Apache/DB/host/gói/push/merge/deploy.
