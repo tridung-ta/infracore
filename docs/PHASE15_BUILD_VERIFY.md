@@ -1,5 +1,9 @@
 # Phase 15 A — triển khai theo màn
 
+## 03/11/2026 — Dự báo A
+
+Bộ lọc/nguồn số liệu/bảng và form kế hoạch/cấu hình cùng nhịp A; checkbox xác nhận vẫn kích thước native. `ita_redesign_forecast_browser.js` **42/42**, `ita_redesign_forecast_rows_browser.js` **24/24 đạt** API mock/static: exact DECIMAL, snapshot source/id, không gửi client money, confirmation/version/CSRF, lỗi tải/PDF signature và scope. Test cũ/assertion/selector giữ nguyên. Chưa DB/export thật/host.
+
 ## 03/11/2026 — Vòng đời A
 
 Summary thành dải metric, filter nâng cao và bảng nhóm cùng spacing/token A. `ita_redesign_lifecycle_browser.js` **63/63**, `ita_redesign_lifecycle_groups_browser.js` **30/30 đạt** API mock/static, raw score/mẫu số/bộ lọc/phân trang/escaping, keyboard/focus, Support không gọi báo cáo, lỗi cấu hình và reduced-motion. Giữ nguyên assertion/selector gốc, chưa DB/host.

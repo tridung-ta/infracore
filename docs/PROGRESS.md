@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 03/11/2026 — Phase 15 A: dự báo
+
+Vòng đời commit `f9625fb`. Dự báo A browser42/42 +hàng ngân sách24/24 API mock đạt; giữ snapshot/version/CSRF/exact money. Chưa DB/host. Tiếp tục tài khoản/quyền và nhật ký.
+
 ## 03/11/2026 — Phase 15 A: vòng đời
 
 Giấy phép commit `7fa87f3`. Vòng đời A browser63/63 +nhóm30/30 API mock đạt; giữ score/mẫu số và quyền báo cáo. Chưa DB/host. Tiếp tục dự báo.
