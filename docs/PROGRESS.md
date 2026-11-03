@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 03/11/2026 — Phase 15 A: báo cáo
+
+Cảnh báo commit `53d16f8`. Báo cáo A15/15 API mock đạt, giữ export token/CSRF/HTML200/Support denial. Chưa DB/workbook/host. Tiếp tục khung mạng và hướng dẫn/lỗi.
+
 ## 03/11/2026 — Phase 15 A: cảnh báo
 
 Nhật ký commit `c3d2d3c`. Cảnh báo A17/17 API mock đạt, giữ count/state/account/no POST. Bài mới đối chiếu cache URL hiện hành của shell/dashboard; không đổi test cũ. Chưa DB/host. Tiếp tục báo cáo/mạng.

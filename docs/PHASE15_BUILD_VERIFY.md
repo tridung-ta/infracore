@@ -1,5 +1,9 @@
 # Phase 15 A — triển khai theo màn
 
+## 03/11/2026 — Báo cáo A
+
+Bảng báo cáo có điểm nhấn riêng, vùng xuất tách rõ và responsive. `ita_redesign_reports_browser.js` **15/15 đạt** API mock: text, token/CSRF, HTML200 bị từ chối, ba viewport cho Admin/Manager, Support direct URL bị chặn. Không tạo workbook thật/DB; không sửa test cũ.
+
 ## 03/11/2026 — Cảnh báo A
 
 Phạm vi view hiện hành được ghi bằng data-ita-view để style cảnh báo riêng; không đổi state/filter hoặc số bell. `ita_redesign_alerts_browser.js` lấy suite live ita_alert_session_browser, **17/17 đạt**, gồm count/identity/account isolation/storage fallback/no POST. Expected cache URL trong bài mới cập nhật shell→20261102-a2 và dashboard→20261103-a1 theo source; không nới assertion. Lượt gọi nhầm suite prototype dashboard.html không thuộc runtime dừng do MIME/download, không dùng làm kết quả theme. Source test cũ không đổi.
