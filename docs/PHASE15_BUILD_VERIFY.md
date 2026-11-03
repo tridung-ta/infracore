@@ -1,5 +1,9 @@
 # Phase 15 A — triển khai theo màn
 
+## 03/11/2026 — Hướng dẫn nhanh A
+
+Modal/card/icon/typography theo A, giữ nguyên chữ đã duyệt và Bootstrap/Swiper lifecycle. Chạy lại nguyên `ita_redesign_swiper_browser.js` **37/37 đạt** sau thay đổi: keyboard/focus/cleanup, ba viewport, reduced-motion/login/CSRF/CSP source fixture. Không sửa selector/assertion. Chưa session/DB/host thật.
+
 ## 03/11/2026 — Khung mạng A
 
 Chỉ thay khung/filter/controls/table; không thay tọa độ node/canvas/Three.js, không Swiper/Tom Select. Bản mới network-live **35/35**, 2D **12/12**, 3D **23/23 đạt**: lazy modules, canvas bounds1366/768/390, dispose, context loss/import/render/WebGL failures fallback và quyền/CSRF/version live mock. Đây là topology giả, không scan mạng hoặc DB/host. GPU local không đại diện GPU yếu.
