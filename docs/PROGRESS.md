@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 03/11/2026 — Phase 15 A: khung mạng
+
+Báo cáo commit `b04cfc4`. Khung mạng A live35/35 +2D12/12 +3D23/23 mock đạt, giữ engine/lifecycle/quyền/CSRF/version. Không Swiper/Tom Select trên mạng; không mạng thật/DB. Tiếp tục hướng dẫn/lỗi và tổng kiểm.
+
 ## 03/11/2026 — Phase 15 A: báo cáo
 
 Cảnh báo commit `53d16f8`. Báo cáo A15/15 API mock đạt, giữ export token/CSRF/HTML200/Support denial. Chưa DB/workbook/host. Tiếp tục khung mạng và hướng dẫn/lỗi.

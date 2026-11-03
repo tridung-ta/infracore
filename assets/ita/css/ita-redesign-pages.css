@@ -1,4 +1,12 @@
 /* Additional workspaces, progressively enabled through opt-in theme A. */
+html[data-ita-theme="a"] #network-panel .network-body{padding:28px}
+html[data-ita-theme="a"] #network-panel #network-filters{padding:24px;border:1px solid var(--ita-border);border-radius:14px;background:var(--ita-bg);gap:20px}
+html[data-ita-theme="a"] #network-panel .network-controls{gap:14px;margin-bottom:20px}
+html[data-ita-theme="a"] #network-panel :is(.network-graph,.network-3d){border:1px solid var(--ita-outline);border-radius:14px;background:var(--ita-bg);box-shadow:none}
+html[data-ita-theme="a"] #network-panel :is(label,.muted){font-size:13px;line-height:1.8}
+html[data-ita-theme="a"] #network-panel :is(th,td){padding:16px 20px;font-size:13px;line-height:1.7}
+html[data-ita-theme="a"] #network-panel .network-fullscreen-controls{background:var(--ita-surface);border-bottom:1px solid var(--ita-border)}
+@media(max-width:767px){html[data-ita-theme="a"] #network-panel :is(.network-body,#network-filters){padding:20px 16px}}
 html[data-ita-theme="a"][data-ita-view="reports"] #dash-output>p{font-size:14px;line-height:1.8;color:var(--ita-text-muted)}
 html[data-ita-theme="a"][data-ita-view="reports"] #dash-output>.dash-table{margin-top:24px;border-top:3px solid var(--ita-accent)}
 html[data-ita-theme="a"][data-ita-view="reports"] #dash-export{display:flex;align-items:center;gap:14px;flex-wrap:wrap}

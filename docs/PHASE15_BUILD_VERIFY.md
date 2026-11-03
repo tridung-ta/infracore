@@ -1,5 +1,9 @@
 # Phase 15 A — triển khai theo màn
 
+## 03/11/2026 — Khung mạng A
+
+Chỉ thay khung/filter/controls/table; không thay tọa độ node/canvas/Three.js, không Swiper/Tom Select. Bản mới network-live **35/35**, 2D **12/12**, 3D **23/23 đạt**: lazy modules, canvas bounds1366/768/390, dispose, context loss/import/render/WebGL failures fallback và quyền/CSRF/version live mock. Đây là topology giả, không scan mạng hoặc DB/host. GPU local không đại diện GPU yếu.
+
 ## 03/11/2026 — Báo cáo A
 
 Bảng báo cáo có điểm nhấn riêng, vùng xuất tách rõ và responsive. `ita_redesign_reports_browser.js` **15/15 đạt** API mock: text, token/CSRF, HTML200 bị từ chối, ba viewport cho Admin/Manager, Support direct URL bị chặn. Không tạo workbook thật/DB; không sửa test cũ.
