@@ -446,4 +446,3 @@ Bootstrap Icons1.13.1: allowlist cụ thể trong `PHASE14_BOOTSTRAP_ICONS_MANIF
 # 03/11/2026 — Phase15 A: chỉ inventory, chưa tạo gói
 
 Source `df2442a9c9ba745296d4af2fca7c562a3ba91eec`, nhánh feature/ita-redesign. PHASE15_RUNTIME_INVENTORY.json là DELTA17path từ tag backup/pre-phase15-20261102, không phải manifest toàn runtime hoặc payload upload. Handoff/verify ở PHASE15_BUILD_HANDOFF.md và PHASE15_BUILD_VERIFY.md. Chưa đổi/chạy builder allowlist F11.5; khi được giao release riêng phải cập nhật17path và dựng gói CỘNG DỒN từ commit cuối +manifest toàn runtime, không uploaddelta. Không ZIP/upload/push/merge/deploy trong BUILD này; Apache/DB/host Phase15 chưa nghiệm thu.
-
