@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 03/11/2026 — Phase 15 A: tiếp tục chuyển view
+
+Hoàn thiện phần chuyển view còn dở hôm trước. Native/fallback/reduced-motion/rapid navigation/modal: browser **6/6 đạt** trên Smarty static fixture. Đã sửa Promise ready bị reject khi skip, không nới kiểm lỗi. Xem PHASE15_BUILD_VERIFY. Chưa DB/host; tiếp tục dashboard → tài sản → ticket.
+
 ## 02/11/2026 — Phase 15 A: đăng nhập
 
 Khung commit `4e32304`; đăng nhập A dùng CSS scoped riêng, form mobile lên trước, giữ contract login/Swiper. Smarty render đạt; bài mới ita_redesign_swiper_browser **37/37 đạt**, không đổi test cũ. Chưa login/DB/host; xem PHASE15_BUILD_VERIFY. Tiếp tục dashboard và các màn, chưa đóng toàn phase.

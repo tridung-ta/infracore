@@ -25,7 +25,7 @@
   }
  }
  function view(){
-  seen=new WeakSet();cancel();if(!main||!enabled())return;
+  seen=new WeakSet();cancel();if(!main||!enabled()||document.documentElement.dataset.itaTransition==='on')return;
   queue(main.querySelector('.page-heading'),{duration:260,offset:8});
   const panel=[...main.querySelectorAll('#data-content>section,main>section,#dashboard-live-panel,#tickets-panel,#lifecycle-panel,#forecast-panel,#assignments-panel,#licenses-panel,#users-panel,#audit-panel,#imports-panel')].find(n=>!n.matches('.page-heading')&&visible(n));
   if(panel)queue(panel,{duration:340,offset:14});

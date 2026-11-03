@@ -1,5 +1,11 @@
 # Phase 15 A — triển khai theo màn
 
+## 03/11/2026 — Chuyển view trong shell
+
+Đã hoàn thiện phần còn dở: bọc callback trình bày changeView bằng View Transitions khi theme A/motion bật, loại mạng/modal mở/password có giá trị. Fallback dùng luồng render cũ; generation bỏ callback cũ khi đổi nhanh. Chỉ snapshot cùng document, không opt-in MPA login/logout. Lớp experience không chạy entrance trùng vùng đang transition.
+
+`ita_redesign_transition_browser.js`: **6/6 đạt** native transition, đổi nhanh, modal nhạy cảm, reduced-motion, thiếu API và không pageerror. Lượt đầu tái hiện Promise `ready` reject khi skipTransition; đã bắt trường hợp skip dự kiến và chạy lại đạt, không bỏ assertion. Smarty fixture render đạt. Chưa Safari/Firefox/host/DB. Cache key JS đổi a2. Không đổi selector cũ.
+
 Ngày 02/11/2026. User đã yêu cầu BUILD sau khi chọn A. Nhánh `feature/ita-redesign`; mốc `backup/pre-phase15-20261102`. Chỉ FE; không PHP/DB/API/server/.htaccess, không push/merge/gói/deploy.
 
 ## Khung và thành phần chung

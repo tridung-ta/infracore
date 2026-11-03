@@ -50,7 +50,7 @@
   $('sidebar').inert = innerWidth<768 && !open;
   if (open) $('sidebar').querySelector('a').focus();
  }
- function changeView() {
+ function renderView() {
   const menuWasOpen=$('sidebar').classList.contains('is-open');
   const candidate = location.hash.slice(1);
   state.view = Object.hasOwn(titles,candidate)?candidate:'overview';
@@ -78,6 +78,9 @@
   setMobileMenu(false);
   if(menuWasOpen)$('main').focus();
   dispatchEvent(new CustomEvent('ita:view',{detail:{view:state.view}}));
+ }
+ function changeView(){
+  if(window.ItaRedesign?.enabled())window.ItaRedesign.transition(renderView);else renderView();
  }
  function renderKpis() {
   const assets=state.data.assets;

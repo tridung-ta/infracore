@@ -2,7 +2,7 @@
 (() => {
  'use strict';
  const root=document.documentElement,key='ita.redesign',loadKey='ita.redesign.low';
- let selected=false,low=false;
+ let selected=false,low=false,activeTransition=null,sequence=0;
  try{selected=localStorage.getItem(key)==='a';low=localStorage.getItem(loadKey)==='on';}catch(error){}
  function apply(){
   if(selected)root.dataset.itaTheme='a';else delete root.dataset.itaTheme;
@@ -17,6 +17,7 @@
   });
  }
  function save(){try{localStorage.setItem(key,selected?'a':'off');localStorage.setItem(loadKey,low?'on':'off');}catch(error){}apply();
+  if(!selected)activeTransition?.skipTransition();
   dispatchEvent(new CustomEvent('ita:redesign',{detail:{enabled:selected,lowEffects:low}}));
   // Existing chart/layout controllers observe resize; no re-fetch or view event.
   dispatchEvent(new Event('resize'));
@@ -33,5 +34,20 @@
   try{selected=localStorage.getItem(key)==='a';low=localStorage.getItem(loadKey)==='on';}catch(error){selected=false;}
   apply();dispatchEvent(new CustomEvent('ita:redesign',{detail:{enabled:selected,lowEffects:low}}));
  });
- window.ItaRedesign=Object.freeze({enabled:()=>selected});
+ function transition(update){
+  const current=++sequence;activeTransition?.skipTransition();
+  const sensitive=document.querySelector('dialog[open],.modal.show')||[...document.querySelectorAll('input[type="password"]')].some(n=>n.value);
+  const allowed=selected&&window.ItaMotion?.enabled()&&location.hash!=='#network'&&!sensitive&&typeof document.startViewTransition==='function';
+  if(!allowed){delete root.dataset.itaTransition;update();return;}
+  root.dataset.itaTransition='on';
+  const render=()=>{if(current!==sequence)return;update();window.ItaMotion?.cancel();};
+  try{activeTransition=document.startViewTransition(render);
+   // Skipping is expected for fast navigation, motion-off and page lifecycle.
+   activeTransition.ready.catch(()=>{});
+   activeTransition.finished.catch(()=>{}).finally(()=>{if(current===sequence){activeTransition=null;delete root.dataset.itaTransition;}});
+  }catch(error){delete root.dataset.itaTransition;render();}
+ }
+ addEventListener('ita:motion',()=>{if(!window.ItaMotion?.enabled())activeTransition?.skipTransition();});
+ addEventListener('pagehide',()=>{++sequence;activeTransition?.skipTransition();delete root.dataset.itaTransition;});
+ window.ItaRedesign=Object.freeze({enabled:()=>selected,transition});
 })();
