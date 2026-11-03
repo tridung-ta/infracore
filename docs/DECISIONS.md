@@ -1,5 +1,9 @@
 # Quyết định của dự án 5
 
+## 03/11/2026 — Phase15 BUILD A theo user
+
+User chọn A kính mờ/ánh sáng và yêu cầu BUILD. Runtime FE opt-in qua preference ita.redesign=a, selector html[data-ita-theme=a], mặc định tắt; nút riêng không đổi quan hệ motion Command/Focus. Alias token giữ compatibility, không xóa CSS cũ. Kính giới hạn chrome, giảm kính/reduced-motion có nền đặc. View Transitions chỉ same-document, bỏ snapshot khi modal/password/key đang hiện hoặc vào/rời mạng; không MPA auth. Không thư viện mới, không PHP/DB/API/server/.htaccess, không push/merge/deploy. Review/fixture không thay nghiệm thu host/DB. Tài liệu PRODUCT/DESIGN ghi hệ thiết kế đã chọn; source/test/giới hạn ở PHASE15_BUILD_VERIFY.
+
 ## 30/10/2026 — Phase14 UI Libraries
 
 User duyệt stack Smarty4.5.5/Bootstrap5.3.8/JSthuần, không jQuery/build/GSAP. Motion CSS/WAAPI/rAF +IntersectionObserver dùng cờ hiện có. Slide HTML/CSS/SVGinline, không mở extension server. Bootstrap Icons upstream WOFF2; Tom Select thử4ô khi>8lựa chọn rồi mới mở rộng sau commit; Swiper chỉ đăng nhập và modal Hướng dẫn nhanh. Mọi output trong D:/InfraCore, ưu tiên .tools/.tmp đãignore. User sẽ cài D:/laragon sau; tiếp tục local/commit, ghi Apache chưa chạy và chuyển MIME/CSP cuối vào checklist host. Không DB/host/gói/upload/push/merge. Chi tiết PHASE14_UI_LIBS_WORKFLOW.

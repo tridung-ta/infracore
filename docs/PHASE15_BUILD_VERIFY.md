@@ -1,5 +1,41 @@
 # Phase 15 A — triển khai theo màn
 
+## Tổng kiểm BUILD — 03/11/2026
+
+**Lớp FE A đã có source cho các màn đã liệt kê; mặc định tắt. Chưa đóng phase theo nghiệm thu Apache/DB/host.** Mỗi màn một commit trên feature/ita-redesign; không merge/push/ZIP/upload/deploy. Không sửa PHP/SQL/API/server/.htaccess trong các commit Phase15. Các thay đổi cũ ngoài phạm vi vẫn giữ nguyên.
+
+Lệnh tổng kiểm thực:
+
+```powershell
+& '.tools/pw-ui.ps1' -s=redesign run-code --filename=tests/ita_redesign_final_browser.js
+& '.tools/pw-ui.ps1' -s=redesign run-code --filename=tests/ita_redesign_confirmation_browser.js
+& '.tools/pw-ui.ps1' -s=redesign run-code --filename=tests/ita_redesign_transition_browser.js
+& '.tools/pw-ui.ps1' -s=redesign run-code --filename=tests/ita_redesign_browser.js
+& '.tools/pw-ui.ps1' -s=redesign run-code --filename=tests/ita_experience_browser.js
+```
+
+- Matrix **98/98 đạt**, gồm 13view × Command/Focus ×1366/768/390 không tràn ngang trang,16 cặp màu ≥4.5, reduced-motion, không POST/request ngoài origin hoặc lỗi Console/page. 78 ảnh viewport tại `.tmp/phase15-build/final`. Không phải 78 ảnh đã soi từng pixel: đã xem nhóm ảnh đại diện desktop/mobile và mẫu riêng của các suite từng màn.
+- Tương phản computed token nhỏ nhất **5.255:1** (Focus muted/surface2). Chưa audit compositing mọi gradient/glass/disabled hoặc screen reader; không coi là chứng nhận WCAG toàn ứng dụng.
+- CPU4× thật qua CDP: click tới hết transition **523ms**, 30 mẫu rAF ở cửa sổ sau chuyển màn median7ms/p95≈8.37ms/max≈13.8ms. Một mẫu trên Chrome156.0.8078.80, không phải FPS ứng dụng/p95 nhiều lượt hoặc đại diện GPU yếu; không ngoại suy sang Three.js.
+- Lượt xem ảnh phát hiện nhãn chuông bị ép quá nhiều dòng trong header mobile. Đã giữ text trong cây truy cập bằng clip1px và sửa flex layout. **12/12 kiểm xác nhận đạt**,9ảnh `confirm-*` sau thu gọn toolbar của fixture (không thay UI production). Snapshot98/78 thuộc trước chỉnh header;12/9 là lượt xác nhận sau chỉnh.
+- Impeccable detector đầu có5 cảnh báo thick accent border. Đã bỏ các viền trang trí này theo một batch sửa; detector xác nhận **[]** trên8stylesheet A. Đây là detector cơ học, không thay review accessibility/UX.
+- Transition bổ sung guard key giấy phép hiện và nguồn/đích mạng; storage tắt A cũng skip. **8/8 đạt** gồm key/modal, rapid navigation, motion off giữa transition, reduced và thiếu API. Không MPA auth.
+- Theme default-off/rollback **19/19** sau cache key cuối; suite motion cũ nguyên bản **23/23** vẫn đạt. Review source độc lập hai lượt không còn finding chặn commit; reviewer không chạy browser riêng. JS syntax và Smarty render shell/login/error đạt.
+
+### Giới hạn còn lại
+
+Chưa Firefox/Safari, background tab thật ở mọi browser, GPU yếu, screen reader, forced-colors hoặc session/role/CSRF/version trên server thật. Browser nghiệp vụ dùng API/RAM mock nên không chứng minh backend/DB. Chưa kiểm tài nguyên Phase15 mới trên Apache/host; kết quả Apache Phase14 cũ không tự bao phủ file mới. Print/PDF/template biên bản không đổi. Các giá trị ngân sách dài có thể xuống dòng ở summary; bảng giữ tiền chính xác, cần user UAT mức độ đọc.
+
+Cảnh báo uncertain của tài khoản hiện chỉ ở Set trong memory: rời view/quay lại giữ được, hard reload không giữ. Lượt test đầu đã tái hiện giới hạn này và được ghi riêng; không thay sản phẩm hoặc xóa assertion để che. Test mới chỉ kiểm same-shell navigation đúng contract có thật. Đây là rủi ro hiện hữu cần xử lý ở nhiệm vụ riêng nếu user yêu cầu.
+
+### Mở bản local để xem
+
+- Shell các màn với dữ liệu giả/RAM: `http://127.0.0.1:18767/#overview` — mở sidebar, bấm **Giao diện A: Tắt** để bật A. Nếu đang Focus, nút hiệu ứng chọn Command để xem navy/kính. Toolbar LOCAL MOCK chỉ là helper phát triển.
+- Login Smarty với guard không gửi tài khoản: `http://127.0.0.1:18768/assets/ita/mock/login-preview.html` — cùng nút Giao diện A. Không nhập credential thật.
+- Hai server chỉ loopback, helper `.tmp/phase14-preview18767.cjs` và `.tmp/serve-ui.cjs`, mọi output trên D. Browser QA dùng profile riêng trên D. Preview có thể cần khởi động lại helper khi máy reboot; không phải dependency deploy.
+
+Theme off là hoàn tác FE ngay trong UI. Tag `backup/pre-phase15-20261102` là mốc source tracked, không thay backup config/uploads/vendor untracked hoặc DB. Chưa tạo gói rollback hoặc runtime F11.5; manifest17file delta của Phase15 chỉ phục vụ review, không upload độc lập.
+
 ## 03/11/2026 — Trang lỗi A
 
 Template error chỉ thêm JS preference/CSS ngoài; giữ status/title/message/reference escape và links hiện có. CSS error riêng opt-in A, nền đặc, control44px, focus rõ. `.tmp/render-redesign-errors.php` render Smarty với dữ liệu giả cho403/404/500/503; `.tmp/make-redesign-errors.py` đưa output vào bản chạy của ita_phase11_error_page_browser (giữ assertion gốc, thêm preference A/origin/ảnh). **41/41 đạt** heading/escaping/reference/bounds/target/focus, ảnh `.tmp/phase15-build/error-*`. Không sửa PHP dự án hoặc HTTP error handler, chưa kiểm status thật Apache/host. Helper/output test chỉ trong .tmp, ngoài Git/deploy.

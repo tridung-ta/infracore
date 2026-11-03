@@ -36,10 +36,16 @@ html[data-ita-theme="a"] .ts-dropdown .active{background:var(--ita-accent-soft);
 html[data-ita-theme="a"] :is(.asset-table-wrap,.table-responsive,.dash-table){position:relative;scrollbar-color:var(--ita-outline) var(--ita-surface)}
 html[data-ita-theme="a"] :is(th,td){font-size:13px}
 html[data-ita-theme="a"] th{background:var(--ita-table-heading);color:var(--ita-text-muted);font-weight:600}
-html[data-ita-theme="a"] .app-toast{background:var(--ita-surface-2);color:var(--ita-text);border:1px solid var(--ita-outline);border-left:4px solid var(--ita-accent);border-radius:12px;box-shadow:var(--ita-elevation);font-size:14px;padding:18px 22px}
+html[data-ita-theme="a"] .app-toast{background:var(--ita-surface-2);color:var(--ita-text);border:1px solid var(--ita-outline);border-radius:12px;box-shadow:var(--ita-elevation);font-size:14px;padding:18px 22px}
 html[data-ita-theme="a"] .app-footer{color:var(--ita-text-muted);font-size:12px;border-top:1px solid var(--ita-border)}
 html[data-ita-theme="a"] :is([data-redesign-toggle],[data-redesign-low]){font-size:12px;text-align:left;margin-top:8px}
 html[data-ita-theme="a"][data-ita-low-effects="true"] :is(.sidebar,.topbar){backdrop-filter:none;background:var(--ita-chrome)}
 @media(prefers-reduced-motion:reduce){html[data-ita-theme="a"] :is(.sidebar,.topbar){backdrop-filter:none;background:var(--ita-chrome)}}
+@media(max-width:767px){
+ html[data-ita-theme="a"] .topbar-left{min-width:0;flex:1;gap:12px}
+ html[data-ita-theme="a"] .topbar-left nav{min-width:0;line-height:1.35}
+ html[data-ita-theme="a"] .topbar-actions{flex-shrink:0;gap:10px}
+ html[data-ita-theme="a"] .topbar .dashboard-bell-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
 @supports not (backdrop-filter:blur(1px)){html[data-ita-theme="a"] :is(.sidebar,.topbar){background:var(--ita-chrome)}}
 @media(max-width:767px){html[data-ita-theme="a"] .panel-heading{padding:18px}html[data-ita-theme="a"] :is(input,select,textarea,.form-control,.form-select){font-size:16px}html[data-ita-theme="a"] .topbar{min-height:64px}html[data-ita-theme="a"] .page-heading{padding-block:16px 22px}}

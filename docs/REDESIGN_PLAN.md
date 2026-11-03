@@ -1,6 +1,6 @@
 # Phase 15 — Kế hoạch xây lại lớp giao diện
 
-02/11/2026. **User đã chọn A — Kính mờ / Ánh sáng.** Mốc `backup/pre-phase15-20261102` → nhánh `feature/ita-redesign`. Lựa chọn này chốt định hướng thiết kế; phạm vi hiện tại vẫn là khảo sát và preview MOCK, chưa bật theme mới hoặc tích hợp routing thật.
+02–03/11/2026. **User đã chọn A — Kính mờ / Ánh sáng và yêu cầu BUILD.** Mốc `backup/pre-phase15-20261102` → nhánh `feature/ita-redesign`. Đã triển khai lớp FE opt-in vào template/runtime, mặc định tắt; kiểm bằng Smarty và browser static/API mock. Chưa nghiệm thu Apache/DB/host, chưa đóng gói/push/merge/deploy. Kết quả từng màn và giới hạn xem PHASE15_BUILD_VERIFY.md.
 
 ### Định hướng A đã chốt
 
@@ -23,7 +23,7 @@ User đã chọn A sau khi bàn giao ba preview. B/C chỉ giữ để đối ch
 
 ## 2. Token đề xuất và tương thích
 
-Không đổi token production ở giai đoạn này. Prototype dùng `--p-*` trong design/phase15/tokens.css. Khi được duyệt tích hợp, đổi thành namespace `--ita-next-*` và có alias tương thích, không replace toàn repo cùng lúc.
+Prototype giữ `--p-*` trong design/phase15/tokens.css. BUILD đã thêm token A scoped trong ita-tokens.css, dùng semantic alias `--ita-*` và `--ita-next-*` cho radius/blur/timing; không replace toàn repo. Không bật scope thì hệ cũ tiếp tục áp dụng.
 
 | Nhóm | Đề xuất |
 |---|---|
@@ -56,11 +56,11 @@ Theo [MDN startViewTransition](https://developer.mozilla.org/en-US/docs/Web/API/
 
 Preview tắt stylesheettransition khi preferenceoff/tabẩn và CSS opt-out khi reduced-motion. Browser không hiểu at-rule tự bỏ qua. Same-document API lỗi/không có phải vẫn render được view; view đổi nhanh dùng generation/skip để callback cũ không chèn lại UI. Kiểm browserAPI đang có trênChromelocal không thay kiểm Firefox/Safari/Edgehost thật.
 
-## 5. Theme mới mặc định tắt, chưa sửa runtime
+## 5. Theme mới mặc định tắt — đã triển khai FE
 
-Đề xuất adapter FE đọc một flagtheme riêng chỉ sau userduyệt. Mặc định **false**, stylesheet selector phải scope `[data-ita-theme="next"]`; không thêm selector global vào bộ đang chạy. Giữ legacyCommand/Focus và phiên bảncũ dùng được khi flagoff. Không viết PHP/config để đưa flag mới vào response trong lượt này. Nếu tích hợp sau cần BE/server thay đổi thì gate riêng, không suy quyền từ kế hoạch.
+Adapter thực `ita-redesign.js` đọc preference `ita.redesign`, mặc định **false**, dùng scope `[data-ita-theme="a"]`. Nút Giao diện A ở sidebar/login bật/tắt; Kính mờ điều khiển blur. Command/Focus giữ hành vi cũ. Không viết PHP/config để đưa flag mới vào response. Nếu cần BE/server thay đổi phải gate riêng.
 
-Preview là entry riêng nên hướngA/B/C bật ở chính preview, không tồn tại flagenable trong template thật. Không nối preview vào menu/layout thật. Không chia sẻ localStorage preference với site thật. Rút assettheme/chuyển flagoff là rollbackFE, không sửa DB.
+Preview A/B/C vẫn là entry riêng ngoài runtime, preference `ita.phase15.motion` tách với site. Runtime đã có adapter/stylesheet A và nút lựa chọn. Tắt Giao diện A bỏ scope, về CSS cũ; không sửa DB. Chưa package hoặc deploy bất kỳ thay đổi Phase15 nào.
 
 ## 6. Thứ tự thực hiện sau duyệt — mỗi màn một commit
 

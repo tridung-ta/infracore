@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 03/11/2026 — Phase 15 A: source FE và kiểm fixture hoàn tất
+
+Các màn đã có lớp A opt-in, mặc định tắt. Mỗi màn commit riêng, gần nhất trang lỗi `5e2bb9f`; đang ghi commit tổng kiểm. Matrix98/98 (78ảnh), xác nhận header12/12, transition8/8, theme19/19, motion cũ23/23 đạt; các suite từng màn và giới hạn trong PHASE15_BUILD_VERIFY. Contrast token≥5.255, CPU4×523ms/một mẫu; detector8CSS sau batch sửa không còn finding. Không PHP/SQL/API/server/.htaccess mới trong commitPhase15; giữ thay đổi ngoài phạm vi. Chưa Firefox/Safari/Apache mới/DB/host, chưa nghiệm thu production, chưa đóng gói/push/merge/deploy. Uncertain account warning không bền qua hard reload vẫn là giới hạn hiện hữu. Source/lớp FE hoàn tất không đồng nghĩa nghiệm thu toàn phase.
+
 ## 03/11/2026 — Phase 15 A: trang lỗi
 
 Guide commit `e5acfb2`. Error template/CSS A Smarty+browser41/41 cho403/404/500/503 đạt trên transport mock. Không đổi HTTP/PHP handler. Các màn FE đã có lớp A; đang hồi quy tổng hợp, chưa nghiệm thu Apache/DB/host.
@@ -85,7 +89,8 @@ Baseline user duyệt: tag local `backup/pre-phase15-20261102` → `31f89e1`; nh
 | P15.1 | Khảo sát màn/component/token/motion/test | FE/docs | [x] khảo sát | Commit chứa mục này | REDESIGN_AUDIT + source-audit.json | Không đổi assertion cũ |
 | P15.2 | Kế hoạch theme mới mặc định tắt | FE/docs | [x] đề xuất, đã chọn A | Commit chứa cập nhật này | REDESIGN_PLAN | Đã chọn hướng, chưa tích hợp |
 | P15.3 | A kính, B SaaS, C HUD; mỗi hướng 4 màn | FE/MOCK | [x] prototype | Commit chứa mục này | 66/66 browser static; 36 ảnh 1366/768/390; 33 cặp contrast ≥5.255; CPU4x 164–183ms tới DOM dashboard | Chưa phải kiểm app/DB; chi tiết REDESIGN_PREVIEW_VERIFY |
-| P15.4 | Triển khai theme vào runtime thật | FE | [ ] chưa làm | Không có | Chưa chạy | Đã chọn A; chưa mở rộng phạm vi preview sang runtime |
+| P15.4 | Triển khai lớp theme A vào template/asset | FE | [x] source/fixture | Các commit BUILD từ4e32304 | PHASE15_BUILD_VERIFY | Mặc định tắt; chưa Apache/DB/host |
+| P15.5 | Nghiệm thu browser/server/host thực | FE/UAT | [ ] chưa nghiệm thu | Không có | Apache Phase15/DB/host: chưa chạy | Không dùng mock để đánh dấu đạt |
 
 Review độc lập phát hiện ripple tab; đã sửa và xác nhận. Lượt browser đầu phát hiện overflow bảng ở 768/390; lượt cuối hết 6 trường hợp. Detector còn cảnh báo chữ phụ nhỏ và một số mẫu style; không ghi PASS sạch. Chưa kiểm Firefox/Safari, screen reader, GPU yếu, auth/CSRF/version/payload thật. Ba preview tại `http://127.0.0.1:18770/{a,b,c}/index.html`; chỉ loopback, dữ liệu giả, không API. File `design/` ngoài runtime/deploy.
 

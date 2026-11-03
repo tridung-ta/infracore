@@ -33,13 +33,14 @@
  addEventListener('storage',event=>{
   if(event.key!==key&&event.key!==loadKey&&event.key!==null)return;
   try{selected=localStorage.getItem(key)==='a';low=localStorage.getItem(loadKey)==='on';}catch(error){selected=false;}
+  if(!selected)activeTransition?.skipTransition();
   apply();dispatchEvent(new CustomEvent('ita:redesign',{detail:{enabled:selected,lowEffects:low}}));
  });
  addEventListener('ita:view',()=>{root.dataset.itaView=location.hash.slice(1)||'overview';});
  function transition(update){
   const current=++sequence;activeTransition?.skipTransition();
-  const sensitive=document.querySelector('dialog[open],.modal.show')||[...document.querySelectorAll('input[type="password"]')].some(n=>n.value);
-  const allowed=selected&&window.ItaMotion?.enabled()&&location.hash!=='#network'&&!sensitive&&typeof document.startViewTransition==='function';
+  const sensitive=document.querySelector('dialog[open],.modal.show,#license-key-output:not([hidden])')||[...document.querySelectorAll('input[type="password"]')].some(n=>n.value);
+  const allowed=selected&&window.ItaMotion?.enabled()&&location.hash!=='#network'&&root.dataset.itaView!=='network'&&!sensitive&&typeof document.startViewTransition==='function';
   if(!allowed){delete root.dataset.itaTransition;update();return;}
   root.dataset.itaTransition='on';
   const render=()=>{if(current!==sequence)return;update();window.ItaMotion?.cancel();};

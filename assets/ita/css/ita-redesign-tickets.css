@@ -29,8 +29,8 @@ html[data-ita-theme="a"] #tickets-panel .ticket-actions>form{padding:24px;border
 html[data-ita-theme="a"] #tickets-panel .ticket-actions h3{font-size:18px;margin-bottom:18px}
 html[data-ita-theme="a"] #tickets-panel .ticket-timeline{margin:0 24px 24px;border-top:1px solid var(--ita-border);padding-top:24px}
 html[data-ita-theme="a"] #tickets-panel #ticket-history details{border-radius:10px;border-color:var(--ita-border);background:var(--ita-bg);padding:16px;margin-bottom:12px;font-size:13px}
-html[data-ita-theme="a"] #tickets-panel .ticket-feedback{border-radius:12px;border-left:4px solid var(--ita-accent);padding:20px;background:var(--ita-surface-2);font-size:14px;line-height:1.75}
-html[data-ita-theme="a"] #tickets-panel .ticket-feedback[data-state="error"]{border-left-color:var(--ita-danger)}
+html[data-ita-theme="a"] #tickets-panel .ticket-feedback{border-radius:12px;padding:20px;background:var(--ita-surface-2);font-size:14px;line-height:1.75}
+html[data-ita-theme="a"] #tickets-panel .ticket-feedback[data-state="error"]{border-color:var(--ita-danger)}
 html[data-ita-theme="a"] #ticket-statistics{padding:24px}
 @media(max-width:1100px){html[data-ita-theme="a"] #tickets-panel .ticket-record-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:767px){html[data-ita-theme="a"] #tickets-panel .ticket-report-heading{grid-template-columns:minmax(0,1fr)}html[data-ita-theme="a"] #tickets-panel .ticket-table td{padding:10px 12px}}

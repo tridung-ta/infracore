@@ -1,5 +1,7 @@
 # Phase 15 — Khảo sát lớp giao diện
 
+Cập nhật03/11/2026: phần bên dưới là snapshot khảo sát trước BUILD. User sau đó chọn A và yêu cầu triển khai; lớp FE opt-in đã được viết và kiểm bằng fixture, xem PHASE15_BUILD_VERIFY.md. Không hiểu câu “chưa sửa runtime” trong snapshot là trạng thái hiện tại.
+
 Ngày 02/11/2026. Mốc được user chọn: tag `backup/pre-phase15-20261102`, commit `31f89e1`; nhánh `feature/ita-redesign`. Tag là checkpoint source, không phải nghiệm thu host/DB. Các thay đổi chưa commit có trước Phase15 được giữ nguyên, không gom vào phase này.
 
 **Phạm vi hiện tại chỉ đọc source và dựng preview tĩnh.** Không sửa runtime, PHP/DB/API/server/.htaccess, không chạy SQL, không thay assertion bảo mật. Source thực tế là căn cứ, không đồng nhất nhãn phase trong lịch sử với nghiệm thu.

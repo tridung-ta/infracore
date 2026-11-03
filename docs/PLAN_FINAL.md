@@ -14,6 +14,10 @@ Nguồn: Phần 6 của tài liệu Word ngày 16/10/2026. Giữ nguyên phạm 
 
 ## Các phase và nghiệm thu
 
+### Phase 15 — Xây lại lớp giao diện A (02–03/11/2026)
+
+User chọn A kính mờ/ánh sáng từ ba preview và cho BUILD. FE-only trên feature/ita-redesign từ tag backup/pre-phase15-20261102. Khung → login → dashboard → assets → ticket → import/assign/license/lifecycle/forecast/users/audit/alerts/reports/network/guide/errors, mỗi màn một commit. Theme opt-in mặc định tắt, giữ Command/Focus, reduced-motion, native controls và contract API/quyền/CSRF/version/payload. Đã có source và kiểm fixture; hồ sơ PHASE15_BUILD_VERIFY.md ghi lệnh/kết quả/giới hạn. Chưa nghiệm thu Apache/DB/host; không đóng gói/upload/push/merge/deploy trong nhiệm vụ này.
+
 ### Phase 14 bổ sung — Thư viện UI (30/10/2026)
 
 Theo `PHASE14_UI_LIBS_WORKFLOW.md`: FE-only trên `feature/ita-ui-libs`; Bootstrap Icons → Tom Select thử4ô (ngưỡng>8) → các nhóm bộ lọc sau commit thử → Swiper đăng nhập/Hướng dẫn nhanh → motion native. Không GSAP/jQuery/build; không gói/upload/push/merge. Apache chưa có, kiểm cuối MIME/CSP trong checklist host; không DB nếu chưa duyệt riêng.
