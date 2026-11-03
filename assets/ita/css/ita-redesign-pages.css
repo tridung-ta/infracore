@@ -1,4 +1,15 @@
 /* Additional workspaces, progressively enabled through opt-in theme A. */
+html[data-ita-theme="a"] #assignments-panel #assignment-live{padding:28px}
+html[data-ita-theme="a"] #assignments-panel .handover-picker{padding:24px;background:var(--ita-bg);border:1px solid var(--ita-outline);border-radius:14px;gap:20px}
+html[data-ita-theme="a"] #assignments-panel #handover-search-form{padding-block:24px;margin:0;border-bottom:1px solid var(--ita-border);gap:18px}
+html[data-ita-theme="a"] #assignments-panel #handover-record{margin-top:24px}
+html[data-ita-theme="a"] #assignments-panel #handover-details{padding:24px;background:var(--ita-bg);border:1px solid var(--ita-border);border-radius:12px;gap:18px 24px}
+html[data-ita-theme="a"] #assignments-panel #handover-create{padding:24px;background:var(--ita-bg);border:1px solid var(--ita-border);border-radius:14px;margin-block:24px}
+html[data-ita-theme="a"] #assignments-panel :is(label,.table-footer){font-size:13px}
+html[data-ita-theme="a"] #assignments-panel h3{font-size:20px;letter-spacing:-.02em;margin-bottom:20px}
+html[data-ita-theme="a"] #assignments-panel .assignment-controls{gap:20px}
+html[data-ita-theme="a"] #assignments-panel #handover-history{margin-top:24px;position:relative;overflow:auto}
+@media(max-width:767px){html[data-ita-theme="a"] #assignments-panel :is(#assignment-live,.handover-picker,#handover-details,#handover-create){padding:20px 16px}}
 html[data-ita-theme="a"] #imports-panel .import-tabs{display:flex;gap:8px;padding:18px 24px;border-bottom:1px solid var(--ita-border);background:var(--ita-bg);flex-wrap:wrap}
 html[data-ita-theme="a"] #imports-panel .import-tabs button{border-radius:9px;font-size:13px;min-height:44px;padding:10px 16px;border:1px solid var(--ita-transparent);background:var(--ita-transparent);color:var(--ita-text-muted)}
 html[data-ita-theme="a"] #imports-panel .import-tabs button[aria-selected="true"]{background:var(--ita-accent-soft);border-color:var(--ita-outline);color:var(--ita-accent)}

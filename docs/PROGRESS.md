@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 03/11/2026 — Phase 15 A: phân bổ
+
+Import commit `12c581e`. Phân bổ A browser35/35 API mock đạt, giữ người nhận/version/CSRF và recovery. Không DB/host. Tiếp tục giấy phép/vòng đời/dự báo.
+
 ## 03/11/2026 — Phase 15 A: Import/Export
 
 Ticket commit `50c425a`. Import/Export A browser38/38 API mock đạt; giữ multipart/CSRF/batch-token/confirm/recovery. Không chạy workbook PHP/DB/host trong lượt này. Tiếp tục phân bổ.

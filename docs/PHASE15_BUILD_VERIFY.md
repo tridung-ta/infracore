@@ -1,5 +1,9 @@
 # Phase 15 A — triển khai theo màn
 
+## 03/11/2026 — Phân bổ A
+
+Khu chọn thiết bị, tìm người nhận, hồ sơ và bàn giao có phân cấp rõ; không đổi pagination/server search. `ita_redesign_assignments_browser.js`: **35/35 đạt** API mock cho ba vai trò, payload recipient/version/CSRF, xác nhận/thu hồi/history/conflict/uncertain-save và bounds. Không sửa assertion/selector test cũ. Chưa PDF thật/DB/host.
+
 ## 03/11/2026 — Import/Export A
 
 Tab có trạng thái rõ, cột hướng dẫn thành nhóm, khu chọn file và tổng kiểm tra có phân cấp; không đổi input upload hoặc bước xác nhận. `ita_redesign_import_browser.js` giữ toàn bộ assertion bộ phase04, chỉ bật A/đổi origin: **38/38 đạt** API mock, multipart/CSRF/batch-token, không tự confirm, uncertain response không POST lại, lỗi/role/capability và bounds. Nhãn trả về của suite cũ có nhắc real XLSX/PHP lịch sử; lượt này **chỉ chạy browser API mock**, chưa chạy PHP workbook hay DB. Không sửa test gốc/selector.
