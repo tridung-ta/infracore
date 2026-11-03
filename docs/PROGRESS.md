@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 03/11/2026 — Phase 15 A: Import/Export
+
+Ticket commit `50c425a`. Import/Export A browser38/38 API mock đạt; giữ multipart/CSRF/batch-token/confirm/recovery. Không chạy workbook PHP/DB/host trong lượt này. Tiếp tục phân bổ.
+
 ## 03/11/2026 — Phase 15 A: ticket
 
 Tài sản commit `85408b9`. Ticket A đã dựng lại khu list/create/record/history/report theo theme; browser70/70 +thống kê49/49 trên API mock đạt, giữ permission/CSRF/version/payload. Không đổi test cũ/bộ tìm thiết bị server. Tiếp tục các màn còn lại và hồi quy cuối; chưa đóng toàn phase.

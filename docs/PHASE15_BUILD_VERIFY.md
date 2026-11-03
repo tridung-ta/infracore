@@ -1,5 +1,9 @@
 # Phase 15 A — triển khai theo màn
 
+## 03/11/2026 — Import/Export A
+
+Tab có trạng thái rõ, cột hướng dẫn thành nhóm, khu chọn file và tổng kiểm tra có phân cấp; không đổi input upload hoặc bước xác nhận. `ita_redesign_import_browser.js` giữ toàn bộ assertion bộ phase04, chỉ bật A/đổi origin: **38/38 đạt** API mock, multipart/CSRF/batch-token, không tự confirm, uncertain response không POST lại, lỗi/role/capability và bounds. Nhãn trả về của suite cũ có nhắc real XLSX/PHP lịch sử; lượt này **chỉ chạy browser API mock**, chưa chạy PHP workbook hay DB. Không sửa test gốc/selector.
+
 ## 03/11/2026 — Ticket A
 
 CSS riêng: phân vùng filter/list/create/record/history/report, card summary và khu xử lý hai cột ở desktop, một cột mobile; trạng thái/feedback giữ chữ. Không thay bộ tìm thiết bị server hoặc luồng nghiệp vụ. Đã xem ảnh desktop/mobile từ suite và chỉnh wrapper nền trùng, form năm thống kê.

@@ -1,0 +1,16 @@
+/* Additional workspaces, progressively enabled through opt-in theme A. */
+html[data-ita-theme="a"] #imports-panel .import-tabs{display:flex;gap:8px;padding:18px 24px;border-bottom:1px solid var(--ita-border);background:var(--ita-bg);flex-wrap:wrap}
+html[data-ita-theme="a"] #imports-panel .import-tabs button{border-radius:9px;font-size:13px;min-height:44px;padding:10px 16px;border:1px solid var(--ita-transparent);background:var(--ita-transparent);color:var(--ita-text-muted)}
+html[data-ita-theme="a"] #imports-panel .import-tabs button[aria-selected="true"]{background:var(--ita-accent-soft);border-color:var(--ita-outline);color:var(--ita-accent)}
+html[data-ita-theme="a"] #imports-panel .import-step{padding:28px}
+html[data-ita-theme="a"] #imports-panel .import-step h3{font-size:21px;letter-spacing:-.02em;margin-bottom:18px}
+html[data-ita-theme="a"] #imports-panel .import-columns{gap:0;border:1px solid var(--ita-border);border-radius:12px;overflow:hidden;margin-block:24px}
+html[data-ita-theme="a"] #imports-panel .import-columns>div{padding:18px 20px;border:0;border-bottom:1px solid var(--ita-border);background:var(--ita-bg);border-radius:0}
+html[data-ita-theme="a"] #imports-panel .import-columns dt{color:var(--ita-accent);font-size:13px}
+html[data-ita-theme="a"] #imports-panel .import-columns dd{color:var(--ita-text-muted);font-size:13px;margin-top:8px}
+html[data-ita-theme="a"] #imports-panel .import-file-card{padding:24px;background:var(--ita-bg);border-radius:14px;border-color:var(--ita-outline)}
+html[data-ita-theme="a"] #imports-panel .import-review-totals{gap:16px;margin-block:24px}
+html[data-ita-theme="a"] #imports-panel .import-review-totals>div{border:1px solid var(--ita-border);border-radius:12px;padding:20px;background:var(--ita-bg)}
+html[data-ita-theme="a"] #imports-panel .import-review-totals dd{font-size:30px;font-weight:650;color:var(--ita-accent)}
+html[data-ita-theme="a"] #imports-panel .muted{font-size:13px;line-height:1.8}
+@media(max-width:767px){html[data-ita-theme="a"] #imports-panel .import-step{padding:20px 16px}html[data-ita-theme="a"] #imports-panel .import-tabs{padding:16px}html[data-ita-theme="a"] #imports-panel .import-file-card{padding:18px 14px}}
