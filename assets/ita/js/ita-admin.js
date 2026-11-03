@@ -14,7 +14,7 @@
   $('access-save').textContent=active?'Tạo tài khoản & cấp quyền':'Lưu quyền truy cập';
  }
  function clearPasswords(){for(const key of ['password','confirmation'])$('user-create-'+key).value='';}
- function adminStatus(message,error=false){const node=$('admin-message');renderFeedback(node,message,error);window.ItaUi.autoDismiss(node,error||message.startsWith('Đang'));if(!message)node.hidden=true;}
+ function adminStatus(message,error=false){const node=$('admin-message');renderFeedback(node,message,error);window.ItaUi.autoDismiss(node,error||message.startsWith('Đang')||node.dataset.state==='success');if(!message)node.hidden=true;else if(error){node.tabIndex=-1;node.focus({preventScroll:true});node.scrollIntoView({block:'nearest'});}}
  function el(tag,text){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node;}
  function renderFeedback(node,message,error=false){
   const pending=message.startsWith('Đang'),success=message.startsWith('Đã')&&!message.startsWith('Đã hủy')&&!message.startsWith('Đã đóng');
@@ -45,7 +45,7 @@
  },true);form.addEventListener('input',event=>event.target.removeAttribute('aria-invalid'));}
  function announce(node,message,error=false){
   renderFeedback(node,message,error);node.hidden=false;node.tabIndex=-1;
-  window.ItaUi.autoDismiss(node,error||message.startsWith('Đang'));
+  window.ItaUi.autoDismiss(node,error||message.startsWith('Đang')||node.dataset.state==='success');
   node.focus({preventScroll:true});node.scrollIntoView({block:'nearest'});
  }
  async function api(action,query={},body){

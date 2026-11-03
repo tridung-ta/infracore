@@ -27,6 +27,11 @@ html[data-ita-theme="a"] #alerts-panel .alert-list{gap:16px;padding:24px}
 html[data-ita-theme="a"] #alerts-panel .alert-item{padding:20px;border-radius:12px;background:var(--ita-bg);border-color:var(--ita-border)}
 @media(max-width:767px){html[data-ita-theme="a"][data-ita-view="alerts"] #dash-alert-filters{padding:20px 16px}}
 html[data-ita-theme="a"] #audit-panel .audit-filters{padding:24px;background:var(--ita-bg);border-bottom:1px solid var(--ita-border);gap:20px}
+html[data-ita-theme="a"] #audit-panel .audit-people-summary{grid-column:1/-1;grid-row:2;display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:var(--ita-text-muted)}
+html[data-ita-theme="a"] #audit-panel .audit-people-summary .field-guidance{margin:0}
+html[data-ita-theme="a"] #users-panel .admin-message[data-state="error"]{background:var(--ita-danger-soft);border:2px solid var(--ita-danger);color:var(--ita-text);padding:20px;scroll-margin-block:90px}
+html[data-ita-theme="a"] #users-panel .admin-message[data-state="success"]{border:2px solid var(--ita-success);padding:20px;scroll-margin-block:90px}
+@media(max-width:767px){html[data-ita-theme="a"] #audit-panel .audit-people-summary{grid-row:auto}}
 html[data-ita-theme="a"] #audit-panel .audit-date-shortcuts{border-top:1px solid var(--ita-border);padding-top:18px;gap:10px}
 html[data-ita-theme="a"] #audit-panel :is(th,td){padding:18px 22px;font-size:13px;line-height:1.75;vertical-align:top}
 html[data-ita-theme="a"] #audit-panel .admin-table-wrap{position:relative}
@@ -81,7 +86,10 @@ html[data-ita-theme="a"] #license-record label{font-size:13px;margin-bottom:8px}
 html[data-ita-theme="a"] #licenses-panel .license-alert{background:var(--ita-warning-soft);color:var(--ita-warning);border-radius:8px}
 @media(max-width:767px){html[data-ita-theme="a"] #licenses-panel :is(.license-controls,.assignment-controls){padding:20px 16px}html[data-ita-theme="a"] #licenses-panel :is(th,td){padding:16px}html[data-ita-theme="a"] #license-record,html[data-ita-theme="a"] #license-record>form{padding:20px 16px}}
 html[data-ita-theme="a"] #assignments-panel #assignment-live{padding:28px}
-html[data-ita-theme="a"] #assignments-panel .handover-picker{padding:24px;background:var(--ita-bg);border:1px solid var(--ita-outline);border-radius:14px;gap:20px}
+html[data-ita-theme="a"] #assignments-panel .handover-picker{display:grid;grid-template-columns:minmax(0,1fr) auto auto;padding:24px;background:var(--ita-bg);border:1px solid var(--ita-outline);border-radius:14px;gap:20px;align-items:end}
+html[data-ita-theme="a"] #assignments-panel #handover-picker-help{grid-column:1/-1;grid-row:2;margin:0}
+html[data-ita-theme="a"] #assignments-panel .handover-picker>button{white-space:nowrap}
+@media(max-width:991px){html[data-ita-theme="a"] #assignments-panel .handover-picker{grid-template-columns:minmax(0,1fr)}html[data-ita-theme="a"] #assignments-panel #handover-picker-help{grid-row:auto}html[data-ita-theme="a"] #assignments-panel .handover-picker>button{width:100%}}
 html[data-ita-theme="a"] #assignments-panel #handover-search-form{padding-block:24px;margin:0;border-bottom:1px solid var(--ita-border);gap:18px}
 html[data-ita-theme="a"] #assignments-panel #handover-record{margin-top:24px}
 html[data-ita-theme="a"] #assignments-panel #handover-details{padding:24px;background:var(--ita-bg);border:1px solid var(--ita-border);border-radius:12px;gap:18px 24px}

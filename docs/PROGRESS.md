@@ -1,3 +1,7 @@
+## 03/11/2026 — Căn bộ lọc phân bổ/nhật ký và làm rõ thông báo tài khoản
+
+FE: căn select/nút tải lại, tách hướng dẫn người thực hiện; lỗi tài khoản focus/scroll, thành công giữ tới khi đóng. Fixture phân bổ đạt; profile21, audit14, notice12 đạt; chưa DB/host. Chi tiết PHASE15_ASSIGNMENT_ALIGNMENT_VERIFY và PHASE15_ACCOUNT_NOTICE_VERIFY. Không đóng gói/upload/push/merge.
+
 # Tiến độ dự án 5
 
 ## 03/11/2026 — Bàn giao Focus Galaxy sáng
