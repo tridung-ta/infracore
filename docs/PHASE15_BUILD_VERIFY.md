@@ -1,5 +1,11 @@
 # Phase 15 A — triển khai theo màn
 
+## 03/11/2026 — Dashboard A
+
+CSS riêng cho dashboard live: nhóm KPI 2×2 cạnh biểu đồ chính ở desktop, bảng đối chiếu giữ toàn bộ cột và cuộn trong vùng, hai biểu đồ phụ chia cột, mobile xếp một cột. Nền sáng chỉ ở card biểu đồ chính; không thay số/định nghĩa/series hoặc API. Chart recolor lắng nghe ita:redesign để nút theme cập nhật màu ngay.
+
+Smarty render đạt; `ita_redesign_dashboard_browser.js` **9/9**, `ita_redesign_dashboard_tables_browser.js` **44/44** trên API mock cho ba vai trò. Bản mới giữ toàn bộ assertion gốc về dữ liệu, scope, paging/no extra read, lỗi/race/escaping; chỉ đổi origin18766→18768, bật preference A và thêm ảnh. Không sửa selector cũ. Ảnh dashboard1366/768/390 tại `.tmp/phase15-build`; đã xem desktop/mobile, chỉnh padding bộ lọc. Chưa DB/host hoặc dữ liệu thật.
+
 ## 03/11/2026 — Chuyển view trong shell
 
 Đã hoàn thiện phần còn dở: bọc callback trình bày changeView bằng View Transitions khi theme A/motion bật, loại mạng/modal mở/password có giá trị. Fallback dùng luồng render cũ; generation bỏ callback cũ khi đổi nhanh. Chỉ snapshot cùng document, không opt-in MPA login/logout. Lớp experience không chạy entrance trùng vùng đang transition.

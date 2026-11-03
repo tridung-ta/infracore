@@ -88,6 +88,7 @@
   for(const c of charts){const series=c.getOption().series||[];c.setOption({textStyle:{color:color('text')},legend:{textStyle:{color:color('text')}},xAxis:{axisLabel:{color:color('text-muted')},axisLine:{lineStyle:{color:color('border')}}},yAxis:{axisLabel:{color:color('text-muted')},splitLine:{lineStyle:{color:color('border')}}},series:series.map((s,i)=>({itemStyle:{color:color(series.length===4?['success','warning','danger','text-muted'][i]:'accent')}}))});}
  }
  addEventListener('ita:theme',recolorCharts);
+ addEventListener('ita:redesign',recolorCharts);
  function overview(d){
   const grid=node('div');
   grid.className='kpi-grid';

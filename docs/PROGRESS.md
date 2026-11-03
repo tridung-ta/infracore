@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 03/11/2026 — Phase 15 A: dashboard
+
+Chuyển view commit `12cc884`. Dashboard A đã dựng bố cục KPI/biểu đồ/bảng theo responsive; giữ series/dữ liệu. Browser dashboard9/9 và bảng44/44 trên API mock đạt; không sửa bài cũ/assertion. Chưa DB/host; tiếp tục tài sản/ticket và các màn còn lại.
+
 ## 03/11/2026 — Phase 15 A: tiếp tục chuyển view
 
 Hoàn thiện phần chuyển view còn dở hôm trước. Native/fallback/reduced-motion/rapid navigation/modal: browser **6/6 đạt** trên Smarty static fixture. Đã sửa Promise ready bị reject khi skip, không nới kiểm lỗi. Xem PHASE15_BUILD_VERIFY. Chưa DB/host; tiếp tục dashboard → tài sản → ticket.

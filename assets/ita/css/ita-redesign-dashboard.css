@@ -1,0 +1,26 @@
+/* Actual live dashboard and its existing data-driven charts. */
+html[data-ita-theme="a"] #dashboard-live-panel{padding:28px;background:var(--ita-transparent);border:0;box-shadow:none}
+html[data-ita-theme="a"] #dashboard-live-panel>.panel-heading{padding:0 0 22px;border-bottom:1px solid var(--ita-border)}
+html[data-ita-theme="a"] #dashboard-live-panel .asset-filters{padding:20px 24px;gap:18px;border-bottom:1px solid var(--ita-border);margin-bottom:24px}
+html[data-ita-theme="a"] #dash-message{font-size:13px;padding:8px 0;color:var(--ita-text-muted)}
+html[data-ita-theme="a"] #dash-output:has(>.kpi-grid){display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:24px;align-items:start}
+html[data-ita-theme="a"] #dash-output>*{min-width:0;grid-column:1 / -1}
+html[data-ita-theme="a"] #dash-output>.kpi-grid{grid-column:1;grid-row:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0;background:var(--ita-surface);border:1px solid var(--ita-border);border-radius:16px;overflow:hidden}
+html[data-ita-theme="a"] body[data-ui-theme] #dash-output .kpi{border:0;border-radius:0;background:var(--ita-transparent);padding:24px;min-height:150px;box-shadow:none;gap:16px}
+html[data-ita-theme="a"] body[data-ui-theme] #dash-output .kpi:nth-child(odd){border-right:1px solid var(--ita-border)}
+html[data-ita-theme="a"] body[data-ui-theme] #dash-output .kpi:nth-child(-n+2){border-bottom:1px solid var(--ita-border)}
+html[data-ita-theme="a"] #dash-output .kpi>strong{font-size:clamp(30px,3vw,40px);font-weight:650;letter-spacing:-.035em;line-height:1.1}
+html[data-ita-theme="a"] #dash-output .kpi:first-child>strong{color:var(--ita-accent)}
+html[data-ita-theme="a"] #dash-output>.kpi-grid+p{grid-column:1;grid-row:2;font-size:12px;line-height:1.8;margin:0}
+html[data-ita-theme="a"] #dash-output>.kpi-grid+p+p{grid-column:1;grid-row:3;margin:0}
+html[data-ita-theme="a"] #dash-output>.dash-chart-card{grid-column:auto;margin:0;padding:24px;border-radius:16px;background:var(--ita-surface);box-shadow:none}
+html[data-ita-theme="a"] #dash-output>.dash-chart-card:first-of-type{grid-column:2;grid-row:1 / span 3;background:radial-gradient(ellipse at top right,var(--ita-next-light),var(--ita-transparent) 65%),var(--ita-surface)}
+html[data-ita-theme="a"] .dash-chart-card>h3{font-size:18px;letter-spacing:-.02em;line-height:1.4;margin-bottom:24px}
+html[data-ita-theme="a"] .dash-chart{height:300px}
+html[data-ita-theme="a"] .dash-table{margin:20px 0;position:relative;border:1px solid var(--ita-border);border-radius:10px;background:var(--ita-surface)}
+html[data-ita-theme="a"] .dash-table caption{padding:12px 16px;font-size:12px;color:var(--ita-text-muted)}
+html[data-ita-theme="a"] .dash-table :is(th,td){padding:14px 16px;line-height:1.6}
+html[data-ita-theme="a"] [data-dash-paged]>.pagination-controls{font-size:12px;gap:12px;flex-wrap:wrap}
+html[data-ita-theme="a"] #dash-export{padding:24px;background:var(--ita-surface);border:1px solid var(--ita-border);border-radius:16px}
+@media(max-width:1100px){html[data-ita-theme="a"] #dash-output:has(>.kpi-grid){grid-template-columns:minmax(0,1fr)}html[data-ita-theme="a"] #dash-output>*{grid-column:1!important;grid-row:auto!important}html[data-ita-theme="a"] #dash-output>.kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr))}html[data-ita-theme="a"] body[data-ui-theme] #dash-output .kpi{padding:18px 14px;min-height:135px;border-bottom:0!important;border-right:1px solid var(--ita-border)}html[data-ita-theme="a"] body[data-ui-theme] #dash-output .kpi:last-child{border-right:0}}
+@media(max-width:767px){html[data-ita-theme="a"] #dashboard-live-panel{padding:0}html[data-ita-theme="a"] #dash-output{gap:18px}html[data-ita-theme="a"] #dash-output>.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-ita-theme="a"] body[data-ui-theme] #dash-output .kpi:nth-child(-n+2){border-bottom:1px solid var(--ita-border)!important}html[data-ita-theme="a"] body[data-ui-theme] #dash-output .kpi:nth-child(even){border-right:0}html[data-ita-theme="a"] #dash-output>.dash-chart-card{padding:20px 14px}html[data-ita-theme="a"] .dash-chart{height:260px}}
