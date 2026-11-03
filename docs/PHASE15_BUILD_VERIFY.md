@@ -1,5 +1,9 @@
 # Phase 15 A — triển khai theo màn
 
+## 03/11/2026 — Giấy phép A
+
+Bộ lọc/list/record và các form thông tin/cấp phát/xác thực key phân vùng nền đặc, spacing/typography theo A. Không đổi masking/reveal/storage/permission. `ita_redesign_licenses_browser.js` **32/32 đạt** API mock: validation ngày, metadata/key input clear, CSRF/reauth/override reason, key không vào storage và tự ẩn10giây, lỗi audit không lộ key, ba vai trò và bounds. Chưa key/DB/host thật. Test cũ không sửa.
+
 ## 03/11/2026 — Phân bổ A
 
 Khu chọn thiết bị, tìm người nhận, hồ sơ và bàn giao có phân cấp rõ; không đổi pagination/server search. `ita_redesign_assignments_browser.js`: **35/35 đạt** API mock cho ba vai trò, payload recipient/version/CSRF, xác nhận/thu hồi/history/conflict/uncertain-save và bounds. Không sửa assertion/selector test cũ. Chưa PDF thật/DB/host.

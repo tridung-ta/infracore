@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 03/11/2026 — Phase 15 A: giấy phép
+
+Phân bổ commit `682331b`. Giấy phép A browser32/32 API mock đạt, giữ reauth/CSRF/override/masking/clear key. Chưa DB/host. Tiếp tục vòng đời.
+
 ## 03/11/2026 — Phase 15 A: phân bổ
 
 Import commit `12c581e`. Phân bổ A browser35/35 API mock đạt, giữ người nhận/version/CSRF và recovery. Không DB/host. Tiếp tục giấy phép/vòng đời/dự báo.

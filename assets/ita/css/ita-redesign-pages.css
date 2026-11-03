@@ -1,4 +1,14 @@
 /* Additional workspaces, progressively enabled through opt-in theme A. */
+html[data-ita-theme="a"] #licenses-panel :is(.license-controls,.assignment-controls){padding:24px;gap:20px;background:var(--ita-bg);border-bottom:1px solid var(--ita-border)}
+html[data-ita-theme="a"] #licenses-panel .table-scroll{position:relative;border-block:1px solid var(--ita-border)}
+html[data-ita-theme="a"] #licenses-panel :is(th,td){padding:18px 22px;font-size:13px;line-height:1.7}
+html[data-ita-theme="a"] #licenses-panel .table-footer{padding:20px 24px}
+html[data-ita-theme="a"] #license-record{padding:24px;border-top:1px solid var(--ita-border)}
+html[data-ita-theme="a"] #license-record>form{padding:24px;border:1px solid var(--ita-border);border-radius:14px;background:var(--ita-bg);margin-block:24px}
+html[data-ita-theme="a"] #license-record .license-fields{gap:20px}
+html[data-ita-theme="a"] #license-record label{font-size:13px;margin-bottom:8px}
+html[data-ita-theme="a"] #licenses-panel .license-alert{background:var(--ita-warning-soft);color:var(--ita-warning);border-radius:8px}
+@media(max-width:767px){html[data-ita-theme="a"] #licenses-panel :is(.license-controls,.assignment-controls){padding:20px 16px}html[data-ita-theme="a"] #licenses-panel :is(th,td){padding:16px}html[data-ita-theme="a"] #license-record,html[data-ita-theme="a"] #license-record>form{padding:20px 16px}}
 html[data-ita-theme="a"] #assignments-panel #assignment-live{padding:28px}
 html[data-ita-theme="a"] #assignments-panel .handover-picker{padding:24px;background:var(--ita-bg);border:1px solid var(--ita-outline);border-radius:14px;gap:20px}
 html[data-ita-theme="a"] #assignments-panel #handover-search-form{padding-block:24px;margin:0;border-bottom:1px solid var(--ita-border);gap:18px}
