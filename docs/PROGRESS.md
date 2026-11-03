@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 03/11/2026 — Phase 15 A: nhật ký
+
+Tài khoản commit `30d2dc6`. Nhật ký A formatter8/8 +admin/audit/login14/14 mock đạt. Helper mock đã có banner ngay khi mở; không đổi runtime auth/formatter/test cũ. Chưa DB/host. Tiếp tục cảnh báo/báo cáo và mạng.
+
 ## 03/11/2026 — Phase 15 A: tài khoản/quyền
 
 Dự báo commit `10e8939`. Bố cục tài khoản A: quyền15/tạo28/profile21/filter12 kiểm RAM mock đạt. Profile test mới dùng same-shell navigation đúng state Set hiện có; cảnh báo uncertain sau hard reload chưa bền, ghi giới hạn, không coi đã PASS. Không sửa test gốc/BE/DB. Tiếp tục nhật ký/cảnh báo/mạng và hồi quy.

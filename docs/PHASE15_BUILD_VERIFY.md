@@ -1,5 +1,9 @@
 # Phase 15 A — triển khai theo màn
 
+## 03/11/2026 — Nhật ký A
+
+Filter/date shortcuts và bảng audit có nhịp rõ; disclosure nội dung đổi giữ nguyên formatter/masking. Audit formatter **8/8**, admin/audit/login responsive **14/14 đạt** trong bài mới bật A. Lượt đầu helper login mock thiếu nhãn MOCK trước submit; đã thêm banner vào `.tmp/login-mock-bridge.js` ignored, chạy lại giữ nguyên assertion đạt. Không đổi runtime login/formatter hoặc bài gốc; chưa auth/DB/host.
+
 ## 03/11/2026 — Tài khoản/quyền A
 
 Bộ lọc/list/form và nhóm quyền cùng token/spacing A, checkbox18px, label44px, nhóm disclosure không kéo giãn nhóm bên cạnh. Fixture RAM loopback18767 (`.tmp/phase14-preview18767.cjs`), không PHP/DB; CSP fixture này dễ hơn source, không dùng để nghiệm thu CSP host.

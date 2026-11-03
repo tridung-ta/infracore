@@ -1,4 +1,13 @@
 /* Additional workspaces, progressively enabled through opt-in theme A. */
+html[data-ita-theme="a"] #audit-panel .audit-filters{padding:24px;background:var(--ita-bg);border-bottom:1px solid var(--ita-border);gap:20px}
+html[data-ita-theme="a"] #audit-panel .audit-date-shortcuts{border-top:1px solid var(--ita-border);padding-top:18px;gap:10px}
+html[data-ita-theme="a"] #audit-panel :is(th,td){padding:18px 22px;font-size:13px;line-height:1.75;vertical-align:top}
+html[data-ita-theme="a"] #audit-panel .admin-table-wrap{position:relative}
+html[data-ita-theme="a"] #audit-panel td details{padding:14px 16px;background:var(--ita-bg);border:1px solid var(--ita-border);border-radius:9px;min-width:0}
+html[data-ita-theme="a"] #audit-panel td summary{font-weight:600;color:var(--ita-accent);min-height:28px}
+html[data-ita-theme="a"] #audit-panel pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ita-text-muted);font-size:12px;line-height:1.8}
+html[data-ita-theme="a"] #audit-panel .table-footer{padding:20px 24px}
+@media(max-width:767px){html[data-ita-theme="a"] #audit-panel .audit-filters{padding:20px 16px}html[data-ita-theme="a"] #audit-panel :is(th,td){padding:16px}}
 html[data-ita-theme="a"] #users-panel #user-filters{padding:24px;margin:0;background:var(--ita-bg);border-block:1px solid var(--ita-border);gap:20px}
 html[data-ita-theme="a"] #users-panel .admin-table-wrap{position:relative}
 html[data-ita-theme="a"] #users-panel :is(th,td){padding:18px 22px;line-height:1.7}
