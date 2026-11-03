@@ -1,4 +1,10 @@
 /* Additional workspaces, progressively enabled through opt-in theme A. */
+html[data-ita-theme="a"][data-ita-view="alerts"] #dash-alert-filters{padding:24px;border:1px solid var(--ita-border);border-radius:14px;background:var(--ita-surface);gap:20px}
+html[data-ita-theme="a"][data-ita-view="alerts"] #dash-output>p{padding:18px 20px;border-left:3px solid var(--ita-warning);background:var(--ita-warning-soft);border-radius:8px;font-size:14px}
+html[data-ita-theme="a"][data-ita-view="alerts"] #dash-output .dash-table{border-top:3px solid var(--ita-warning)}
+html[data-ita-theme="a"] #alerts-panel .alert-list{gap:16px;padding:24px}
+html[data-ita-theme="a"] #alerts-panel .alert-item{padding:20px;border-radius:12px;background:var(--ita-bg);border-color:var(--ita-border)}
+@media(max-width:767px){html[data-ita-theme="a"][data-ita-view="alerts"] #dash-alert-filters{padding:20px 16px}}
 html[data-ita-theme="a"] #audit-panel .audit-filters{padding:24px;background:var(--ita-bg);border-bottom:1px solid var(--ita-border);gap:20px}
 html[data-ita-theme="a"] #audit-panel .audit-date-shortcuts{border-top:1px solid var(--ita-border);padding-top:18px;gap:10px}
 html[data-ita-theme="a"] #audit-panel :is(th,td){padding:18px 22px;font-size:13px;line-height:1.75;vertical-align:top}

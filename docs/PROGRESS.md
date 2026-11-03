@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 03/11/2026 — Phase 15 A: cảnh báo
+
+Nhật ký commit `c3d2d3c`. Cảnh báo A17/17 API mock đạt, giữ count/state/account/no POST. Bài mới đối chiếu cache URL hiện hành của shell/dashboard; không đổi test cũ. Chưa DB/host. Tiếp tục báo cáo/mạng.
+
 ## 03/11/2026 — Phase 15 A: nhật ký
 
 Tài khoản commit `30d2dc6`. Nhật ký A formatter8/8 +admin/audit/login14/14 mock đạt. Helper mock đã có banner ngay khi mở; không đổi runtime auth/formatter/test cũ. Chưa DB/host. Tiếp tục cảnh báo/báo cáo và mạng.

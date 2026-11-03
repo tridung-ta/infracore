@@ -1,5 +1,9 @@
 # Phase 15 A — triển khai theo màn
 
+## 03/11/2026 — Cảnh báo A
+
+Phạm vi view hiện hành được ghi bằng data-ita-view để style cảnh báo riêng; không đổi state/filter hoặc số bell. `ita_redesign_alerts_browser.js` lấy suite live ita_alert_session_browser, **17/17 đạt**, gồm count/identity/account isolation/storage fallback/no POST. Expected cache URL trong bài mới cập nhật shell→20261102-a2 và dashboard→20261103-a1 theo source; không nới assertion. Lượt gọi nhầm suite prototype dashboard.html không thuộc runtime dừng do MIME/download, không dùng làm kết quả theme. Source test cũ không đổi.
+
 ## 03/11/2026 — Nhật ký A
 
 Filter/date shortcuts và bảng audit có nhịp rõ; disclosure nội dung đổi giữ nguyên formatter/masking. Audit formatter **8/8**, admin/audit/login responsive **14/14 đạt** trong bài mới bật A. Lượt đầu helper login mock thiếu nhãn MOCK trước submit; đã thêm banner vào `.tmp/login-mock-bridge.js` ignored, chạy lại giữ nguyên assertion đạt. Không đổi runtime login/formatter hoặc bài gốc; chưa auth/DB/host.

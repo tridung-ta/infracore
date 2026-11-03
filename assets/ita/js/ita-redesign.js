@@ -5,6 +5,7 @@
  let selected=false,low=false,activeTransition=null,sequence=0;
  try{selected=localStorage.getItem(key)==='a';low=localStorage.getItem(loadKey)==='on';}catch(error){}
  function apply(){
+  root.dataset.itaView=location.hash.slice(1)||'overview';
   if(selected)root.dataset.itaTheme='a';else delete root.dataset.itaTheme;
   root.dataset.itaLowEffects=String(low);
   document.querySelectorAll('[data-redesign-toggle]').forEach(button=>{
@@ -34,6 +35,7 @@
   try{selected=localStorage.getItem(key)==='a';low=localStorage.getItem(loadKey)==='on';}catch(error){selected=false;}
   apply();dispatchEvent(new CustomEvent('ita:redesign',{detail:{enabled:selected,lowEffects:low}}));
  });
+ addEventListener('ita:view',()=>{root.dataset.itaView=location.hash.slice(1)||'overview';});
  function transition(update){
   const current=++sequence;activeTransition?.skipTransition();
   const sensitive=document.querySelector('dialog[open],.modal.show')||[...document.querySelectorAll('input[type="password"]')].some(n=>n.value);
