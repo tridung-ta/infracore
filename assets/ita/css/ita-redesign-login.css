@@ -21,7 +21,5 @@ html[data-ita-theme="a"] .ita-feature p{font-size:14px;line-height:1.75;color:va
 html[data-ita-theme="a"] .ita-feature svg{height:92px;margin-bottom:20px}
 html[data-ita-theme="a"] .login-hero-foot{font-size:12px;color:var(--ita-text-muted)}
 html[data-ita-theme="a"] .login-mode-toggle{margin-bottom:12px}
-html[data-ita-theme="a"] .login-theme-controls{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-html[data-ita-theme="a"] .login-theme-controls button{margin:0}
 @media(max-width:1100px){html[data-ita-theme="a"] .login-content{padding:36px;gap:36px;grid-template-columns:minmax(0,1fr) minmax(320px,1fr)}html[data-ita-theme="a"] .login-card{padding:28px}html[data-ita-theme="a"] .login-topology{max-height:160px}}
 @media(max-width:767px){html[data-ita-theme="a"] .login-content{display:flex;flex-direction:column;gap:28px;padding:28px 20px}html[data-ita-theme="a"] .login-form-panel{order:0;width:100%}html[data-ita-theme="a"] .login-hero{order:1;width:100%;padding:28px 0;border-top:1px solid var(--ita-border)}html[data-ita-theme="a"] .login-card{padding:28px 22px}html[data-ita-theme="a"] .login-hero .brand{margin-bottom:28px}html[data-ita-theme="a"] .login-card h1{font-size:27px}html[data-ita-theme="a"] .ita-feature svg{height:48px;margin:0}html[data-ita-theme="a"] .ita-feature h3{font-size:17px}html[data-ita-theme="a"] .ita-feature p{font-size:13px}html[data-ita-theme="a"] .login-topology{max-height:200px}}

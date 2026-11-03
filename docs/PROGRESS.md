@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 03/11/2026 — A là giao diện chính, bỏ hai nút phụ theo user
+
+Đã bỏ Giao diện A/Kính mờ; giữ nguyên một nút Command/Focus. A có sẵn trong HTML và bỏ preference bật/tắt A/low cũ, không auto đổi theme. Smarty/syntax đạt; browser25/25 +transition8/8 +Swiper37/37 đạt trên fixture, review source không finding chặn. Không PHP/DB/server/ZIP/push/merge/deploy. Các mục mặc định tắt ở lịch sử Phase15 đã được quyết định này thay thế.
+
 ## 03/11/2026 — Bàn giao source Phase15 A
 
 Source tổng kiểm `df2442a`, runtime delta17path có SHA-256 ở PHASE15_RUNTIME_INVENTORY.json; không phải gói upload. Commit theo màn, URL local và toàn bộ giới hạn ở PHASE15_BUILD_HANDOFF. Đã hoàn tất lớp FE/fixture, theme mặc định tắt; chưa Apache/DB/host, chưa push/merge/ZIP/deploy. Rủi ro uncertain sau hard reload vẫn mở. Bảo toàn thay đổi ngoài phạm vi.

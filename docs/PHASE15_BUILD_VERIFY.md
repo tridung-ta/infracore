@@ -1,5 +1,11 @@
 # Phase 15 A — triển khai theo màn
 
+## 03/11/2026 — Chốt A làm giao diện chính, chỉ giữ Command/Focus
+
+User yêu cầu bỏ đúng hai nút Giao diện A/Kính mờ. Đã bỏ markup và handler/preference tương ứng; A khai báo trực tiếp trên HTML layout/login/error, áp dụng cả trước JS. Bỏ đọc ita.redesign/ita.redesign.low nên trạng thái off/low cũ không làm giao diện sai. Không tự luân phiên theme; Command/Focus/ItaMotion giữ nguyên logic hiện có. Cache key JS/base CSS/login CSS a4.
+
+Smarty render shell/login đạt; node --check ita-redesign.js đạt. Bài ita_redesign_browser.js cập nhật contract trình bày (không assertion bảo mật): **25/25 đạt**, A mặc định dù preference cũ off/low, không còn nút phụ, chỉ một Command/Focus ở shell/login, chuyển qua lại hai chế độ, bounds1366/768/390 và reduced-motion. Transition **8/8**, Swiper/login/guide **37/37** chạy lại đạt, giữ CSRF/keyboard/focus/lifecycle/CSP checks. Review độc lập không finding chặn. Chưa DB/Apache/host mới. Các đoạn default-off/rollback bằng nút bên dưới là lịch sử trước quyết định này, không phải hướng dẫn hiện hành.
+
 ## Tổng kiểm BUILD — 03/11/2026
 
 **Lớp FE A đã có source cho các màn đã liệt kê; mặc định tắt. Chưa đóng phase theo nghiệm thu Apache/DB/host.** Mỗi màn một commit trên feature/ita-redesign; không merge/push/ZIP/upload/deploy. Không sửa PHP/SQL/API/server/.htaccess trong các commit Phase15. Các thay đổi cũ ngoài phạm vi vẫn giữ nguyên.

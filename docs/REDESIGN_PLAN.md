@@ -1,6 +1,6 @@
 # Phase 15 — Kế hoạch xây lại lớp giao diện
 
-02–03/11/2026. **User đã chọn A — Kính mờ / Ánh sáng và yêu cầu BUILD.** Mốc `backup/pre-phase15-20261102` → nhánh `feature/ita-redesign`. Đã triển khai lớp FE opt-in vào template/runtime, mặc định tắt; kiểm bằng Smarty và browser static/API mock. Chưa nghiệm thu Apache/DB/host, chưa đóng gói/push/merge/deploy. Kết quả từng màn và giới hạn xem PHASE15_BUILD_VERIFY.md.
+02–03/11/2026. **User đã chọn A — Kính mờ / Ánh sáng và yêu cầu BUILD.** Mốc `backup/pre-phase15-20261102` → nhánh `feature/ita-redesign`. Đã triển khai A làm giao diện chính theo chốt mới03/11, chỉ giữ Command/Focus; kiểm bằng Smarty và browser static/API mock. Chưa nghiệm thu Apache/DB/host, chưa đóng gói/push/merge/deploy. Kết quả từng màn và giới hạn xem PHASE15_BUILD_VERIFY.md.
 
 ### Định hướng A đã chốt
 
@@ -56,11 +56,11 @@ Theo [MDN startViewTransition](https://developer.mozilla.org/en-US/docs/Web/API/
 
 Preview tắt stylesheettransition khi preferenceoff/tabẩn và CSS opt-out khi reduced-motion. Browser không hiểu at-rule tự bỏ qua. Same-document API lỗi/không có phải vẫn render được view; view đổi nhanh dùng generation/skip để callback cũ không chèn lại UI. Kiểm browserAPI đang có trênChromelocal không thay kiểm Firefox/Safari/Edgehost thật.
 
-## 5. Theme mới mặc định tắt — đã triển khai FE
+## 5. A làm giao diện chính — đã chốt sau BUILD
 
-Adapter thực `ita-redesign.js` đọc preference `ita.redesign`, mặc định **false**, dùng scope `[data-ita-theme="a"]`. Nút Giao diện A ở sidebar/login bật/tắt; Kính mờ điều khiển blur. Command/Focus giữ hành vi cũ. Không viết PHP/config để đưa flag mới vào response. Nếu cần BE/server thay đổi phải gate riêng.
+HTML layout/login/error khai báo `[data-ita-theme="a"]` trực tiếp. Adapter không còn đọc preference bật/tắt theme/kính; hai nút phụ đã bỏ theo user. Chỉ giữ Command/Focus với hành vi cũ. Không tự chuyển giao diện theo timer. Không viết PHP/config để đưa flag mới vào response. Nếu cần BE/server thay đổi phải gate riêng.
 
-Preview A/B/C vẫn là entry riêng ngoài runtime, preference `ita.phase15.motion` tách với site. Runtime đã có adapter/stylesheet A và nút lựa chọn. Tắt Giao diện A bỏ scope, về CSS cũ; không sửa DB. Chưa package hoặc deploy bất kỳ thay đổi Phase15 nào.
+Preview A/B/C vẫn là entry riêng ngoài runtime, preference `ita.phase15.motion` tách với site. Runtime A là giao diện chính; muốn hoàn tác source dùng commit/tag đã kiểm, không thêm công tắc phụ vào sản phẩm. Chưa package hoặc deploy bất kỳ thay đổi Phase15 nào.
 
 ## 6. Thứ tự thực hiện sau duyệt — mỗi màn một commit
 

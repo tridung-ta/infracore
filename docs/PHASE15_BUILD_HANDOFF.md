@@ -1,13 +1,13 @@
 # Phase 15 A — bàn giao source/local, 03/11/2026
 
-**Lớp giao diện A đã triển khai, mặc định tắt. Chưa nghiệm thu Apache/DB/host hoặc triển khai production.** Source cố định `df2442a9c9ba745296d4af2fca7c562a3ba91eec` trên `feature/ita-redesign`, baseline `backup/pre-phase15-20261102`.
+**A đã là giao diện chính theo chốt mới ngày03/11/2026, chỉ giữ Command/Focus; không còn hai nút A/kính mờ. Chưa nghiệm thu Apache/DB/host hoặc triển khai production.** Source ban đầu `df2442a9c9ba745296d4af2fca7c562a3ba91eec` đã được cập nhật theo quyết định này; source hiện hành xem PHASE15_RUNTIME_INVENTORY.json. Nhánh `feature/ita-redesign`, baseline `backup/pre-phase15-20261102`.
 
 ## Xem ngay trên máy này
 
 - Shell RAM mock: http://127.0.0.1:18767/#overview
 - Login Smarty có guard không gửi tài khoản: http://127.0.0.1:18768/assets/ita/mock/login-preview.html
 
-Bấm **Giao diện A: Tắt** ở sidebar/login để bật A. Chọn Hiệu ứng Bật/Command để xem navy/kính/chuyển động; Focus vẫn là chế độ sáng/giảm chuyển động. **Kính mờ** bỏ blur. Mobile mở menu để thấy các nút. Bản local có nhãn MOCK, chỉ dữ liệu giả; không nhập credential thật. Hai server loopback đã để chạy cho user xem, browser QA đã đóng khi bàn giao. Sau reboot cần chạy lại helper local ignored, không phải dùng server này cho production.
+A tự áp dụng khi mở trang. Chỉ dùng nút **Command/Focus** hiện có: Command navy/kính/chuyển động, Focus sáng/giảm chuyển động. Mobile mở menu để thấy nút này. Bản local có nhãn MOCK, chỉ dữ liệu giả; không nhập credential thật. Hai server loopback đã để chạy cho user xem, browser QA đóng khi bàn giao. Sau reboot cần chạy lại helper local ignored, không phải dùng server này cho production.
 
 ## Commit theo màn
 
@@ -49,4 +49,4 @@ Khi user giao nhiệm vụ release riêng: cập nhật allowlist/manifest F11.5
 
 Không mang tests/design/docs/PRODUCT/DESIGN/.tmp/.tools/cache/log/mock/private/config vào runtime; giữ dependency pinned hiện có. Kiểm CSS/JS mới trên Apache, WOFF2/CSP và `.htaccess` theo checklist trước triển khai khi được giao. Chưa ZIP/upload/push/merge/deploy.
 
-Hoàn tác FE: tắt Giao diện A để về lớp cũ; không cần thay DB. Tag baseline chỉ bảo toàn source tracked, không khôi phục untracked/config/uploads/DB. Không reset working tree hoặc dùng tag như bản backup toàn bộ hệ thống.
+Hoàn tác source khi cần dùng commit/tag đã kiểm, không còn nút tắt A trong sản phẩm. Tag baseline chỉ bảo toàn source tracked, không khôi phục untracked/config/uploads/DB. Không reset working tree hoặc dùng tag như bản backup toàn bộ hệ thống.

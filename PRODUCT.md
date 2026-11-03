@@ -6,6 +6,6 @@ InfraCore phục vụ đội IT quản lý hồ sơ thiết bị, bàn giao/thu 
 
 Chế độ thiết kế: **Operate**. Dữ liệu, thông báo kết quả, trạng thái đang xử lý và đường quay lại quan trọng hơn trang trí. Tiếng Việt là ngôn ngữ chính, VND và ngày/giờ Việt Nam theo contract hiện có. Không thêm claim giám sát mạng tự động, dữ liệu realtime hay chức năng chưa có.
 
-Stack đã chốt: Smarty4.5.5, Bootstrap5.3.8, JavaScript thuần, dependency cục bộ; production không Node build/jQuery/GSAP. Tom Select và Swiper giữ phạm vi đã duyệt. Theme A là lớp FE tùy chọn; không thay auth, API, SQL, version, CSRF, payload hay quyền server.
+Stack đã chốt: Smarty4.5.5, Bootstrap5.3.8, JavaScript thuần, dependency cục bộ; production không Node build/jQuery/GSAP. Tom Select và Swiper giữ phạm vi đã duyệt. Theme A là giao diện chính, chỉ giữ Command/Focus; không thay auth, API, SQL, version, CSRF, payload hay quyền server.
 
 Các mock/preview chỉ minh họa bằng dữ liệu giả, phải có nhãn rõ và ngoài gói runtime. Kết quả browser mock không chứng minh DB/host; hồ sơ kiểm thật và giới hạn ở docs/PHASE15_BUILD_VERIFY.md.

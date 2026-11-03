@@ -1,5 +1,9 @@
 # Quyết định của dự án 5
 
+## 03/11/2026 — A làm giao diện chính, chỉ giữ Command/Focus
+
+User chốt bỏ hai nút Giao diện A/Kính mờ, không bỏ Focus. A khai báo trực tiếp trong HTML layout/login/error, không đọc preference theme/low cũ, không tự luân phiên3/5giây. Giữ nguyên Command/Focus theo ItaMotion. Quyết định này thay thế default-off và nút phụ của bản BUILD trước; không mở rộng quyền DB/server/deploy.
+
 ## 03/11/2026 — Phase15 BUILD A theo user
 
 User chọn A kính mờ/ánh sáng và yêu cầu BUILD. Runtime FE opt-in qua preference ita.redesign=a, selector html[data-ita-theme=a], mặc định tắt; nút riêng không đổi quan hệ motion Command/Focus. Alias token giữ compatibility, không xóa CSS cũ. Kính giới hạn chrome, giảm kính/reduced-motion có nền đặc. View Transitions chỉ same-document, bỏ snapshot khi modal/password/key đang hiện hoặc vào/rời mạng; không MPA auth. Không thư viện mới, không PHP/DB/API/server/.htaccess, không push/merge/deploy. Review/fixture không thay nghiệm thu host/DB. Tài liệu PRODUCT/DESIGN ghi hệ thiết kế đã chọn; source/test/giới hạn ở PHASE15_BUILD_VERIFY.

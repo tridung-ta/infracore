@@ -1,4 +1,4 @@
-/* Phase 15 A. Every rule is opt-in; old surface remains available. */
+/* Phase 15 A, main presentation. Scope keeps unrelated legacy pages intact. */
 html[data-ita-theme="a"] body{background:var(--ita-bg);font-size:14px;line-height:1.6;letter-spacing:0}
 html[data-ita-theme="a"] .sidebar{background:var(--ita-next-glass);backdrop-filter:blur(var(--ita-next-blur));border-right:1px solid var(--ita-border);box-shadow:none}
 html[data-ita-theme="a"] .topbar{background:var(--ita-next-glass);backdrop-filter:blur(var(--ita-next-blur));border-bottom:1px solid var(--ita-border);min-height:76px;box-shadow:none}
@@ -38,8 +38,6 @@ html[data-ita-theme="a"] :is(th,td){font-size:13px}
 html[data-ita-theme="a"] th{background:var(--ita-table-heading);color:var(--ita-text-muted);font-weight:600}
 html[data-ita-theme="a"] .app-toast{background:var(--ita-surface-2);color:var(--ita-text);border:1px solid var(--ita-outline);border-radius:12px;box-shadow:var(--ita-elevation);font-size:14px;padding:18px 22px}
 html[data-ita-theme="a"] .app-footer{color:var(--ita-text-muted);font-size:12px;border-top:1px solid var(--ita-border)}
-html[data-ita-theme="a"] :is([data-redesign-toggle],[data-redesign-low]){font-size:12px;text-align:left;margin-top:8px}
-html[data-ita-theme="a"][data-ita-low-effects="true"] :is(.sidebar,.topbar){backdrop-filter:none;background:var(--ita-chrome)}
 @media(prefers-reduced-motion:reduce){html[data-ita-theme="a"] :is(.sidebar,.topbar){backdrop-filter:none;background:var(--ita-chrome)}}
 @media(max-width:767px){
  html[data-ita-theme="a"] .topbar-left{min-width:0;flex:1;gap:12px}
