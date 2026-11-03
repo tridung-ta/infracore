@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 03/11/2026 — Phase 15 A: trang lỗi
+
+Guide commit `e5acfb2`. Error template/CSS A Smarty+browser41/41 cho403/404/500/503 đạt trên transport mock. Không đổi HTTP/PHP handler. Các màn FE đã có lớp A; đang hồi quy tổng hợp, chưa nghiệm thu Apache/DB/host.
+
 ## 03/11/2026 — Phase 15 A: Hướng dẫn nhanh
 
 Mạng commit `229ac6c`. Modal Hướng dẫn nhanh A và Swiper/login37/37 source-CSP fixture đạt sau CSS mới; giữ chữ/lifecycle. Tiếp tục trang lỗi và tổng kiểm.

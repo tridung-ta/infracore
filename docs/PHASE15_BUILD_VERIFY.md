@@ -1,5 +1,9 @@
 # Phase 15 A — triển khai theo màn
 
+## 03/11/2026 — Trang lỗi A
+
+Template error chỉ thêm JS preference/CSS ngoài; giữ status/title/message/reference escape và links hiện có. CSS error riêng opt-in A, nền đặc, control44px, focus rõ. `.tmp/render-redesign-errors.php` render Smarty với dữ liệu giả cho403/404/500/503; `.tmp/make-redesign-errors.py` đưa output vào bản chạy của ita_phase11_error_page_browser (giữ assertion gốc, thêm preference A/origin/ảnh). **41/41 đạt** heading/escaping/reference/bounds/target/focus, ảnh `.tmp/phase15-build/error-*`. Không sửa PHP dự án hoặc HTTP error handler, chưa kiểm status thật Apache/host. Helper/output test chỉ trong .tmp, ngoài Git/deploy.
+
 ## 03/11/2026 — Hướng dẫn nhanh A
 
 Modal/card/icon/typography theo A, giữ nguyên chữ đã duyệt và Bootstrap/Swiper lifecycle. Chạy lại nguyên `ita_redesign_swiper_browser.js` **37/37 đạt** sau thay đổi: keyboard/focus/cleanup, ba viewport, reduced-motion/login/CSRF/CSP source fixture. Không sửa selector/assertion. Chưa session/DB/host thật.
