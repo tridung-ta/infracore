@@ -1,5 +1,11 @@
 # Phase 15 A — triển khai theo màn
 
+## 03/11/2026 — Ticket A
+
+CSS riêng: phân vùng filter/list/create/record/history/report, card summary và khu xử lý hai cột ở desktop, một cột mobile; trạng thái/feedback giữ chữ. Không thay bộ tìm thiết bị server hoặc luồng nghiệp vụ. Đã xem ảnh desktop/mobile từ suite và chỉnh wrapper nền trùng, form năm thống kê.
+
+`ita_redesign_tickets_browser.js`: **70/70 đạt**, ba vai trò, lookup scope/escaping, create/assign/transition/ready/cost version/CSRF, xác nhận/cancel, lỗi503/uncertain-write và không tự retry POST. `ita_redesign_ticket_statistics_browser.js`: **49/49 đạt**, exact totals/filter/page/year/error/no POST. Bản mới chỉ bật A/đổi origin; assertion và selector gốc giữ nguyên. Ảnh `.playwright-cli/phase07-*` trên D, log `.tmp/phase15-build/tickets.log`, ticket-statistics.log. Chưa DB/host.
+
 ## 03/11/2026 — Tài sản và Tom Select A
 
 CSS riêng cho filter/table/editor/detail/danh mục; giữ form và ID. Padding/typography, dialog cuộn trong viewport và trạng thái lưu/lỗi dễ đọc; native source select vẫn giữ giá trị. `ita_redesign_assets_browser.js`: **30/30 đạt**, gồm ba vai trò, create/update version, payload bộ phận10/giá0.00, lỗi409, status required, soft-delete confirmation, advanced filter, escaping. `ita_redesign_tom_browser.js`: **22/22 đạt**, required/reset/disabled/rerender/FormData CSRF/version và Command/Focus1366/768/390. Không DB/host.

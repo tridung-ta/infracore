@@ -1,5 +1,9 @@
 # Tiến độ dự án 5
 
+## 03/11/2026 — Phase 15 A: ticket
+
+Tài sản commit `85408b9`. Ticket A đã dựng lại khu list/create/record/history/report theo theme; browser70/70 +thống kê49/49 trên API mock đạt, giữ permission/CSRF/version/payload. Không đổi test cũ/bộ tìm thiết bị server. Tiếp tục các màn còn lại và hồi quy cuối; chưa đóng toàn phase.
+
 ## 03/11/2026 — Phase 15 A: tài sản
 
 Dashboard commit `23f4c2e`. Tài sản/editor A: browser30/30 và Tom Select22/22 trên mock đạt; giữ payload/quyền/CSRF/version. Có một lỗi payload gián đoạn lượt đầu chưa kết luận root cause; thao tác test mới chọn option10 định danh, assertion giữ nguyên, ledger trong PHASE15_BUILD_VERIFY. Không sửa bài cũ/DB/host. Tiếp tục ticket.
