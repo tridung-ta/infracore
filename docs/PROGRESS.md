@@ -1,6 +1,6 @@
 ## 04/11/2026 — Phase16 QR & kiểm kê (source/local)
 
-BE-GATE16 user đã duyệt. Đã build QR/in tem/deep link có auth và kiểm kê snapshot/record/close; user tự SQL+UAT host. Verify: PHP service33, QRdecode12, browser22+race4; auth29/asset39/assign203/routes16/deny75 đạt, không DB. SQLmanualP16 có preflight/DDL/grants/bootstrap, chưa chạy. Local18770MOCK; bảng/grants/phone/host/concurrency chưa kiểm. Xem PHASE16_QR_STOCKTAKE_VERIFY và PHASE16_HOST_UAT. Không tạo DB/seed, không agent upload/push/merge/deploy.
+BE-GATE16 user đã duyệt. Đã build QR/in tem/deep link có auth và kiểm kê snapshot/record/close; user tự SQL+UAT host. Verify: PHP service33, QRdecode12, browser23+race4; auth29/asset39/assign203/routes16/deny75 đạt, không DB. SQLmanualP16 có preflight/DDL/grants/bootstrap, chưa chạy. Local18770MOCK; bảng/grants/phone/host/concurrency chưa kiểm. Xem PHASE16_QR_STOCKTAKE_VERIFY và PHASE16_HOST_UAT. Không tạo DB/seed, không agent upload/push/merge/deploy.
 
 ## 04/11/2026 — Căn tiêu đề danh sách phiếu
 

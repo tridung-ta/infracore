@@ -2,7 +2,7 @@
  'use strict';
  if(document.body.dataset.mode!=='live')return;
  const $=id=>document.getElementById(id),api=(...args)=>window.ItaAdmin.api(...args),labels={unchecked:'Chưa kiểm',found:'Đã tìm thấy',missing:'Chưa tìm thấy',different:'Có sai khác'};
- let page=1,itemPage=1,selected=null,query='',busy=false,uncertain=false,qrAsset=null,sequence=0,lookupSequence=0,deepDone=false;
+ let page=1,itemPage=1,selected=null,query='',busy=false,uncertain=false,qrAsset=null,sequence=0,lookupSequence=0,deepDone=false,listMeta=null,itemMeta=null;
  const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
  const allowed=key=>window.ItaPolicy.can('inventory.'+key,key==='read'||key==='record'||window.itaLiveContext?.user?.role!=='support_technician');
  function message(text,error=false){const n=$('inventory-message');n.textContent=text;n.hidden=false;n.setAttribute('role',error?'alert':'status');n.classList.toggle('danger-text',error);n.tabIndex=-1;if(error){n.focus({preventScroll:true});n.scrollIntoView({block:'nearest'});}}
@@ -13,6 +13,7 @@
   $('inventory-close').hidden=!selected||selected.batch.state!=='open'||!allowed('close');
   $('inventory-close').disabled=busy||uncertain;
   document.querySelectorAll('.inventory-item').forEach(n=>n.querySelectorAll('button,select,textarea').forEach(c=>{c.disabled=busy||uncertain||selected?.batch.state!=='open'||!allowed('record');}));
+  if(listMeta)pager('inventory',listMeta);if(itemMeta)pager('inventory-items',itemMeta);
  }
  async function label(id){
   const request=++lookupSequence;
@@ -27,12 +28,12 @@
  function pager(prefix,d){$(prefix+'-prev').disabled=busy||d.page<=1;$(prefix+'-next').disabled=busy||d.page*d.per_page>=d.total;$(prefix+'-page').textContent=`Trang ${d.page} / ${Math.max(1,Math.ceil(d.total/d.per_page))} · ${d.total} kết quả`;}
  async function batches(){
   if(!allowed('read')){$('inventory-stocktake').hidden=true;return;}$('inventory-stocktake').hidden=false;const request=++sequence;
-  try{const d=await api('stocktakes',{page});if(request!==sequence)return;page=d.page;$('inventory-batches').replaceChildren(...d.rows.map(b=>{const card=node('article',undefined,'inventory-batch'),button=node('button','Mở đợt','secondary-button');button.type='button';button.addEventListener('click',()=>open(b.id));card.append(node('h4',b.title),node('p',`${b.department_name} · Hạn ${b.due_date}`,'muted'),node('strong',b.state==='closed'?'Đã đóng':'Đang kiểm'),button);return card;}));if(!d.rows.length)$('inventory-batches').append(node('p','Chưa có đợt kiểm kê trong phạm vi.','muted'));controls();pager('inventory',d);}
+  try{const d=await api('stocktakes',{page});if(request!==sequence)return;listMeta=d;page=d.page;$('inventory-batches').replaceChildren(...d.rows.map(b=>{const card=node('article',undefined,'inventory-batch'),button=node('button','Mở đợt','secondary-button');button.type='button';button.addEventListener('click',()=>open(b.id));card.append(node('h4',b.title),node('p',`${b.department_name} · Hạn ${b.due_date}`,'muted'),node('strong',b.state==='closed'?'Đã đóng':'Đang kiểm'),button);return card;}));if(!d.rows.length)$('inventory-batches').append(node('p','Chưa có đợt kiểm kê trong phạm vi.','muted'));controls();pager('inventory',d);}
   catch(error){if(request!==sequence)return;message(error.message,true);}
  }
  async function open(id,explicitReload=false){
   const request=++sequence;
-  try{const d=await api('stocktake',{id,page:itemPage,q:query});if(request!==sequence)return;selected=d;itemPage=d.page;if(explicitReload)uncertain=false;
+  try{const d=await api('stocktake',{id,page:itemPage,q:query});if(request!==sequence)return;selected=d;itemMeta=d;itemPage=d.page;if(explicitReload)uncertain=false;
    $('inventory-record').hidden=false;$('inventory-record-title').textContent=d.batch.title+ (d.batch.state==='closed'?' · Đã đóng':'');
    $('inventory-counts').textContent=Object.entries(labels).map(([key,title])=>title+': '+d.counts[key]).join(' · ');
    $('inventory-items').replaceChildren(...d.rows.map(item));controls();pager('inventory-items',d);

@@ -26,6 +26,8 @@ async(page)=>{
   check(true,'Explicit reload recovers from current server snapshot');
   while(await p.locator('.inventory-item select').evaluateAll(ns=>ns.some(n=>n.value===''))){const index=await p.locator('.inventory-item select').evaluateAll(ns=>ns.findIndex(n=>n.value===''));const form=p.locator('.inventory-item').nth(index);await form.locator('select').selectOption('found');const old=writes.length;await form.locator('button').click();await p.waitForFunction(()=>!document.querySelector('#inventory-create button').disabled);check(writes.length===old+1,'Remaining device saved once');}
   await p.locator('#inventory-close').click();await p.locator('#confirm-accept').click();await p.locator('#inventory-record-title').filter({hasText:'Đã đóng'}).waitFor();check(await p.locator('.inventory-item button').first().isDisabled(),'Closed batch read only');
+  await p.waitForFunction(()=>!document.getElementById('inventory-reload').disabled);
+  check(await p.locator('#inventory-items-prev').isDisabled()&&await p.locator('#inventory-items-next').isDisabled(),'Single-page pager remains disabled after save/close');
   check(errors.length===0,'No runtime errors');return {checks:checks.length,results:checks,scope:'Actual FE with RAM API fixture; no DB/host'};
  }finally{await c.close();}
 }
