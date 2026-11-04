@@ -1,3 +1,7 @@
+## 04/11/2026 — Căn tiêu đề danh sách phiếu
+
+FE: tiêu đề/nút có khoảng đệm, tách bộ lọc; mobile nút đầy hàng. Geometry hai mode1366/768/390 không overflow, ticket browser70/70 nguyên assertions đạt. Smarty render đạt. Chi tiết PHASE15_TICKET_HEADING_VERIFY; chỉ2file runtime. Chưa DB/host; user yêu cầu gói upload, không agent deploy/push/merge.
+
 ## 04/11/2026 — Đồng bộ hai chế độ và thông báo đăng nhập
 
 FE đã sửa4yêu cầu: login rõ/mã hỗ trợ thu gọn, bỏ banner cảnh báo, Focus có trình chiếu và grid dashboard chung Command, nhãn ngắn. Verify Smarty/node; Swiper37/dashboard9/modes30/alerts18 đạt trên fixture. Chi tiết PHASE15_MODE_SYNC_VERIFY. Chưa DB/host/gói/push/merge.
