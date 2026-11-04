@@ -1,3 +1,7 @@
+## 04/11/2026 — BE-GATE16 và kiểm DB do user thực hiện
+
+User duyệt OK BE-GATE16 cho QR/kiểm kê. Agent build source, unit/scripted/RAM UI, không tạo/kết nốiDB hoặc dùng credential. User tự SQLphpMyAdmin và UAT host, agent chỉ gói upload. QR tự chứa, decoder testonly ở.tools ngoài gói; không thư viện runtime mới. PHPita_mode thêm đúng3POSTkiểm kê để tới dispatch theo gate, không static extension/.htaccess/server change. Capability mới cấp tường minh khi bật, không tự cấp rộng. Mọi ghi kiểm kê/audit nguyên tử, snapshot không tự đổi hồ sơ tài sản.
+
 ## 04/11/2026 — Trình chiếu login dùng chung Command/Focus
 
 User yêu cầu Focus có trình chiếu như Command, nhãn chỉ Hiệu ứng: Command/Focus. Login Swiper có ngoại lệ độc lập preference mode, vẫn tuân reduced/globaloff/hidden, pause hover/focus/nút dừng. Task motion Focus giữ tắt; không đổi auth/API. Dashboard chia grid chung, giữ palette riêng. Thay quyết định cũ Focus login phải hiện ba thẻ tĩnh khi chỉ đổi mode; reduced/globaloff vẫn tĩnh.

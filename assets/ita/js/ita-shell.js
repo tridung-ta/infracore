@@ -11,6 +11,7 @@
  titles.reports=['Báo cáo','Xem trước và xuất báo cáo theo phạm vi được cấp quyền.'];
  titles.lifecycle=['Vòng đời tài sản','Đối chiếu tuổi sử dụng và mức ưu tiên thay thế trong phạm vi quản lý.'];
  titles.tickets=['Bảo trì & hỗ trợ','Theo dõi phiếu, người xử lý và lịch bảo trì của thiết bị.'];
+ titles.inventory=['QR & kiểm kê','In tem thiết bị, mở hồ sơ và đối chiếu tài sản theo từng đợt.'];
  titles.network=liveMode?['Hạ tầng mạng','Liên kết khai báo trong phạm vi tài sản được phép.']:['Hạ tầng mạng · MOCK','Mô hình kết nối minh họa, chưa nối dữ liệu thật.'];
  titles.imports=['Import / Export tài sản',liveMode?'Kiểm tra file, nhập theo lô và xuất tài sản theo quyền.':'Chuẩn bị dữ liệu Excel và xem luồng nhập minh họa.'];
  titles.assignments=['Phân bổ & thu hồi',liveMode?'Giao thiết bị, xác nhận nhận và theo dõi thu hồi trong phạm vi của bạn.':'MOCK · Xem trước bàn giao và lịch sử với dữ liệu giả.'];
@@ -68,6 +69,7 @@
   $('assignments-panel').hidden = state.view!=='assignments';
   $('licenses-panel').hidden = state.view!=='licenses';
   $('tickets-panel').hidden = state.view!=='tickets';
+  $('inventory-panel').hidden = state.view!=='inventory';
   $('forecast-panel').hidden = state.view!=='forecast';
   $('lifecycle-panel').hidden = state.view!=='lifecycle';
   $('network-panel').hidden = state.view!=='network';
@@ -258,6 +260,7 @@
   document.querySelector('#asset-dialog .dialog-meta').textContent='Hồ sơ tài sản';
   document.querySelector('#asset-dialog>p').textContent='Thông tin thiết bị chỉ đọc. Chức năng cập nhật sẽ được triển khai ở bước tiếp theo.';
  }
+ window.ItaOpenAsset=showDetails;
  changeView();loadData();
  if(new URLSearchParams(location.search).get('notice')==='legacy_hidden')notify('Chức năng cũ đang ẩn. Bạn đã được chuyển tới giao diện ITA.');
 })();

@@ -163,3 +163,7 @@ Xem SCHEMA_AUDIT.md. Thiết kế bảng IT cần bảo toàn scope store_id c�
 ## Tách đầu việc seed khi triển khai
 
 F1.5a là danh mục khởi tạo độc lập, không ghi đè cấu hình; F1.5b là bộ seed nghiệp vụ dev/test số lượng lớn. Mỗi phần có commit và verify riêng. F1.5 tổng chỉ hoàn tất khi cả hai đạt. F1.10 chỉ nghiệm thu khi cả gate PHP và kiểm Apache/khôi phục legacy đạt; hiện mới kiểm PHP local.
+
+## Phase16 — QR thiết bị và kiểm kê theo đợt
+
+F16.1: tem QR cục bộ/in tem, mở hồ sơ sau auth và scope. F16.2: snapshot theo bộ phận, ghi kết quả+ghi chú, phiên bản/audit/transaction, đóng khóa ghi; không tự sửa master tài sản. BE-GATE16 đã duyệt. SQL thủ công do user chạy phpMyAdmin; agent không DB/host. Bản source/local và phần chưa nghiệm thu ở PHASE16_QR_STOCKTAKE_VERIFY.

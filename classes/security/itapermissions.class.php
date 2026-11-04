@@ -4,6 +4,7 @@ class ItaPermissions
 {
     public const KEYS = [
         'asset.read','asset.create','asset.update','asset.status','asset.note','asset.retire','asset.delete',
+        'inventory.read','inventory.create','inventory.record','inventory.close',
         'category.manage','import.read','import.upload','import.confirm','asset.export',
         'assignment.read','assignment.create','assignment.return','assignment.acknowledge','assignment.pdf',
         'license.read','license.manage','license.allocate','license.allocate_user','license.overage','license.reveal',
@@ -35,10 +36,10 @@ class ItaPermissions
     public static function preset(string $role): array
     {
         if ($role==='admin_it') { return self::KEYS; }
-        $common=['asset.read','asset.status','asset.note','assignment.read','assignment.return','assignment.acknowledge','assignment.pdf','ticket.read','ticket.create'];
+        $common=['asset.read','asset.status','asset.note','assignment.read','assignment.return','assignment.acknowledge','assignment.pdf','ticket.read','ticket.create','inventory.read','inventory.record'];
         if ($role==='support_technician') { return [...$common,'ticket.process','ticket.statistics_self','report.maintenance']; }
         if ($role==='system_manager') {
-            return [...$common,'asset.create','asset.update','import.read','import.upload','import.confirm','asset.export',
+            return [...$common,'inventory.create','inventory.close','asset.create','asset.update','import.read','import.upload','import.confirm','asset.export',
                 'assignment.create','license.read','license.allocate','ticket.assign','ticket.statistics',
                 'dashboard.read','alert.read','lifecycle.read','forecast.read','forecast.plan','forecast.export','report.read','report.export','network.read'];
         }
@@ -47,7 +48,7 @@ class ItaPermissions
 
     public static function dependencies(array $keys): void
     {
-        $requirements=['category.manage'=>['asset.read','scope.store'],'asset.retire'=>['asset.status'],
+        $requirements=['inventory.read'=>['asset.read'],'inventory.create'=>['inventory.read','asset.read'],'inventory.record'=>['inventory.read','asset.read'],'inventory.close'=>['inventory.read','asset.read'],'category.manage'=>['asset.read','scope.store'],'asset.retire'=>['asset.status'],
             'import.upload'=>['import.read'],'import.confirm'=>['import.read'],'asset.export'=>['asset.read'],
             'assignment.read'=>['asset.read'],'ticket.create'=>['asset.read'],
             'assignment.create'=>['assignment.read','asset.read'],'assignment.return'=>['assignment.read','asset.read'],

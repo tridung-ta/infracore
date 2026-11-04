@@ -15,6 +15,9 @@ class ItaApplication
             }
             $this->config = ItaDb::configuration();
             ItaSession::start($this->config);
+            if ($this->action==='' && $_SERVER['REQUEST_METHOD']==='GET' && isset($_GET['asset_id'])) {
+                $_SESSION['ita_asset_return_id']=ItaInput::positiveInt($_GET['asset_id']);
+            }
             if ($this->action === 'login') {
                 $this->login();
                 return;
@@ -40,7 +43,7 @@ class ItaApplication
     private function login(): void
     {
         if (!empty($_SESSION['ita_user_id']) && $_SERVER['REQUEST_METHOD'] === 'GET') {
-            header('Location: /admin.php?op=ita', true, 303);
+            header('Location: '.$this->homeUrl(), true, 303);
             return;
         }
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -52,8 +55,8 @@ class ItaApplication
             }
             $this->db = ItaDb::connect($this->config);
             $user = (new ItaAuthService($this->db, $this->config))->authenticate($identity, $password, $_SERVER['REMOTE_ADDR'] ?? '');
-            ItaSession::login($user);
-            header('Location: /admin.php?op=ita', true, 303);
+            $returnUrl=$this->homeUrl();ItaSession::login($user);
+            header('Location: '.$returnUrl, true, 303);
             return;
         }
         if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -66,6 +69,7 @@ class ItaApplication
     private function dispatch(): void
     {
         if ($this->action === '') {
+            unset($_SESSION['ita_asset_return_id']);
             if (!in_array($_SERVER['REQUEST_METHOD'], ['GET','HEAD'], true)) {
                 throw new ItaHttpError(405, 'Phương thức không được hỗ trợ.');
             }
@@ -86,8 +90,17 @@ class ItaApplication
         $this->api();
     }
 
+    private function homeUrl(): string
+    {
+        $id=$_SESSION['ita_asset_return_id'] ?? null;unset($_SESSION['ita_asset_return_id']);
+        return '/admin.php?op=ita'.($id===null?'':'&asset_id='.ItaInput::positiveInt($id).'#assets');
+    }
+
     private function api(): void
     {
+        if (in_array($this->action,['stocktakes','stocktake','stocktake-items','stocktake-create','stocktake-record','stocktake-close'],true)) {
+            $this->stocktakeApi();return;
+        }
         if ($this->action==='access-revoke') {
             $this->requirePost();
             if (!$this->user->capabilitiesEnabled) { throw new ItaHttpError(503,'Cần bật quyền chức năng để xóa quyền ITA.'); }
@@ -221,6 +234,22 @@ class ItaApplication
             'audit' => (new ItaAuditService($this->db,$this->user))->listing($_GET,$page),
             default => throw new ItaHttpError(404, 'Không tìm thấy chức năng.'),
         };
+        $this->json(['success'=>true,'data'=>$data,'message'=>'']);
+    }
+
+    private function stocktakeApi(): void
+    {
+        require_once __DIR__.'/itastocktakeservice.class.php';
+        header('Cache-Control: no-store, private');
+        if (in_array($this->action,['stocktake-create','stocktake-record','stocktake-close'],true)) {
+            $this->requirePost();
+            $data=(new ItaStocktakeService($this->db,$this->user))->save(substr($this->action,10),$this->readJson(16384));
+        } else {
+            if ($_SERVER['REQUEST_METHOD']!=='GET') { throw new ItaHttpError(405,'Chỉ hỗ trợ GET.'); }
+            $this->user->requireCapability('asset.read');
+            $dao=new ItaStocktakeObjects($this->db,$this->user);$page=isset($_GET['page'])?ItaInput::positiveInt($_GET['page']):1;
+            $data=$this->action==='stocktakes'?$dao->listing($page):$dao->detail(ItaInput::positiveInt($_GET['id'] ?? null),$page,ItaInput::text($_GET['q'] ?? '',64));
+        }
         $this->json(['success'=>true,'data'=>$data,'message'=>'']);
     }
 

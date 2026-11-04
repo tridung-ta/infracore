@@ -1,3 +1,4 @@
+:root{--ita-qr-ink:#000000;--ita-qr-paper:#ffffff}
 @font-face{font-family:Inter;src:url('/assets/fonts/inter/InterVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
 /* Opt-in A aliases. Body overrides preserve Command/Focus's existing preference. */
 html[data-ita-theme="a"],html[data-ita-theme="a"] body{

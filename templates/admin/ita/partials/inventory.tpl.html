@@ -1,0 +1,17 @@
+<section id="inventory-panel" class="panel" hidden aria-labelledby="inventory-title">
+ <div class="panel-heading"><div><h2 id="inventory-title">QR &amp; kiểm kê</h2><p class="muted">Mở hồ sơ nhanh, đối chiếu thiết bị theo từng đợt.</p></div></div>
+ <div class="inventory-body">
+  <p id="inventory-message" class="admin-message" role="status" tabindex="-1" hidden></p>
+  <section class="inventory-qr" aria-labelledby="inventory-qr-title"><div><h3 id="inventory-qr-title">Tem QR thiết bị</h3><p class="muted">Dùng camera điện thoại quét tem để mở hồ sơ. Người xem vẫn cần đăng nhập và có quyền.</p>
+   <form id="inventory-lookup" class="inventory-fields"><div><label for="inventory-asset-id">ID thiết bị</label><input id="inventory-asset-id" class="form-control" type="number" min="1" max="999999999" required></div><button class="secondary-button" type="submit">Xem tem &amp; hồ sơ</button></form></div>
+   <div id="inventory-label" hidden><div id="inventory-qr-image"></div><strong id="inventory-label-code"></strong><p id="inventory-label-name"></p><button type="button" class="secondary-button" id="inventory-print">In tem QR</button><button type="button" class="secondary-button" id="inventory-open-asset">Mở hồ sơ</button></div>
+  </section>
+  <div id="inventory-stocktake"><div class="inventory-section-heading"><div><h3>Đợt kiểm kê</h3><p class="muted">Đối chiếu theo bộ phận; kết quả kiểm không tự thay đổi hồ sơ tài sản.</p></div><button type="button" class="secondary-button" id="inventory-reload">Tải lại</button></div>
+  <form id="inventory-create" class="inventory-fields" hidden><div><label for="inventory-title-input">Tên đợt</label><input id="inventory-title-input" class="form-control" maxlength="200" required></div><div><label for="inventory-department">Bộ phận</label><select id="inventory-department" class="form-select" required></select></div><div><label for="inventory-due">Hạn kiểm kê</label><input id="inventory-due" class="form-control" type="date" required></div><button type="submit" class="primary-button">Tạo đợt</button></form>
+  <div id="inventory-batches" class="inventory-batches"></div><nav class="table-footer" aria-label="Phân trang đợt kiểm kê"><button id="inventory-prev" class="secondary-button" type="button">Trước</button><span id="inventory-page"></span><button id="inventory-next" class="secondary-button" type="button">Sau</button></nav>
+  <section id="inventory-record" hidden aria-labelledby="inventory-record-title"><div class="inventory-section-heading"><div><h3 id="inventory-record-title"></h3><p id="inventory-counts" class="muted"></p></div><button id="inventory-close" type="button" class="secondary-button" hidden>Đóng đợt</button></div>
+   <form id="inventory-item-search" class="inventory-fields"><div><label for="inventory-item-query">Mã tài sản hoặc ID</label><input id="inventory-item-query" class="form-control" maxlength="64" type="search"></div><button type="submit" class="secondary-button">Tìm trong đợt</button></form>
+   <div id="inventory-items" class="inventory-items"></div><nav class="table-footer" aria-label="Phân trang thiết bị kiểm kê"><button id="inventory-items-prev" type="button" class="secondary-button">Trước</button><span id="inventory-items-page"></span><button id="inventory-items-next" type="button" class="secondary-button">Sau</button></nav>
+  </section></div>
+ </div>
+</section>
