@@ -84,6 +84,9 @@ foreach(['stocktake-create','stocktake-record','stocktake-close'] as $action){
 }
 $_SESSION['ita_asset_return_id']=7;$home=$reflect->getMethod('homeUrl')->invoke($app);
 stockCheck($home==='/admin.php?op=ita&asset_id=7#assets'&&!isset($_SESSION['ita_asset_return_id']),'QR return fixed same-origin and consumed');
+$reflect->getProperty('action')->setValue($app,'');$_GET['asset_id']='7';$_SESSION=[];
+stockCheck($reflect->getMethod('loginUrl')->invoke($app)==='/admin.php?op=ita&act=login&asset_id=7','QR target survives expired-session clearing through login URL');
+$_GET['asset_id']='https://example.invalid';stockReject(fn()=>$reflect->getMethod('loginUrl')->invoke($app),422);unset($_GET['asset_id']);
 $fresh=new StocktakeFakeDb();$fresh->failAudit=true;$freshService=new ItaStocktakeService($fresh,$actor);
 try{$freshService->save('create',['department_id'=>10,'title'=>'Atomic QA','due_date'=>'2026-12-01']);throw new RuntimeException('Expected failure');}catch(RuntimeException $e){stockCheck($e->getMessage()==='Audit unavailable','Create audit failure propagated');}
 stockCheck(!$fresh->items&&!$fresh->batches&&$fresh->commits===0,'Create rollback leaves no partial snapshot');

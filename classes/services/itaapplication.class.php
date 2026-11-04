@@ -15,7 +15,7 @@ class ItaApplication
             }
             $this->config = ItaDb::configuration();
             ItaSession::start($this->config);
-            if ($this->action==='' && $_SERVER['REQUEST_METHOD']==='GET' && isset($_GET['asset_id'])) {
+            if (in_array($this->action,['','login'],true) && $_SERVER['REQUEST_METHOD']==='GET' && isset($_GET['asset_id'])) {
                 $_SESSION['ita_asset_return_id']=ItaInput::positiveInt($_GET['asset_id']);
             }
             if ($this->action === 'login') {
@@ -94,6 +94,12 @@ class ItaApplication
     {
         $id=$_SESSION['ita_asset_return_id'] ?? null;unset($_SESSION['ita_asset_return_id']);
         return '/admin.php?op=ita'.($id===null?'':'&asset_id='.ItaInput::positiveInt($id).'#assets');
+    }
+
+    private function loginUrl(): string
+    {
+        $id=$this->action===''&&isset($_GET['asset_id'])?ItaInput::positiveInt($_GET['asset_id']):null;
+        return '/admin.php?op=ita&act=login'.($id===null?'':'&asset_id='.$id);
     }
 
     private function api(): void
@@ -352,7 +358,7 @@ class ItaApplication
     private function unauthenticated(): void
     {
         if (in_array($this->action, ['', 'logout'], true)) {
-            header('Location: /admin.php?op=ita&act=login', true, 303);
+            header('Location: '.$this->loginUrl(), true, 303);
         } else {
             throw new ItaHttpError(401, 'Vui lòng đăng nhập lại.');
         }
