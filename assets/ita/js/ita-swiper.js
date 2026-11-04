@@ -3,16 +3,17 @@
  if(typeof window.Swiper!=='function')return;
  const $=id=>document.getElementById(id),reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const motion=()=>window.ItaMotion?ItaMotion.enabled():window.UI_MOTION_ENABLED!==false&&!reduced.matches&&!document.hidden;
+ const loginMotionAllowed=()=>window.UI_MOTION_ENABLED!==false&&!reduced.matches&&!document.hidden;
  let login=null,guide=null,paused=false,hovered=false;
  const a11y={enabled:true,prevSlideMessage:'Trang trước',nextSlideMessage:'Trang tiếp theo',firstSlideMessage:'Trang đầu',lastSlideMessage:'Trang cuối',slideLabelMessage:'{{index}} / {{slidesLength}}'};
  function autoplay(){
   if(!login)return;
   const focused=$('login-features').closest('section').contains(document.activeElement);
-  if(paused||hovered||focused||!motion())login.autoplay.stop();else login.autoplay.start();
+  if(paused||hovered||focused||!loginMotionAllowed())login.autoplay.stop();else login.autoplay.start();
  }
  function loginMotion(){
   const node=$('login-features');if(!node)return;
-  const active=motion();$('login-feature-controls').hidden=!active;
+  const active=loginMotionAllowed();$('login-feature-controls').hidden=!active;
   if(!active){if(login){login.destroy(true,true);login=null;}return;}
   if(!login)login=new Swiper(node,{effect:'fade',fadeEffect:{crossFade:true},speed:300,loop:true,autoplay:{delay:5000,disableOnInteraction:false},keyboard:{enabled:false},a11y,navigation:{prevEl:$('login-feature-prev'),nextEl:$('login-feature-next')}});
   autoplay();

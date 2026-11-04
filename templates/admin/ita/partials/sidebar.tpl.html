@@ -18,6 +18,6 @@
   <a href="#reports" data-view="reports" class="live-only"><i class="bi bi-bar-chart nav-icon" aria-hidden="true"></i><span class="nav-label">Báo cáo</span></a>
   <a href="#network" data-view="network" id="network-nav"><i class="bi bi-diagram-3 nav-icon" aria-hidden="true"></i><span class="nav-label">Hạ tầng mạng · MOCK</span></a>
  </nav>
- <button type="button" class="secondary-button motion-toggle" data-motion-toggle aria-pressed="true">Hiệu ứng: Bật</button>
+ <button type="button" class="secondary-button motion-toggle" data-motion-toggle aria-pressed="true">Hiệu ứng: Command</button>
  <div class="sidebar-bottom"><div class="demo-status"><span class="workspace-dot" aria-hidden="true"></span><span class="nav-label" id="connection-label">Chế độ xem thử<small>Chưa kết nối hệ thống</small></span></div><div class="profile"><span class="avatar">IT</span><span class="nav-label"><span id="profile-name">{$itaUserName|default:'Admin IT'|escape:'html'}</span><small id="profile-role">{$itaRoleLabel|default:'Vai trò minh họa'|escape:'html'}</small></span><form method="post" action="/admin.php?op=ita&amp;act=logout" class="logout-form live-only"><input type="hidden" name="csrf_token" value="{$itaCsrf|default:''|escape:'html'}"><button type="submit" class="icon-button" aria-label="Đăng xuất" title="Đăng xuất"><i class="bi bi-box-arrow-right" aria-hidden="true"></i></button></form></div></div>
 </aside>

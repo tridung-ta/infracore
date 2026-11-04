@@ -1,3 +1,7 @@
+## 04/11/2026 — Trình chiếu login dùng chung Command/Focus
+
+User yêu cầu Focus có trình chiếu như Command, nhãn chỉ Hiệu ứng: Command/Focus. Login Swiper có ngoại lệ độc lập preference mode, vẫn tuân reduced/globaloff/hidden, pause hover/focus/nút dừng. Task motion Focus giữ tắt; không đổi auth/API. Dashboard chia grid chung, giữ palette riêng. Thay quyết định cũ Focus login phải hiện ba thẻ tĩnh khi chỉ đổi mode; reduced/globaloff vẫn tĩnh.
+
 # Quyết định của dự án 5
 
 ## 03/11/2026 — Focus Galaxy sáng, có nền động theo user duyệt

@@ -114,7 +114,7 @@
   $('dash-time').textContent='Số liệu tại '+new Date(d.as_of).toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit'})+' · '+new Date(d.as_of).toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})+' · giờ Việt Nam';
   if(view==='overview'&&!window.ItaPolicy.maintenance()){overview(d);
   }else if(view==='alerts'){if(reminderReady)window.ItaNotifications.viewed();
-  $('dash-output').append(node('p',`${d.total} kết quả khớp / ${d.active_total} cảnh báo đang hiệu lực. Nhắc mới được ẩn sau khi xem trong phiên này; cảnh báo chỉ hết khi nguyên nhân được xử lý.`),table(['Mức độ','Mã','Đối tượng','Lý do'],d.rows.map(r=>[r.level==='critical'?'Nghiêm trọng':'Cần theo dõi',r.code,r.name,r.title]),'Cảnh báo trong phạm vi'));
+  $('dash-output').append(table(['Mức độ','Mã','Đối tượng','Lý do'],d.rows.map(r=>[r.level==='critical'?'Nghiêm trọng':'Cần theo dõi',r.code,r.name,r.title]),'Cảnh báo trong phạm vi'));
   }else{$('dash-output').append(node('p',d.source),node('p',`Số dòng dữ liệu: ${d.data_count}. Thiếu dữ liệu: ${d.missing??0}.`));
   if(d.using_defaults)$('dash-output').append(node('p','Đang dùng giá trị mặc định'));
   $('dash-output').append(table(d.headers,d.rows,'Báo cáo trong phạm vi'));

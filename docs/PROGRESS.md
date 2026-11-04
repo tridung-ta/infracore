@@ -1,3 +1,7 @@
+## 04/11/2026 — Đồng bộ hai chế độ và thông báo đăng nhập
+
+FE đã sửa4yêu cầu: login rõ/mã hỗ trợ thu gọn, bỏ banner cảnh báo, Focus có trình chiếu và grid dashboard chung Command, nhãn ngắn. Verify Smarty/node; Swiper37/dashboard9/modes30/alerts18 đạt trên fixture. Chi tiết PHASE15_MODE_SYNC_VERIFY. Chưa DB/host/gói/push/merge.
+
 ## 03/11/2026 — Căn bộ lọc phân bổ/nhật ký và làm rõ thông báo tài khoản
 
 FE: căn select/nút tải lại, tách hướng dẫn người thực hiện; lỗi tài khoản focus/scroll, thành công giữ tới khi đóng. Fixture phân bổ đạt; profile21, audit14, notice12 đạt; chưa DB/host. Chi tiết PHASE15_ASSIGNMENT_ALIGNMENT_VERIFY và PHASE15_ACCOUNT_NOTICE_VERIFY. Không đóng gói/upload/push/merge.

@@ -25,9 +25,8 @@
   const theme=preference?'command':'focus';document.body.dataset.uiTheme=theme;document.documentElement.dataset.uiTheme=theme;document.documentElement.dataset.bsTheme=preference?'dark':'light';document.documentElement.style.colorScheme=preference?'dark':'light';
   syncGalaxy();
   document.querySelectorAll('[data-motion-toggle]').forEach(button=>{
-   button.textContent=preference?'Hiệu ứng: Bật · Command':'Focus · Galaxy sáng';
-   if(reduced.matches||window.UI_MOTION_ENABLED===false)button.textContent=(preference?'Command':'Focus')+' · Chuyển động đã giảm';
-   button.title=preference?'Chuyển sang Focus: galaxy sáng, nền chuyển động nhẹ theo cài đặt':'Chuyển sang Command: giao diện tối, hiệu ứng theo cài đặt';
+   button.textContent=preference?'Hiệu ứng: Command':'Hiệu ứng: Focus';
+   button.title=preference?'Chuyển sang Focus':'Chuyển sang Command';
    button.setAttribute('aria-label',button.title);button.setAttribute('aria-pressed',String(preference));button.disabled=false;
   });
   for(const record of registrations){record.observer.disconnect();if(enabled())record.observer.observe(record.target,{childList:true,attributes:true,attributeFilter:['hidden','open']});}
