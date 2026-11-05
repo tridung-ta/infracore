@@ -1,5 +1,13 @@
 # Bài học tái sử dụng — phải kiểm chứng tại dự án đích
 
+## 05/11/2026 — Phản hồi đọc cũ sau thao tác ghi chưa rõ kết quả
+
+- Triệu chứng/loại: UI async race; refresh hàng chờ đang chậm, POST tiếp theo mất mạng, GET cũ về mở lại nút dù kết quả ghi chưa rõ.
+- Bằng chứng: tests/ita_incident_race_browser.js thất bại trên80853fe với STALE READ CLEARED UNCERTAIN WRITE LOCK. Hàm load dùng generation chỉ đổi khi đọc/view, còn POST chưa vô hiệu GET cũ; load thành công đặt uncertain=false.
+- Sửa: tăng generation trước POST; giữ khóa cho đến một lần đối chiếu đọc mới do người dùng yêu cầu. Khi cấp/thu hồi tem xóa ảnh trước POST để không in nhầm tem cũ; tăng cache key.
+- Kiểm: race3 đạt sau sửa, browser21+11 và16bộPHP83 không DB đạt. Không nới kiểm version/CSRF/quyền; chưa chứng minh concurrency DB thật.
+- Phạm vi: UI có GET song song POST và khóa uncertain. Phải tái hiện ở từng màn trước áp dụng; không coi đây là chẩn đoán mọi lỗi mất mạng.
+
 ## 29/10/2026 — Reset mật khẩu và request đăng nhập cũ
 
 - Rà source thấy UPDATE rehash/last_login không gắn credential đã đọc, nên request đăng nhập cũ có thể ghi đè reset. Test fake transport dựng reset ngay trước native UPDATE để kiểm hợp đồng; chưa chứng minh đồng thời DB thật.

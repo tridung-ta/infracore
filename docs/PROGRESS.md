@@ -1,5 +1,7 @@
 ## 05/11/2026 — Phase17 quét để báo sự cố (source/local)
 
+Kiểm lại trước upload theo user:16/16bộPHP83 không DB exit0,0deprecation; rules26/service23/routes9/QR14 +stocktake35/6/deny75 đạt; browser21+11 đạt. Bài mới race tái hiện GET cũ mở khóa sau POST mất mạng; sửa generation và xóa QR cũ trước mutation, cachep17r2; race3 đạt. Chi tiết PHASE17_RETEST_LOCAL. Gói80853fe phải thay gói fix mới. Chưa DB/host/Apache/print/camera.
+
 User cho phép build sau gate17 có điều kiện phù hợp dự án. Đã tách báo lỗi công khai khỏi ticket: tem riêng token/thu hồi, form mobile không login, receipt/idempotency/quota, hàng chờ IT theo scope, duyệt qua service ticket cũ trong cùng transaction/audit; mặc định tắt đến khi env/SQL/quyền sẵn sàng. Không DB/host/server/SQL thực. Verify rules26/service23/routes9/QR14/browser21+11, regression stocktake35+6/auth29/asset39/assign203/routes16/deny75 đạt. Không sửa assertion/selector cũ. Xem PHASE17_VERIFY và SQLmanualP17. Chưa Apache/CSP/print/camera/full-shell/DB/concurrency/host; chưa đóng gói/upload/push/merge. DNS điện thoại chưa xử lý.
 
 | Mã | Chức năng | Vùng | Trạng thái | Commit | Verify | Ghi chú |

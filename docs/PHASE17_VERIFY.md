@@ -1,5 +1,7 @@
 # Phase17 — Quét để báo sự cố: source/local
 
+**Cập nhật kiểm lại trước upload:** xem [PHASE17_RETEST_LOCAL.md](PHASE17_RETEST_LOCAL.md). Đã phát hiện và sửa race GET cũ mở khóa thao tác sau POST mất mạng; gói source80853fe phải thay bằng gói fix mới. Lượt kiểm lại16/16PHP83 không DB,0deprecation; browser21+11+race3 đạt sau sửa. Các số bên dưới là lượt build ban đầu, không xóa lịch sử.
+
 Ngày 05/11/2026. User cho phép “nếu thấy ổn thì hãy BUILD” sau gate17. Rà source xác nhận ticket.create hiện đổi thiết bị sang maintenance nên tiếp nhận công khai dùng hàng chờ riêng. Không kết nối DB, không chạy SQL/seed/migration, không dùng credential/host, không sửa .htaccess/server/DNS. Không đóng gói/upload/push/merge.
 
 ## Hành vi đã build trong source
