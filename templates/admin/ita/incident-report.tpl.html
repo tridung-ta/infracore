@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi" data-bs-theme="light" data-ui-theme="focus"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="ita-csrf" content="{$itaCsrf|escape:'html'}"><title>Báo sự cố thiết bị — InfraCore</title>
+<link rel="stylesheet" href="/assets/ita/css/ita-tokens.css?v=20261104-p16">
+<link rel="stylesheet" href="/assets/ita/css/ita-incident.css?v=20261105-p17">
+<script src="/assets/ita/js/ita-incident-report.js?v=20261105-p17" defer></script>
+</head><body class="incident-public"><main class="incident-card">
+<a class="incident-brand" href="/admin.php?op=ita&amp;act=login">InfraCore</a>
+<h1>Báo sự cố thiết bị</h1><p>Gửi thông tin để bộ phận IT tiếp nhận. Bạn không cần tài khoản IT.</p>
+<p id="incident-status" role="status" tabindex="-1">Đang kiểm tra tem…</p>
+<section id="incident-device" hidden aria-label="Thiết bị"><strong id="incident-code"></strong><p id="incident-name"></p></section>
+<form id="incident-report-form" hidden>
+<label for="incident-issue">Thiết bị đang gặp vấn đề gì? <span>(bắt buộc)</span></label>
+<textarea id="incident-issue" name="issue" maxlength="2000" rows="5" required placeholder="Ví dụ: Máy không khởi động, đèn nguồn nhấp nháy…"></textarea>
+<label for="incident-reporter">Tên người báo <span>(không bắt buộc)</span></label><input id="incident-reporter" name="reporter_name" maxlength="100" autocomplete="name">
+<label for="incident-contact">Cách liên hệ <span>(không bắt buộc)</span></label><input id="incident-contact" name="contact" maxlength="200" placeholder="Email hoặc máy nhánh">
+<div hidden aria-hidden="true"><label for="incident-website">Website</label><input id="incident-website" name="website" tabindex="-1" autocomplete="off"></div>
+<p class="incident-privacy">Không nhập mật khẩu, mã giấy phép hoặc dữ liệu nhạy cảm. Thông tin liên hệ chỉ dùng để IT xử lý báo lỗi.</p>
+<button type="submit" id="incident-submit">Gửi báo sự cố</button></form>
+<button type="button" id="incident-retry" hidden>Kiểm tra lại lần gửi</button>
+<p id="incident-receipt" hidden></p><p class="incident-privacy">Báo lỗi được tiếp nhận để IT xem xét; chưa đồng nghĩa đã tạo phiếu bảo trì.</p>
+</main></body></html>

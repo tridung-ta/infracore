@@ -5,6 +5,7 @@ class ItaPermissions
     public const KEYS = [
         'asset.read','asset.create','asset.update','asset.status','asset.note','asset.retire','asset.delete',
         'inventory.read','inventory.create','inventory.record','inventory.close',
+        'incident.read','incident.triage','incident.label',
         'category.manage','import.read','import.upload','import.confirm','asset.export',
         'assignment.read','assignment.create','assignment.return','assignment.acknowledge','assignment.pdf',
         'license.read','license.manage','license.allocate','license.allocate_user','license.overage','license.reveal',
@@ -36,10 +37,10 @@ class ItaPermissions
     public static function preset(string $role): array
     {
         if ($role==='admin_it') { return self::KEYS; }
-        $common=['asset.read','asset.status','asset.note','assignment.read','assignment.return','assignment.acknowledge','assignment.pdf','ticket.read','ticket.create','inventory.read','inventory.record'];
+        $common=['asset.read','asset.status','asset.note','assignment.read','assignment.return','assignment.acknowledge','assignment.pdf','ticket.read','ticket.create','inventory.read','inventory.record','incident.read','incident.triage'];
         if ($role==='support_technician') { return [...$common,'ticket.process','ticket.statistics_self','report.maintenance']; }
         if ($role==='system_manager') {
-            return [...$common,'inventory.create','inventory.close','asset.create','asset.update','import.read','import.upload','import.confirm','asset.export',
+            return [...$common,'incident.label','inventory.create','inventory.close','asset.create','asset.update','import.read','import.upload','import.confirm','asset.export',
                 'assignment.create','license.read','license.allocate','ticket.assign','ticket.statistics',
                 'dashboard.read','alert.read','lifecycle.read','forecast.read','forecast.plan','forecast.export','report.read','report.export','network.read'];
         }
@@ -57,6 +58,12 @@ class ItaPermissions
             'forecast.configure'=>['forecast.read','scope.store'],'forecast.plan'=>['forecast.read'],'forecast.export'=>['forecast.read'],
             'report.export'=>['report.read'],'network.manage'=>['network.read'],'audit.read'=>['access.read'],'access.manage'=>['access.read'],'access.read'=>['scope.store']];
         foreach ($keys as $key) {
+            if (str_starts_with($key,'incident.')) {
+                $needed=$key==='incident.triage'?['asset.read','incident.read','ticket.read','ticket.create']:['asset.read'];
+                foreach ($needed as $permission) {
+                    if (!in_array($permission,$keys,true)) { throw new ItaHttpError(422,'Quyền '.$key.' cần thêm '.$permission.'.'); }
+                }
+            }
             $read = str_starts_with($key,'asset.') && $key!=='asset.read' ? 'asset.read'
                 : (str_starts_with($key,'license.') && $key!=='license.read' ? 'license.read'
                 : (str_starts_with($key,'ticket.') && $key!=='ticket.read' ? 'ticket.read' : null));

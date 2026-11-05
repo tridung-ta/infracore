@@ -3,6 +3,16 @@ class ItaTicketService
 {
     public function __construct(private ItaDb $db, private ItaUserObjectInfo $actor) {}
 
+    /** Called only by incident triage inside its open transaction; never commits itself. */
+    public function createForIncident(array $input): int
+    {
+        $this->actor->requireCapability('ticket.create');
+        ItaPermissions::recheck($this->db,$this->actor,'ticket.create');
+        $asset=(new ItaTicketObjects($this->db,$this->actor))->asset(ItaInput::positiveInt($input['asset_id'] ?? null),true);
+        if ($asset['status']==='retired') { throw new ItaHttpError(409,'Thiết bị đã thanh lý.'); }
+        return $this->create($asset,$input);
+    }
+
     public function save(array $input): array
     {
         if ($this->actor->capabilitiesEnabled) { $permission=match($input['operation'] ?? ''){'create'=>'ticket.create','assign'=>'ticket.assign','transition'=>'ticket.process','cost'=>'ticket.cost','ready'=>'ticket.ready',default=>throw new ItaHttpError(422,'Thao tác không hợp lệ.')};$this->actor->requireCapability($permission); }

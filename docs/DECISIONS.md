@@ -223,3 +223,7 @@ User yêu cầu Ruflo xuyên suốt: duy trì tiến độ, quyết định và 
 ## 21/10/2026 — Tự chọn cho bản FE/mock dashboard được phép
 
 Tách HTML mock khỏi layout live, chỉ static GET fixture; không tự nối API hoặc thay màn hình production khi BE10 chưa duyệt. ECharts6.1.0 ghim cục bộ theo quyền thư viện UI trong AGENTS, có nguồn/hash/LICENSE/NOTICE; không cài Composer hoặc dựng lại dependency legacy. Mọi số liệu/vai trò là minh họa, một mốc browser chung, chỉ refresh do người dùng; không polling hoặc export giả. Không coi user “tiếp tục” là phê duyệt BE10/DB hoặc merge/tag7–9.
+
+## 05/11/2026 — Phase17 báo sự cố qua QR
+
+User cho phép “nếu thấy ổn thì hãy BUILD” sau khi được trình gate17. Rà source: ticket.create đổi ngay asset sang maintenance, nên báo lỗi chưa xác thực phải vào hàng chờ riêng. Chỉ IT được cấp quyền mới chuyển thành ticket qua service cũ trong cùng transaction, không giả danh người báo thành tài khoản IT. Cờ/key thiếu thì tính năng mới tắt; QR hồ sơ cũ giữ nguyên. Tem báo lỗi mới chỉ công bố mã/tên chủ động, token128bit trong fragment, không public ID/hồ sơ; chuyển bộ phận/thanh lý/xóa mềm vô hiệu sử dụng tem. User tự SQL/grants/host, agent chỉ source/test không DB. Không tự sửa DNS/server; điện thoại cần hosting xử lý DNS/TLS trước UAT. Quota request ánh xạ4096ô HMAC có thể chặn chung khi NAT/collision; quota submit riêng IP/token/store, không lưu IP thô. Thời hạn dữ liệu liên hệ cần quy trình vận hành trước mở public, không cron/purge tự động.

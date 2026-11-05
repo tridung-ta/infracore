@@ -15,6 +15,9 @@ class ItaApplication
             }
             $this->config = ItaDb::configuration();
             ItaSession::start($this->config);
+            if ($this->action==='incident-report') {
+                $this->incidentPublic();return;
+            }
             if (in_array($this->action,['','login'],true) && $_SERVER['REQUEST_METHOD']==='GET' && isset($_GET['asset_id'])) {
                 $_SESSION['ita_asset_return_id']=ItaInput::positiveInt($_GET['asset_id']);
             }
@@ -74,6 +77,7 @@ class ItaApplication
                 throw new ItaHttpError(405, 'Phương thức không được hỗ trợ.');
             }
             $this->render('admin/ita/layout.tpl.html', ['itaMode'=>'live','itaCsrf'=>$_SESSION['ita_csrf'],
+                'itaIncidentsEnabled'=>getenv('ITA_INCIDENT_ENABLED')==='1' && strlen((string)getenv('ITA_INCIDENT_HMAC_KEY'))>=32,
                 'itaUserName'=>$this->user->name,'itaRoleLabel'=>$this->user->roleLabel()]);
             return;
         }
@@ -90,6 +94,46 @@ class ItaApplication
         $this->api();
     }
 
+    private function incidentPublic(): void
+    {
+        header('Cache-Control: no-store, private');header('Referrer-Policy: no-referrer');
+        if (getenv('ITA_INCIDENT_ENABLED')!=='1' || strlen((string)getenv('ITA_INCIDENT_HMAC_KEY'))<32) { throw new ItaHttpError(503,'Chức năng báo sự cố chưa được mở.'); }
+        if ($_SERVER['REQUEST_METHOD']==='GET') {
+            $this->render('admin/ita/incident-report.tpl.html',['itaCsrf'=>$_SESSION['ita_csrf']]);return;
+        }
+        $this->requirePost();
+        $origin='https://'.($_SERVER['HTTP_HOST'] ?? '');
+        if (($_SERVER['HTTP_ORIGIN'] ?? '')!==$origin) { throw new ItaHttpError(403,'Nguồn gửi không hợp lệ.'); }
+        require_once __DIR__.'/itaincidentservice.class.php';
+        $fingerprint=ItaIncidentRules::fingerprint($_SERVER['REMOTE_ADDR'] ?? '',(string)getenv('ITA_INCIDENT_HMAC_KEY'));
+        $input=$this->readJson(8192);$this->db=ItaDb::connect($this->config);
+        $service=new ItaIncidentService($this->db,(int)$this->config['store_id']);
+        $service->throttle($fingerprint);
+        $hash=hash('sha256',ItaIncidentRules::token($input['token'] ?? null));
+        $data=match ($input['operation'] ?? '') {
+            'label'=>$service->publicLabel($hash),
+            'submit'=>$service->submit($hash,$fingerprint,$input),
+            default=>throw new ItaHttpError(422,'Thao tác không hợp lệ.')
+        };
+        $this->json(['success'=>true,'data'=>$data,'message'=>'']);
+    }
+
+    private function incidentAdmin(): void
+    {
+        if (getenv('ITA_INCIDENT_ENABLED')!=='1' || strlen((string)getenv('ITA_INCIDENT_HMAC_KEY'))<32) { throw new ItaHttpError(503,'Chức năng báo sự cố chưa được mở.'); }
+        header('Cache-Control: no-store, private');
+        require_once __DIR__.'/itaincidentservice.class.php';
+        $service=new ItaIncidentService($this->db,$this->user->storeId);
+        if ($this->action==='incidents') {
+            if ($_SERVER['REQUEST_METHOD']!=='GET') { throw new ItaHttpError(405,'Chỉ hỗ trợ GET.'); }
+            $data=$service->listing($this->user,ItaInput::positiveInt($_GET['page'] ?? '1'));
+        } else {
+            $this->requirePost();$input=$this->readJson(8192);
+            $data=$this->action==='incident-label'?$service->issueLabel($this->user,$input):$service->triage($this->user,$input);
+        }
+        $this->json(['success'=>true,'data'=>$data,'message'=>'Đã xử lý yêu cầu.']);
+    }
+
     private function homeUrl(): string
     {
         $id=$_SESSION['ita_asset_return_id'] ?? null;unset($_SESSION['ita_asset_return_id']);
@@ -104,6 +148,9 @@ class ItaApplication
 
     private function api(): void
     {
+        if (in_array($this->action,['incidents','incident-label','incident-triage'],true)) {
+            $this->incidentAdmin();return;
+        }
         if (in_array($this->action,['stocktakes','stocktake','stocktake-items','stocktake-create','stocktake-record','stocktake-close'],true)) {
             $this->stocktakeApi();return;
         }

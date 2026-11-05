@@ -1,0 +1,10 @@
+<section class="incident-admin" aria-labelledby="incident-admin-title">
+ <h3 id="incident-admin-title">Báo sự cố từ tem QR</h3><p class="muted">Tem báo lỗi không yêu cầu tài khoản IT. Báo lỗi vào hàng chờ; chỉ khi được duyệt mới tạo phiếu bảo trì.</p>
+ <p id="incident-admin-message" role="status" tabindex="-1"></p>
+ <form id="incident-label-form" class="inventory-fields" hidden>
+  <div><label for="incident-label-id">ID thiết bị để cấp/thu hồi tem</label><input id="incident-label-id" class="form-control" type="number" min="1" max="999999999" required></div>
+  <button type="submit" class="secondary-button">Cấp tem báo sự cố mới</button><button type="button" id="incident-revoke" class="secondary-button">Thu hồi tem báo sự cố</button>
+ </form>
+ <section id="incident-new-label" hidden aria-label="Tem báo sự cố mới"><div id="incident-label-image"></div><p id="incident-label-name"></p><p>Tem mới thay thế tem báo sự cố trước. Quét tem này để báo lỗi, không mở hồ sơ công khai.</p><button id="incident-label-print" type="button" class="secondary-button">In tem báo sự cố</button></section>
+ <div id="incident-queue" hidden><button id="incident-refresh" type="button" class="secondary-button">Tải báo sự cố</button><div id="incident-rows"></div><nav class="table-footer" aria-label="Phân trang báo sự cố"><button id="incident-prev" type="button" class="secondary-button">Trước</button><span id="incident-page"></span><button id="incident-next" type="button" class="secondary-button">Sau</button></nav></div>
+</section>

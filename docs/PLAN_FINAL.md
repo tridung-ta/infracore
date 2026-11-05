@@ -167,3 +167,7 @@ F1.5a là danh mục khởi tạo độc lập, không ghi đè cấu hình; F1.
 ## Phase16 — QR thiết bị và kiểm kê theo đợt
 
 F16.1: tem QR cục bộ/in tem, mở hồ sơ sau auth và scope. F16.2: snapshot theo bộ phận, ghi kết quả+ghi chú, phiên bản/audit/transaction, đóng khóa ghi; không tự sửa master tài sản. BE-GATE16 đã duyệt. SQL thủ công do user chạy phpMyAdmin; agent không DB/host. Bản source/local và phần chưa nghiệm thu ở PHASE16_QR_STOCKTAKE_VERIFY.
+
+## Phase17 — Quét để báo sự cố
+
+F17.1 tem báo lỗi riêng có token/cấp/thu hồi; F17.2 tiếp nhận công khai giới hạn dữ liệu, CSRF/Origin/quota/idempotency, không tự đổi tài sản; F17.3 IT duyệt/từ chối trong scope, duyệt qua ticket service hiện có với version/audit/transaction. User cho phép build sau gate17 ngày05/11/2026. Mặc định tắt; SQL/grants/key/cờ và UAT do user thực hiện sau. Không thay QR hồ sơ cũ, không agent DB/host/server. Xem PHASE17_VERIFY và PHASE17_HOST_UAT; source/local không phải nghiệm thu host.
