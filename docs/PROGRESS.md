@@ -1360,3 +1360,4 @@ Gói13file runtime đã sửa/thêm, không gửi toàn hệ thống: artifacts/
 | F17.UI11 | Hero login hòa nền chuyển động | FE | [x] local | Commit chứa dòng này | login-blend26 + command-ambient21 đạt; Smarty/diff đạt; detectorCSS[] | Không auth/DB/host |
 
 User chọn bỏ mảng nền vuông, giữ title/spacing. Đã tái hiện computed radial-gradient trên hero Command, sửa background transparent và cacheCSSlogin20261106-blend1. Chỉ2file runtime, xem PHASE17_LOGIN_BLEND.md; gói bổ sung2file áp sau gói13file trước.
+Gói bổ sung F17.UI11: artifacts/ita-login-blend-3c3b231/infracore-login-blend-3c3b231-2files.zip,5163byte; SHA2566ad7d2ababb6794cee011a7359fba0895569fe1200c164a45b170ce9e93f5c20. Chỉ2runtime, áp sau gói13file; ZIP inventory/CRC/hash/Gitbytes/UTF8khôngBOM và Get-FileHash khớp. Chưa upload/hostUAT.
