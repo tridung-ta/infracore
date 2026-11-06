@@ -112,7 +112,8 @@ class ItaAuthService
         }
         if (ItaAccessContext::enabled()) {
             $mode=$_SESSION['ita_access_context'] ?? null;
-            if (!is_string($mode) || !hash_equals(ItaAccessContext::fingerprint($user),(string)($_SESSION['ita_access_fingerprint'] ?? ''))) {
+            if ($mode!=='assigned' || ($_SESSION['ita_access_flow_version'] ?? null)!==ItaSession::ACCESS_FLOW_VERSION
+                || !ItaAccessContext::hasAccess($user) || !hash_equals(ItaAccessContext::fingerprint($user),(string)($_SESSION['ita_access_fingerprint'] ?? ''))) {
                 ItaSession::clearAccess();return null;
             }
             try { $user=ItaAccessContext::apply($user,$mode); }

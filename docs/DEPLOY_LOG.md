@@ -466,3 +466,9 @@ Không SQL/migration/config/mock/test/session/log/vendor trong runtime. User upl
 ## 06/11/2026 — Phase18 bố cục nhẹ, patch FE2file
 
 F18.UI2: user phản ánh nền đè chữ/form và ảnh3D nặng. Thay minh họa SVG trong suốt, bounded columns, mask/giảm nền mạch, form surface rõ; không PHP/DB/config. Gói artifacts/ita-phase18-layout-light/infracore-phase18-layout-light-2files.zip áp sau380cd71; source cố định/inventory/hash trong manifest. Chỉ upload nội dung runtime, assets trước template; rollback đúng2file backup. Browser90/18ảnh +9check targeted đạt, review4ảnh sửa orphan heading rồi chụp lại4welcome; host chưa chạy, agent không deploy. Chi tiết PHASE18_LAYOUT_LIGHT.md.
+
+## 06/11/2026 — Phase18 tuần tự, phân quyền tự động, patch8file
+
+BE-GATE18 bổ sung user đã duyệt BUILD. Source cố định là commit chứa mục này, inventory/source/hash trong manifest gói artifacts/ita-phase18-sequential/infracore-phase18-sequential-8files.zip. Nền bắt buộc Phase18 source380cd71/gói30file hoặc tương đương; gộp cả phần FE saubfaed90, không gói toàn runtime. Runtime8file:CSS/template, session/context/auth/application, modeallowlist/moduleerror. Không SQL/config/mock/test/session/log/vendor trong runtime.
+
+IntroPOSTCSRF/marker30phút → credential → pending5phút → xácnhậnassigned → fullversion2; không chọnrole, modePOSTcũ từchối, quyền thực và scope lấyserver. Unit76+82, HTTP114, UI76/18ảnh, smoke7, auth756+29/routing16/lint8 đạt. Reviewsummaryalert đã sửa, reviewer xác nhận source/local và4ảnh cuối. User upload đúngruntime, giữ cờITA_ACCESS_ENTRY_ENABLED, tựUATHTTPS theo PHASE18_SEQUENTIAL_HOST_UAT.md; khôngSQL/phpMyAdminđợtnày. Agent khôngDB/upload/deploy/push. Rollback tắtcờ, vôhiệusession mới trước restore PHPcũ; không DBrestore. Checklist/bằngchứng PHASE18_SEQUENTIAL_UPLOAD.md/PHASE18_SEQUENTIAL_VERIFY.md.

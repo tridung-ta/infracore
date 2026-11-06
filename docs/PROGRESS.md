@@ -1394,3 +1394,6 @@ Preview gốc tại commit18bd74a: trang giới thiệu/ảnh riêng/mộtCTA, f
 ### 06/11/2026 — Phase18 giảm độ nặng bố cục
 
 F18.UI2 [x] local: thay ảnh3D bằng SVG trong suốt, bounded columns, giảm/mask nền mạch khỏi vùng chữ, form surface rõ và bỏ hình trùng ở signin. FE2runtime, không auth/DB/config. BrowserHTTP fixture90 đạt/18ảnh Command/Focus x1366/768/390, diffcheck đạt; host UAT chưa chạy. Commit chứa dòng này; xem PHASE18_LAYOUT_LIGHT.md. Bản vá2file áp sau380cd71.
+### 06/11/2026 — Phase18 luồng tuần tự và phân quyền tự động
+
+F18.5–F18.6 [x] local: user đã duyệt BE-GATE18 bổ sung, server ràng buộc introPOST/CSRF30phút → credentials → pending5phút → assigned confirmation, fullversion2; không modepicker/SQL/config/DB. Unit76+82, HTTP114, UI76/18ảnh, smoke7, auth756+29, routing16, lint8 đạt; reviewer resolved summaryalert và4ảnh đạt. Commit chứa dòng này; PHASE18_SEQUENTIAL_VERIFY.md/PHASE18_SEQUENTIAL_HOST_UAT.md. HostUAT/deploy chưa chạy.

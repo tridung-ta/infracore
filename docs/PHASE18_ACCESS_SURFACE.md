@@ -33,3 +33,9 @@ Runtime chuyển thành Smarty server-rendered `admin/ita/access.tpl.html`, cont
 PNG nguyên bản chứa prompt metadata được nhúng nguyên byte vào CSS riêng `ita-access-art.css`, giữ provenance và hash PNG đã ghi ở báo cáo preview. Đây là lựa chọn static allowlist, không thay .htaccess; chỉ tải artwork ở welcome/signin. Không coi hình máy chủ là topology hoặc số liệu thật.
 
 Disposition: ship source/test local với flag mặc định tắt; host UAT còn mở. Review độc lập không phát hiện lỗi server cần chặn BUILD; kiểm browser và ảnh hai theme/ba viewport ghi ở PHASE18_BUILD_VERIFY.md. Chính sách thật: assigned giữ quyền gốc, admin kiểm toàn catalogue thực, manager/support là giao tập quyền; không dùng demo làm authorization.
+
+## Luồng tuần tự được duyệt sau đó — 06/11/2026
+
+User thay chọn chế độ bằng phân quyền tự động, bấm xác nhận để vào hệ thống; yêu cầu không bỏ bước giới thiệu. Gate18 bổ sung đã duyệt và BUILD. Bản mới hiển thị3bước đánh số trên mọi viewport, welcome có các nhóm công việc, signin có giải thích quy trình, bước cuối hiển thị nhóm chức năng/phạmvi từ quyền thật. Nền mạch khôi phục rõ hơn, gradient cục bộ bảo vệ vùng đọc; giữ minh họaSVG, không quay lại ảnhbitmap tối.
+
+Nguồn quyền và guard đều server; CTAintroPOST cóCSRF/marker, credential/pending/full sessionversion2 và confirmationassigned. Hủy/expiry quay đúng workflow, không cho modePOST cũ. UI76/18ảnh, HTTP114, unit76+82, smoke7 đạt; review độc lập sửa thiếu nhómalert-only và xác nhận4ảnh cuối không clipping/overlap. Disposition ship source/local, hostUAT mở. PRODUCT.md/DESIGN.md không thay vì giữ visualworld hiện hữu; artwork mới là SVGcode không có raster mới cần prompt. Chi tiết PHASE18_SEQUENTIAL_VERIFY.md.

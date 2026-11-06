@@ -339,3 +339,10 @@ Triệu chứng: sau chọn người nhận và chuyển390px, click Sau không 
 - Sửa: ItaAuthService::current xóa access state và rotate ID/CSRF khi identity không đúng kiểu hoặc store mismatch trước returnnull. Không đổi SQL/config/permission.
 - Kiểm: unit policy/session65+68 gồm wrong-store/malformed identity; browser thêm2case store mismatch có CSRF mới; auth regression29/756 đạt. HTTP dùng transport giả; host chưa chạy.
 - Phạm vi: recovery full session khi chuyển store/cấu hình hoặc gặp session cũ, không suy mọi vòngredirect do cùng nguyên nhân.
+# 06/11/2026 — Tóm tắt quyền phải bao phủ tài khoản quyền tùy chỉnh
+
+- Triệu chứng: tài khoản chỉ có alert.read được phép truy cập nhưng màn xác nhận không liệt kê nhóm chức năng. Phân loại: thiếu dữ liệu trình bày theo capability.
+- Bằng chứng: reviewer tái hiện hasAccess=true và summary.features=[] bằng PHP không DB; mapping chỉ có một phần nhóm quyền.
+- Sửa: bổ sung nhóm cảnh báo/vòng đời/import/danh sách tài khoản/báo sự cố, không suy quyền từ role metadata. Tách kiểm tra functional grant để scope.store đơn lẻ không mở full session.
+- Kiểm: unit76+82 và HTTP114 gồm alert-only/zero/scope-only/customAdmin; UI18ảnh đọc dữ liệu server. Không sửa DB/quyền đã cấp; host chưa kiểm.
+- Phạm vi: summary quyền của luồng truy cập, không suy rằng mọi giao diện dùng role bị cùng lỗi.

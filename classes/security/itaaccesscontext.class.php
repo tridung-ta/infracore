@@ -16,6 +16,27 @@ class ItaAccessContext
         return ['assigned'=>true,'admin'=>$admin,'manager'=>$manager,'support'=>$user->can('asset.read')];
     }
 
+    public static function hasAccess(ItaUserObjectInfo $user): bool
+    {
+        return (bool)array_diff($user->permissions,['scope.store']);
+    }
+
+    /** Presentation derived from real grants, never a role chosen by the client. */
+    public static function summary(ItaUserObjectInfo $user): array
+    {
+        $groups=['asset.read'=>'Tài sản & hồ sơ thiết bị','assignment.read'=>'Phân bổ & bàn giao',
+            'inventory.read'=>'Kiểm kê','incident.read'=>'Báo sự cố','ticket.read'=>'Bảo trì & hỗ trợ','license.read'=>'Phần mềm & giấy phép',
+            'dashboard.read'=>'Tổng quan','report.read'=>'Báo cáo','report.maintenance'=>'Báo cáo bảo trì',
+            'forecast.read'=>'Dự báo ngân sách','network.read'=>'Hạ tầng mạng','access.manage'=>'Quản trị tài khoản',
+            'audit.read'=>'Nhật ký hệ thống','alert.read'=>'Trung tâm cảnh báo','lifecycle.read'=>'Vòng đời tài sản',
+            'import.read'=>'Nhập dữ liệu','access.read'=>'Danh sách tài khoản'];
+        $features=[];
+        foreach ($groups as $key=>$label) { if ($user->can($key)) { $features[]=$label; } }
+        return ['label'=>self::choices($user)['admin']?'Admin IT':$user->roleLabel(),
+            'features'=>$features,'scope'=>$user->hasGlobalScope()?'Toàn bộ dữ liệu trong đơn vị':
+                (count($user->departmentIds)?count($user->departmentIds).' bộ phận được phụ trách':'Chưa được cấp bộ phận phụ trách')];
+    }
+
     public static function apply(ItaUserObjectInfo $user, mixed $mode): ItaUserObjectInfo
     {
         if (!is_string($mode) || !(self::choices($user)[$mode] ?? false) || $user->accessContext !== null) {

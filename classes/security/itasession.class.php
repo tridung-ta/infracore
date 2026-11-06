@@ -1,6 +1,25 @@
 <?php
 class ItaSession
 {
+    public const ACCESS_FLOW_VERSION = 2;
+
+    public static function completeIntro(int $storeId): void
+    {
+        if (isset($_SESSION['ita_user_id']) || isset($_SESSION['ita_access_context']) || isset($_SESSION['ita_pending'])) {
+            throw new ItaHttpError(409,'Phiên truy cập đã chuyển bước. Vui lòng tiếp tục hoặc hủy phiên hiện tại.');
+        }
+        $returnId=$_SESSION['ita_asset_return_id'] ?? null;
+        self::clearAccess();
+        $_SESSION['ita_intro']=['store_id'=>$storeId,'started'=>time(),'version'=>self::ACCESS_FLOW_VERSION];
+        if (is_int($returnId) && $returnId>0) { $_SESSION['ita_asset_return_id']=$returnId; }
+    }
+
+    public static function introValid(int $storeId): bool
+    {
+        $intro=$_SESSION['ita_intro'] ?? [];
+        return ($intro['store_id'] ?? null)===$storeId && ($intro['version'] ?? null)===self::ACCESS_FLOW_VERSION
+            && is_int($intro['started'] ?? null) && time()>=$intro['started'] && time()-$intro['started']<1800;
+    }
     public static function start(array $config): void
     {
         $secure = (!empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off')
@@ -45,10 +64,13 @@ class ItaSession
 
     public static function pending(ItaUserObjectInfo $user): void
     {
+        if (!self::introValid($user->storeId)) { throw new ItaHttpError(403,'Vui lòng bắt đầu từ trang giới thiệu.'); }
         $returnId=$_SESSION['ita_asset_return_id'] ?? null;
+        $intro=$_SESSION['ita_intro'];
         if (!session_regenerate_id(true)) { throw new RuntimeException('ITA pending rotation failed'); }
         $_SESSION=['ita_pending'=>['id'=>$user->id,'store_id'=>$user->storeId,'started'=>time(),
-            'fingerprint'=>ItaAccessContext::fingerprint($user)],'ita_csrf'=>bin2hex(random_bytes(32))];
+            'fingerprint'=>ItaAccessContext::fingerprint($user),'version'=>self::ACCESS_FLOW_VERSION],
+            'ita_intro'=>$intro,'ita_csrf'=>bin2hex(random_bytes(32))];
         if (is_int($returnId) && $returnId>0) { $_SESSION['ita_asset_return_id']=$returnId; }
     }
 
@@ -56,25 +78,30 @@ class ItaSession
     {
         $pending=$_SESSION['ita_pending'] ?? [];
         return ($pending['id'] ?? null)===$user->id && ($pending['store_id'] ?? null)===$user->storeId
+            && ($pending['version'] ?? null)===self::ACCESS_FLOW_VERSION
             && is_int($pending['started'] ?? null) && time()>=$pending['started'] && time()-$pending['started']<300
             && hash_equals(ItaAccessContext::fingerprint($user),(string)($pending['fingerprint'] ?? ''));
     }
 
     public static function selectContext(ItaUserObjectInfo $base, string $mode): void
     {
-        if (!self::pendingValid($base)) { throw new ItaHttpError(401,'Phiên chọn chế độ đã hết hạn. Vui lòng đăng nhập lại.'); }
+        if (!self::pendingValid($base)) { throw new ItaHttpError(401,'Phiên xác nhận quyền đã hết hạn. Vui lòng đăng nhập lại.'); }
+        if ($mode!=='assigned' || !ItaAccessContext::hasAccess($base)) { throw new ItaHttpError(403,'Tài khoản chưa có quyền truy cập phù hợp. Liên hệ Admin IT.'); }
         ItaAccessContext::apply($base,$mode);
         $returnId=$_SESSION['ita_asset_return_id'] ?? null;
         self::login($base);
         $_SESSION['ita_access_context']=$mode;
+        $_SESSION['ita_access_flow_version']=self::ACCESS_FLOW_VERSION;
         $_SESSION['ita_access_fingerprint']=ItaAccessContext::fingerprint($base);
         if (is_int($returnId) && $returnId>0) { $_SESSION['ita_asset_return_id']=$returnId; }
     }
 
-    public static function clearAccess(): void
+    public static function clearAccess(bool $preserveAsset = false): void
     {
+        $returnId=$preserveAsset?($_SESSION['ita_asset_return_id'] ?? null):null;
         if (!session_regenerate_id(true)) { throw new RuntimeException('ITA session rotation failed'); }
         $_SESSION=['ita_csrf'=>bin2hex(random_bytes(32))];
+        if (is_int($returnId) && $returnId>0) { $_SESSION['ita_asset_return_id']=$returnId; }
     }
 
     public static function logout(): void

@@ -1,5 +1,7 @@
 # Phase 18 — Bật tính năng và kiểm thủ công trên host
 
+Tài liệu này dành cho bản nguồn380cd71 có chọn chế độ. Với bản ba bước tuần tự mới, dùng `PHASE18_SEQUENTIAL_HOST_UAT.md`; không thử chọn mode đã bị thay thế.
+
 Đây là thay đổi source/session, **không có lệnh thêm bảng hoặc SQL mới cần chạy**. Giữ schema và quyền DB hiện có. Không tự thêm role mapping hoặc sửa ita_user_roles để thử lựa chọn. Nếu host thiếu migration của phase trước, dừng và đối chiếu đúng migration đã được duyệt; không chạy SQL phỏng đoán.
 
 ## Upload và bật

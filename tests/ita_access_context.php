@@ -37,8 +37,16 @@ class AccessContextDb extends ItaDb {
 }
 $_SERVER['REMOTE_ADDR']='127.0.0.1';ItaSession::start(['allow_local_http'=>true]);
 checkAccess(itaRequestDecision('/admin.php',['op'=>'ita','act'=>'access-context'],'POST',['enabled'=>true,'legacy_enabled'=>false])==='shell','context POST explicitly allowed');
+checkAccess(itaRequestDecision('/admin.php',['op'=>'ita','act'=>'access-intro'],'POST',['enabled'=>true,'legacy_enabled'=>false])==='shell','intro POST explicitly allowed');
 checkAccess(itaRequestDecision('/admin.php',['op'=>'ita','act'=>'access-context-forged'],'POST',['enabled'=>true,'legacy_enabled'=>false])==='denied','unlisted POST still denied');
 $base=accessUser();$first=session_id();$csrf=$_SESSION['ita_csrf'];$_SESSION['ita_asset_return_id']=12;
+deniedAccess(fn()=>ItaSession::pending($base));
+ItaSession::completeIntro(1);
+checkAccess(ItaSession::introValid(1) && !ItaSession::introValid(2),'intro store binding');
+$intro=$_SESSION['ita_intro'];
+$_SESSION['ita_intro']['started']=time()-1800;checkAccess(!ItaSession::introValid(1),'intro thirty minute expiry');
+$_SESSION['ita_intro']['started']=time()+1;checkAccess(!ItaSession::introValid(1),'future intro invalid');
+$_SESSION['ita_intro']=$intro;
 ItaSession::pending($base);
 checkAccess(session_id()!==$first && $_SESSION['ita_csrf']!==$csrf,'pending rotates ID and CSRF');
 checkAccess(!isset($_SESSION['ita_user_id']) && ItaSession::pendingValid($base),'pending has no full identity');
@@ -74,24 +82,38 @@ if (ItaPermissions::enabled()) {
     checkAccess(ItaAccessContext::apply($custom,'assigned')->permissions===['asset.note','asset.read'],'custom assigned unchanged');
     checkAccess(ItaAccessContext::apply($custom,'support')->permissions===['asset.note','asset.read'],'no preset fallback in custom mode');
 }
-$id=session_id();$csrf=$_SESSION['ita_csrf'];ItaSession::selectContext($base,'support');
+deniedAccess(fn()=>ItaSession::selectContext($base,'admin'));
+deniedAccess(fn()=>ItaSession::selectContext($base,'support'));
+deniedAccess(fn()=>ItaSession::completeIntro(1),409);
+if (ItaPermissions::enabled()) {
+    $zero=accessUser('admin_it',[]);$before=$_SESSION;
+    $_SESSION['ita_pending']['fingerprint']=ItaAccessContext::fingerprint($zero);
+    deniedAccess(fn()=>ItaSession::selectContext($zero,'assigned'));$_SESSION=$before;
+    checkAccess(!ItaAccessContext::hasAccess(accessUser('admin_it',['scope.store'])),'scope alone is not a functional grant');
+    $alerts=accessUser('admin_it',['alert.read']);
+    checkAccess(ItaAccessContext::hasAccess($alerts) && in_array('Trung tâm cảnh báo',ItaAccessContext::summary($alerts)['features'],true),'alert-only custom grants shown in summary');
+}
+$id=session_id();$csrf=$_SESSION['ita_csrf'];ItaSession::selectContext($base,'assigned');
 checkAccess($id!==session_id() && $csrf!==$_SESSION['ita_csrf'],'selection rotates ID/CSRF');
 checkAccess(!isset($_SESSION['ita_pending']) && $_SESSION['ita_user_id']===71,'full only after selection');
 checkAccess($_SESSION['ita_asset_return_id']===12,'QR survives final rotation');
 deniedAccess(fn()=>ItaSession::selectContext($base,'admin'),401);
 $db=new AccessContextDb();$auth=new ItaAuthService($db,['store_id'=>1]);
-$actor=$auth->current();checkAccess($actor?->accessContext==='support' && !$actor->can('access.manage'),'current rebinds bounded mode');
+$actor=$auth->current();checkAccess($actor?->accessContext==='assigned' && $actor->permissions===$base->permissions,'current keeps exact original grants');
 ItaPermissions::recheck($db,$actor,'asset.note');checkAccess(true,'write recheck accepts bounded actor');
-deniedAccess(fn()=>ItaPermissions::recheck($db,$actor,'access.manage'));
+deniedAccess(fn()=>ItaPermissions::recheck($db,ItaAccessContext::apply($base,'support'),'access.manage'));
 $db->revision=5;deniedAccess(fn()=>ItaPermissions::recheck($db,$actor,'asset.note'));$db->revision=4;
 $db->scopes=[10];deniedAccess(fn()=>ItaPermissions::recheck($db,$actor,'asset.note'));$db->scopes=[10,20];
 $full=$_SESSION;unset($_SESSION['ita_access_context']);checkAccess($auth->current()===null && !isset($_SESSION['ita_user_id']),'pre-rollout full session rejected');
+$_SESSION=$full;$_SESSION['ita_access_flow_version']=1;checkAccess($auth->current()===null,'old flow version rejected');
+$_SESSION=$full;$_SESSION['ita_access_context']='support';checkAccess($auth->current()===null,'old mode context rejected');
 $_SESSION=$full;$_SESSION['ita_store_id']=2;checkAccess($auth->current()===null && !isset($_SESSION['ita_user_id']),'wrong-store full identity cleared');
 $_SESSION=$full;$_SESSION['ita_user_id']='71';checkAccess($auth->current()===null && !isset($_SESSION['ita_user_id']),'malformed full identity cleared');
 $_SESSION=$full;$_SESSION['ita_access_context']='root';checkAccess($auth->current()===null,'forged context rejected');
 $_SESSION=$full;$db->active=false;checkAccess($auth->current()===null,'locked user rejected');
 ItaSession::start(['allow_local_http'=>true]);$_SESSION=$full;$db->active=true;
 putenv('ITA_ACCESS_ENTRY_ENABLED=0');checkAccess($auth->current()===null,'rollback never restores original grants to limited session');
-ItaSession::clearAccess();checkAccess(!isset($_SESSION['ita_user_id'],$_SESSION['ita_pending']),'cancel clears pending/full');
+$_SESSION['ita_asset_return_id']=12;ItaSession::clearAccess(true);checkAccess($_SESSION['ita_asset_return_id']===12 && !isset($_SESSION['ita_intro']),'expiry can preserve QR ID without intro marker');
+ItaSession::clearAccess();checkAccess(!isset($_SESSION['ita_user_id'],$_SESSION['ita_pending'],$_SESSION['ita_asset_return_id']),'cancel clears pending/full and QR');
 ItaSession::logout();
 echo 'PASS '.$checks.' access context/session/DAO checks; capabilities='.(ITA_CAPABILITIES_ENABLED?'on':'off')."; no DB/host.\n";
