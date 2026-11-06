@@ -260,3 +260,6 @@ User chốt Focus khá ổn và yêu cầu áp dụng cho Command. Dùng cùng g
 ### 06/11/2026 — Cho phép nền Command chuyển động
 
 User yêu cầu thêm nền chuyển động sau khi áp dụng Command kính. Thay lựa chọn nền tĩnh vừa trước đó:1lớp cyan/tím chậm28s, chỉ transform/opacity trên pseudo-layer phía sau. Tắt khi global off/reduced/tabẩn/màn mạng/rời trang hoặc chuyển Focus; Focus giữ nền riêng. Không thêm nút/dependency/canvas hoặc animate bảng/form.
+### 06/11/2026 — Tinh chỉnh bố cục sau rà toàn bộ
+
+User yêu cầu tinh chỉnh/rà toàn bộ bố cục. Giữ design kính/cyan, thu gọn đầu trang và không lặp tiêu đề dashboard ở overview; mốc dữ liệu/refresh vẫn hiện. Filter trực tiếp sát panel dùng gutter24/16, body đã padding không cộng gutter. Bảng rộng cuộn riêng, không giấu nút/cột. Bỏ divider grouped KPI cũ, không thêm border!important để chữa specificity. FE-only, chưa DB/host.

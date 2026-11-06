@@ -324,3 +324,11 @@ Triệu chứng: sau chọn người nhận và chuyển390px, click Sau không 
 - Sửa: lưu selectedOptions trước sync, setValue lại danh sách bằng silent=true, refreshOptions sau mutation. Observer theo dõi options/optgroup nhưng ghi fingerprint sau sync để tránh lặp mutation.
 - Kiểm: focus_filter_select23 kiểm và focus_galaxy_tom22 đạt; reset nhãn, dynamic text escaping, exact payload, required, disabled và fallback. Không DB/host.
 - Phạm vi: adapter Tom Select hiện có; không suy thành nguyên nhân của timeout dropdown gián đoạn trong báo cáo kiểm trước.
+# 06/11/2026 — Viền KPI bị rule cũ và nút bảng bị clip
+
+- Triệu chứng: KPI độc lập bị mất/mảnh cạnh trên mobile; bảng licenses/network không tràn document nhưng nút phía phải không nhìn/bấm được.
+- Phân loại: FE cascade/layout integration.
+- Bằng chứng: KPI computed border0/1px do nth/media!important ở redesign-dashboard; wrapper table-scroll rộng314/322 nhưng scrollWidth620/650 và overflow-x:visible, panel cha overflow:hidden. Nút nằm ngoài viewport390.
+- Sửa: bỏ divider grouped KPI đã lỗi thời, bật cuộn ngang ở wrapper bảng thực; không dùng overflow:hidden toàn trang hoặc thêm border!important.
+- Kiểm:84trạng thái sau sửa failed[],4cạnhKPI2px; test layout74 kiểm cả click nút bảng, dialog/focus, nhãn dài. Hai review độc lập không thấy blocker. Fixture/RAM, không DB/host.
+- Phạm vi: layout kính ITA; document không tràn chưa đủ chứng minh control bên trong không bị cắt.

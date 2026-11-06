@@ -1343,3 +1343,10 @@ Theo user, Command áp dụng sidebar/topbar/panel/filter/KPI/chart bo góc/vi�
 | F17.UI9 | Lớp nền navy/cyan Command chuyển động | FE | [x] local | Commit chứa dòng này | command_ambient21 + focus_galaxy23 + command_glass39 đạt; node syntax2file; Smarty render; detector2CSS[]; diff check | Fixture/RAM, không DB/host |
 
 Theo user, gradient Command chuyển sang1pseudo-layer fixed xuyên qua kính, drift28s/transform+opacity, pointer-events:none và inset120px tránh hở mép. Motion tách ita-command-motion.css, gate commandAmbientEnabled trong core dùng cờ global/reduced/visibility/network và preference Command; pagehide tắt, pageshow persisted phục hồi. Không đổi ambientEnabled của Focus hoặc task motion. Login/error dùng cùng file motion, không opt-in MPA transitions. Kiểm animation time thực sự tăng, chỉ properties cho phép, controls usable, bounds1366/768/390, reduced/global/tabẩn/network/theme/pagehide/BFCache; visibility/BFCache là sự kiện giả lập trong test. Đã xem ảnh desktop. Lệnh `.tools/pw-ui.ps1 -s=commandglass run-code --filename=<file>` với tests/ita_command_ambient_browser.js, ita_focus_galaxy_browser.js, ita_command_glass_browser.js;83 kiểm đạt. Cacheambient1, URL18767 Command nền động bật. Self-review không thấy blocker. Không benchmark GPU/thiết bị thật hoặc DB/host, không thêm dependency.
+### 06/11/2026 — Rà soát toàn bộ bố cục hai mode
+
+| Mã | Chức năng | Vùng | Trạng thái | Commit | Verify | Ghi chú |
+|---|---|---|---|---|---|---|
+| F17.UI10 | Tinh chỉnh layout Command/Focus toàn bộ màn | FE | [x] local | Commit chứa dòng này | Matrix84trạng thái sau sửa failed[]; layout74 + assets30 + user-create28 + filter25 đạt; Smarty/node/diff đạt; detector[] | RAM mock, không DB/host |
+
+Xem PHASE17_LAYOUT_REVIEW.md: sửa4finding có bằng chứng — divider KPI cũ làm mất cạnh, tiêu đề dashboard lặp/khoảng đầu quá dài, gutter filter sát viền, bảng licenses/network bị clip nút trên390. KPI desktop lên khoảng81px trong cùng fixture; cả4cạnh2px sau sửa. Bảng cuộn cục bộ và nút thực sự bấm được. Hai review read-only không thấy blocker sau batch. Không sửa PHP/API/SQL hoặc palette/motion, chưa UAT host.

@@ -1,0 +1,28 @@
+/* Shared layout corrections for both approved glass modes. */
+html[data-ita-theme="a"] .workspace>#main{padding-top:24px}
+html[data-ita-theme="a"] .mock-notice{margin-bottom:16px}
+html[data-ita-theme="a"] .page-heading{padding-block:12px 16px;margin-bottom:16px;gap:16px}
+html[data-ita-theme="a"] #main #dashboard-live-panel>.panel-heading{padding:0 0 12px;gap:16px;align-items:center;background:var(--ita-transparent)}
+html[data-ita-theme="a"][data-ita-view="overview"] #dash-heading{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html[data-ita-theme="a"] #main #dash-time{margin:0}
+html[data-ita-theme="a"] #main #dash-message{padding:4px 0;margin-block:8px}
+html[data-ita-theme="a"] #main #dashboard-live-panel #dash-filters{margin-block:12px 20px}
+/* Only filters directly against the panel edge need an inset, not padded bodies. */
+html[data-ita-theme="a"] #main #assets-panel>#filter-form,
+html[data-ita-theme="a"] #main #assets-panel>.asset-extra-filters,
+html[data-ita-theme="a"] #main #audit-panel>#audit-filters,
+html[data-ita-theme="a"] #main #users-panel>#user-filters,
+html[data-ita-theme="a"] #main #licenses-panel>#license-live>#license-search-form{margin-inline:24px}
+/* Keep wide table actions reachable without widening or clipping the whole page. */
+html[data-ita-theme="a"] #main .table-scroll{overflow-x:auto;max-width:100%;min-width:0;overscroll-behavior-inline:contain;scrollbar-color:var(--ita-outline) var(--ita-surface)}
+html[data-ita-theme="a"] .panel-heading{flex-wrap:wrap}
+html[data-ita-theme="a"] .panel-heading>div{min-width:0}
+@media(max-width:767px){
+ html[data-ita-theme="a"] .workspace>#main{padding-top:16px}
+ html[data-ita-theme="a"] .page-heading{padding-block:8px 12px;margin-bottom:12px}
+ html[data-ita-theme="a"] #main #assets-panel>#filter-form,
+ html[data-ita-theme="a"] #main #assets-panel>.asset-extra-filters,
+ html[data-ita-theme="a"] #main #audit-panel>#audit-filters,
+ html[data-ita-theme="a"] #main #users-panel>#user-filters,
+ html[data-ita-theme="a"] #main #licenses-panel>#license-live>#license-search-form{margin-inline:16px}
+}
