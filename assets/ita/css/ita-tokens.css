@@ -12,18 +12,19 @@ html[data-ita-theme="a"],html[data-ita-theme="a"] body{
  --ita-elevation:0 22px 60px #02081466;--ita-scrim:#020917cc;
 }
 html[data-ita-theme="a"][data-ui-theme="focus"],html[data-ita-theme="a"][data-ui-theme="focus"] body,html[data-ita-theme="a"] body[data-ui-theme="focus"]{
- --ita-bg:#f6f5fd;--ita-surface:#ffffff;--ita-surface-2:#eeeafa;--ita-chrome:#fdfcff;
- --ita-text:#292a47;--ita-text-muted:#4b5069;--ita-border:#c1b9d7;--ita-outline:#84759f;
- --ita-accent:#6042a6;--ita-on-accent:#ffffff;--ita-accent-soft:#ebe2fa;--ita-control-hover:#e8e0f6;
+ --ita-bg:#eff4ff;--ita-surface:#ffffff;--ita-surface-2:#e8f3f9;--ita-chrome:#f7fbff;
+ --ita-text:#10334b;--ita-text-muted:#3b5369;--ita-border:#c6dfe9;--ita-outline:#7aaec6;
+ --ita-accent:#086e97;--ita-on-accent:#ffffff;--ita-accent-soft:#d5eaf3;--ita-control-hover:#e2f2f8;
  --ita-success:#16634b;--ita-success-soft:#e1f2ea;--ita-warning:#775000;--ita-warning-soft:#fff0d3;--ita-danger:#a22e43;--ita-danger-soft:#fbe6eb;
- --ita-next-glass:#ffffff38;--ita-next-light:#be9bed36;--ita-heading-surface:#f6f2fd;--ita-table-heading:#f0ebf9;
- --ita-elevation:0 20px 54px #624a9526;--ita-scrim:#35304db3;
- --ita-galaxy-lavender:#d1c0f4;--ita-galaxy-sky:#bfe9f5;--ita-galaxy-rose:#f1d8ed;
- --ita-galaxy-panel:#ffffff38;--ita-galaxy-kpi:#ffffff24;--ita-galaxy-rim:#ffffffed;
- --ita-galaxy-star:#dbcdf37a;--ita-galaxy-star-light:#ffffff;--ita-galaxy-shadow:0 12px 38px #75619d14;
+ --ita-next-glass:#ffffffa3;--ita-next-light:#76d4e92e;--ita-heading-surface:#f4faff;--ita-table-heading:#edf6fa;
+ --ita-elevation:0 20px 54px #2d628326;--ita-scrim:#16384fb3;
+ --ita-galaxy-lavender:#d2bdf7;--ita-galaxy-sky:#9edcf6;--ita-galaxy-rose:#f4ddce;--ita-galaxy-mint:#a8e8d7;
+ --ita-galaxy-panel:#ffffffad;--ita-galaxy-kpi:#ffffffb8;--ita-galaxy-rim:#ffffffd9;
+ --ita-galaxy-star:#dbcdf37a;--ita-galaxy-star-light:#ffffff;--ita-galaxy-shadow:0 12px 38px #39779c14;
  --ita-galaxy-drift:32s;--ita-galaxy-stars:46s;
- --ita-dashboard-glass:#ffffff24;--ita-dashboard-rim:#8970b5;
- --ita-dashboard-depth:0 24px 48px #52367638,0 6px 14px #52367626,inset 0 2px 0 #ffffffed,inset 0 -2px 0 #8970b54d;
+ --ita-dashboard-glass:#ffffffb8;--ita-dashboard-rim:#ffffffd9;
+ --ita-dashboard-depth:0 12px 32px #39779c14,inset 0 1px 0 #ffffffed;
+ --ita-button-end:#087795;--ita-button-shadow:0 6px 14px #07799c29;
 }
 :root,[data-bs-theme="dark"]{
  --ita-device-violet:#b9a0ff;--ita-device-blue:#79b8ff;--ita-device-pink:#f597c4;--ita-device-lime:#b5db74;--ita-device-orange:#ffa477;

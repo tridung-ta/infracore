@@ -3,7 +3,7 @@ html[data-ita-theme="a"][data-ui-theme="focus"] body{position:relative;isolation
 html[data-ita-theme="a"][data-ui-theme="focus"] body::before,
 html[data-ita-theme="a"][data-ui-theme="focus"] body::after{content:"";position:fixed;inset:-100px;pointer-events:none;z-index:-2}
 html[data-ita-theme="a"][data-ui-theme="focus"] body::before{
- background:radial-gradient(ellipse at 12% 15%,var(--ita-galaxy-lavender),var(--ita-transparent) 48%),radial-gradient(ellipse at 85% 55%,var(--ita-galaxy-sky),var(--ita-transparent) 52%),radial-gradient(ellipse at 55% 95%,var(--ita-galaxy-rose),var(--ita-transparent) 48%);opacity:.8;
+ background:radial-gradient(ellipse at 18% 20%,var(--ita-galaxy-sky),var(--ita-transparent) 48%),radial-gradient(ellipse at 78% 24%,var(--ita-galaxy-lavender),var(--ita-transparent) 52%),radial-gradient(ellipse at 78% 92%,var(--ita-galaxy-mint),var(--ita-transparent) 48%),radial-gradient(ellipse at 20% 94%,var(--ita-galaxy-rose),var(--ita-transparent) 42%);opacity:.8;
 }
 html[data-ita-theme="a"][data-ui-theme="focus"] body::after{
  z-index:-1;background-image:radial-gradient(circle,var(--ita-galaxy-star) 1px,var(--ita-transparent) 1.6px),radial-gradient(circle,var(--ita-galaxy-star-light) 1.4px,var(--ita-transparent) 2px),radial-gradient(circle,var(--ita-galaxy-star) .8px,var(--ita-transparent) 1.3px);background-size:193px 211px,317px 283px,421px 359px;background-position:37px 29px,90px 110px,180px 40px;opacity:.6;
@@ -22,19 +22,39 @@ html[data-ita-theme="a"][data-ui-theme="focus"] .main-nav a[aria-current="page"]
 html[data-ita-theme="a"][data-ui-theme="focus"] body #dash-output .kpi{padding:24px;border:1px solid var(--ita-galaxy-rim);border-radius:20px;background:var(--ita-galaxy-kpi);box-shadow:var(--ita-galaxy-shadow)}
 html[data-ita-theme="a"][data-ui-theme="focus"] #dash-output>.dash-chart-card{border-radius:22px;background:var(--ita-galaxy-panel);border-color:var(--ita-galaxy-rim);box-shadow:var(--ita-galaxy-shadow)}
 html[data-ita-theme="a"][data-ui-theme="focus"] .login-hero{background:var(--ita-transparent)}
-/* Shared shell and content use the same glass and raised edge as the dashboard. */
-html[data-ita-theme="a"][data-ui-theme="focus"] :is(.sidebar,.topbar,.panel){border:2px solid var(--ita-dashboard-rim);box-shadow:var(--ita-dashboard-depth);backdrop-filter:none}
+/* Reference image: white glass, luminous edges and soft blue elevation. */
+html[data-ita-theme="a"][data-ui-theme="focus"] :is(.sidebar,.topbar,.panel){border:1px solid var(--ita-dashboard-rim);box-shadow:var(--ita-dashboard-depth);backdrop-filter:none}
 html[data-ita-theme="a"][data-ui-theme="focus"] :is(.modal-content,.error-page,.login-card){background:var(--ita-surface)}
-/* Dashboard: one pronounced floating frame with a clear view of the galaxy. */
-html[data-ita-theme="a"][data-ui-theme="focus"] #dashboard-live-panel{background:var(--ita-transparent);border:2px solid var(--ita-dashboard-rim);border-radius:24px;box-shadow:var(--ita-dashboard-depth);padding:28px}
+/* Dashboard cards float independently over the shared moving background. */
+html[data-ita-theme="a"][data-ui-theme="focus"] #dashboard-live-panel{background:var(--ita-transparent);border:0;border-radius:24px;box-shadow:none;padding:0}
 html[data-ita-theme="a"][data-ui-theme="focus"] #dash-output>.kpi-grid,
 html[data-ita-theme="a"][data-ui-theme="focus"] #dash-output>.dash-chart-card,
 html[data-ita-theme="a"][data-ui-theme="focus"] body #dash-output .kpi{background:var(--ita-dashboard-glass);box-shadow:none}
-html[data-ita-theme="a"][data-ui-theme="focus"] body #dash-output .kpi{border-radius:0}
+html[data-ita-theme="a"][data-ui-theme="focus"] body #dash-output .kpi{border:1px solid var(--ita-dashboard-rim);border-radius:24px;min-height:116px;box-shadow:var(--ita-dashboard-depth);gap:12px}
+html[data-ita-theme="a"][data-ui-theme="focus"] #dash-output>.kpi-grid{grid-column:1/-1;grid-row:auto;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border:0;border-radius:0;background:var(--ita-transparent);overflow:visible}
+html[data-ita-theme="a"][data-ui-theme="focus"] #dash-output>.kpi-grid+p,
+html[data-ita-theme="a"][data-ui-theme="focus"] #dash-output>.kpi-grid+p+p{grid-column:1/-1;grid-row:auto}
+html[data-ita-theme="a"][data-ui-theme="focus"] #dash-output>.dash-chart-card:first-of-type{grid-column:auto;grid-row:auto;background:var(--ita-galaxy-panel)}
+html[data-ita-theme="a"][data-ui-theme="focus"] #dash-output>.dash-chart-card{border:1px solid var(--ita-dashboard-rim);border-radius:26px;box-shadow:var(--ita-dashboard-depth)}
+html[data-ita-theme="a"][data-ui-theme="focus"] .workspace-name{background:var(--ita-next-glass);border:1px solid var(--ita-galaxy-rim);border-radius:18px;padding:14px 12px}
+html[data-ita-theme="a"][data-ui-theme="focus"] .brand-mark{background:var(--ita-accent);color:var(--ita-on-accent)}
+html[data-ita-theme="a"][data-ui-theme="focus"] :is(.primary-button,.secondary-button){border-radius:14px}
+html[data-ita-theme="a"][data-ui-theme="focus"] .primary-button{background:linear-gradient(120deg,var(--ita-accent),var(--ita-button-end));box-shadow:var(--ita-button-shadow)}
+html[data-ita-theme="a"][data-ui-theme="focus"] .secondary-button{background:var(--ita-next-glass);border-color:var(--ita-outline);color:var(--ita-accent)}
+html[data-ita-theme="a"][data-ui-theme="focus"] .primary-button:hover:not(:disabled){background:var(--ita-button-end);color:var(--ita-on-accent)}
+html[data-ita-theme="a"][data-ui-theme="focus"] .secondary-button:hover:not(:disabled){background:var(--ita-control-hover)}
+html[data-ita-theme="a"][data-ui-theme="focus"] .topbar{min-height:64px}
+html[data-ita-theme="a"][data-ui-theme="focus"] .environment{padding:5px 14px;border:1px solid var(--ita-outline);border-radius:999px;background:var(--ita-accent-soft);color:var(--ita-accent)}
+html[data-ita-theme="a"][data-ui-theme="focus"] .avatar{background:var(--ita-accent);color:var(--ita-on-accent)}
+html[data-ita-theme="a"][data-ui-theme="focus"] #dash-output .kpi:last-child>strong{color:var(--ita-warning)}
+html[data-ita-theme="a"][data-ui-theme="focus"] button:disabled{background:var(--ita-surface-2);color:var(--ita-text-muted);box-shadow:none;cursor:not-allowed}
+html[data-ita-theme="a"][data-ui-theme="focus"] :is(.form-control,.form-select,.ts-control){background-color:var(--ita-surface)}
+@media(min-width:1101px){html[data-ita-theme="a"][data-ui-theme="focus"] #dash-output:has(>.kpi-grid){grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
+@media(max-width:767px){html[data-ita-theme="a"][data-ui-theme="focus"] #dash-output>.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Search/filter surfaces share the shell glass; native control surfaces stay opaque. */
 html[data-ita-theme="a"][data-ui-theme="focus"] body :is(#main,#category-editor) form:is(#filter-form,#dash-filters,#dash-alert-filters,#ticket-filter,#ticket-stat-form,#handover-search-form,#license-search-form,#lifecycle-filters,#forecast-filters,#network-filters,#audit-filters,#user-filters,#inventory-lookup,#inventory-item-search,#category-search-form)[id],
 html[data-ita-theme="a"][data-ui-theme="focus"] #assets-panel .asset-extra-filters{
- background:var(--ita-next-glass);border:2px solid var(--ita-dashboard-rim);border-radius:16px;box-shadow:var(--ita-dashboard-depth);padding:20px;margin:16px 0 24px;min-width:0;
+ background:var(--ita-next-glass);border:1px solid var(--ita-dashboard-rim);border-radius:20px;box-shadow:var(--ita-dashboard-depth);padding:20px;margin:16px 0 24px;min-width:0;
 }
 @media(max-width:767px){
  html[data-ita-theme="a"][data-ui-theme="focus"] body :is(#main,#category-editor) form:is(#filter-form,#dash-filters,#dash-alert-filters,#ticket-filter,#ticket-stat-form,#handover-search-form,#license-search-form,#lifecycle-filters,#forecast-filters,#network-filters,#audit-filters,#user-filters,#inventory-lookup,#inventory-item-search,#category-search-form)[id],

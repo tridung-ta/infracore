@@ -1299,3 +1299,11 @@ Galaxy tăng biên độ dịch chuyển, hai lớp phủ dư 100px tránh hở 
 ### 06/11/2026 — Kiểm lại source/chức năng và URL test
 
 Xem `UI_RETEST_20261106.md`: lint120PHP/55JS đạt,16/16bộ PHP8.3 không deprecation,10bộ PHP bổ sung và QR14 đạt; browser13bộ đạt, tài sản nguyên bản lần đầu timeout dropdown rồi lượt đối chiếu đạt30, nguyên nhân gián đoạn còn mở. Không coi là DB/UAT. URL `http://127.0.0.1:18767/` HTTP200, sourceCSS mới, LOCAL MOCK/RAM. Chưa DB/host/deploy; không sửa runtime trong lượt này.
+
+### 06/11/2026 — Focus đồng bộ theo ảnh tham chiếu
+
+| Mã | Chức năng | Vùng | Trạng thái | Commit | Verify | Ghi chú |
+|---|---|---|---|---|---|---|
+| F17.UI4 | Focus kính trắng/cyan theo ảnh user | FE | [x] local | Commit chứa dòng này | Playwright: reference-dashboard13, reference-filter64, Galaxy23, contrast12 đạt; Tom Select fixture đạt | Smarty/API mock, không DB/host |
+
+Đổi token Focus, nền sky/lavender/mint/peach, viền1px/bóng mềm, nút cyan, workspace badge/avatar, KPI4cột desktop/2mobile và chart hai cột. Không tạo chức năng/nút demo/số liệu giả theo ảnh; giữ bộ lọc, refresh, mốc thời gian và các bảng thật. Ảnh desktop/mobile đã xem; đo bounds1366/768/390 và contrast chữ phụ trên4màu nền/nút đạt>=4,5. Lượt đầu đo trực tiếp màu nền thấy chữ phụ3,71:1 trên lavender; đã làm đậm token và kiểm lại đạt. Contract test style trong bản sao `.tmp/reference-filter-check.js` đổi2px sang1px/kính mới theo ảnh, không đổi assertion quyền/CSRF/payload. Các lệnh: `.tools/pw-ui.ps1 -s=dashglass run-code --filename=<file>` với `.tmp/reference-dashboard-check.js`, `.tmp/reference-filter-check.js`, `tests/ita_focus_galaxy_browser.js`, `tests/ita_focus_galaxy_contrast_browser.js`, `tests/ita_focus_galaxy_tom_browser.js`. Smarty layout/login render đạt; detector chỉ2cảnh báo Inter sẵn có. Self-review diff không thấy blocker, lỗi gián đoạn dropdown ở báo cáo trước vẫn chưa đóng. URL18767đã refresh cacheCSS `20261106-reference1`, mở Focus. Không PHP/SQL hoặc DB test mới.
