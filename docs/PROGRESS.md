@@ -1375,3 +1375,10 @@ Theo user làm login trước: minh họaSVG mạng kết nối,6packet8s, paral
 | F17.UI13 | Spotlight và node gần con trỏ phản hồi rõ hơn | FE | [x] local | Commit chứa dòng này | login_background36 đạt; Smarty/node/diff đạt; detectorCSS[] | Fixture, không auth/DB/host |
 
 Theo user: tăng sceneopacity desktop, halo600px có core/vòng tâm, parallax tối đa18px. Nút mạng trong bán kính200px sáng theo khoảng cách chuột; dùng SVGgetScreenCTM và bù delta parallax để tính đúng vị trí sau dịch chuyển. Không animate stroke/layout hoặc foreground. Đã đo tâmhalo đúngchuột sai số<1px, near-nodeopacity phản hồi, pointerleave xóa cảhighlight; gates/mobile/form/CSRF giữ nguyên. Chỉ1rAF chờ mỗi đợt pointerevent, không vòng JS khi đứng yên. Test bounds2mode x1366/768/390 đạt; đã xem ảnh desktop. CacheCSS/JS/tokenlogin20261106-pointer2. Chưa upload/gói hoặc hostUAT.
+### 06/11/2026 — Quầng nhỏ, mạch nổi và bám chuột hơn
+
+| Mã | Chức năng | Vùng | Trạng thái | Commit | Verify | Ghi chú |
+|---|---|---|---|---|---|---|
+| F17.UI14 | Giảm quầng, tăng phản hồi đường mạch login | FE | [x] local | Commit chứa dòng này | login_background39 đạt; Smarty/node/diff đạt; detectorCSS[] | Fixture, không auth/DB/host |
+
+Theo user: halo600 xuống180px, giảm alphacore xuống<=0,15; vòngtâm40 xuống14px/opacity0,25. Mạchstroke1,6/opacity cao hơn, parallax18 lên32px với inset40px tránh hở mép. Thêm SVGmaskalpha/radialgradient để chỉ đoạn mạch quanh chuột sáng hơn, transform mask quy về SVGlocal bằng CTM và bùdelta parallax; foreground giữ nguyên. Kiểm tâmhalo/mask lệch<1px, near-node response khớp khoảng cách thực sauparallax, pointerleave xóa tất cảhighlight; gates/mobile/form/CSRF/bounds2mode x1366/768/390 đạt. Test cũ chờnodeopacity>0,9 không còn đúng sauparallax lớn; thay bằng kiểm công thức theo khoảng cách sau dịch chuyển, không đổi assertions bảo mật. Đã xem ảnh desktop, tự rà không thấy blocker; cachelogin20261106-circuit3. Chưa upload/gói hoặc hostUAT.

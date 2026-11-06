@@ -269,3 +269,6 @@ User yêu cầu hình nền động theo chủ đề, thêm hiệu ứng con tr�
 ### 06/11/2026 — Nền login nổi bật và ăn khớp chuột hơn
 
 User yêu cầu tăng độ nổi bật và phản hồi con trỏ. Chọn halo600px/core/vòng tâm, nềnparallax18px, node gần chuột trong200px sáng theo khoảng cách thay chỉdịch toànảnh. Tính proximity theo SVGCTM và bù delta parallax; tâm sáng khóa tọa độviewport, không làm trễ cursor hoặc di chuyển nội dung. Giữ màuCommand/Focus, gatesaccessibility/touch, phạm vi login.
+### 06/11/2026 — Giảm ánh sáng con trỏ, ưu tiên mạch
+
+User yêu cầu quầng nhỏ/ít sáng hơn, mạch nổi và chuyển động khớp chuột hơn. Thu halo180px/corealpha<=0,15; tăng độ rõ mạch/parallax32px và thêm vùng SVGmask chỉ làm sáng đường mạch quanh chuột. Không thêm vệt/trailing cursor hoặc chuyển động chữ/form. Giữ phạm vi login, gatesaccessibility/mobile, không auth/DB.

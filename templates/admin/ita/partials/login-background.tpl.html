@@ -1,7 +1,9 @@
 <div id="login-ambient" class="login-ambient" aria-hidden="true" inert>
  <div class="login-ambient-parallax">
   <svg class="login-ambient-network" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" focusable="false">
-   <g class="login-ambient-links"><path d="M200 160L430 380L160 570M430 380L480 690L880 740L830 440L430 380M430 380L780 200L830 440L1120 150L1230 420L1430 330M1230 420L1250 650L880 740M830 440L1230 420"/></g>
+   <defs><radialGradient id="login-ambient-reveal-gradient"><stop class="login-ambient-mask-core" offset="0"/><stop class="login-ambient-mask-edge" offset="1"/></radialGradient><mask id="login-ambient-trace-mask" class="login-ambient-trace-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><circle class="login-ambient-reveal" r="140" fill="url(#login-ambient-reveal-gradient)"/></mask></defs>
+   <g class="login-ambient-links"><path id="login-ambient-routes" d="M200 160L430 380L160 570M430 380L480 690L880 740L830 440L430 380M430 380L780 200L830 440L1120 150L1230 420L1430 330M1230 420L1250 650L880 740M830 440L1230 420"/></g>
+   <use class="login-ambient-trace-highlight" href="#login-ambient-routes" mask="url(#login-ambient-trace-mask)"/>
    <g class="login-ambient-nodes"><circle cx="200" cy="160" r="7"/><circle cx="160" cy="570" r="7"/><circle cx="480" cy="690" r="7"/><circle cx="780" cy="200" r="7"/><circle cx="1120" cy="150" r="7"/><circle cx="1430" cy="330" r="7"/><circle cx="1250" cy="650" r="7"/><circle cx="880" cy="740" r="7"/></g>
    <g class="login-ambient-hubs"><circle cx="430" cy="380" r="30"/><circle cx="830" cy="440" r="48"/><circle cx="1230" cy="420" r="30"/></g>
    <g class="login-ambient-devices"><path d="M413 370h34v18h-34zm17 18v8m-11 0h22M809 421h42v14h-42zm0 24h42v14h-42zm7-17h2m-2 24h2M1213 410h34v18h-34zm17 18v8m-11 0h22"/></g>
