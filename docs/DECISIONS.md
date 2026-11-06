@@ -251,3 +251,6 @@ User yêu cầu viền rõ hơn. Focus giữ kính trắng và palette cyan theo
 ### 06/11/2026 — Đồng bộ cả menu xổ xuống Focus
 
 User gửi ảnh native dropdown và yêu cầu đồng bộ giao diện mới. Dùng Tom Select có sẵn cho select trong danh sách form lọc Focus, kể cả<=8option; đây là ngoại lệ mới thay quy tắc ngưỡng cho đúng phạm vi này. Command/editor ngoài filter giữ ngưỡng cũ. Không thêm dependency hoặc sửa upstream; fallback native khi thư viện thiếu. Giữ original select/name/value/validation/disabled/reset và keyboard; dropdown trắng/cyan theo token.
+### 06/11/2026 — Menu trong suốt, chữ đục dễ nhìn
+
+User yêu cầu menu trong suốt và chữ đục. Dùng alpha nền riêng0,5, blur16px tĩnh phía sau, chữ navy weight600/opacity1; không hạ opacity container. Menu accessibility/fallback giữ nền đặc; không thay controls/value/JS contract.
