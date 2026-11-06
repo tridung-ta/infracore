@@ -244,3 +244,7 @@ User yêu cầu bộ lọc các chức năng đồng bộ theo. Áp dụng rõ d
 ### 06/11/2026 — Focus theo ảnh tham chiếu mới của user
 
 Ảnh user gửi là chuẩn mới, thay viền tím đậm/bóng sâu bằng kính trắng, viền sáng1px và bóng xanh mềm. Nền chuyển động dùng sky/lavender/mint/peach; chữ navy và nhấn cyan. Desktop bốn KPI cùng hàng, mobile hai cột. Đồng bộ sidebar/topbar/panel/filter/nút; giữ controls thực, mốc dữ liệu và bảng đối chiếu, không thêm bảng nút minh họa hoặc số liệu7/4 giả từ ảnh. Command, API, quyền/CSRF/version giữ nguyên. Chữ phụ và chữ trên gradient nút kiểm tương phản4,5:1 trên các màu nền. Chỉ FE, chưa host/DB.
+
+### 06/11/2026 — Làm rõ viền sau ảnh tham chiếu
+
+User yêu cầu viền rõ hơn. Focus giữ kính trắng và palette cyan theo ảnh, đổi rim trắng1px sang cyan2px, dùng token độ dày chung. Thay quyết định viền1px ngay trước đó; không đổi bố cục/API/BE.

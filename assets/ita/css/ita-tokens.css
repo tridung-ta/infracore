@@ -19,10 +19,10 @@ html[data-ita-theme="a"][data-ui-theme="focus"],html[data-ita-theme="a"][data-ui
  --ita-next-glass:#ffffffa3;--ita-next-light:#76d4e92e;--ita-heading-surface:#f4faff;--ita-table-heading:#edf6fa;
  --ita-elevation:0 20px 54px #2d628326;--ita-scrim:#16384fb3;
  --ita-galaxy-lavender:#d2bdf7;--ita-galaxy-sky:#9edcf6;--ita-galaxy-rose:#f4ddce;--ita-galaxy-mint:#a8e8d7;
- --ita-galaxy-panel:#ffffffad;--ita-galaxy-kpi:#ffffffb8;--ita-galaxy-rim:#ffffffd9;
+ --ita-galaxy-panel:#ffffffad;--ita-galaxy-kpi:#ffffffb8;--ita-galaxy-rim:#7eafc7;
  --ita-galaxy-star:#dbcdf37a;--ita-galaxy-star-light:#ffffff;--ita-galaxy-shadow:0 12px 38px #39779c14;
  --ita-galaxy-drift:32s;--ita-galaxy-stars:46s;
- --ita-dashboard-glass:#ffffffb8;--ita-dashboard-rim:#ffffffd9;
+ --ita-dashboard-glass:#ffffffb8;--ita-dashboard-rim:#7eafc7;--ita-frame-width:2px;
  --ita-dashboard-depth:0 12px 32px #39779c14,inset 0 1px 0 #ffffffed;
  --ita-button-end:#087795;--ita-button-shadow:0 6px 14px #07799c29;
 }

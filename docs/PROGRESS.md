@@ -1307,3 +1307,11 @@ Xem `UI_RETEST_20261106.md`: lint120PHP/55JS đạt,16/16bộ PHP8.3 không depr
 | F17.UI4 | Focus kính trắng/cyan theo ảnh user | FE | [x] local | Commit chứa dòng này | Playwright: reference-dashboard13, reference-filter64, Galaxy23, contrast12 đạt; Tom Select fixture đạt | Smarty/API mock, không DB/host |
 
 Đổi token Focus, nền sky/lavender/mint/peach, viền1px/bóng mềm, nút cyan, workspace badge/avatar, KPI4cột desktop/2mobile và chart hai cột. Không tạo chức năng/nút demo/số liệu giả theo ảnh; giữ bộ lọc, refresh, mốc thời gian và các bảng thật. Ảnh desktop/mobile đã xem; đo bounds1366/768/390 và contrast chữ phụ trên4màu nền/nút đạt>=4,5. Lượt đầu đo trực tiếp màu nền thấy chữ phụ3,71:1 trên lavender; đã làm đậm token và kiểm lại đạt. Contract test style trong bản sao `.tmp/reference-filter-check.js` đổi2px sang1px/kính mới theo ảnh, không đổi assertion quyền/CSRF/payload. Các lệnh: `.tools/pw-ui.ps1 -s=dashglass run-code --filename=<file>` với `.tmp/reference-dashboard-check.js`, `.tmp/reference-filter-check.js`, `tests/ita_focus_galaxy_browser.js`, `tests/ita_focus_galaxy_contrast_browser.js`, `tests/ita_focus_galaxy_tom_browser.js`. Smarty layout/login render đạt; detector chỉ2cảnh báo Inter sẵn có. Self-review diff không thấy blocker, lỗi gián đoạn dropdown ở báo cáo trước vẫn chưa đóng. URL18767đã refresh cacheCSS `20261106-reference1`, mở Focus. Không PHP/SQL hoặc DB test mới.
+
+### 06/11/2026 — Tăng độ rõ viền Focus
+
+| Mã | Chức năng | Vùng | Trạng thái | Commit | Verify | Ghi chú |
+|---|---|---|---|---|---|---|
+| F17.UI5 | Viền cyan rõ hơn trên hệ kính Focus | FE | [x] local | Commit chứa dòng này | Playwright rim-filter64 và rim-dashboard13 đạt; Smarty render đạt; diff check đạt | API mock, không DB/host |
+
+Theo yêu cầu mới, thay viền trắng1px bằng cyan2px qua token chung ở sidebar/topbar/panel/KPI/chart/filter và workspace badge. Giữ nền kính, palette ảnh mẫu, nút và motion. Bản sao kiểm style đổi contract1px sang2px, giữ kiểm chức năng/quyền/payload. Lệnh `.tools/pw-ui.ps1 -s=dashglass run-code --filename=.tmp/rim-filter-check.js` và `.tmp/rim-dashboard-check.js`; bounds1366/768/390, contrast, native select/reset/focus/fallback đạt. Đã xem ảnh mobile, detector CSS trả[]; self-review không thấy blocker. Cập nhật cacheCSS20261106-rim2 và preview18767. Không kiểm DB/host hoặc sửa lỗi dropdown gián đoạn cũ.
