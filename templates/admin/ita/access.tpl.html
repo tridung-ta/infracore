@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi" data-bs-theme="dark" data-ita-theme="a">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light">
+<title>{if $itaAccessView == 'welcome'}Chào mừng{elseif $itaAccessView == 'roles'}Chọn chế độ{else}Đăng nhập{/if} — InfraCore</title><link rel="icon" href="data:,">
+<script src="/assets/ita/js/ita-appearance.js?v=20261027-1"></script>
+<link rel="stylesheet" href="/assets/ita/css/ita-tokens.css?v=20261106-circuit3">
+<link rel="stylesheet" href="/assets/ita/css/ita-access-entry.css?v=20261106-access1">
+{if $itaAccessView != 'roles'}<link rel="stylesheet" href="/assets/ita/css/ita-access-art.css?v=20261106-access1">{/if}
+<link rel="stylesheet" href="/assets/ita/css/ita-motion.css?v=20261030-motion1">
+<link rel="stylesheet" href="/assets/ita/css/ita-login-background.css?v=20261106-circuit3">
+<link rel="stylesheet" href="/assets/ita/css/ita-login-background-motion.css?v=20261106-interactive1">
+<script src="/assets/ita/js/motion/ita-core.js?v=20261106-ambient1" defer></script>
+<script src="/assets/ita/js/motion/ita-login-background.js?v=20261106-circuit3" defer></script>
+<script src="/assets/ita/js/ita-access-entry.js?v=20261106-access1" defer></script>
+</head>
+<body class="login-page">
+{include file="admin/ita/partials/login-background.tpl.html"}
+<header class="access-header">
+ <a class="access-brand" href="/admin.php?op=ita&amp;act=login" aria-label="InfraCore — Trang chào"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M12 17v4m-5 0h10"/></svg><span>Infra<span>Core</span><small>IT OPERATIONS WORKSPACE</small></span></a>
+ <nav class="access-steps" aria-label="Tiến trình truy cập"><span {if $itaAccessView == 'welcome'}aria-current="step"{/if}>Giới thiệu</span><span {if $itaAccessView == 'signin'}aria-current="step"{/if}>Đăng nhập</span><span {if $itaAccessView == 'roles'}aria-current="step"{/if}>Chọn chế độ</span></nav>
+ <button type="button" class="access-secondary" data-motion-toggle aria-pressed="true">Hiệu ứng: Command</button>
+</header>
+<main class="access-main {if $itaAccessView == 'welcome'}access-welcome{elseif $itaAccessView == 'signin'}access-login{/if}">
+{if $itaAccessView == 'welcome'}
+ <section class="welcome-copy"><h1>Từ từng thiết bị đến cả hệ thống.</h1><p>Quản lý tài sản, bàn giao và công việc IT trong một không gian chung. Mỗi người làm việc đúng chức năng và phạm vi được cấp.</p><div class="welcome-features"><span>Hồ sơ thiết bị</span><span>Bảo trì &amp; hỗ trợ</span><span>Phân quyền rõ ràng</span></div><a class="access-primary" id="welcome-login" href="/admin.php?op=ita&amp;act=signin">Đăng nhập →</a></section>
+ <figure class="welcome-art"><div class="access-art" role="img" aria-label="Minh họa máy chủ, laptop và thiết bị mạng kết nối của InfraCore"></div><figcaption>Minh họa hạ tầng CNTT</figcaption></figure>
+{elseif $itaAccessView == 'signin'}
+ <section class="login-story"><h1>Trở lại không gian làm việc của bạn.</h1><p>Đăng nhập để tiếp tục quản lý thiết bị, theo dõi công việc và phối hợp cùng đội IT.</p><div class="access-art" role="img" aria-label="Minh họa hạ tầng kết nối"></div></section>
+ <section class="access-card" aria-labelledby="login-title"><h2 id="login-title">Đăng nhập InfraCore</h2><p>Đăng nhập, sau đó chọn chế độ làm việc phù hợp.</p>
+ {if $itaError}<div class="access-error" role="alert">{$itaError|escape:'html'}</div>{/if}
+ <form class="access-form" id="login-form" method="post" action="/admin.php?op=ita&amp;act=login">
+ <input type="hidden" name="csrf_token" value="{$itaCsrf|escape:'html'}">
+ <label for="username">Tên đăng nhập hoặc email</label><input id="username" name="username" autocomplete="username" maxlength="200" required autofocus>
+ <label for="password">Mật khẩu</label><div class="password-field"><input id="password" name="password" type="password" autocomplete="current-password" required><button type="button" class="access-secondary" id="password-toggle" aria-controls="password" aria-pressed="false">Hiện</button></div>
+ <button class="access-primary" type="submit">Đăng nhập →</button></form><p class="form-note">Chưa có quyền truy cập? Liên hệ Admin IT của bạn.</p><a class="access-back" href="/admin.php?op=ita&amp;act=login">← Quay lại trang giới thiệu</a></section>
+{else}
+ <section class="roles-heading"><div class="role-context">Đã xác thực · {$itaUserName|escape:'html'}</div><h1>Chọn không gian làm việc.</h1><p>Mỗi chế độ chỉ giữ các quyền bạn đã được cấp. Phạm vi dữ liệu vẫn theo bộ phận phụ trách; chế độ thấp hơn có thể hiển thị ít dữ liệu hơn.</p><p>Phiên chọn có hiệu lực 5 phút. Muốn chọn lại sau khi vào hệ thống, hãy đăng xuất và đăng nhập lại.</p></section>
+ <section class="role-grid" aria-label="Các chế độ truy cập">
+ {foreach from=$itaAccessLabels key=mode item=label}
+ <form method="post" action="/admin.php?op=ita&amp;act=access-context">
+ <input type="hidden" name="csrf_token" value="{$itaCsrf|escape:'html'}">
+ <button class="role-card" name="context" value="{$mode|escape:'html'}" {if !$itaAccessChoices[$mode]}disabled{/if}>
+ <strong>{$label|escape:'html'}</strong>
+ <p>{if $mode == 'assigned'}Giữ nguyên các quyền chức năng hiện đã cấp cho tài khoản.{elseif $mode == 'admin'}Toàn bộ chức năng quản trị và vận hành hệ thống.{elseif $mode == 'manager'}Tài sản, phân bổ, báo cáo và kế hoạch theo quyền được cấp.{else}Thiết bị, bảo trì và công việc hỗ trợ theo quyền được cấp.{/if}</p>
+ <span class="role-state">{if $itaAccessChoices[$mode]}Vào không gian này →{else}Không được cấp quyền{/if}</span></button></form>
+ {/foreach}</section>
+ <form class="access-cancel" method="post" action="/admin.php?op=ita&amp;act=access-context"><input type="hidden" name="csrf_token" value="{$itaCsrf|escape:'html'}"><button type="submit" class="access-secondary" name="context" value="cancel">Hủy và đăng nhập tài khoản khác</button></form>
+{/if}
+</main></body></html>

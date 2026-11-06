@@ -24,4 +24,12 @@ Ba màn welcome/login/roles đã có trong `assets/ita/mock/`, dùng token Comma
 
 Finish review: finding ảnh nền đục của Focus chồng lên phần chữ đã được sửa bằng cách giữ ảnh trong khung riêng. Reviewer xác nhận đã giải quyết ở 1366/768/390 px; disposition **ship cho FE/MOCK**. Browser run báo 57 checks đạt, với 18 ảnh chụp trên hai mode × ba màn × ba chiều rộng. Chi tiết bằng chứng, nguồn ảnh và giới hạn ở `docs/PHASE18_ACCESS_PREVIEW_VERIFY.md`.
 
-Chính sách chọn mode thấp hơn vẫn chờ user xác nhận. Mapping hiện có chỉ là fixture: Admin chọn cả ba, Quản lý chọn manager/support, Hỗ trợ chọn support. Chưa có phê duyệt chính sách production hoặc kết nối auth/session/server; BE-GATE18 là hồ sơ riêng.
+Phần trên là kết quả preview tại commit18bd74a. Sau đó user đã chọn B và duyệt BUILD BE-GATE18; mapping demo vẫn chỉ là fixture, không dùng làm nguồn phân quyền runtime.
+
+## Hoàn tất BUILD runtime — 06/11/2026
+
+Runtime chuyển thành Smarty server-rendered `admin/ita/access.tpl.html`, controller PHP và form POST thật; không demo selector, fake auth, sessionStorage hoặc credential trong URL. Ba màn dùng lại token/typography, nền mạch theo chuột và bộ điều khiển motion hiện hữu. Header mobile wrap, chữ thương hiệu tối thiểu11px, ảnh Command được mask hòa nền; Focus giữ ảnh trong khung riêng. Giữ nguyên PRODUCT.md/DESIGN.md vì mở rộng cùng visual world.
+
+PNG nguyên bản chứa prompt metadata được nhúng nguyên byte vào CSS riêng `ita-access-art.css`, giữ provenance và hash PNG đã ghi ở báo cáo preview. Đây là lựa chọn static allowlist, không thay .htaccess; chỉ tải artwork ở welcome/signin. Không coi hình máy chủ là topology hoặc số liệu thật.
+
+Disposition: ship source/test local với flag mặc định tắt; host UAT còn mở. Review độc lập không phát hiện lỗi server cần chặn BUILD; kiểm browser và ảnh hai theme/ba viewport ghi ở PHASE18_BUILD_VERIFY.md. Chính sách thật: assigned giữ quyền gốc, admin kiểm toàn catalogue thực, manager/support là giao tập quyền; không dùng demo làm authorization.

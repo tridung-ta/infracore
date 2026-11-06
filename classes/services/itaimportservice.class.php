@@ -128,6 +128,7 @@ class ItaImportService
 
     private function lockActor(): void
     {
+        if ($this->actor->accessContext !== null) { ItaPermissions::recheck($this->db,$this->actor,'import.confirm'); }
         $row = $this->db->fetchOne('SELECT role,enabled,auth_revision FROM ita_user_roles WHERE store_id=? AND user_id=? FOR UPDATE','ii',[$this->actor->storeId,$this->actor->id]);
         if (!$row || !(int) $row['enabled'] || (int) $row['auth_revision']!==$this->actor->revision || $row['role']!==$this->actor->role) {
             throw new ItaHttpError(403,'Quyền đã thay đổi. Vui lòng đăng nhập lại.');

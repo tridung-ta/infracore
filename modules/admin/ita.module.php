@@ -20,6 +20,6 @@ try {
 } catch (Throwable) {
     $action=$_GET['act'] ?? '';
     ItaErrorResponse::send(500,'Hệ thống gặp lỗi. Vui lòng thử lại sau.',
-        !is_string($action) || ($action!=='' && !in_array($action,['login','logout'],true)),ItaErrorResponse::report(500,'bootstrap'));
+        !is_string($action) || ($action!=='' && !in_array($action,['login','signin','access-context','logout'],true)),ItaErrorResponse::report(500,'bootstrap'));
 }
 exit;

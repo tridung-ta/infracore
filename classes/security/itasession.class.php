@@ -21,7 +21,7 @@ class ItaSession
 
     public static function requireCsrf(mixed $token): void
     {
-        if (!is_string($token) || !hash_equals($_SESSION['ita_csrf'], $token)) {
+        if (!is_string($token) || !is_string($_SESSION['ita_csrf'] ?? null) || !hash_equals($_SESSION['ita_csrf'], $token)) {
             throw new ItaHttpError(403, 'Phiên thao tác đã hết hạn. Vui lòng tải lại trang.');
         }
     }
@@ -41,6 +41,40 @@ class ItaSession
             && ($_SESSION['ita_revision'] ?? 0) === $user->revision
             && time() - ($_SESSION['ita_started'] ?? 0) < 28800
             && time() - ($_SESSION['ita_seen'] ?? 0) < 1800;
+    }
+
+    public static function pending(ItaUserObjectInfo $user): void
+    {
+        $returnId=$_SESSION['ita_asset_return_id'] ?? null;
+        if (!session_regenerate_id(true)) { throw new RuntimeException('ITA pending rotation failed'); }
+        $_SESSION=['ita_pending'=>['id'=>$user->id,'store_id'=>$user->storeId,'started'=>time(),
+            'fingerprint'=>ItaAccessContext::fingerprint($user)],'ita_csrf'=>bin2hex(random_bytes(32))];
+        if (is_int($returnId) && $returnId>0) { $_SESSION['ita_asset_return_id']=$returnId; }
+    }
+
+    public static function pendingValid(ItaUserObjectInfo $user): bool
+    {
+        $pending=$_SESSION['ita_pending'] ?? [];
+        return ($pending['id'] ?? null)===$user->id && ($pending['store_id'] ?? null)===$user->storeId
+            && is_int($pending['started'] ?? null) && time()>=$pending['started'] && time()-$pending['started']<300
+            && hash_equals(ItaAccessContext::fingerprint($user),(string)($pending['fingerprint'] ?? ''));
+    }
+
+    public static function selectContext(ItaUserObjectInfo $base, string $mode): void
+    {
+        if (!self::pendingValid($base)) { throw new ItaHttpError(401,'Phiên chọn chế độ đã hết hạn. Vui lòng đăng nhập lại.'); }
+        ItaAccessContext::apply($base,$mode);
+        $returnId=$_SESSION['ita_asset_return_id'] ?? null;
+        self::login($base);
+        $_SESSION['ita_access_context']=$mode;
+        $_SESSION['ita_access_fingerprint']=ItaAccessContext::fingerprint($base);
+        if (is_int($returnId) && $returnId>0) { $_SESSION['ita_asset_return_id']=$returnId; }
+    }
+
+    public static function clearAccess(): void
+    {
+        if (!session_regenerate_id(true)) { throw new RuntimeException('ITA session rotation failed'); }
+        $_SESSION=['ita_csrf'=>bin2hex(random_bytes(32))];
     }
 
     public static function logout(): void

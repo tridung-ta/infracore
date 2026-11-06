@@ -102,12 +102,24 @@ class ItaAuthService
     {
         $id = $_SESSION['ita_user_id'] ?? null;
         if (!is_int($id) || ($_SESSION['ita_store_id'] ?? 0) !== (int) $this->config['store_id']) {
+            if (array_key_exists('ita_user_id',$_SESSION)) { ItaSession::clearAccess(); }
             return null;
         }
         $user = (new ItaUserObjects($this->db))->current((int) $this->config['store_id'], $id);
         if (!$user || !ItaSession::valid($user)) {
             ItaSession::logout();
             return null;
+        }
+        if (ItaAccessContext::enabled()) {
+            $mode=$_SESSION['ita_access_context'] ?? null;
+            if (!is_string($mode) || !hash_equals(ItaAccessContext::fingerprint($user),(string)($_SESSION['ita_access_fingerprint'] ?? ''))) {
+                ItaSession::clearAccess();return null;
+            }
+            try { $user=ItaAccessContext::apply($user,$mode); }
+            catch (ItaHttpError) { ItaSession::clearAccess();return null; }
+        } elseif (isset($_SESSION['ita_access_context'])) {
+            // Turning the rollout off invalidates its sessions rather than restoring full grants.
+            ItaSession::clearAccess();return null;
         }
         $_SESSION['ita_seen'] = time();
         return $user;

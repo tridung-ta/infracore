@@ -98,6 +98,9 @@ class ItaPermissions
     {
         $row=$db->fetchOne('SELECT enabled,auth_revision FROM ita_user_roles WHERE store_id=? AND user_id=? FOR UPDATE','ii',[$actor->storeId,$actor->id]);
         $current=(new ItaUserObjects($db))->current($actor->storeId,$actor->id);
+        if ($actor->accessContext !== null) {
+            $current=ItaAccessContext::refresh($current,$actor);
+        }
         $before=$actor->departmentIds;$after=$current?->departmentIds ?? [];sort($before);sort($after);
         if (!$row || (int)$row['enabled']!==1 || (int)$row['auth_revision']!==$actor->revision || !$current
             || $current->revision!==$actor->revision || !$current->can($permission) || $current->permissions!==$actor->permissions

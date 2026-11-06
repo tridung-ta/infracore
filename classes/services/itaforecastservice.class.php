@@ -6,6 +6,7 @@ class ItaForecastService
     /** Shared lock order: actor, categories ascending, settings, department, plan. */
     private function lock(): void
     {
+        if ($this->actor->accessContext !== null) { ItaPermissions::recheck($this->db,$this->actor,'forecast.read'); }
         $r=$this->db->fetchOne('SELECT role,enabled,auth_revision FROM ita_user_roles WHERE store_id=? AND user_id=? FOR UPDATE','ii',[$this->actor->storeId,$this->actor->id]);
         if (!$r || !(int)$r['enabled'] || $r['role']!==$this->actor->role || (int)$r['auth_revision']!==$this->actor->revision) {
             throw new ItaHttpError(403,'Quyền đã thay đổi. Hãy đăng nhập lại.');

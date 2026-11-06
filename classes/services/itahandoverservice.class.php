@@ -46,6 +46,7 @@ class ItaHandoverService
     private function currentActor(): ItaUserObjectInfo
     {
         $current = (new ItaUserObjects($this->db))->current($this->actor->storeId,$this->actor->id);
+        if ($this->actor->accessContext !== null) { $current=ItaAccessContext::refresh($current,$this->actor); }
         if (!$current || $current->revision!==$this->actor->revision || $current->role!==$this->actor->role) {
             throw new ItaHttpError(403,'Quyền đã thay đổi. Vui lòng đăng nhập lại.');
         }

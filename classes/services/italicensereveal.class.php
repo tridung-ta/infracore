@@ -20,6 +20,7 @@ class ItaLicenseReveal
         $this->db->beginTransaction();
         try {
             $current = (new ItaUserObjects($this->db))->current($this->actor->storeId,$this->actor->id);
+            if ($this->actor->accessContext !== null) { $current=ItaAccessContext::refresh($current,$this->actor); }
             $role = $this->db->fetchOne('SELECT role,enabled,auth_revision FROM ita_user_roles WHERE store_id=? AND user_id=? FOR UPDATE','ii',[$this->actor->storeId,$this->actor->id]);
             if (!$current || !$current->can('license.reveal') || !$role || !(int) $role['enabled'] || $role['role']!==$this->actor->role || (int) $role['auth_revision']!==$this->actor->revision) {
                 throw new ItaHttpError(403,'Quyền đã thay đổi. Vui lòng đăng nhập lại.');

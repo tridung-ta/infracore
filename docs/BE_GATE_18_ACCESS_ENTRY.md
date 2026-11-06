@@ -1,6 +1,6 @@
 # BE-GATE #18 — Trang chào, đăng nhập riêng và chọn chế độ truy cập
 
-Ngày06/11/2026. **CHƯA DUYỆT, CHƯA SỬA BACKEND.** User yêu cầu luồng mới và ràng buộc chọn Admin chỉ khi được cấp quyền. FE/MOCK độc lập đã dựng; không coi yêu cầu giao diện hoặc kiểm mock là phê duyệt đổi auth/session.
+Ngày 06/11/2026. **ĐÃ DUYỆT BUILD SOURCE/TEST, PHƯƠNG ÁN B.** User chọn Admin được dùng chế độ thấp hơn, sau đó xác nhận “duyệt hãy bắt đầu BUILD”. Không kết nối DB, không upload/deploy; nếu phát sinh SQL thì gửi hướng dẫn để user tự chạy phpMyAdmin và UAT trên host.
 
 ## Thực tế source và quyết định cần chốt
 
@@ -8,7 +8,7 @@ Ngày06/11/2026. **CHƯA DUYỆT, CHƯA SỬA BACKEND.** User yêu cầu luồng
 - Login hiện xác thực rồi tạo full session và303về home ngay. Cần bổ sung pending state để có bước chọn mà không mở API sớm.
 - **A — mỗi tài khoản chỉ chọn vai trò/quyền hiện đã gán:** không chuyển sang preset khác. Quyền tùy chỉnh được giữ nguyên, nhãn Admin chỉ khi thực sự có đầy đủ quyền Admin.
 - **B — Admin/các tài khoản có thể chọn chế độ thấp hơn:** chế độ được chọn chỉ giới hạn chức năng; quyền hiệu lực không vượt tập quyền gốc, phạm vi dữ liệu không rộng hơn gốc. Không ghi lại role/permissions trong DB. Các trường hợp quyền tùy chỉnh phải có lựa chọn giữ đúng quyền đã cấp, không vô tình làm mất quyền hợp lệ.
-- A/B đang chờ user trả lời câu hỏi trong chat. Mock hiện minh họa B (Admin3lựa chọn, Quản lý2, Hỗ trợ1); đây chưa phải chính sách production đã duyệt.
+- Đã chốt B. Runtime có thêm lựa chọn “Quyền được cấp” để giữ đúng quyền tùy chỉnh. Các chế độ manager/support là giao với preset tương ứng, không suy cấp thêm quyền theo vai trò. Phạm vi bộ phận giữ nguyên; bỏ scope.store khi chọn chế độ thấp hơn có thể làm tài khoản Admin không có bộ phận phụ trách thấy danh sách rỗng.
 
 ## Phạm vi
 
@@ -50,6 +50,6 @@ PHP lint toàn bộ file sửa; scripted pending5phút/rotation/revision/locked 
 
 ## Trả lời mong muốn
 
-**OK BE-GATE #18, chọn A** / **OK BE-GATE #18, chọn B** / **OK với chỉnh sửa** / **Không**.
+Đã nhận phê duyệt B; không cần hỏi lại gate này trong phạm vi đã nêu.
 
 Phê duyệt này chỉ BUILD source/test không DB; không đồng nghĩa phê duyệt kết nối DB, SQL, upload hoặc deploy.

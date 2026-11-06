@@ -81,6 +81,7 @@ class ItaImportController
     private function currentActor(): ItaUserObjectInfo
     {
         $current = (new ItaUserObjects($this->db))->current($this->actor->storeId,$this->actor->id);
+        if ($this->actor->accessContext !== null) { $current=ItaAccessContext::refresh($current,$this->actor); }
         if (!$current || $current->role!==$this->actor->role || $current->revision!==$this->actor->revision) {
             throw new ItaHttpError(403,'Tài khoản hoặc quyền đã thay đổi. Không thể tải file.');
         }

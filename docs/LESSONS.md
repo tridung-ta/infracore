@@ -332,3 +332,10 @@ Triệu chứng: sau chọn người nhận và chuyển390px, click Sau không 
 - Sửa: bỏ divider grouped KPI đã lỗi thời, bật cuộn ngang ở wrapper bảng thực; không dùng overflow:hidden toàn trang hoặc thêm border!important.
 - Kiểm:84trạng thái sau sửa failed[],4cạnhKPI2px; test layout74 kiểm cả click nút bảng, dialog/focus, nhãn dài. Hai review độc lập không thấy blocker. Fixture/RAM, không DB/host.
 - Phạm vi: layout kính ITA; document không tràn chưa đủ chứng minh control bên trong không bị cắt.
+# 06/11/2026 — Phiên cũ lệch store gây redirect signin lặp
+
+- Triệu chứng/phân loại: sau thêm luồng chọn chế độ, GET login/signin chuyển303 lặp với full session thuộc store khác config. Lỗi auth/session recovery.
+- Bằng chứng: reviewer tái hiện current() trả null nhưng ita_user_id còn; accessEntry thấy identity rồi lại redirect signin. Không kết nối DB.
+- Sửa: ItaAuthService::current xóa access state và rotate ID/CSRF khi identity không đúng kiểu hoặc store mismatch trước returnnull. Không đổi SQL/config/permission.
+- Kiểm: unit policy/session65+68 gồm wrong-store/malformed identity; browser thêm2case store mismatch có CSRF mới; auth regression29/756 đạt. HTTP dùng transport giả; host chưa chạy.
+- Phạm vi: recovery full session khi chuyển store/cấu hình hoặc gặp session cũ, không suy mọi vòngredirect do cùng nguyên nhân.

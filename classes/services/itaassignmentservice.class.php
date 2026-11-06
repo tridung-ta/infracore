@@ -17,6 +17,7 @@ class ItaAssignmentService
         $this->db->beginTransaction();
         try {
             $this->lockActor();
+            if ($this->actor->accessContext !== null) { ItaPermissions::recheck($this->db,$this->actor,$permission ?? 'assignment.read'); }
             $asset = (new ItaAssignmentObjects($this->db,$this->actor))->asset($id,true);
             $this->version($asset,$input['asset_version'] ?? null);
             $active = $this->db->fetchOne('SELECT * FROM ita_assignments WHERE store_id=? AND asset_id=? AND returned_at IS NULL LIMIT 1 FOR UPDATE','ii',[$this->actor->storeId,$id]);

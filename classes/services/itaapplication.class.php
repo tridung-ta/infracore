@@ -21,7 +21,13 @@ class ItaApplication
             if (in_array($this->action,['','login'],true) && $_SERVER['REQUEST_METHOD']==='GET' && isset($_GET['asset_id'])) {
                 $_SESSION['ita_asset_return_id']=ItaInput::positiveInt($_GET['asset_id']);
             }
+            if (ItaAccessContext::enabled() && in_array($this->action,['signin','access-context'],true)) {
+                $this->accessEntry();return;
+            }
             if ($this->action === 'login') {
+                if (ItaAccessContext::enabled() && $_SERVER['REQUEST_METHOD']==='GET') {
+                    $this->accessEntry();return;
+                }
                 $this->login();
                 return;
             }
@@ -58,6 +64,10 @@ class ItaApplication
             }
             $this->db = ItaDb::connect($this->config);
             $user = (new ItaAuthService($this->db, $this->config))->authenticate($identity, $password, $_SERVER['REMOTE_ADDR'] ?? '');
+            if (ItaAccessContext::enabled()) {
+                ItaSession::pending($user);
+                header('Location: /admin.php?op=ita&act=access-context',true,303);return;
+            }
             $returnUrl=$this->homeUrl();ItaSession::login($user);
             header('Location: '.$returnUrl, true, 303);
             return;
@@ -67,6 +77,53 @@ class ItaApplication
         }
         $this->render('admin/ita/login.tpl.html', ['itaCsrf'=>$_SESSION['ita_csrf'],
             'itaError'=>$this->config['ready'] ? '' : 'Chưa cấu hình kết nối ITA. Quản trị viên cần hoàn tất cấu hình trước khi đăng nhập.']);
+    }
+
+    /** The credential verifier is shared; only the server session lifecycle differs. */
+    private function accessEntry(): void
+    {
+        header('Cache-Control: no-store, private');
+        if ($this->action!=='access-context') {
+            if ($_SERVER['REQUEST_METHOD']!=='GET') { throw new ItaHttpError(405,'Chỉ hỗ trợ GET.'); }
+            if (!empty($_SESSION['ita_user_id'])) {
+                $this->db=ItaDb::connect($this->config);
+                if ((new ItaAuthService($this->db,$this->config))->current()) {
+                    header('Location: '.$this->homeUrl(),true,303);return;
+                }
+                header('Location: /admin.php?op=ita&act=signin',true,303);return;
+            }
+            if (isset($_SESSION['ita_pending'])) {
+                header('Location: /admin.php?op=ita&act=access-context',true,303);return;
+            }
+            $view=$this->action==='signin'?'signin':'welcome';
+            $this->render('admin/ita/access.tpl.html',['itaAccessView'=>$view,'itaCsrf'=>$_SESSION['ita_csrf'],
+                'itaError'=>$view==='signin'&&!$this->config['ready']?'Chưa cấu hình kết nối ITA. Liên hệ quản trị viên.':'']);return;
+        }
+        if (!in_array($_SERVER['REQUEST_METHOD'],['GET','POST'],true)) { throw new ItaHttpError(405,'Phương thức không được hỗ trợ.'); }
+        if ($_SERVER['REQUEST_METHOD']==='POST') { $this->requirePost(); }
+        if ($_SERVER['REQUEST_METHOD']==='POST' && ($_POST['context'] ?? null)==='cancel') {
+            ItaSession::clearAccess();header('Location: /admin.php?op=ita&act=signin',true,303);return;
+        }
+        $pending=$_SESSION['ita_pending'] ?? [];
+        if (!is_int($pending['id'] ?? null) || ($pending['store_id'] ?? null)!==(int)$this->config['store_id']) {
+            header('Location: /admin.php?op=ita&act=signin',true,303);return;
+        }
+        $this->db=ItaDb::connect($this->config);
+        $base=(new ItaUserObjects($this->db))->current((int)$this->config['store_id'],$pending['id']);
+        if (!$base || !ItaSession::pendingValid($base)) {
+            ItaSession::clearAccess();throw new ItaHttpError(401,'Phiên chọn chế độ đã hết hạn hoặc quyền đã thay đổi. Vui lòng đăng nhập lại.');
+        }
+        if ($_SERVER['REQUEST_METHOD']==='POST') {
+            $mode=$_POST['context'] ?? null;
+            $actor=ItaAccessContext::apply($base,$mode);
+            (new ItaAuditService($this->db,$base))->record('auth.login','user',$base->id,
+                ['after'=>['state'=>'access_context_selected','role'=>$actor->roleLabel()]]);
+            ItaSession::selectContext($base,$mode);
+            header('Location: '.$this->homeUrl(),true,303);return;
+        }
+        $this->render('admin/ita/access.tpl.html',['itaAccessView'=>'roles','itaCsrf'=>$_SESSION['ita_csrf'],
+            'itaError'=>'','itaUserName'=>$base->name,'itaAccessChoices'=>ItaAccessContext::choices($base),
+            'itaAccessLabels'=>ItaAccessContext::LABELS]);
     }
 
     private function dispatch(): void
@@ -405,7 +462,7 @@ class ItaApplication
     private function unauthenticated(): void
     {
         if (in_array($this->action, ['', 'logout'], true)) {
-            header('Location: '.$this->loginUrl(), true, 303);
+            header('Location: '.(ItaAccessContext::enabled() && isset($_SESSION['ita_pending'])?'/admin.php?op=ita&act=access-context':$this->loginUrl()), true, 303);
         } else {
             throw new ItaHttpError(401, 'Vui lòng đăng nhập lại.');
         }
@@ -420,12 +477,13 @@ class ItaApplication
     private function error(int $status, string $message): void
     {
         $reference=ItaErrorResponse::report($status);
-        if ($this->action==='login' && session_status()===PHP_SESSION_ACTIVE) {
+        if (in_array($this->action,['login','signin','access-context'],true) && session_status()===PHP_SESSION_ACTIVE) {
             http_response_code($status);
             if ($status===429) { header('Retry-After: 900'); }
             $level=ob_get_level();ob_start();
             try {
-                $this->render('admin/ita/login.tpl.html', ['itaCsrf'=>$_SESSION['ita_csrf'],'itaError'=>$message.' Mã tham chiếu: '.$reference]);
+                $this->render(ItaAccessContext::enabled()?'admin/ita/access.tpl.html':'admin/ita/login.tpl.html',
+                    ['itaAccessView'=>'signin','itaCsrf'=>$_SESSION['ita_csrf'],'itaError'=>$message.' Mã tham chiếu: '.$reference]);
                 $html=ob_get_clean();echo $html;return;
             } catch (Throwable) {
                 while (ob_get_level()>$level) { ob_end_clean(); }
@@ -433,7 +491,7 @@ class ItaApplication
             }
         }
         $requested=$_GET['act'] ?? $this->action;
-        ItaErrorResponse::send($status,$message,!is_string($requested) || ($requested!=='' && !in_array($requested,['login','logout'],true)),$reference);
+        ItaErrorResponse::send($status,$message,!is_string($requested) || ($requested!=='' && !in_array($requested,['login','signin','access-context','logout'],true)),$reference);
     }
 
     private function render(string $file, array $values): void

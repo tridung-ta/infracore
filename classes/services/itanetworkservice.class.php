@@ -5,6 +5,7 @@ class ItaNetworkService
 
     private function actorLock(): void
     {
+        if ($this->actor->accessContext !== null) { ItaPermissions::recheck($this->db,$this->actor,'network.manage'); }
         $r=$this->db->fetchOne('SELECT role,enabled,auth_revision FROM ita_user_roles WHERE store_id=? AND user_id=? FOR UPDATE','ii',[$this->actor->storeId,$this->actor->id]);
         if (!$r || !(int)$r['enabled'] || $r['role']!==$this->actor->role || (int)$r['auth_revision']!==$this->actor->revision) { throw new ItaHttpError(403,'Quyền đã thay đổi. Hãy tải lại.'); }
         $native=$this->db->fetchOne('SELECT id FROM dc_users WHERE store_id=? AND id=? AND status=1','ii',[$this->actor->storeId,$this->actor->id]);
