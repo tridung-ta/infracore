@@ -1361,3 +1361,10 @@ Gói13file runtime đã sửa/thêm, không gửi toàn hệ thống: artifacts/
 
 User chọn bỏ mảng nền vuông, giữ title/spacing. Đã tái hiện computed radial-gradient trên hero Command, sửa background transparent và cacheCSSlogin20261106-blend1. Chỉ2file runtime, xem PHASE17_LOGIN_BLEND.md; gói bổ sung2file áp sau gói13file trước.
 Gói bổ sung F17.UI11: artifacts/ita-login-blend-3c3b231/infracore-login-blend-3c3b231-2files.zip,5163byte; SHA2566ad7d2ababb6794cee011a7359fba0895569fe1200c164a45b170ce9e93f5c20. Chỉ2runtime, áp sau gói13file; ZIP inventory/CRC/hash/Gitbytes/UTF8khôngBOM và Get-FileHash khớp. Chưa upload/hostUAT.
+### 06/11/2026 — Nền SVG động và tương tác chuột riêng login
+
+| Mã | Chức năng | Vùng | Trạng thái | Commit | Verify | Ghi chú |
+|---|---|---|---|---|---|---|
+| F17.UI12 | Nền mạng/luồng sáng/parallax/spotlight cho login | FE | [x] local | Commit chứa dòng này | login_background33 + redesign_swiper37 đạt; Smarty/node/diff đạt; detector2CSS[] | Fixture, không auth/DB/host |
+
+Theo user làm login trước: minh họaSVG mạng kết nối,6packet8s, parallax<=12px và ánh sáng theo mousefine. Không di chuyển/cản form, không đọc input/request/storage. Tắt/reset đúng reduced/contrast/global/visibility/pagehide; BFCache phục hồi, touch không parallax. Hai palette Command/Focus dùng token cũ, giữ layout/hero transparent. Xem PHASE17_LOGIN_BACKGROUND.md về lệnh/log/giới hạn. Chưa gói upload hoặc hostUAT.

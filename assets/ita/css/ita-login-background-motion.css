@@ -1,0 +1,4 @@
+/* Only transform/opacity animate; the core owns all ambient gates. */
+.login-ambient[data-running="on"] .login-ambient-packet{animation:ita-login-packet 8s linear infinite;animation-delay:var(--packet-delay)}
+@keyframes ita-login-packet{0%{transform:translate(var(--from-x),var(--from-y));opacity:0}12%{opacity:.9}88%{opacity:.9}100%{transform:translate(var(--to-x),var(--to-y));opacity:0}}
+@media(prefers-reduced-motion:reduce){.login-ambient .login-ambient-packet{animation:none!important}.login-ambient-cursor{display:none}}
