@@ -308,3 +308,11 @@ Không nhập transcript/raw log, mật khẩu, token, cookie hoặc dữ liệu
 # 30/10/2026 — Select dài đổi chiều cao khi blur làm mất click
 
 Triệu chứng: sau chọn người nhận và chuyển390px, click Sau không phát request dù nút bật. Phân loại: FE integration. Bằng chứng: pointerdown/mousedown trúng handover-user-next nhưng mouseup/click sang node khác, busy=false, request chỉpage1. Nhãn Tom Select dài wrap khi mấtfocus làm nút dịch chuyển. Sửa CSS single control nowrap/ellipsis và đóng dropdown sau chọn. Verify: ita_phase05_browser35checks qua, gồm phân trang/CSRF/version/role, không force click. Áp dụng select single với nhãn dài; không suy mọi timeout click có cùng nguyên nhân.
+
+# 06/11/2026 — Timeout dropdown bộ phận khi kiểm tạo tài sản, đang mở
+
+- Triệu chứng/phân loại: `ita_redesign_assets_browser.js` timeout30s khi click option10 của dropdown bộ phận; node tồn tại nhưng không visible. Browser timing/FE integration chưa phân định.
+- Bằng chứng: log lần đầu ở `.tmp/ui-retest-20261106/ita_redesign_assets_browser.browser.log`; diagnostic thêm chờ400ms/đọc state đạt30, test nguyên bản chạy lại cũng đạt30.
+- Nguyên nhân: chưa xác định; không áp nguyên nhân blur/nhãn dài của bài học30/10 khi chưa có bằng chứng.
+- Cách sửa: chưa sửa runtime hoặc nới assertion; giữ lỗi gián đoạn mở trong `UI_RETEST_20261106.md`.
+- Kiểm/phạm vi: PHP lint và service suites đạt; một lượt retry browser đạt không chứng minh root cause hoặc mọi thiết bị không còn lỗi.
