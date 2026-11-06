@@ -1382,3 +1382,11 @@ Theo user: tăng sceneopacity desktop, halo600px có core/vòng tâm, parallax t
 | F17.UI14 | Giảm quầng, tăng phản hồi đường mạch login | FE | [x] local | Commit chứa dòng này | login_background39 đạt; Smarty/node/diff đạt; detectorCSS[] | Fixture, không auth/DB/host |
 
 Theo user: halo600 xuống180px, giảm alphacore xuống<=0,15; vòngtâm40 xuống14px/opacity0,25. Mạchstroke1,6/opacity cao hơn, parallax18 lên32px với inset40px tránh hở mép. Thêm SVGmaskalpha/radialgradient để chỉ đoạn mạch quanh chuột sáng hơn, transform mask quy về SVGlocal bằng CTM và bùdelta parallax; foreground giữ nguyên. Kiểm tâmhalo/mask lệch<1px, near-node response khớp khoảng cách thực sauparallax, pointerleave xóa tất cảhighlight; gates/mobile/form/CSRF/bounds2mode x1366/768/390 đạt. Test cũ chờnodeopacity>0,9 không còn đúng sauparallax lớn; thay bằng kiểm công thức theo khoảng cách sau dịch chuyển, không đổi assertions bảo mật. Đã xem ảnh desktop, tự rà không thấy blocker; cachelogin20261106-circuit3. Chưa upload/gói hoặc hostUAT.
+### 06/11/2026 — Phase18 bản xem thử trang chào/đăng nhập/chọn vai trò
+
+| Mã | Chức năng | Vùng | Trạng thái | Commit | Verify | Ghi chú |
+|---|---|---|---|---|---|---|
+| F18.1 | Preview ba màn và hình minh họa riêng | FE/MOCK | [x] local | Commit chứa dòng này | access_preview_browser57 đạt/18captures; node2file; detectorCSS[]; image provenance scan0missing; review ship FE/MOCK | Không auth/session/DB thật |
+| F18.2–F18.4 | Luồng server, pending session, ràng buộc chọn chế độ | BE+FE | [G] | Chưa có | Chưa chạy | BE_GATE_18_ACCESS_ENTRY.md chưa duyệt; chính sáchA/B chờ user |
+
+Theo user: trang đầu giới thiệu ngắn/ảnh riêng/mộtCTA, form riêng ở trang tiếp, rồi chọn vai trò. Tạo6file mock, ảnhImageGen nguyên bản có promptnhúng và hash. Hai theme/3viewport, lựa chọn bị khóa, chỉGET loopback/không lưu-gửi credentials giả. Đã sửa ảnhFocus lấn chữ theo review; reviewer xác nhận resolved/ship cho phạm viFE/MOCK, documenter ghi nguồn ảnh/giới hạn. Runtime login cũ và toàn bộ PHP vẫn giữ nguyên. Preview http://127.0.0.1:18772/. Không đóng gói/upload bản mock; quyền thật cần gate. Chi tiết PHASE18_ACCESS_PREVIEW_VERIFY.md và PHASE18_ACCESS_SURFACE.md.

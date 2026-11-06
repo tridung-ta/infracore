@@ -272,3 +272,6 @@ User yêu cầu tăng độ nổi bật và phản hồi con trỏ. Chọn halo6
 ### 06/11/2026 — Giảm ánh sáng con trỏ, ưu tiên mạch
 
 User yêu cầu quầng nhỏ/ít sáng hơn, mạch nổi và chuyển động khớp chuột hơn. Thu halo180px/corealpha<=0,15; tăng độ rõ mạch/parallax32px và thêm vùng SVGmask chỉ làm sáng đường mạch quanh chuột. Không thêm vệt/trailing cursor hoặc chuyển động chữ/form. Giữ phạm vi login, gatesaccessibility/mobile, không auth/DB.
+### 06/11/2026 — Đề xuất luồng truy cập mới, backend chưa duyệt
+
+User yêu cầu trang chào có hình minh họa riêng/giới thiệu/nútĐăngnhập, trangform riêng và bướcchọnAdmin/nhómkhác phải có ràng buộc. Đã làm FE/MOCK độc lập, không đổi runtime auth/session. Source hiệnmỗiuser/store đọc1role; capabilitymode quyền riêng, không suy Admin từnhãnrole. Gate18đềxuất pending5phút, servercomputedchoices/CSRF/recheck/contextguard, khôngschema; A chỉvai tròđãgán hoặc B cho phépchọn chếđộthấp hơn đangchờ user. MockminhhọaB khôngphảiphêduyệtproduction. HìnhImageGen server/laptop/switch làtrangtrí, khôngtopologythật; palette/Inter/tokensgiữnguyên. Không coiJSdisabledcard làbảo mậtserver.
