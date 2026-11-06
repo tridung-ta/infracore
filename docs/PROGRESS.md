@@ -1390,3 +1390,7 @@ Theo user: halo600 xuống180px, giảm alphacore xuống<=0,15; vòngtâm40 xu�
 | F18.2–F18.4 | Luồng server, pending session, ràng buộc chọn chế độ | BE+FE | [x] local | Commit chứa dòng này | PHP21 lint; policy/session65+68; auth756; browser90/18 ảnh; hồi quy ghi PHASE18_BUILD_VERIFY.md | Gate18 B đã duyệt; không DB/host/deploy |
 
 Preview gốc tại commit18bd74a: trang giới thiệu/ảnh riêng/mộtCTA, form riêng, rồi chọn vai trò; mock không xác thực thật. Sau user chốt B và duyệt BUILD, đã thêm runtime server tại access.tpl.html, pending/session/context guards và giữ quyền khi refresh/export/write recheck. Không thêm bảng/SQL/config/.htaccess; cờ mặc định tắt. Preview mock vẫn ở18772, HTTP application fixture ở18773 dùng transport giả; không nhầm hai loại kiểm. Chi tiết PHASE18_BUILD_VERIFY.md và PHASE18_HOST_UAT.md. DB/host UAT/deploy do user thực hiện, chưa nghiệm thu.
+
+### 06/11/2026 — Phase18 giảm độ nặng bố cục
+
+F18.UI2 [x] local: thay ảnh3D bằng SVG trong suốt, bounded columns, giảm/mask nền mạch khỏi vùng chữ, form surface rõ và bỏ hình trùng ở signin. FE2runtime, không auth/DB/config. BrowserHTTP fixture90 đạt/18ảnh Command/Focus x1366/768/390, diffcheck đạt; host UAT chưa chạy. Commit chứa dòng này; xem PHASE18_LAYOUT_LIGHT.md. Bản vá2file áp sau380cd71.

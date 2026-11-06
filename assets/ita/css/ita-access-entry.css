@@ -12,3 +12,26 @@ html[data-ui-theme=focus] .welcome-art .access-art{width:100%;margin-left:0;bord
 .login-page{isolation:isolate;position:relative}.access-header,.access-main{position:relative;z-index:1}
 html[data-ui-theme=command] .welcome-art .access-art{mask-image:linear-gradient(to right,var(--ita-transparent),var(--ita-text) 18%,var(--ita-text) 94%,var(--ita-transparent)),linear-gradient(to bottom,var(--ita-transparent),var(--ita-text) 12%,var(--ita-text) 88%,var(--ita-transparent));mask-composite:intersect}
 @media(max-width:700px){.access-header{flex-wrap:wrap;gap:16px}.access-header>[data-motion-toggle]{font-size:12px;min-height:40px;padding:8px 12px}}
+
+/* Access composition: separate reading, artwork and interaction surfaces. */
+.welcome-diagram{display:block;width:100%;height:auto;overflow:visible}.diagram-links{fill:none;stroke:var(--ita-accent);stroke-width:1.5;opacity:.5}.diagram-device{fill:var(--ita-surface);stroke:var(--ita-accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.diagram-detail{fill:var(--ita-surface);stroke:var(--ita-accent);stroke-width:1.5;opacity:.65}
+.access-page .access-header{max-width:1200px;margin:0 auto;padding:28px 40px}
+.access-page .access-main{max-width:1200px;padding:48px 40px 72px;margin:0 auto}
+.access-page .access-welcome{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;min-height:calc(100dvh - 120px)}
+.access-page .welcome-copy h1{font-size:clamp(36px,3.5vw,50px);max-width:17ch;line-height:1.16;text-wrap:balance}
+.access-page .welcome-copy>p{max-width:43ch;font-size:15px;line-height:1.8}
+.access-page .welcome-features{gap:10px 18px;margin-bottom:28px}
+.access-page .welcome-art{width:100%;max-width:480px;justify-self:end}
+.access-page .welcome-art .access-art{width:100%;margin:0;border-radius:20px;border:0;mask-image:none}
+.access-page .welcome-art figcaption{text-align:left;margin-top:16px}
+.access-page .login-ambient{opacity:.2;mask-image:linear-gradient(to right,var(--ita-transparent) 40%,var(--ita-text) 85%)}
+.access-page .access-login{grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:96px;min-height:calc(100dvh - 120px)}
+.access-page .login-story h1{font-size:clamp(30px,3vw,40px);max-width:17ch}
+.access-page .login-story>p{max-width:38ch;line-height:1.8}
+.access-page .access-card{background:var(--ita-surface);border-width:1px;border-radius:22px;box-shadow:none;padding:36px}
+.access-page .access-card h2{font-size:25px}
+.access-page .access-card>.form-note{margin-top:20px;margin-bottom:0}
+.access-page .role-card{background:var(--ita-surface);box-shadow:none}
+@media(max-width:1000px){.access-page .access-header{padding:24px 28px}.access-page .access-main{padding:40px 28px 56px}.access-page .access-welcome{gap:32px}.access-page .access-login{gap:40px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.access-page .access-card{padding:28px}}
+@media(max-width:700px){.access-page .access-header{padding:22px 20px}.access-page .access-main{padding:32px 20px 48px}.access-page .access-welcome{min-height:0;gap:40px}.access-page .welcome-copy h1{font-size:38px;max-width:17ch}.access-page .welcome-art{max-width:380px;align-self:center}.access-page .access-login{min-height:0}.access-page .login-story{margin-bottom:32px}.access-page .login-story h1{font-size:29px}.access-page .access-card{padding:28px 22px}.access-page .login-ambient{opacity:.12;mask-image:none}}
+@media(prefers-contrast:more){.access-page .login-ambient{display:none}}
