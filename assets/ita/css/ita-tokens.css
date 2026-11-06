@@ -11,6 +11,7 @@ html[data-ita-theme="a"],html[data-ita-theme="a"] body{
  --ita-next-glass:#10243bf2;--ita-next-light:#56ddff20;--ita-heading-surface:#17334b;--ita-table-heading:#142b42;
  --ita-elevation:0 22px 60px #02081466;--ita-scrim:#020917cc;
  --ita-command-haze:#13516a;--ita-command-depth:#242b57;
+ --ita-command-drift:28s;
  --ita-dashboard-glass:#10243b99;--ita-dashboard-rim:#4a92ac;--ita-frame-width:2px;
  --ita-dashboard-depth:0 12px 32px #02081440,inset 0 1px 0 #86e6ff24;
  --ita-select-glass:#10243b99;--ita-select-active:#56ddff24;

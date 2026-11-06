@@ -13,3 +13,4 @@ User chọn A ngày02/11/2026 và chốt ngày03/11/2026 dùng A làm giao diệ
 Preview so sánh A/B/C giữ ở design/phase15; triển khai A ở assets/ita/css/ita-redesign*.css và assets/ita/js/ita-redesign.js. Kiểm chứng và phần chưa chạy ở docs/PHASE15_BUILD_VERIFY.md; phase chưa nghiệm thu Apache/DB/host.
 
 Cập nhật06/11/2026: Command dùng cùng hệ khung kính/viền2px/geometry dashboard của Focus với token navy/cyan riêng trong ita-command-glass.css; nền gradient tĩnh, giữ motion tác vụ. Dropdown filter của cả hai mode dùng Tom Select kính trong suốt với chữ đục, không phụ thuộc ngưỡng option; editor giữ ngưỡng cũ. Nền đặc khi reduced-motion/tăng tương phản hoặc thiếu backdrop-filter.
+Điều chỉnh tiếp06/11/2026 theo user: nền Command được chuyển động chậm28s trên1pseudo-layer, thay nền tĩnh nêu trên. CSS motion tách riêng, pointer-events:none; core quản lý cờ global/reduced/visibility/network/pagehide và phục hồi BFCache. Không thay motion tác vụ hoặc nền Focus.

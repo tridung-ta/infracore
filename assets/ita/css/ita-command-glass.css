@@ -1,5 +1,6 @@
 /* Command adopts the approved glass geometry with its own navy/cyan palette. */
-html[data-ita-theme="a"][data-ui-theme="command"] body{background:radial-gradient(ellipse at 12% 12%,var(--ita-command-haze),var(--ita-transparent) 48%),radial-gradient(ellipse at 88% 65%,var(--ita-command-depth),var(--ita-transparent) 55%),var(--ita-bg);background-attachment:fixed}
+html[data-ita-theme="a"][data-ui-theme="command"] body{position:relative;isolation:isolate;background:var(--ita-bg)}
+html[data-ita-theme="a"][data-ui-theme="command"] body::before{content:"";position:fixed;inset:-120px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 12% 12%,var(--ita-command-haze),var(--ita-transparent) 48%),radial-gradient(ellipse at 88% 65%,var(--ita-command-depth),var(--ita-transparent) 55%);opacity:.9}
 html[data-ita-theme="a"][data-ui-theme="command"] :is(.sidebar,.topbar,.panel){background:var(--ita-dashboard-glass);border:var(--ita-frame-width) solid var(--ita-dashboard-rim);box-shadow:var(--ita-dashboard-depth);backdrop-filter:none;border-radius:22px}
 html[data-ita-theme="a"][data-ui-theme="command"] .sidebar{border-radius:24px;margin:18px 0 18px 18px;inset-block:0;width:238px}
 html[data-ita-theme="a"][data-ui-theme="command"] .topbar{margin:18px 24px 0;min-height:64px}
@@ -31,4 +32,4 @@ html[data-ita-theme="a"][data-ui-theme="command"] #assets-panel .asset-extra-fil
  html[data-ita-theme="a"][data-ui-theme="command"] #assets-panel .asset-extra-filters{padding:16px 12px;margin-block:12px 20px}
 }
 @media(prefers-contrast:more),(prefers-reduced-motion:reduce){html[data-ita-theme="a"][data-ui-theme="command"] body{--ita-dashboard-glass:var(--ita-surface)}html[data-ita-theme="a"][data-ui-theme="command"] :is(.sidebar,.topbar,.panel){background:var(--ita-surface)}}
-@media print{html[data-ita-theme="a"][data-ui-theme="command"] body{background:var(--ita-surface)}html[data-ita-theme="a"][data-ui-theme="command"] :is(.sidebar,.topbar,.panel){box-shadow:none}}
+@media print{html[data-ita-theme="a"][data-ui-theme="command"] body{background:var(--ita-surface)}html[data-ita-theme="a"][data-ui-theme="command"] body::before{display:none}html[data-ita-theme="a"][data-ui-theme="command"] :is(.sidebar,.topbar,.panel){box-shadow:none}}

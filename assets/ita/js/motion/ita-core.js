@@ -6,7 +6,8 @@
  const enabled=()=>window.UI_MOTION_ENABLED!==false&&preference&&!reduced.matches&&!document.hidden;
  // User-approved exception: Focus keeps task motion off, but may drift its backdrop.
  const ambientEnabled=()=>document.documentElement.dataset.itaTheme==='a'&&!preference&&window.UI_MOTION_ENABLED!==false&&!reduced.matches&&!document.hidden&&location.hash!=='#network';
- function syncGalaxy(){document.documentElement.dataset.focusGalaxy=ambientEnabled()?'on':'off';}
+ const commandAmbientEnabled=()=>document.documentElement.dataset.itaTheme==='a'&&enabled()&&location.hash!=='#network';
+ function syncGalaxy(){document.documentElement.dataset.focusGalaxy=ambientEnabled()?'on':'off';document.documentElement.dataset.commandAmbient=commandAmbientEnabled()?'on':'off';}
  function cancel(){for(const animation of animations)animation.cancel();animations.clear();for(const record of registrations){cancelAnimationFrame(record.frame);record.queued=false;}}
  function animate(target,frames,options){
   if(!enabled()||!target?.isConnected||!target.getClientRects().length||typeof target.animate!=='function')return null;
@@ -46,11 +47,11 @@
  function setEnabled(value){preference=Boolean(value);try{localStorage.setItem('ita.motion',preference?'on':'off');}catch(error){}refresh();
   if(enabled()){for(const button of document.querySelectorAll('[data-motion-toggle]'))animate(button,[{transform:'scale(.96)',opacity:.65},{transform:'scale(1)',opacity:1}],{duration:260,easing:'ease-out'});}
  }
- window.ItaMotion={register,play,animate,cancel,setEnabled,enabled,ambientEnabled,refresh};
+ window.ItaMotion={register,play,animate,cancel,setEnabled,enabled,ambientEnabled,commandAmbientEnabled,refresh};
  document.querySelectorAll('[data-motion-toggle]').forEach(button=>button.addEventListener('click',()=>setEnabled(!preference)));
  reduced.addEventListener('change',refresh);
  document.addEventListener('visibilitychange',refresh);
- addEventListener('pagehide',()=>{cancel();document.documentElement.dataset.focusGalaxy='off';registrations.forEach(record=>record.observer.disconnect());});
+ addEventListener('pagehide',()=>{cancel();document.documentElement.dataset.focusGalaxy='off';document.documentElement.dataset.commandAmbient='off';registrations.forEach(record=>record.observer.disconnect());});
  addEventListener('pageshow',event=>{if(event.persisted)refresh();});
  addEventListener('ita:view',()=>{cancel();syncGalaxy();for(const record of registrations)if(active(record))play(record.target);});
  refresh();

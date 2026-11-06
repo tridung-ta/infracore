@@ -257,3 +257,6 @@ User yêu cầu menu trong suốt và chữ đục. Dùng alpha nền riêng0,5,
 ### 06/11/2026 — Áp dụng hệ kính cho Command
 
 User chốt Focus khá ổn và yêu cầu áp dụng cho Command. Dùng cùng geometry/material với palette navy/cyan, chữ sáng đục, dropdown kính tối. Mở ngoại lệ filter ít option sang cả Command; form editor giữ ngưỡng8. Nền Command gradient tĩnh, giữ motion tác vụ cũ và các cờ/reduced-motion, không thêm animation nền. FE-only, giữ contract API/quyền/CSRF/version.
+### 06/11/2026 — Cho phép nền Command chuyển động
+
+User yêu cầu thêm nền chuyển động sau khi áp dụng Command kính. Thay lựa chọn nền tĩnh vừa trước đó:1lớp cyan/tím chậm28s, chỉ transform/opacity trên pseudo-layer phía sau. Tắt khi global off/reduced/tabẩn/màn mạng/rời trang hoặc chuyển Focus; Focus giữ nền riêng. Không thêm nút/dependency/canvas hoặc animate bảng/form.
