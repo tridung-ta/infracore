@@ -446,3 +446,9 @@ Bootstrap Icons1.13.1: allowlist cụ thể trong `PHASE14_BOOTSTRAP_ICONS_MANIF
 # 03/11/2026 — Phase15 A: chỉ inventory, chưa tạo gói
 
 Source `df2442a9c9ba745296d4af2fca7c562a3ba91eec`, nhánh feature/ita-redesign. PHASE15_RUNTIME_INVENTORY.json là DELTA17path từ tag backup/pre-phase15-20261102, không phải manifest toàn runtime hoặc payload upload. Handoff/verify ở PHASE15_BUILD_HANDOFF.md và PHASE15_BUILD_VERIFY.md. Chưa đổi/chạy builder allowlist F11.5; khi được giao release riêng phải cập nhật17path và dựng gói CỘNG DỒN từ commit cuối +manifest toàn runtime, không uploaddelta. Không ZIP/upload/push/merge/deploy trong BUILD này; Apache/DB/host Phase15 chưa nghiệm thu.
+
+## 06/11/2026 — Gói vá giao diện 13file, không upload toàn bộ
+
+User yêu cầu đúng các file đã sửa. Source f3fad0242446a8c0d33ed5e86eca568800e57d68; nền Phase17ffff74f hoặc tương đương. Gói artifacts/ita-phase17-ui-f3fad02/infracore-ui-patch-f3fad02-13files.zip,26407byte; SHA256 d59b32bbe6c3ae41e06f944bbcba26c32660911c6f3a9b30904ea8182bd2f608.13runtime/17entry,3CSS mới/10file ghi đè; không PHP/SQL/vendor/config/key/test/mock/session/log.76assetdependency dùng sẵn khớp bản nền. Validate exact inventory/CRC/readback/hash/path đạt; kiểm độc lập Gitbytes/UTF8khôngBOM và Get-FileHash khớp.
+
+Chỉ user upload nội dung runtime/: assets trước, templates sau, đúng root hiện có; không upload ZIP/metadata/handoff hoặc tạo runtime trên host. Backup trước, Ctrl+F5 và kiểm2mode/nền/dropdown/KPI/mobiletable. Không SQL. Rollback10file từ backup host,3CSS mới không được template cũ gọi có thể giữ. Xem PHASE17_UI_UPLOAD.md và UPLOAD.txt. Chưa agent upload/deploy/DB/hostUAT/push/merge. Giữ mọi working changes DEPLOY_LOG trước đó; chỉ stage entry mới này.

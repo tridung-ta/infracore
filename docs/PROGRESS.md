@@ -1350,3 +1350,6 @@ Theo user, gradient Command chuyển sang1pseudo-layer fixed xuyên qua kính, d
 | F17.UI10 | Tinh chỉnh layout Command/Focus toàn bộ màn | FE | [x] local | Commit chứa dòng này | Matrix84trạng thái sau sửa failed[]; layout74 + assets30 + user-create28 + filter25 đạt; Smarty/node/diff đạt; detector[] | RAM mock, không DB/host |
 
 Xem PHASE17_LAYOUT_REVIEW.md: sửa4finding có bằng chứng — divider KPI cũ làm mất cạnh, tiêu đề dashboard lặp/khoảng đầu quá dài, gutter filter sát viền, bảng licenses/network bị clip nút trên390. KPI desktop lên khoảng81px trong cùng fixture; cả4cạnh2px sau sửa. Bảng cuộn cục bộ và nút thực sự bấm được. Hai review read-only không thấy blocker sau batch. Không sửa PHP/API/SQL hoặc palette/motion, chưa UAT host.
+### 06/11/2026 — Bàn giao gói vá giao diện theo user
+
+Gói13file runtime đã sửa/thêm, không gửi toàn hệ thống: artifacts/ita-phase17-ui-f3fad02/infracore-ui-patch-f3fad02-13files.zip. Sourcef3fad02,26407byte, SHA256 d59b32bbe6c3ae41e06f944bbcba26c32660911c6f3a9b30904ea8182bd2f608. ZIP exactinventory/hash/CRC/path và independentGitbytes/UTF8khôngBOM đạt,76assetdependency bản nền khớp. Không PHP/SQL/vendor/config/data. Xem PHASE17_UI_UPLOAD.md; chỉ user upload runtime contents và tự hostUAT. Không agent upload/deploy/push/merge.
