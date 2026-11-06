@@ -1279,3 +1279,11 @@ Verify: **50 browser static/mock checks đạt**, tính tay/current/snapshot, bi
 | F17.UI1 | Khung dashboard trong suốt, viền tím 2px và bóng sâu | FE | [x] local | Commit chứa dòng này | Playwright CLI `.tmp/dashboard-glass-check.js`: 11 kiểm đạt; 1366/768/390 không tràn; Smarty render đạt | API mock, không DB/host/deploy |
 
 User chốt một khung viền nổi rõ, nền trong suốt. Khung ngoài transparent, viền 2px và bóng nhiều lớp; KPI/chart phủ kính mỏng. Bảng/form giữ nền đọc rõ; reduced-motion/contrast-more dùng nền đặc; print bỏ bóng. Đổi cache version hai CSS trong layout. Đã xem ảnh mobile; self-review diff không thấy blocker. Detector có hai cảnh báo font Inter hiện hữu, giữ font đã chốt. Không PHP/SQL hoặc animation mới. Chưa UAT host.
+
+### 06/11/2026 — Đồng bộ nền động và kính Focus
+
+| Mã | Chức năng | Vùng | Trạng thái | Commit | Verify | Ghi chú |
+|---|---|---|---|---|---|---|
+| F17.UI2 | Đồng bộ kính, viền nổi và nền Galaxy chuyển động | FE | [x] local | Commit chứa dòng này | Playwright CLI: ita_focus_galaxy_browser.js 23 kiểm đạt; dashboard-glass-check.js 11 kiểm đạt | Smarty/API mock, không DB/Apache/host |
+
+Galaxy tăng biên độ dịch chuyển, hai lớp phủ dư 100px tránh hở mép; vẫn chỉ transform/opacity và hai animation có sẵn. Sidebar/topbar/panel đồng bộ viền 2px, bóng sâu, kính trắng mỏng; bỏ blur để nền xuyên rõ. Modal/login/error dùng nền đặc cho nội dung dễ đọc. Reduced-motion, cờ global, tab ẩn và màn mạng vẫn dừng nền; Command giữ nguyên. Bounds 1366/768/390 đạt, không lỗi console/CSP ở suite Galaxy; đã xem ảnh desktop. Self-review diff không thấy blocker. Detector chỉ hai cảnh báo Inter đã có. Cache CSS đồng bộ ở template dùng chung. Chưa UAT host.

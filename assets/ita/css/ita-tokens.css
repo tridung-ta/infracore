@@ -16,10 +16,10 @@ html[data-ita-theme="a"][data-ui-theme="focus"],html[data-ita-theme="a"][data-ui
  --ita-text:#292a47;--ita-text-muted:#4b5069;--ita-border:#c1b9d7;--ita-outline:#84759f;
  --ita-accent:#6042a6;--ita-on-accent:#ffffff;--ita-accent-soft:#ebe2fa;--ita-control-hover:#e8e0f6;
  --ita-success:#16634b;--ita-success-soft:#e1f2ea;--ita-warning:#775000;--ita-warning-soft:#fff0d3;--ita-danger:#a22e43;--ita-danger-soft:#fbe6eb;
- --ita-next-glass:#ffffffa8;--ita-next-light:#be9bed36;--ita-heading-surface:#f6f2fd;--ita-table-heading:#f0ebf9;
+ --ita-next-glass:#ffffff38;--ita-next-light:#be9bed36;--ita-heading-surface:#f6f2fd;--ita-table-heading:#f0ebf9;
  --ita-elevation:0 20px 54px #624a9526;--ita-scrim:#35304db3;
  --ita-galaxy-lavender:#d1c0f4;--ita-galaxy-sky:#bfe9f5;--ita-galaxy-rose:#f1d8ed;
- --ita-galaxy-panel:#ffffffc2;--ita-galaxy-kpi:#ffffffb3;--ita-galaxy-rim:#ffffffed;
+ --ita-galaxy-panel:#ffffff38;--ita-galaxy-kpi:#ffffff24;--ita-galaxy-rim:#ffffffed;
  --ita-galaxy-star:#dbcdf37a;--ita-galaxy-star-light:#ffffff;--ita-galaxy-shadow:0 12px 38px #75619d14;
  --ita-galaxy-drift:32s;--ita-galaxy-stars:46s;
  --ita-dashboard-glass:#ffffff24;--ita-dashboard-rim:#8970b5;

@@ -232,3 +232,7 @@ User cho phép “nếu thấy ổn thì hãy BUILD” sau khi được trình g
 ### 06/11/2026 — Khung dashboard Focus nổi rõ
 
 User yêu cầu một khung viền nổi rõ và trong suốt trên Galaxy. Chọn khung bao dashboard 2px tím, bóng sâu tĩnh và nền trong suốt; kính mỏng ở KPI/chart. Giữ bảng/form nền đủ đặc; reduced-motion và contrast-more dùng nền đặc. Phạm vi FE, không đổi logic/API hoặc thêm motion.
+
+### 06/11/2026 — Đồng bộ Galaxy và kính Focus
+
+User yêu cầu đồng bộ nền chuyển động và khung trong suốt. Sidebar/topbar/panel dùng cùng viền nổi, bóng sâu và kính mỏng; tăng biên độ hai animation nền sẵn có để thấy chuyển động qua khung. Không thêm animation hoặc sửa cơ chế bật/tắt. Giữ nền đặc cho modal/login/error, bảng và fallback accessibility; không đổi Command/API/BE.
