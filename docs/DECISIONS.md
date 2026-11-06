@@ -266,3 +266,6 @@ User yêu cầu tinh chỉnh/rà toàn bộ bố cục. Giữ design kính/cyan,
 ### 06/11/2026 — Nền động theo chuột làm ở login trước
 
 User yêu cầu hình nền động theo chủ đề, thêm hiệu ứng con trỏ và giới hạn làm login trước. Chọn SVG/CSS native phù hợp geometry hạ tầng thay GIF/video, phủ trang trí phía sau nội dung; mouseparallax12px và spotlight,6luồng sáng8s. Không cần dependency/imageasset mới. Command/Focus đều được decorationambient riêng login; taskmotion Focus vẫn tắt. Reduced/contrast/global/hidden/pagehide dừng; touch khôngparallax. Không đổi auth/form hoặc các màn khác, chưa upload.
+### 06/11/2026 — Nền login nổi bật và ăn khớp chuột hơn
+
+User yêu cầu tăng độ nổi bật và phản hồi con trỏ. Chọn halo600px/core/vòng tâm, nềnparallax18px, node gần chuột trong200px sáng theo khoảng cách thay chỉdịch toànảnh. Tính proximity theo SVGCTM và bù delta parallax; tâm sáng khóa tọa độviewport, không làm trễ cursor hoặc di chuyển nội dung. Giữ màuCommand/Focus, gatesaccessibility/touch, phạm vi login.

@@ -24,3 +24,7 @@ User yêu cầu hình nền động phù hợp hạ tầngCNTT, có hiệu ứng
 Log `.tmp/login-background-test.log`, `.tmp/login-background-swiper.log`; ảnh `.tmp/login-background-<mode>-<width>.png`. Dữ liệu nhập QA trong ảnh là giả và không gửi. Self-review không thấy blocker. Không benchmark GPU/CPU trên thiết bị thật, không Apache/host/DB/auth integration hoặc UAT người dùng. Đây là minh họa SVG tương tác trong ứng dụng, không phải fileGIF/video xuất độc lập.
 
 Preview: `http://127.0.0.1:18768/login`, fixture local không đăng nhậpDB thật. Chưa đóng gói/upload/deploy bản này.
+
+## Cập nhật06/11 — nổi bật và bám con trỏ hơn
+
+Sau yêu cầu tiếp của user: opacity scene desktopCommand0,58/Focus0,32; mobile vẫn giản lược như trước. Halo600px dùng tokencore/halo riêng, vòngtâm40px. Parallax tăng từ12 lên18px; node trong200px phản hồi opacity theo proximity, tínhscreenCTM trước writes và bù delta parallax. Tâmhalo không theo parallax nên khớp chính xác tọa độmouse. Không đọc/đổi form. Pointerleave/disabled/reset xóa cảhighlight node. Cập nhật contract test độdịch18px theo brief, giữ các assertions form/CSRF/gates. `ita_login_background_browser.js`36 kiểm đạt, gồm tâmsáng sai số<1px và node gần chuột sáng lên; Smarty/node/diff đạt, detectorCSS[]. Đã xem ảnh `.tmp/login-pointer-response.png`; chưa benchmarkGPU/host/auth hoặc đónggói/upload bản này.

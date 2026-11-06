@@ -15,6 +15,7 @@ html[data-ita-theme="a"],html[data-ita-theme="a"] body{
  --ita-dashboard-glass:#10243b99;--ita-dashboard-rim:#4a92ac;--ita-frame-width:2px;
  --ita-dashboard-depth:0 12px 32px #02081440,inset 0 1px 0 #86e6ff24;
  --ita-select-glass:#10243b99;--ita-select-active:#56ddff24;
+ --ita-login-pointer-halo:#56ddff42;--ita-login-pointer-core:#56ddff99;
  --ita-button-end:#42badb;--ita-button-shadow:0 6px 14px #02081440;
 }
 html[data-ita-theme="a"][data-ui-theme="focus"],html[data-ita-theme="a"][data-ui-theme="focus"] body,html[data-ita-theme="a"] body[data-ui-theme="focus"]{
@@ -32,6 +33,7 @@ html[data-ita-theme="a"][data-ui-theme="focus"],html[data-ita-theme="a"][data-ui
  --ita-dashboard-depth:0 12px 32px #39779c14,inset 0 1px 0 #ffffffed;
  --ita-button-end:#087795;--ita-button-shadow:0 6px 14px #07799c29;
  --ita-select-glass:#ffffff80;--ita-select-active:#086e9724;
+ --ita-login-pointer-halo:#086e972e;--ita-login-pointer-core:#086e9770;
 }
 :root,[data-bs-theme="dark"]{
  --ita-device-violet:#b9a0ff;--ita-device-blue:#79b8ff;--ita-device-pink:#f597c4;--ita-device-lime:#b5db74;--ita-device-orange:#ffa477;

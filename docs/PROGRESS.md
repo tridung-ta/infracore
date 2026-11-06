@@ -1368,3 +1368,10 @@ Gói bổ sung F17.UI11: artifacts/ita-login-blend-3c3b231/infracore-login-blend
 | F17.UI12 | Nền mạng/luồng sáng/parallax/spotlight cho login | FE | [x] local | Commit chứa dòng này | login_background33 + redesign_swiper37 đạt; Smarty/node/diff đạt; detector2CSS[] | Fixture, không auth/DB/host |
 
 Theo user làm login trước: minh họaSVG mạng kết nối,6packet8s, parallax<=12px và ánh sáng theo mousefine. Không di chuyển/cản form, không đọc input/request/storage. Tắt/reset đúng reduced/contrast/global/visibility/pagehide; BFCache phục hồi, touch không parallax. Hai palette Command/Focus dùng token cũ, giữ layout/hero transparent. Xem PHASE17_LOGIN_BACKGROUND.md về lệnh/log/giới hạn. Chưa gói upload hoặc hostUAT.
+### 06/11/2026 — Tăng độ nổi bật và độ bám con trỏ login
+
+| Mã | Chức năng | Vùng | Trạng thái | Commit | Verify | Ghi chú |
+|---|---|---|---|---|---|---|
+| F17.UI13 | Spotlight và node gần con trỏ phản hồi rõ hơn | FE | [x] local | Commit chứa dòng này | login_background36 đạt; Smarty/node/diff đạt; detectorCSS[] | Fixture, không auth/DB/host |
+
+Theo user: tăng sceneopacity desktop, halo600px có core/vòng tâm, parallax tối đa18px. Nút mạng trong bán kính200px sáng theo khoảng cách chuột; dùng SVGgetScreenCTM và bù delta parallax để tính đúng vị trí sau dịch chuyển. Không animate stroke/layout hoặc foreground. Đã đo tâmhalo đúngchuột sai số<1px, near-nodeopacity phản hồi, pointerleave xóa cảhighlight; gates/mobile/form/CSRF giữ nguyên. Chỉ1rAF chờ mỗi đợt pointerevent, không vòng JS khi đứng yên. Test bounds2mode x1366/768/390 đạt; đã xem ảnh desktop. CacheCSS/JS/tokenlogin20261106-pointer2. Chưa upload/gói hoặc hostUAT.

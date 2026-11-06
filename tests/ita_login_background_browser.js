@@ -11,8 +11,13 @@ async page=>{
   await p.waitForTimeout(180);check(await p.evaluate(t=>document.getAnimations().filter(a=>a.animationName==='ita-login-packet').every((a,i)=>a.currentTime>t[i].time),before),'Packet time actually advances');
   check(before.every(a=>a.keys.every(k=>['offset','easing','composite','computedOffset','transform','opacity'].includes(k))),'Packets only animate transform and opacity');
   const title=await p.locator('#login-intro-title').boundingBox();await p.mouse.move(1200,700);await p.waitForFunction(()=>document.querySelector('.login-ambient-cursor').style.opacity==='1');
-  check(await p.locator('.login-ambient-parallax').evaluate(n=>{const m=new DOMMatrix(getComputedStyle(n).transform);return Math.abs(m.m41)<=12&&Math.abs(m.m42)<=12&&(m.m41!==0||m.m42!==0); }),'Mouse parallax bounded to twelve pixels');
+  check(await p.locator('.login-ambient-parallax').evaluate(n=>{const m=new DOMMatrix(getComputedStyle(n).transform);return Math.abs(m.m41)<=18&&Math.abs(m.m42)<=18&&(m.m41!==0||m.m42!==0); }),'Mouse parallax bounded to eighteen pixels');
+  check(await p.locator('.login-ambient-cursor').evaluate(n=>{const r=n.getBoundingClientRect();return Math.abs(r.x+r.width/2-1200)<1&&Math.abs(r.y+r.height/2-700)<1;}),'Spotlight center matches pointer within one pixel');
+  await p.screenshot({path:'D:/InfraCore/.tmp/login-pointer-response.png'});
+  const node=await p.locator('.login-ambient-nodes circle').first().boundingBox();await p.mouse.move(node.x+node.width/2,node.y+node.height/2);
+  await p.waitForFunction(()=>Number(document.querySelector('.login-ambient-nodes circle').style.opacity)>.9);check(true,'Nearby network node responds to pointer');
   await p.evaluate(()=>document.dispatchEvent(new PointerEvent('pointerleave')));check(await p.locator('.login-ambient-cursor').evaluate(n=>getComputedStyle(n).opacity==='0'),'Pointer leave clears spotlight');
+  check(await p.locator('.login-ambient-nodes circle,.login-ambient-hubs circle').evaluateAll(ns=>ns.every(n=>n.style.opacity==='')),'Pointer leave resets node highlights');
   const after=await p.locator('#login-intro-title').boundingBox();check(Math.abs(title.x-after.x)<1&&Math.abs(title.y-after.y)<1,'Pointer never moves foreground content');
   check(await p.locator('#username').evaluate(n=>{const r=n.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===n;}),'Background cannot intercept form input');
   await p.locator('#username').fill('QA-background');await p.locator('#password').fill('QA-background-only');await p.locator('#password-toggle').click();

@@ -2,15 +2,22 @@
  'use strict';
  const root=document.getElementById('login-ambient');if(!root)return;
  const plane=root.querySelector('.login-ambient-parallax'),cursor=root.querySelector('.login-ambient-cursor');
+ const svg=root.querySelector('svg'),nodes=[...root.querySelectorAll('.login-ambient-nodes circle,.login-ambient-hubs circle')].map(node=>({node,x:Number(node.getAttribute('cx')),y:Number(node.getAttribute('cy'))}));
  const fine=matchMedia('(hover:hover) and (pointer:fine)'),reduced=matchMedia('(prefers-reduced-motion:reduce)'),contrast=matchMedia('(prefers-contrast:more)');
- let frame=0,point=null,leaving=false;
+ let frame=0,point=null,leaving=false,lastX=0,lastY=0;
  const allowed=()=>!leaving&&!document.hidden&&!reduced.matches&&!contrast.matches&&window.UI_MOTION_ENABLED!==false&&(document.documentElement.dataset.uiTheme==='command'?window.ItaMotion?.commandAmbientEnabled():window.ItaMotion?.ambientEnabled());
- function reset(){cancelAnimationFrame(frame);frame=0;point=null;plane.style.removeProperty('transform');cursor.style.removeProperty('transform');cursor.style.removeProperty('opacity');}
+ function reset(){cancelAnimationFrame(frame);frame=0;point=null;lastX=lastY=0;plane.style.removeProperty('transform');cursor.style.removeProperty('transform');cursor.style.removeProperty('opacity');for(const {node}of nodes)node.style.removeProperty('opacity');}
  function sync(){root.dataset.running=allowed()?'on':'off';if(!allowed()||!fine.matches)reset();}
  function draw(){
   frame=0;if(!point||!fine.matches||!allowed()){reset();return;}
   const x=Math.max(0,Math.min(innerWidth,point.x)),y=Math.max(0,Math.min(innerHeight,point.y));
-  plane.style.transform=`translate3d(${(x/innerWidth-.5)*24}px,${(y/innerHeight-.5)*24}px,0)`;
+  const shiftX=(x/innerWidth-.5)*36,shiftY=(y/innerHeight-.5)*36,matrix=svg.getScreenCTM();
+  if(matrix)for(const item of nodes){
+   const screen=new DOMPoint(item.x,item.y).matrixTransform(matrix);
+   const distance=Math.hypot(screen.x+shiftX-lastX-x,screen.y+shiftY-lastY-y);
+   if(distance<200)item.node.style.opacity=String(.55+.45*(1-distance/200));else item.node.style.removeProperty('opacity');
+  }
+  plane.style.transform=`translate3d(${shiftX}px,${shiftY}px,0)`;lastX=shiftX;lastY=shiftY;
   cursor.style.transform=`translate3d(${x}px,${y}px,0)`;cursor.style.opacity='1';
  }
  addEventListener('pointermove',event=>{if(event.pointerType!=='mouse'||!fine.matches||!allowed())return;point={x:event.clientX,y:event.clientY};if(!frame)frame=requestAnimationFrame(draw);},{passive:true});
