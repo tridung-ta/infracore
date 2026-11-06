@@ -1353,3 +1353,10 @@ Xem PHASE17_LAYOUT_REVIEW.md: sửa4finding có bằng chứng — divider KPI c
 ### 06/11/2026 — Bàn giao gói vá giao diện theo user
 
 Gói13file runtime đã sửa/thêm, không gửi toàn hệ thống: artifacts/ita-phase17-ui-f3fad02/infracore-ui-patch-f3fad02-13files.zip. Sourcef3fad02,26407byte, SHA256 d59b32bbe6c3ae41e06f944bbcba26c32660911c6f3a9b30904ea8182bd2f608. ZIP exactinventory/hash/CRC/path và independentGitbytes/UTF8khôngBOM đạt,76assetdependency bản nền khớp. Không PHP/SQL/vendor/config/data. Xem PHASE17_UI_UPLOAD.md; chỉ user upload runtime contents và tự hostUAT. Không agent upload/deploy/push/merge.
+### 06/11/2026 — Bỏ mảng nền vuông trong hero đăng nhập
+
+| Mã | Chức năng | Vùng | Trạng thái | Commit | Verify | Ghi chú |
+|---|---|---|---|---|---|---|
+| F17.UI11 | Hero login hòa nền chuyển động | FE | [x] local | Commit chứa dòng này | login-blend26 + command-ambient21 đạt; Smarty/diff đạt; detectorCSS[] | Không auth/DB/host |
+
+User chọn bỏ mảng nền vuông, giữ title/spacing. Đã tái hiện computed radial-gradient trên hero Command, sửa background transparent và cacheCSSlogin20261106-blend1. Chỉ2file runtime, xem PHASE17_LOGIN_BLEND.md; gói bổ sung2file áp sau gói13file trước.
