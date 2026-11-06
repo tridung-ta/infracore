@@ -22,6 +22,8 @@ html[data-ita-theme="a"][data-ui-theme="focus"],html[data-ita-theme="a"][data-ui
  --ita-galaxy-panel:#ffffffc2;--ita-galaxy-kpi:#ffffffb3;--ita-galaxy-rim:#ffffffed;
  --ita-galaxy-star:#dbcdf37a;--ita-galaxy-star-light:#ffffff;--ita-galaxy-shadow:0 12px 38px #75619d14;
  --ita-galaxy-drift:32s;--ita-galaxy-stars:46s;
+ --ita-dashboard-glass:#ffffff24;--ita-dashboard-rim:#8970b5;
+ --ita-dashboard-depth:0 24px 48px #52367638,0 6px 14px #52367626,inset 0 2px 0 #ffffffed,inset 0 -2px 0 #8970b54d;
 }
 :root,[data-bs-theme="dark"]{
  --ita-device-violet:#b9a0ff;--ita-device-blue:#79b8ff;--ita-device-pink:#f597c4;--ita-device-lime:#b5db74;--ita-device-orange:#ffa477;

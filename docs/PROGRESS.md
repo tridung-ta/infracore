@@ -1270,3 +1270,12 @@ Verify: **50 browser static/mock checks đạt**, tính tay/current/snapshot, bi
 | Mã | Chức năng | Vùng | Trạng thái | Commit | Verify | Ghi chú |
 |---|---|---|---|---|---|---|
 | F10.5/F10.6 (trình bày) | Xem trước báo cáo và thử giới hạn | FE/MOCK | [x] prototype | 1a7abc0 | 50 browser static/mock + syntax/diff/review đạt | Không sinh tệp; không phải nghiệm thu export hoặc BE |
+
+
+### 06/11/2026 — Khung dashboard Focus trong suốt, viền nổi rõ
+
+| Mã | Chức năng | Vùng | Trạng thái | Commit | Verify | Ghi chú |
+|---|---|---|---|---|---|---|
+| F17.UI1 | Khung dashboard trong suốt, viền tím 2px và bóng sâu | FE | [x] local | Commit chứa dòng này | Playwright CLI `.tmp/dashboard-glass-check.js`: 11 kiểm đạt; 1366/768/390 không tràn; Smarty render đạt | API mock, không DB/host/deploy |
+
+User chốt một khung viền nổi rõ, nền trong suốt. Khung ngoài transparent, viền 2px và bóng nhiều lớp; KPI/chart phủ kính mỏng. Bảng/form giữ nền đọc rõ; reduced-motion/contrast-more dùng nền đặc; print bỏ bóng. Đổi cache version hai CSS trong layout. Đã xem ảnh mobile; self-review diff không thấy blocker. Detector có hai cảnh báo font Inter hiện hữu, giữ font đã chốt. Không PHP/SQL hoặc animation mới. Chưa UAT host.

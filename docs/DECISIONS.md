@@ -227,3 +227,8 @@ Tách HTML mock khỏi layout live, chỉ static GET fixture; không tự nối 
 ## 05/11/2026 — Phase17 báo sự cố qua QR
 
 User cho phép “nếu thấy ổn thì hãy BUILD” sau khi được trình gate17. Rà source: ticket.create đổi ngay asset sang maintenance, nên báo lỗi chưa xác thực phải vào hàng chờ riêng. Chỉ IT được cấp quyền mới chuyển thành ticket qua service cũ trong cùng transaction, không giả danh người báo thành tài khoản IT. Cờ/key thiếu thì tính năng mới tắt; QR hồ sơ cũ giữ nguyên. Tem báo lỗi mới chỉ công bố mã/tên chủ động, token128bit trong fragment, không public ID/hồ sơ; chuyển bộ phận/thanh lý/xóa mềm vô hiệu sử dụng tem. User tự SQL/grants/host, agent chỉ source/test không DB. Không tự sửa DNS/server; điện thoại cần hosting xử lý DNS/TLS trước UAT. Quota request ánh xạ4096ô HMAC có thể chặn chung khi NAT/collision; quota submit riêng IP/token/store, không lưu IP thô. Thời hạn dữ liệu liên hệ cần quy trình vận hành trước mở public, không cron/purge tự động.
+
+
+### 06/11/2026 — Khung dashboard Focus nổi rõ
+
+User yêu cầu một khung viền nổi rõ và trong suốt trên Galaxy. Chọn khung bao dashboard 2px tím, bóng sâu tĩnh và nền trong suốt; kính mỏng ở KPI/chart. Giữ bảng/form nền đủ đặc; reduced-motion và contrast-more dùng nền đặc. Phạm vi FE, không đổi logic/API hoặc thêm motion.
