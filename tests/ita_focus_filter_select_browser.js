@@ -40,8 +40,8 @@ async page=>{
    check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Page bounds '+width);
    await p.screenshot({path:'D:/InfraCore/.tmp/focus-select-'+width+'.png'});await p.keyboard.press('Escape');
   }
-  await p.evaluate(()=>ItaMotion.setEnabled(true));await p.waitForFunction(()=>!document.getElementById('dash-group').tomselect);
-  check(await p.locator('#dash-group').isVisible(),'Command keeps small native filter');
+  await p.evaluate(()=>ItaMotion.setEnabled(true));await p.waitForFunction(()=>Boolean(document.getElementById('dash-group').tomselect));
+  check(await p.locator('#dash-group + .ts-wrapper').isVisible(),'Command shares themed short filter');
   await p.evaluate(()=>ItaMotion.setEnabled(false));await p.waitForFunction(()=>document.getElementById('dash-group').tomselect);
   check(await p.locator('#dash-group').inputValue()==='category','Theme switch preserves original value');
   await p.evaluate(()=>{ItaSelect.destroyWithin(document.getElementById('dash-filters'));window.TomSelect=undefined;ItaSelect.refresh();});

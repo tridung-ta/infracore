@@ -254,3 +254,6 @@ User gửi ảnh native dropdown và yêu cầu đồng bộ giao diện mới. 
 ### 06/11/2026 — Menu trong suốt, chữ đục dễ nhìn
 
 User yêu cầu menu trong suốt và chữ đục. Dùng alpha nền riêng0,5, blur16px tĩnh phía sau, chữ navy weight600/opacity1; không hạ opacity container. Menu accessibility/fallback giữ nền đặc; không thay controls/value/JS contract.
+### 06/11/2026 — Áp dụng hệ kính cho Command
+
+User chốt Focus khá ổn và yêu cầu áp dụng cho Command. Dùng cùng geometry/material với palette navy/cyan, chữ sáng đục, dropdown kính tối. Mở ngoại lệ filter ít option sang cả Command; form editor giữ ngưỡng8. Nền Command gradient tĩnh, giữ motion tác vụ cũ và các cờ/reduced-motion, không thêm animation nền. FE-only, giữ contract API/quyền/CSRF/version.

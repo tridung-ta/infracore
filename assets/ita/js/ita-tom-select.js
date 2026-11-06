@@ -3,7 +3,7 @@
  const ids=new Set(['edit-department_id','edit-category_id','handover-target','ticket-technician','department-filter','filter-category_id','user-department','lifecycle-department','lifecycle-category','forecast-department','forecast-category','forecast-plan-department','forecast-config-category','dash-department']);
  const records=new Map();
  const filterForms='#filter-form,#dash-filters,#dash-alert-filters,#ticket-filter,#handover-search-form,#license-search-form,#lifecycle-filters,#forecast-filters,#network-filters,#audit-filters,#user-filters,#inventory-item-search,#category-search-form';
- const themedFilter=n=>document.documentElement.dataset.itaTheme==='a'&&document.documentElement.dataset.uiTheme==='focus'&&Boolean(n.closest(filterForms));
+ const themedFilter=n=>document.documentElement.dataset.itaTheme==='a'&&Boolean(n.closest(filterForms));
  const limit=()=>Number.isInteger(window.ITA_SELECT_THRESHOLD)&&window.ITA_SELECT_THRESHOLD>=0?window.ITA_SELECT_THRESHOLD:8;
  const visible=n=>n.isConnected&&n.getClientRects().length>0&&(location.hash!=='#network'||themedFilter(n));
  const optionState=n=>JSON.stringify([...n.options].map(o=>[o.value,o.text,o.disabled,o.selected,o.parentElement.tagName==='OPTGROUP'?o.parentElement.label:'']));

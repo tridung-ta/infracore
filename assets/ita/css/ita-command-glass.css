@@ -1,0 +1,34 @@
+/* Command adopts the approved glass geometry with its own navy/cyan palette. */
+html[data-ita-theme="a"][data-ui-theme="command"] body{background:radial-gradient(ellipse at 12% 12%,var(--ita-command-haze),var(--ita-transparent) 48%),radial-gradient(ellipse at 88% 65%,var(--ita-command-depth),var(--ita-transparent) 55%),var(--ita-bg);background-attachment:fixed}
+html[data-ita-theme="a"][data-ui-theme="command"] :is(.sidebar,.topbar,.panel){background:var(--ita-dashboard-glass);border:var(--ita-frame-width) solid var(--ita-dashboard-rim);box-shadow:var(--ita-dashboard-depth);backdrop-filter:none;border-radius:22px}
+html[data-ita-theme="a"][data-ui-theme="command"] .sidebar{border-radius:24px;margin:18px 0 18px 18px;inset-block:0;width:238px}
+html[data-ita-theme="a"][data-ui-theme="command"] .topbar{margin:18px 24px 0;min-height:64px}
+html[data-ita-theme="a"][data-ui-theme="command"] .workspace-name{background:var(--ita-dashboard-glass);border:var(--ita-frame-width) solid var(--ita-dashboard-rim);border-radius:18px;padding:14px 12px}
+html[data-ita-theme="a"][data-ui-theme="command"] :is(.primary-button,.secondary-button){border-radius:14px}
+html[data-ita-theme="a"][data-ui-theme="command"] .primary-button{background:linear-gradient(120deg,var(--ita-accent),var(--ita-button-end));color:var(--ita-on-accent);box-shadow:var(--ita-button-shadow)}
+html[data-ita-theme="a"][data-ui-theme="command"] .primary-button:hover:not(:disabled){background:var(--ita-button-end)}
+html[data-ita-theme="a"][data-ui-theme="command"] .secondary-button{background:var(--ita-dashboard-glass);color:var(--ita-accent);border-color:var(--ita-outline)}
+html[data-ita-theme="a"][data-ui-theme="command"] .secondary-button:hover:not(:disabled){background:var(--ita-control-hover)}
+html[data-ita-theme="a"][data-ui-theme="command"] button:disabled{background:var(--ita-surface-2);color:var(--ita-text-muted);box-shadow:none;cursor:not-allowed}
+html[data-ita-theme="a"][data-ui-theme="command"] #dashboard-live-panel{background:var(--ita-transparent);border:0;box-shadow:none;padding:0}
+html[data-ita-theme="a"][data-ui-theme="command"] #dash-output>.kpi-grid{grid-column:1/-1;grid-row:auto;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border:0;border-radius:0;background:var(--ita-transparent);overflow:visible}
+html[data-ita-theme="a"][data-ui-theme="command"] body #dash-output .kpi{background:var(--ita-dashboard-glass);border:var(--ita-frame-width) solid var(--ita-dashboard-rim);border-radius:24px;min-height:116px;box-shadow:var(--ita-dashboard-depth);gap:12px}
+html[data-ita-theme="a"][data-ui-theme="command"] #dash-output>.kpi-grid+p,
+html[data-ita-theme="a"][data-ui-theme="command"] #dash-output>.kpi-grid+p+p{grid-column:1/-1;grid-row:auto}
+html[data-ita-theme="a"][data-ui-theme="command"] #dash-output>.dash-chart-card{background:var(--ita-dashboard-glass);border:var(--ita-frame-width) solid var(--ita-dashboard-rim);border-radius:26px;box-shadow:var(--ita-dashboard-depth)}
+html[data-ita-theme="a"][data-ui-theme="command"] #dash-output>.dash-chart-card:first-of-type{grid-column:auto;grid-row:auto;background:var(--ita-dashboard-glass)}
+html[data-ita-theme="a"][data-ui-theme="command"] body :is(#main,#category-editor) form:is(#filter-form,#dash-filters,#dash-alert-filters,#ticket-filter,#ticket-stat-form,#handover-search-form,#license-search-form,#lifecycle-filters,#forecast-filters,#network-filters,#audit-filters,#user-filters,#inventory-lookup,#inventory-item-search,#category-search-form)[id],
+html[data-ita-theme="a"][data-ui-theme="command"] #assets-panel .asset-extra-filters{background:var(--ita-dashboard-glass);border:var(--ita-frame-width) solid var(--ita-dashboard-rim);border-radius:20px;box-shadow:var(--ita-dashboard-depth);padding:20px;margin:16px 0 24px;min-width:0}
+@media(min-width:1101px){html[data-ita-theme="a"][data-ui-theme="command"] #dash-output:has(>.kpi-grid){grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
+@media(min-width:1200px){html[data-ita-theme="a"][data-ui-theme="command"] body.sidebar-collapsed .sidebar{width:64px;margin-left:8px;padding-inline:8px}}
+@media(max-width:1199px){html[data-ita-theme="a"][data-ui-theme="command"] .sidebar{width:72px;margin-inline:12px 0}html[data-ita-theme="a"][data-ui-theme="command"] .topbar{margin-inline:18px}}
+@media(max-width:767px){
+ html[data-ita-theme="a"][data-ui-theme="command"] .sidebar{width:256px;margin:12px;border-radius:20px;max-height:calc(100dvh - 24px)}
+ html[data-ita-theme="a"][data-ui-theme="command"] .sidebar:not(.is-open){transform:translateX(calc(-100% - 24px))}
+ html[data-ita-theme="a"][data-ui-theme="command"] .topbar{margin:12px 12px 0;padding-inline:12px;border-radius:16px}
+ html[data-ita-theme="a"][data-ui-theme="command"] #dash-output>.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ html[data-ita-theme="a"][data-ui-theme="command"] body :is(#main,#category-editor) form:is(#filter-form,#dash-filters,#dash-alert-filters,#ticket-filter,#ticket-stat-form,#handover-search-form,#license-search-form,#lifecycle-filters,#forecast-filters,#network-filters,#audit-filters,#user-filters,#inventory-lookup,#inventory-item-search,#category-search-form)[id],
+ html[data-ita-theme="a"][data-ui-theme="command"] #assets-panel .asset-extra-filters{padding:16px 12px;margin-block:12px 20px}
+}
+@media(prefers-contrast:more),(prefers-reduced-motion:reduce){html[data-ita-theme="a"][data-ui-theme="command"] body{--ita-dashboard-glass:var(--ita-surface)}html[data-ita-theme="a"][data-ui-theme="command"] :is(.sidebar,.topbar,.panel){background:var(--ita-surface)}}
+@media print{html[data-ita-theme="a"][data-ui-theme="command"] body{background:var(--ita-surface)}html[data-ita-theme="a"][data-ui-theme="command"] :is(.sidebar,.topbar,.panel){box-shadow:none}}
