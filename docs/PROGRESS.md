@@ -1287,3 +1287,11 @@ User chốt một khung viền nổi rõ, nền trong suốt. Khung ngoài trans
 | F17.UI2 | Đồng bộ kính, viền nổi và nền Galaxy chuyển động | FE | [x] local | Commit chứa dòng này | Playwright CLI: ita_focus_galaxy_browser.js 23 kiểm đạt; dashboard-glass-check.js 11 kiểm đạt | Smarty/API mock, không DB/Apache/host |
 
 Galaxy tăng biên độ dịch chuyển, hai lớp phủ dư 100px tránh hở mép; vẫn chỉ transform/opacity và hai animation có sẵn. Sidebar/topbar/panel đồng bộ viền 2px, bóng sâu, kính trắng mỏng; bỏ blur để nền xuyên rõ. Modal/login/error dùng nền đặc cho nội dung dễ đọc. Reduced-motion, cờ global, tab ẩn và màn mạng vẫn dừng nền; Command giữ nguyên. Bounds 1366/768/390 đạt, không lỗi console/CSP ở suite Galaxy; đã xem ảnh desktop. Self-review diff không thấy blocker. Detector chỉ hai cảnh báo Inter đã có. Cache CSS đồng bộ ở template dùng chung. Chưa UAT host.
+
+### 06/11/2026 — Đồng bộ khung bộ lọc Focus
+
+| Mã | Chức năng | Vùng | Trạng thái | Commit | Verify | Ghi chú |
+|---|---|---|---|---|---|---|
+| F17.UI3 | Bộ lọc các chức năng dùng chung khung kính, viền nổi | FE | [x] local | Commit chứa dòng này | Playwright CLI `.tmp/filter-glass-check.js`: 64 kiểm đạt; `tests/ita_redesign_user_filters_browser.js`: 12 kiểm đạt | RAM API mock, không DB/host |
+
+Áp dụng 15 form tìm/lọc và khối lọc mở rộng tài sản: tài sản, dashboard/báo cáo/cảnh báo, ticket/thống kê, bàn giao, giấy phép, vòng đời, dự báo, mạng, tài khoản, nhật ký, kiểm kê và danh mục. Dùng kính/viền/bóng hiện có, không đổi layout controls hoặc JS/payload/API. Native select giữ mũi tên; input/select nền đọc rõ. Reduced-motion/contrast-more/print dùng nền đặc và bỏ bóng. Command giữ style hiện có. Lượt đầu phát hiện selector hai ID ở bàn giao ghi đè border-bottom; đã tăng specificity theo container thật, kiểm lại 64 mục đạt. Bounds 9 màn x 1366/768/390, input/select/reset/focus và fallback đạt; một số form ẩn chỉ kiểm computed style, chưa phải luồng E2E tương ứng. Đã xem ảnh mạng mobile; self-review không thấy blocker, detector CSS trả `[]`. Cache Galaxy CSS cập nhật layout/login/error. Chưa UAT host.

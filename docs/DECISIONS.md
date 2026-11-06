@@ -236,3 +236,7 @@ User yêu cầu một khung viền nổi rõ và trong suốt trên Galaxy. Ch�
 ### 06/11/2026 — Đồng bộ Galaxy và kính Focus
 
 User yêu cầu đồng bộ nền chuyển động và khung trong suốt. Sidebar/topbar/panel dùng cùng viền nổi, bóng sâu và kính mỏng; tăng biên độ hai animation nền sẵn có để thấy chuyển động qua khung. Không thêm animation hoặc sửa cơ chế bật/tắt. Giữ nền đặc cho modal/login/error, bảng và fallback accessibility; không đổi Command/API/BE.
+
+### 06/11/2026 — Bộ lọc Focus cùng hệ khung kính
+
+User yêu cầu bộ lọc các chức năng đồng bộ theo. Áp dụng rõ danh sách form tìm/lọc và khối lọc mở rộng tài sản; không áp dụng đại trà cho form ghi dữ liệu. Khung dùng kính, viền nổi 2px và bóng sẵn có; controls, dropdown và focus giữ contract. Giảm chuyển động/tăng tương phản/in dùng nền đặc, bỏ bóng. FE-only, không đổi API/BE.
