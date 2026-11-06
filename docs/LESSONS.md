@@ -316,3 +316,11 @@ Triệu chứng: sau chọn người nhận và chuyển390px, click Sau không 
 - Nguyên nhân: chưa xác định; không áp nguyên nhân blur/nhãn dài của bài học30/10 khi chưa có bằng chứng.
 - Cách sửa: chưa sửa runtime hoặc nới assertion; giữ lỗi gián đoạn mở trong `UI_RETEST_20261106.md`.
 - Kiểm/phạm vi: PHP lint và service suites đạt; một lượt retry browser đạt không chứng minh root cause hoặc mọi thiết bị không còn lỗi.
+
+# 06/11/2026 — Nhãn lựa chọn rỗng sau reset Tom Select
+
+- Triệu chứng/phân loại: thêm options động rồi reset, select nguồn value rỗng và option đầu selected nhưng control không còn nhãn Tất cả trong phạm vi. FE integration.
+- Bằng chứng: diagnostic thấy native option rỗng selected=true, instance.items=[] và control chỉ còn input. Options động cũng có trong adapter nhưng chưa render menu trước refreshOptions.
+- Sửa: lưu selectedOptions trước sync, setValue lại danh sách bằng silent=true, refreshOptions sau mutation. Observer theo dõi options/optgroup nhưng ghi fingerprint sau sync để tránh lặp mutation.
+- Kiểm: focus_filter_select23 kiểm và focus_galaxy_tom22 đạt; reset nhãn, dynamic text escaping, exact payload, required, disabled và fallback. Không DB/host.
+- Phạm vi: adapter Tom Select hiện có; không suy thành nguyên nhân của timeout dropdown gián đoạn trong báo cáo kiểm trước.

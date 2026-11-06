@@ -248,3 +248,6 @@ User yêu cầu bộ lọc các chức năng đồng bộ theo. Áp dụng rõ d
 ### 06/11/2026 — Làm rõ viền sau ảnh tham chiếu
 
 User yêu cầu viền rõ hơn. Focus giữ kính trắng và palette cyan theo ảnh, đổi rim trắng1px sang cyan2px, dùng token độ dày chung. Thay quyết định viền1px ngay trước đó; không đổi bố cục/API/BE.
+### 06/11/2026 — Đồng bộ cả menu xổ xuống Focus
+
+User gửi ảnh native dropdown và yêu cầu đồng bộ giao diện mới. Dùng Tom Select có sẵn cho select trong danh sách form lọc Focus, kể cả<=8option; đây là ngoại lệ mới thay quy tắc ngưỡng cho đúng phạm vi này. Command/editor ngoài filter giữ ngưỡng cũ. Không thêm dependency hoặc sửa upstream; fallback native khi thư viện thiếu. Giữ original select/name/value/validation/disabled/reset và keyboard; dropdown trắng/cyan theo token.

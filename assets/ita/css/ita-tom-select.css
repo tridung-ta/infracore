@@ -11,3 +11,9 @@
 .ts-wrapper .ts-dropdown .option{overflow-wrap:anywhere}
 .ts-wrapper.single .ts-control{flex-wrap:nowrap}
 .ts-wrapper.single .ts-control>.item{min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Focus filter menus use the same cyan frame as their closed control. */
+html[data-ita-theme="a"][data-ui-theme="focus"] .ts-wrapper .ts-dropdown{border:var(--ita-frame-width) solid var(--ita-dashboard-rim);border-radius:14px;box-shadow:var(--ita-elevation);padding:6px;overflow:hidden;margin-top:6px}
+html[data-ita-theme="a"][data-ui-theme="focus"] .ts-wrapper .ts-dropdown-content{max-height:240px;scrollbar-color:var(--ita-outline) var(--ita-surface)}
+html[data-ita-theme="a"][data-ui-theme="focus"] .ts-wrapper .ts-dropdown .option{padding:10px 12px;border-radius:8px;min-height:44px;line-height:1.5}
+html[data-ita-theme="a"][data-ui-theme="focus"] .ts-wrapper .ts-dropdown :is(.active,.selected){background:var(--ita-accent-soft);color:var(--ita-accent)}
+html[data-ita-theme="a"][data-ui-theme="focus"] .ts-wrapper.focus .ts-control{border-color:var(--ita-accent);outline:2px solid var(--ita-accent);outline-offset:2px}
