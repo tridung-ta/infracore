@@ -1408,3 +1408,7 @@ F18.UI4 [x] local, FE: logo/tài khoản cố định, danh sách chức năng c
 ### 10/11/2026 — F18.UI5 định vị mục menu hiện tại
 
 F18.UI5 [x] local, FE: cuộn vừa đủ trong danh sách khi chuyển view/mở drawer, giữ focus order và không cuộn trang ngoài lúc mở. Tái hiện Báo cáo khuất1366 trước sửa; browser current16 + keyboard10 đạt, node2file/diff check đạt. Không BE/DB/host. Commit chứa dòng này; SIDEBAR_CURRENT_VERIFY_20261110.md.
+
+### 10/11/2026 — F18.UI6 ghi nhớ trạng thái menu desktop
+
+F18.UI6 [x] local, FE: lưu tùy chọn collapsed trong browser, mobile độc lập, storage bị chặn không hỏng điều hướng, resize giữ mục hiện tại nhìn thấy. Browser preference12/current22/keyboard10 đạt; node3file/diff check đạt. Không PHP/DB/host. Commit chứa dòng này; SIDEBAR_PREFERENCE_VERIFY_20261110.md.

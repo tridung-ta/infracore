@@ -20,6 +20,10 @@
  let currentRequest;
  let loadSequence=0;
  let queryTimer;
+ // Optional device preference; blocked storage must never prevent navigation.
+ let desktopSidebarCollapsed=false;
+ try{desktopSidebarCollapsed=localStorage.getItem('ita.sidebar.collapsed')==='1';}catch(error){}
+ document.body.classList.toggle('sidebar-collapsed',innerWidth>=1200&&desktopSidebarCollapsed);
  function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -235,7 +239,12 @@
  }
  function updateFilters(){state.page=1;if(liveMode){clearTimeout(queryTimer);queryTimer=setTimeout(loadData,200);}else renderTable();}
  $('menu-toggle').addEventListener('click',()=>{
-  if(innerWidth>=1200){const collapsed=document.body.classList.toggle('sidebar-collapsed');$('menu-toggle').setAttribute('aria-expanded',String(!collapsed));$('menu-toggle').setAttribute('aria-label',collapsed?'Mở rộng menu điều hướng':'Thu gọn menu điều hướng');}
+  if(innerWidth>=1200){
+   const collapsed=document.body.classList.toggle('sidebar-collapsed');
+   desktopSidebarCollapsed=collapsed;
+   try{localStorage.setItem('ita.sidebar.collapsed',collapsed?'1':'0');}catch(error){}
+   setMobileMenu(false);revealCurrentDestination();
+  }
   else setMobileMenu(!$('sidebar').classList.contains('is-open'));
  });
  $('sidebar-backdrop').addEventListener('click',()=>{setMobileMenu(false);$('menu-toggle').focus();});
@@ -261,7 +270,12 @@
  $('retry-button').addEventListener('click',loadData);
  addEventListener('ita:refresh',()=>{state.page=1;loadData();});
  addEventListener('hashchange',changeView);
- addEventListener('resize',()=>{if(innerWidth>=768)setMobileMenu(false);else $('sidebar').inert=!$('sidebar').classList.contains('is-open');});
+ addEventListener('resize',()=>{
+  document.body.classList.toggle('sidebar-collapsed',innerWidth>=1200&&desktopSidebarCollapsed);
+  if(innerWidth>=768)setMobileMenu(false);
+  else $('sidebar').inert=!$('sidebar').classList.contains('is-open');
+  revealCurrentDestination();
+ });
  // Tablet navigation keeps compact icons accessible through explicit labels.
  document.querySelectorAll('[data-view]').forEach((link)=>{link.setAttribute('aria-label',titles[link.dataset.view][0]);link.title=titles[link.dataset.view][0];});
  if(liveMode){

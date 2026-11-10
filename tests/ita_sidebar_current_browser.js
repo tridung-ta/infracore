@@ -11,6 +11,10 @@ async page=>{
    await p.waitForFunction(()=>document.querySelector('#sidebar [data-view="reports"]').getAttribute('aria-current')==='page');
    if(width<768)await p.locator('#menu-toggle').click();
    check(await visible(),theme+' current report revealed '+width);
+   await p.locator('#sidebar .main-nav').evaluate(n=>n.scrollTop=0);
+   await p.setViewportSize({width,height:640});
+   await p.waitForTimeout(100);
+   check(await visible(),theme+' resizing reveals current '+width);
    if(width<768){
     await p.keyboard.press('Escape');await p.locator('#sidebar .main-nav').evaluate(n=>n.scrollTop=0);
     const before=await p.evaluate(()=>scrollY);await p.locator('#menu-toggle').click();
