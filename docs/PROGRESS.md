@@ -1412,3 +1412,7 @@ F18.UI5 [x] local, FE: cuộn vừa đủ trong danh sách khi chuyển view/m�
 ### 10/11/2026 — F18.UI6 ghi nhớ trạng thái menu desktop
 
 F18.UI6 [x] local, FE: lưu tùy chọn collapsed trong browser, mobile độc lập, storage bị chặn không hỏng điều hướng, resize giữ mục hiện tại nhìn thấy. Browser preference12/current22/keyboard10 đạt; node3file/diff check đạt. Không PHP/DB/host. Commit chứa dòng này; SIDEBAR_PREFERENCE_VERIFY_20261110.md.
+
+### 10/11/2026 — F3.UI1 bảo vệ nội dung đang cập nhật tài sản
+
+F3.UI1 [x] local, FE: snapshot form, xác nhận bỏ thay đổi qua Hủy/X/Escape, giữ dữ liệu khi ở lại hoặc lỗi lưu; hoàn nguyên giá trị không hỏi thừa. Browser assets36 đạt trên API stub, node2file/diff check đạt. Không PHP/SQL/host. Commit chứa dòng này; ASSET_EDIT_GUARD_VERIFY_20261110.md.

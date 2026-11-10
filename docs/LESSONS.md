@@ -346,3 +346,10 @@ Triệu chứng: sau chọn người nhận và chuyển390px, click Sau không 
 - Sửa: bổ sung nhóm cảnh báo/vòng đời/import/danh sách tài khoản/báo sự cố, không suy quyền từ role metadata. Tách kiểm tra functional grant để scope.store đơn lẻ không mở full session.
 - Kiểm: unit76+82 và HTTP114 gồm alert-only/zero/scope-only/customAdmin; UI18ảnh đọc dữ liệu server. Không sửa DB/quyền đã cấp; host chưa kiểm.
 - Phạm vi: summary quyền của luồng truy cập, không suy rằng mọi giao diện dùng role bị cùng lỗi.
+# 10/11/2026 — Đóng form tài sản làm mất nội dung chưa lưu
+
+- Triệu chứng/phân loại: sửa Vị trí rồi Hủy hoặc Escape đóng form ngay, mất nội dung; FE workflow.
+- Bằng chứng: bài browser chờ confirm-dialog sau Hủy timeout3000ms trước sửa, dialog editor đã đóng.
+- Cách sửa: snapshot FormData khi mở, so giá trị thực khi Hủy/X/Escape; xác nhận bỏ hoặc giữ nguyên; đang lưu vẫn khóa đóng.
+- Kiểm: assets browser36 đạt gồm mobile, hoàn nguyên giá trị, hủy xác nhận, không POST khi bỏ và lỗi lưu giữ nội dung.
+- Phạm vi: asset-editor nội bộ, không autosave và không bảo vệ reload/đóng tab; không thay DB/quyền.

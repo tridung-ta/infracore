@@ -10,6 +10,18 @@
   ['location','Vị trí','text',255],['specs','Cấu hình / thông số','textarea',10000]];
  let categories=[],editing=null,detail=null,mode='',busy=false,loadingEditor=false,previousFocus=null,historyGeneration=0;
  let categoryPage=1,categoryTotal=0,categoryQuery='',categoryLoading=false,categorySaving=false,categorySequence=0;
+ let editorBaseline='',confirmingDiscard=false;
+ const editorValues=()=>JSON.stringify([...new FormData($('asset-edit-form')).entries()]);
+ const hasUnsavedChanges=()=>$('asset-editor').open&&editorValues()!==editorBaseline;
+ async function requestEditorClose(){
+  if(busy||confirmingDiscard)return;
+  if(!hasUnsavedChanges()){$('asset-editor').close();return;}
+  confirmingDiscard=true;
+  try{
+   const discard=await window.ItaUi.confirm({title:'Bỏ thay đổi chưa lưu?',message:'Nội dung vừa nhập chưa được lưu vào hồ sơ tài sản. Bạn có muốn bỏ các thay đổi này?',confirmLabel:'Bỏ thay đổi'});
+   if(discard)$('asset-editor').close();
+  }finally{confirmingDiscard=false;}
+ }
  function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
  function message(id,text,error=false){const n=$(id);n.textContent=text;n.hidden=false;n.dataset.state=error?'error':'success';n.setAttribute('role',error?'alert':'status');n.classList.toggle('danger-text',error);window.ItaUi.autoDismiss(n,error);n.focus({preventScroll:true});n.scrollIntoView({block:'nearest'});}
  function button(text,callback){const n=node('button',text,'secondary-button');n.type='button';n.addEventListener('click',callback);return n;}
@@ -66,6 +78,7 @@
     }
     const reason=field('reason',mode==='note'?'Ghi chú':'Lý do',{type:'textarea'});reason.required=true;reason.maxLength=4000;
    }
+   editorBaseline=editorValues();
    if($('asset-dialog').open)$('asset-dialog').close();$('asset-editor').showModal();window.ItaSelect?.refresh();$('asset-edit-fields').querySelector('input,select,textarea')?.focus();
   }catch(error){message('asset-result',error.message,true);}finally{loadingEditor=false;}
  }
@@ -81,8 +94,8 @@
    busy=false;save.disabled=false;save.textContent=mode==='delete'?'Xóa mềm':'Lưu thay đổi';$('asset-editor-close').disabled=false;$('asset-editor-cancel').disabled=false;$('asset-edit-form').removeAttribute('aria-busy');
   }
  });
- for(const id of ['asset-editor-close','asset-editor-cancel'])$(id).addEventListener('click',()=>{if(!busy)$('asset-editor').close();});
- $('asset-editor').addEventListener('cancel',event=>{if(busy)event.preventDefault();});
+ for(const id of ['asset-editor-close','asset-editor-cancel'])$(id).addEventListener('click',requestEditorClose);
+ $('asset-editor').addEventListener('cancel',event=>{event.preventDefault();requestEditorClose();});
  $('asset-editor').addEventListener('close',()=>{window.ItaSelect?.destroyWithin($('asset-edit-fields'));if(previousFocus?.isConnected)previousFocus.focus();});
  function createHistory(initial,dialog,generation){
   const history=node('section',undefined,'asset-history');history.append(node('h3','Lịch sử thao tác'));
