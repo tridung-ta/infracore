@@ -45,6 +45,14 @@
   return [...$('sidebar').querySelectorAll('a[href],button,input,select,textarea,[tabindex]')].filter(node=>
    node.tabIndex>=0&&!node.disabled&&!node.closest('[inert]')&&node.getClientRects().length&&getComputedStyle(node).visibility==='visible');
  }
+ function revealCurrentDestination() {
+  const nav=$('sidebar').querySelector('.main-nav');
+  const current=nav.querySelector('[aria-current="page"]');
+  if(!current?.getClientRects().length)return;
+  const item=current.getBoundingClientRect(),viewport=nav.getBoundingClientRect();
+  if(item.top<viewport.top)nav.scrollTop+=item.top-viewport.top;
+  else if(item.bottom>viewport.bottom)nav.scrollTop+=item.bottom-viewport.bottom;
+ }
  function setMobileMenu(open) {
   $('sidebar').classList.toggle('is-open',open);
   $('sidebar-backdrop').hidden = !open;
@@ -53,7 +61,10 @@
   $('menu-toggle').setAttribute('aria-expanded',String(expanded));
   $('menu-toggle').setAttribute('aria-label',innerWidth>=1200?(expanded?'Thu gọn menu điều hướng':'Mở rộng menu điều hướng'):(open?'Đóng menu điều hướng':'Mở menu điều hướng'));
   $('sidebar').inert = innerWidth<768 && !open;
-  if (open) sidebarControls()[0]?.focus();
+  if (open) {
+   sidebarControls()[0]?.focus({preventScroll:true});
+   revealCurrentDestination();
+  }
  }
  function renderView() {
   const menuWasOpen=$('sidebar').classList.contains('is-open');
@@ -82,6 +93,7 @@
    else link.removeAttribute('aria-current');
   });
   setMobileMenu(false);
+  revealCurrentDestination();
   if(menuWasOpen)$('main').focus();
   dispatchEvent(new CustomEvent('ita:view',{detail:{view:state.view}}));
  }

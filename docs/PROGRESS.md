@@ -1404,3 +1404,7 @@ F18.UI3 [x] local, FE: vòng Tab gồm control hiển thị, bỏ mục ẩn/dis
 ### 10/11/2026 — F18.UI4 bố cục và cuộn menu trái
 
 F18.UI4 [x] local, FE: logo/tài khoản cố định, danh sách chức năng cuộn riêng, rail có nhãn/title và màn thấp giảm thông tin phụ. Sửa preview LOCAL MOCK che logo do specificity. Browser sidebar43 + keyboard10 + layout74 đạt; node/diff/detector đạt. Không PHP/SQL/host. Commit chứa dòng này; SIDEBAR_LAYOUT_VERIFY_20261110.md.
+
+### 10/11/2026 — F18.UI5 định vị mục menu hiện tại
+
+F18.UI5 [x] local, FE: cuộn vừa đủ trong danh sách khi chuyển view/mở drawer, giữ focus order và không cuộn trang ngoài lúc mở. Tái hiện Báo cáo khuất1366 trước sửa; browser current16 + keyboard10 đạt, node2file/diff check đạt. Không BE/DB/host. Commit chứa dòng này; SIDEBAR_CURRENT_VERIFY_20261110.md.
