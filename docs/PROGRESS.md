@@ -1400,3 +1400,7 @@ F18.5–F18.6 [x] local: user đã duyệt BE-GATE18 bổ sung, server ràng bu�
 ### 10/11/2026 — F18.UI3 điều hướng bàn phím sidebar
 
 F18.UI3 [x] local, FE: vòng Tab gồm control hiển thị, bỏ mục ẩn/disabled/inert và giữ Escape trả focus. Browser trước sửa tái hiện Shift+Tab390 lỗi; sau sửa10kiểm drawer390/600 và74kiểm hồi quy1366/768/390 đạt; node syntax2file/diff check đạt. Không PHP/DB/host/deploy. Commit chứa dòng này; xem UI_KEYBOARD_VERIFY_20261110.md.
+
+### 10/11/2026 — F18.UI4 bố cục và cuộn menu trái
+
+F18.UI4 [x] local, FE: logo/tài khoản cố định, danh sách chức năng cuộn riêng, rail có nhãn/title và màn thấp giảm thông tin phụ. Sửa preview LOCAL MOCK che logo do specificity. Browser sidebar43 + keyboard10 + layout74 đạt; node/diff/detector đạt. Không PHP/SQL/host. Commit chứa dòng này; SIDEBAR_LAYOUT_VERIFY_20261110.md.
