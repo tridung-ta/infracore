@@ -62,7 +62,17 @@ async (page) => {
   }
   await p.setViewportSize({width:1366,height:1000});await details(p);
   check(await p.locator('#asset-details img').count()===0,'Detail renders untrusted name as text');
-  await p.getByRole('tab',{name:'Lịch sử',exact:true}).click();check(await p.locator('.asset-history details').count()===1&&await p.locator('.asset-history').isVisible(),'Asset history tab rendered');await p.getByRole('tab',{name:'Thông tin',exact:true}).click();
+  await p.getByRole('tab',{name:'Lịch sử',exact:true}).click();check(await p.locator('.asset-history-entry').count()===1&&await p.locator('.asset-history').isVisible(),'Asset history tab rendered');
+  await p.locator('.asset-history-entry>summary').click();
+  check((await p.locator('.asset-history-entry>summary').textContent()).includes('Thêm tài sản')&&await p.locator('.asset-history-entry .audit-change-table').isVisible(),'History event uses readable action and comparison');
+  check(!await p.locator('.asset-history-raw').evaluate(n=>n.open),'Raw JSON remains available but collapsed');
+  for(const theme of ['command','focus'])for(const width of [1366,390]){
+   await p.setViewportSize({width,height:1000});await p.evaluate(t=>ItaMotion.setEnabled(t==='command'),theme);await p.waitForTimeout(350);
+   check(await p.locator('.asset-history-entry .audit-change-table').evaluate(n=>{const r=n.getBoundingClientRect(),d=document.getElementById('asset-dialog').getBoundingClientRect();return r.left>=d.left&&r.right<=d.right+1;}),'History comparison fits '+theme+' '+width);
+   await p.screenshot({path:'.tmp/asset-history-'+theme+'-'+width+'.png'});
+  }
+  await p.setViewportSize({width:1366,height:1000});await p.evaluate(()=>ItaMotion.setEnabled(true));
+  await p.getByRole('tab',{name:'Thông tin',exact:true}).click();
   await p.getByRole('button',{name:'Sửa thông tin',exact:true}).click();
   const beforeDiscard=admin.posts.length;
   await p.locator('#edit-location').fill('QA unsaved location');

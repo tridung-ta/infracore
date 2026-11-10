@@ -136,9 +136,12 @@
    historyPage=pagination.page;historyTotal=pagination.total;historyPerPage=pagination.per_page;
    entries.replaceChildren();if(!data.history?.length)entries.append(node('p','Chưa có lịch sử thao tác.','muted'));
    for(const item of data.history||[]){
-    const entry=node('details'),date=new Date(item.created_at.replace(' ','T')+'Z');entry.append(node('summary',`${date.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})} · #${item.user_id} · ${item.action}`));
+    const entry=node('details',undefined,'asset-history-entry'),date=new Date(item.created_at.replace(' ','T')+'Z');
+    const action=window.ItaAuditView&&Object.hasOwn(window.ItaAuditView.labels,item.action)?window.ItaAuditView.labels[item.action]:item.action;
+    entry.append(node('summary',`${date.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})} · #${item.user_id} · ${action}`));
+    if(window.ItaAuditView){const comparison=window.ItaAuditView.changes(item);if(comparison.tagName==='DETAILS')comparison.open=true;entry.append(comparison);}
     const parse=value=>{try{return value?JSON.parse(value):null;}catch(error){return 'Không đọc được dữ liệu lịch sử.';}};
-    entry.append(node('pre',JSON.stringify({before:parse(item.before_json),after:parse(item.after_json)},null,2)));entries.append(entry);
+    const raw=node('details',undefined,'asset-history-raw');raw.append(node('summary','Xem dữ liệu JSON'),node('pre',JSON.stringify({before:parse(item.before_json),after:parse(item.after_json)},null,2)));entry.append(raw);entries.append(entry);
    }
    summary.textContent=`Trang ${historyPage}/${Math.max(1,Math.ceil(historyTotal/historyPerPage))} · ${historyTotal} thao tác`;
    historyControls();

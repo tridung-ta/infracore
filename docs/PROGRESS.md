@@ -1420,3 +1420,7 @@ F3.UI1 [x] local, FE: snapshot form, xác nhận bỏ thay đổi qua Hủy/X/Es
 ### 10/11/2026 — F3.UI2 tóm tắt và bỏ từng điều kiện tra cứu tài sản
 
 F3.UI2 [x] local, FE:7điều kiện dạng nút bỏ riêng, sync dropdown/focus sau response/reset, sửa khung lọc mobile. Browser assets46 đạt,4view Command/Focus đạt, Smarty/node3file/diff/detector đạt. Không PHP/SQL/host. Commit chứa dòng này; ASSET_FILTER_SUMMARY_VERIFY_20261110.md ghi cả lượt lỗi và giới hạn.
+
+### 10/11/2026 — F3.UI3 lịch sử tài sản dễ đọc
+
+F3.UI3 [x] local, FE: action tiếng Việt, bảng trường thay đổi trước/sau qua formatter chung, JSON riêng đóng mặc định; giữ phân trang và bảo vệ response cũ. Formatter11/history43/assets52 đạt,4view ảnh và node5file/Smarty/diff đạt; review không finding. Một lượt timeout filter còn mở, xem ASSET_HISTORY_READABLE_VERIFY_20261110.md. Không PHP/DB/host; commit chứa dòng này.

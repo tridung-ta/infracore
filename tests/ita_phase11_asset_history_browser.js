@@ -27,14 +27,14 @@ async(page)=>{
   const loaded=async text=>{await p.waitForFunction(value=>document.getElementById('asset-history-page')?.textContent.includes(value)&&!document.getElementById('asset-history-panel')?.hasAttribute('aria-busy'),text);};
   try{
    await p.goto('http://127.0.0.1:18766/#assets');await p.locator('#asset-rows button').first().waitFor();await open(0);
-   check(await p.locator('.asset-history details').count()===20&&await p.locator('#asset-history-prev').isDisabled(),`${role} first page`);
+   check(await p.locator('.asset-history-entry').count()===20&&await p.locator('#asset-history-prev').isDisabled(),`${role} first page`);
    check(await p.locator('.asset-history img').count()===0,`${role} history text escaped`);
    await p.locator('#asset-history-next').click();await loaded('Trang 2/3');
    check(requests.at(-1).id===7&&requests.at(-1).page===2,`${role} page2 request`);
    await p.locator('#asset-history-next').click();await loaded('Trang 3/3');
-   check(await p.locator('.asset-history details').count()===1&&await p.locator('#asset-history-next').isDisabled(),`${role} last page`);
+   check(await p.locator('.asset-history-entry').count()===1&&await p.locator('#asset-history-next').isDisabled(),`${role} last page`);
    failure=true;await p.locator('#asset-history-prev').click();await p.waitForFunction(()=>document.querySelector('.asset-history [role=alert]')?.textContent.includes('QA history denied'));
-   check(await p.locator('.asset-history details').count()===0,`${role} failure clears history content`);
+   check(await p.locator('.asset-history-entry').count()===0,`${role} failure clears history content`);
    failure=false;clamp=true;await p.locator('#asset-history-prev').click();await loaded('Trang 1/3');
    check(await p.locator('#asset-history-prev').isDisabled(),`${role} clamp synchronization`);clamp=false;
    for(const width of [1366,768,390]){await p.setViewportSize({width,height:1000});await p.locator('.asset-history nav').scrollIntoViewIfNeeded();check(await p.locator('.asset-history nav').evaluate(n=>{const r=n.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight&&document.documentElement.scrollWidth<=innerWidth;}),`${role} reachable paging bounds ${width}`);}
