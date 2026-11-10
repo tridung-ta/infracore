@@ -361,3 +361,11 @@ Triệu chứng: sau chọn người nhận và chuyển390px, click Sau không 
 - Sửa: ghi nhận focus ngay trước rebuild và phục hồi về control mới chỉ khi control cũ đang được focus; áp dụng bộ phận/loại.
 - Kiểm: suite assets46 gồm focus bộ phận/loại sau response, payload còn lại và reset; không DB/host.
 - Phạm vi: dropdown được tái tạo khi tải danh sách; không suy thành nguyên nhân mọi lỗi dropdown gián đoạn khác.
+
+# 10/11/2026 — Dropdown mất query và menu cũ giật focus sau refresh
+
+- Triệu chứng: refresh catalog không đổi làm mất chữ đang gõ; sau giữ instance vẫn có menu cũ mở lại khi đã gõ ở bộ phận.
+- Phân loại/nguyên nhân có bằng chứng: destroy/recreate không cần thiết; trace focus trong context test chỉ ra Tom Select _onInput delayed300ms gọi refreshOptions/open/focus sau blur. Trước refresh focus bộ phận/query Văn; sau focus category/query bộ phận rỗng.
+- Cách sửa: options helper so semantic catalog rồi chỉ rebuild nếu đổi; phục hồi focus chỉ khi node cũ mất; refreshThrottle0 cho local catalog, không sửa upstream/debounce API.
+- Kiểm: stability16 trên2theme3viewport, assets68 và filter25 đạt; catalog thay đổi/optgroup disabled/native fallback vẫn hoạt động.
+- Phạm vi: adapter danh mục local hiện có. Không coi đây là bằng chứng mọi timeout lịch sử chung nguyên nhân; chưa host/DB hoặc remote-loader contract.

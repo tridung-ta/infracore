@@ -1428,3 +1428,7 @@ F3.UI3 [x] local, FE: action tiếng Việt, bảng trường thay đổi trư�
 ### 10/11/2026 — F3.UI4 xem trước thay đổi đồng bộ hai giao diện
 
 F3.UI4 [x] local, FE: preview trước/sau cập nhật theo form, không POST khi xem, reset khi mở lại, dùng cùng luồng Command/Focus. Assets68 đạt, matrix6view1366/768/390 và6ảnh; Smarty/node2file/diff/detector đạt, review không finding. Timeout bộ lọc gián đoạn còn mở, ASSET_REVIEW_PARITY_VERIFY_20261110.md ghi đủ lượt kiểm. Không PHP/DB/host; commit chứa dòng này.
+
+### 10/11/2026 — F3.UI5 ổn định dropdown hai giao diện
+
+F3.UI5 [x] local, FE: giữ instance khi catalog không đổi; bỏ local-search callback300ms gây mở lại menu cũ sau blur; chỉ restore focus khi control bị tháo. Có trace/tái hiện độc lập, stability16/assets68/filter25 đạt, node4file/Smarty/diff đạt, review không finding. Command/Focus1366/768/390. Không kết luận mọi timeout cũ chung nguyên nhân; ASSET_FILTER_STABILITY_VERIFY_20261110.md. Không PHP/DB/host; commit chứa dòng này.

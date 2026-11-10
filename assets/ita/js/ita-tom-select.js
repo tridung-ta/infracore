@@ -26,7 +26,8 @@
   const filter=themedFilter(node);
   if((!filter&&(!ids.has(node.id)||[...node.options].filter(o=>o.value!=='').length<=limit()))||!visible(node)||typeof window.TomSelect!=='function'){destroy(node);return;}
   if(records.has(node))return;
-  const instance=new TomSelect(node,{create:false,maxOptions:null,allowEmptyOption:true,closeAfterSelect:true,dropdownParent:null,render:{option:renderText,item:renderText}});
+  // Local catalogs need no deferred search that could reopen a blurred menu.
+  const instance=new TomSelect(node,{create:false,maxOptions:null,allowEmptyOption:true,closeAfterSelect:true,refreshThrottle:0,dropdownParent:null,render:{option:renderText,item:renderText}});
   const invalid=event=>{event.preventDefault();instance.focus();instance.control_input.setAttribute('aria-invalid','true');};
   node.addEventListener('invalid',invalid);
   instance.on('change',()=>instance.control_input.removeAttribute('aria-invalid'));
@@ -46,7 +47,15 @@
   document.querySelectorAll(filterForms).forEach(form=>form.querySelectorAll('select').forEach(node=>candidates.add(node)));
   for(const node of candidates)enhance(node);
  }
- function options(node,children,value){destroy(node);node.replaceChildren(...children);if(value!==undefined)node.value=value;enhance(node);}
+ function options(node,children,value){
+  const candidate=document.createElement('select');candidate.append(...children);
+  const catalog=n=>JSON.stringify([...n.options].map(o=>[o.value,o.text,o.disabled,o.parentElement.tagName==='OPTGROUP'?[o.parentElement.label,o.parentElement.disabled]:null]));
+  if(catalog(node)===catalog(candidate)){
+   if(value!==undefined&&node.value!==String(value)){node.value=value;sync(node);}
+   return;
+  }
+  destroy(node);node.replaceChildren(...candidate.children);if(value!==undefined)node.value=value;enhance(node);
+ }
  function sync(node){const record=records.get(node);if(record)syncSelection(node,record.instance);}
  document.addEventListener('reset',event=>{setTimeout(()=>{for(const [node,record] of records)if(node.form===event.target){syncSelection(node,record.instance);record.instance.control_input.removeAttribute('aria-invalid');}},0);});
  addEventListener('ita:view',refresh);addEventListener('hashchange',refresh);addEventListener('ita:theme',refresh);

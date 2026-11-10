@@ -82,9 +82,12 @@
   loadCategories().then(rows=>{
    catalogNotice.hidden=true;
    const select=$('filter-category_id'),value=select.value;
+   const focusTarget=document.activeElement;
    const wasFocused=document.activeElement===select||select.tomselect?.wrapper.contains(document.activeElement);
-   window.ItaSelect?.destroy(select);select.replaceChildren(new Option('Tất cả loại',''),...rows.map(c=>new Option(c.name+(c.status==='inactive'?' (ngừng sử dụng)':''),c.id)));select.value=value;window.ItaSelect?.refresh();renderFilterSummary();
-   if(wasFocused){if(select.tomselect)select.tomselect.focus();else select.focus({preventScroll:true});}
+   const options=[new Option('Tất cả loại',''),...rows.map(c=>new Option(c.name+(c.status==='inactive'?' (ngừng sử dụng)':''),c.id))];
+   if(window.ItaSelect)window.ItaSelect.options(select,options,value);else{select.replaceChildren(...options);select.value=value;}
+   window.ItaSelect?.refresh();renderFilterSummary();
+   if(wasFocused&&!focusTarget.isConnected){if(select.tomselect)select.tomselect.focus();else select.focus({preventScroll:true});}
   }).catch(error=>{catalogNotice.textContent=error.message;catalogNotice.hidden=false;});
  }
  function field(key,label,{type='text',value='',options=[]}={}){
