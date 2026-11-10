@@ -281,3 +281,6 @@ User chọn Admin được dùng chế độ thấp hơn để giới hạn ch�
 ### 06/11/2026 — Duyệt luồng tuần tự và phân quyền tự động
 
 User chốt hệ thống tự xác định quyền rồi xác nhận để vào, sau đó duyệt BUILD BE-GATE18 bổ sung. Chính sách mới thay phần chọn chế độ B trong luồng mới: chỉassigned, không rolepicker; quyền DB giữ nguyên. Intro được hoàn tất bằng POSTCSRF/marker30phút/store/version2, pending xác thực5phút, fullsessionversion2 chỉ sau xác nhận. Phiên cũ phải đăng nhập lại; flagoff giữ login gốc và vô hiệu context mới. Không DB/migration/config/deploy. QRID hợp lệ giữ qua rotation và reset do pendingexpiry, chủ độnghủy xóa cảQRreturn. Intro chỉ là workflow, không chứng minh người dùng đã đọc; auth/authorization mới bảo vệ dữ liệu. Tài khoản zero grant hoặc chỉscope.store không được fullsession. Nềnmạch rõ trở lại nhưng chữ/form có vùng đọc sạch, header3stepper và nhóm quyền/phạmvi lấy server.
+### 10/11/2026 — Đồng bộ phát triển Command và Focus
+
+User yêu cầu tiếp tục phát triển song song, đồng bộ hai giao diện. Các nghiệp vụ mới/cải tiến phải dùng chung template/handler/contract dữ liệu khi có thể, chỉ khác token trình bày đã duyệt. Kiểm cùng luồng trên Command và Focus tại1366/768/390px; báo riêng phần chưa kiểm. Không lấy PASS của một theme thay cho theme còn lại. F3.UI4 áp dụng matrix6view cho xem trước thay đổi tài sản.

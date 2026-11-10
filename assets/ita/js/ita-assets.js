@@ -13,6 +13,19 @@
  let editorBaseline='',confirmingDiscard=false;
  const editorValues=()=>JSON.stringify([...new FormData($('asset-edit-form')).entries()]);
  const hasUnsavedChanges=()=>$('asset-editor').open&&editorValues()!==editorBaseline;
+ function renderEditorReview(){
+  if(!$('asset-edit-review').open)return;
+  const before=Object.fromEntries(JSON.parse(editorBaseline||'[]')),after=Object.fromEntries(new FormData($('asset-edit-form')));
+  if(['status','note','delete'].includes(mode)){
+   before.status_reason=editing.fields.status_reason??'';after.status_reason=after.reason;
+   delete before.reason;delete after.reason;
+   if(mode==='status'){before.status=editing.status;if(!after.status){delete before.status;delete after.status;}}
+   if(mode==='delete'){before.is_deleted=0;after.is_deleted=1;}
+  }
+  const comparison=window.ItaAuditView?.changes({before_json:JSON.stringify(before),after_json:JSON.stringify(after)});
+  if(comparison?.tagName==='DETAILS')comparison.open=true;
+  $('asset-edit-review-content').replaceChildren(comparison||node('p','Chưa thể hiển thị bảng xem trước. Hãy kiểm tra các ô nhập trước khi lưu.'));
+ }
  async function requestEditorClose(){
   if(busy||confirmingDiscard)return;
   if(!hasUnsavedChanges()){$('asset-editor').close();return;}
@@ -105,6 +118,7 @@
     const reason=field('reason',mode==='note'?'Ghi chú':'Lý do',{type:'textarea'});reason.required=true;reason.maxLength=4000;
    }
    editorBaseline=editorValues();
+   $('asset-edit-review').open=false;$('asset-edit-review-content').replaceChildren();
    if($('asset-dialog').open)$('asset-dialog').close();$('asset-editor').showModal();window.ItaSelect?.refresh();$('asset-edit-fields').querySelector('input,select,textarea')?.focus();
   }catch(error){message('asset-result',error.message,true);}finally{loadingEditor=false;}
  }
@@ -120,6 +134,8 @@
    busy=false;save.disabled=false;save.textContent=mode==='delete'?'Xóa mềm':'Lưu thay đổi';$('asset-editor-close').disabled=false;$('asset-editor-cancel').disabled=false;$('asset-edit-form').removeAttribute('aria-busy');
   }
  });
+ $('asset-edit-review').addEventListener('toggle',renderEditorReview);
+ for(const event of ['input','change'])$('asset-edit-form').addEventListener(event,renderEditorReview);
  for(const id of ['asset-editor-close','asset-editor-cancel'])$(id).addEventListener('click',requestEditorClose);
  $('asset-editor').addEventListener('cancel',event=>{event.preventDefault();requestEditorClose();});
  $('asset-editor').addEventListener('close',()=>{window.ItaSelect?.destroyWithin($('asset-edit-fields'));if(previousFocus?.isConnected)previousFocus.focus();});

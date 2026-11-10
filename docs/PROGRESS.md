@@ -1424,3 +1424,7 @@ F3.UI2 [x] local, FE:7điều kiện dạng nút bỏ riêng, sync dropdown/focu
 ### 10/11/2026 — F3.UI3 lịch sử tài sản dễ đọc
 
 F3.UI3 [x] local, FE: action tiếng Việt, bảng trường thay đổi trước/sau qua formatter chung, JSON riêng đóng mặc định; giữ phân trang và bảo vệ response cũ. Formatter11/history43/assets52 đạt,4view ảnh và node5file/Smarty/diff đạt; review không finding. Một lượt timeout filter còn mở, xem ASSET_HISTORY_READABLE_VERIFY_20261110.md. Không PHP/DB/host; commit chứa dòng này.
+
+### 10/11/2026 — F3.UI4 xem trước thay đổi đồng bộ hai giao diện
+
+F3.UI4 [x] local, FE: preview trước/sau cập nhật theo form, không POST khi xem, reset khi mở lại, dùng cùng luồng Command/Focus. Assets68 đạt, matrix6view1366/768/390 và6ảnh; Smarty/node2file/diff/detector đạt, review không finding. Timeout bộ lọc gián đoạn còn mở, ASSET_REVIEW_PARITY_VERIFY_20261110.md ghi đủ lượt kiểm. Không PHP/DB/host; commit chứa dòng này.

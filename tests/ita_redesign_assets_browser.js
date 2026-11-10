@@ -74,6 +74,23 @@ async (page) => {
   await p.setViewportSize({width:1366,height:1000});await p.evaluate(()=>ItaMotion.setEnabled(true));
   await p.getByRole('tab',{name:'Thông tin',exact:true}).click();
   await p.getByRole('button',{name:'Sửa thông tin',exact:true}).click();
+  const reviewOriginal=await p.locator('#edit-location').inputValue(),reviewWrites=admin.posts.length;
+  await p.locator('#asset-edit-review>summary').click();
+  await p.waitForFunction(()=>document.getElementById('asset-edit-review-content').textContent.length>0);
+  check((await p.locator('#asset-edit-review-content').textContent()).includes('không có thay đổi'),'Unchanged editor review reports no changes');
+  for(const theme of ['command','focus'])for(const width of [1366,768,390]){
+   await p.setViewportSize({width,height:1000});await p.evaluate(t=>ItaMotion.setEnabled(t==='command'),theme);
+   const proposed='QA '+theme+' '+width+' <img src=x>';
+   await p.locator('#edit-location').fill(proposed);
+   check(await p.locator('#asset-edit-review-content tbody tr').count()===1&&(await p.locator('#asset-edit-review-content').textContent()).includes(proposed),'Live edit review shows changed location '+theme+' '+width);
+   check(await p.locator('#asset-edit-review-content img').count()===0&&await p.locator('#asset-edit-review-content table').evaluate(n=>{const r=n.getBoundingClientRect(),d=document.getElementById('asset-editor').getBoundingClientRect();return r.left>=d.left&&r.right<=d.right+1;}),'Review is escaped and fits '+theme+' '+width);
+   await p.locator('#asset-edit-review').scrollIntoViewIfNeeded();await p.screenshot({path:'.tmp/asset-review-'+theme+'-'+width+'.png'});
+  }
+  check(admin.posts.length===reviewWrites,'Reviewing changes never writes data');
+  await p.locator('#edit-location').fill(reviewOriginal);await p.locator('#asset-editor-cancel').click();
+  await details(p);await p.getByRole('button',{name:'Sửa thông tin',exact:true}).click();
+  check(!await p.locator('#asset-edit-review').evaluate(n=>n.open),'Review resets when reopening editor');
+  await p.setViewportSize({width:1366,height:1000});await p.evaluate(()=>ItaMotion.setEnabled(true));
   const beforeDiscard=admin.posts.length;
   await p.locator('#edit-location').fill('QA unsaved location');
   await p.locator('#asset-editor-cancel').click();
@@ -94,7 +111,10 @@ async (page) => {
   await details(p);await p.getByRole('button',{name:'Đổi trạng thái',exact:true}).click();await p.locator('#edit-reason').fill('QA maintenance');
   const beforeStatus=admin.posts.length;await p.locator('#asset-editor-save').click();
   check(admin.posts.length===beforeStatus&&await p.locator('#edit-status').evaluate(n=>!n.checkValidity()),'Empty status blocked before API request');
-  await p.locator('#edit-status').selectOption('maintenance');await p.locator('#asset-editor-save').click();await saved(p);
+  await p.locator('#edit-status').selectOption('maintenance');await p.locator('#asset-edit-review>summary').click();
+  await p.waitForFunction(()=>document.querySelector('#asset-edit-review-content table'));
+  check((await p.locator('#asset-edit-review-content').textContent()).includes('Đang sử dụng')&&(await p.locator('#asset-edit-review-content').textContent()).includes('Bảo trì'),'Status review compares real current and proposed status');
+  await p.locator('#asset-editor-save').click();await saved(p);
   check(admin.posts.at(-1).operation==='status'&&admin.posts.at(-1).reason==='QA maintenance','Status form submits reason');
   admin.reject(true);await details(p);await p.getByRole('button',{name:'Ghi chú',exact:true}).click();await p.locator('#edit-reason').fill('QA note');await p.locator('#asset-editor-save').click();
   await p.locator('#asset-edit-message').filter({hasText:'Mã tài sản đã tồn tại'}).waitFor();check(await p.locator('#asset-editor').isVisible()&&await p.locator('#asset-editor-save').isEnabled(),'Server error stays visible with retry enabled');
@@ -102,7 +122,7 @@ async (page) => {
   await p.locator('#asset-editor-cancel').click();await p.locator('#confirm-accept').click();admin.reject(false);
   await details(p);await p.getByRole('button',{name:'Xóa mềm',exact:true}).click();await p.locator('#edit-reason').fill('QA delete');await p.locator('#asset-editor-save').click();await p.locator('#confirm-cancel').click();check(await p.locator('#asset-editor').isVisible(),'Delete cancel preserves editor');
   await p.locator('#asset-editor-save').click();await p.locator('#confirm-accept').click();await saved(p);check(admin.posts.at(-1).operation==='delete','Confirmed soft delete submits');
-  const advancedResponse=p.waitForResponse(response=>{const u=new URL(response.url());return u.pathname==='/admin.php'&&u.searchParams.get('act')==='data'&&u.searchParams.get('category_id')==='2'&&u.searchParams.get('purchase_year')==='2026';});
+  const advancedResponse=p.waitForResponse(response=>{const u=new URL(response.url());return u.pathname==='/admin.php'&&u.searchParams.get('act')==='data'&&u.searchParams.get('category_id')==='2'&&u.searchParams.get('purchase_year')==='2026';}).catch(async error=>{throw new Error(error.message+'; queries='+JSON.stringify(admin.queries.slice(-5))+'; values='+JSON.stringify(await p.evaluate(()=>({category:document.getElementById('filter-category_id').value,year:document.getElementById('filter-purchase_year').value}))));});
   await p.locator('#filter-category_id-ts-control').fill('Máy tính');await p.locator('#filter-category_id-ts-dropdown [data-value="2"]').click();await p.locator('#filter-purchase_year').fill('2026');await p.locator('#filter-purchase_year').dispatchEvent('change');await advancedResponse;
   check(admin.queries.some(q=>q.category_id==='2'&&q.purchase_year==='2026'),'Advanced filters sent to API '+JSON.stringify(admin.queries.slice(-3)));
   check(await p.locator('.asset-filter-summary').isVisible()&&await p.locator('.asset-filter-list button').count()===2,'Selected category and year are summarized');

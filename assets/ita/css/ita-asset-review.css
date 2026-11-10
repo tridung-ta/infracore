@@ -1,0 +1,5 @@
+.asset-edit-review{margin-top:20px;border-top:1px solid var(--ita-border);padding-top:12px}
+.asset-edit-review>summary{min-height:44px;cursor:pointer;color:var(--ita-accent);font-weight:600;padding-block:10px}
+.asset-edit-review>p{font-size:13px;margin-block:8px 12px}
+.asset-edit-review .audit-change-table{table-layout:fixed;max-width:100%}
+.asset-edit-review summary:focus-visible{outline:2px solid var(--ita-accent);outline-offset:2px}
