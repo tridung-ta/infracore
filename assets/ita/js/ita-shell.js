@@ -224,8 +224,10 @@
    const data=liveMode?result.data:result;if(liveMode)data.alerts=data.summary.alerts;
    if(sequence!==loadSequence)return;validateData(data);state.data=data;
    const department=$('department-filter').value;
+   const departmentFocused=document.activeElement===$('department-filter')||$('department-filter').tomselect?.wrapper.contains(document.activeElement);
    window.ItaSelect?.destroy($('department-filter'));$('department-filter').replaceChildren(new Option('Tất cả bộ phận',''),...data.departments.map((d)=>liveMode?new Option(d.label,d.value):new Option(d,d)));
    $('department-filter').value=department;window.ItaSelect?.refresh();
+   if(departmentFocused){if($('department-filter').tomselect)$('department-filter').tomselect.focus();else $('department-filter').focus({preventScroll:true});}
    if(!liveMode){renderKpis();renderDepartments();renderAlerts();}else{$('nav-asset-count').textContent=data.summary.total;}renderTable();
    if(liveMode){window.itaLiveContext={user:data.user,departments:data.departments};document.querySelectorAll('.admin-only').forEach(link=>{link.hidden=data.user.role!=='admin_it';});dispatchEvent(new CustomEvent('ita:data'));}
   } catch(error) {

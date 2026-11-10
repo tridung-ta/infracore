@@ -36,6 +36,30 @@
   input.setAttribute('form','filter-form');input.addEventListener('change',()=>dispatchEvent(new Event('ita:refresh')));group.append(caption,input);extra.append(group);
  }
  $('filter-form').after(extra);
+ const filterFields=[['asset-search','Từ khóa'],['department-filter','Bộ phận'],['status-filter','Trạng thái'],['filter-category_id','Loại tài sản'],['filter-purchase_year','Năm mua'],['filter-warranty_from','Bảo hành từ'],['filter-warranty_to','Bảo hành đến']];
+ const filterSummary=node('section',undefined,'asset-filter-summary');filterSummary.hidden=true;filterSummary.setAttribute('aria-label','Điều kiện tìm kiếm đang chọn');
+ const filterList=node('div',undefined,'asset-filter-list');filterSummary.append(node('p','Điều kiện đang chọn','muted'),filterList);extra.after(filterSummary);
+ let filterSignature='';
+ function renderFilterSummary(){
+  const selected=filterFields.flatMap(([id,label])=>{
+   const input=$(id);if(!input.value.trim())return [];
+   let value=input.tagName==='SELECT'?input.selectedOptions[0]?.textContent||input.value:input.value;
+   if(input.type==='date')value=value.split('-').reverse().join('/');
+   return [{id,label,value}];
+  });
+  const signature=JSON.stringify(selected);if(signature===filterSignature)return;filterSignature=signature;
+  filterSummary.hidden=selected.length===0;
+  filterList.replaceChildren(...selected.map(({id,label,value})=>{
+   const remove=button(`${label}: ${value} ×`,()=>{
+    const input=$(id);input.value='';window.ItaSelect?.sync(input);
+    input.dispatchEvent(new Event(input.type==='search'?'input':'change',{bubbles:true}));
+    if(input.tomselect)input.tomselect.focus();else input.focus();
+   });
+   remove.setAttribute('aria-label',`Bỏ lọc ${label}: ${value}`);return remove;
+  }));
+ }
+ for(const [id] of filterFields)for(const event of ['input','change'])$(id).addEventListener(event,renderFilterSummary);
+ $('filter-form').addEventListener('reset',()=>setTimeout(renderFilterSummary,0));
  const result=node('p',undefined,'admin-message');result.id='asset-result';result.tabIndex=-1;result.hidden=true;$('main').querySelector('.page-heading').after(result);
  async function loadCategories(){categories=await api('categories');return categories;}
  function refresh(){dispatchEvent(new Event('ita:refresh'));}
@@ -45,7 +69,9 @@
   loadCategories().then(rows=>{
    catalogNotice.hidden=true;
    const select=$('filter-category_id'),value=select.value;
-   window.ItaSelect?.destroy(select);select.replaceChildren(new Option('Tất cả loại',''),...rows.map(c=>new Option(c.name+(c.status==='inactive'?' (ngừng sử dụng)':''),c.id)));select.value=value;window.ItaSelect?.refresh();
+   const wasFocused=document.activeElement===select||select.tomselect?.wrapper.contains(document.activeElement);
+   window.ItaSelect?.destroy(select);select.replaceChildren(new Option('Tất cả loại',''),...rows.map(c=>new Option(c.name+(c.status==='inactive'?' (ngừng sử dụng)':''),c.id)));select.value=value;window.ItaSelect?.refresh();renderFilterSummary();
+   if(wasFocused){if(select.tomselect)select.tomselect.focus();else select.focus({preventScroll:true});}
   }).catch(error=>{catalogNotice.textContent=error.message;catalogNotice.hidden=false;});
  }
  function field(key,label,{type='text',value='',options=[]}={}){

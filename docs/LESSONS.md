@@ -353,3 +353,11 @@ Triệu chứng: sau chọn người nhận và chuyển390px, click Sau không 
 - Cách sửa: snapshot FormData khi mở, so giá trị thực khi Hủy/X/Escape; xác nhận bỏ hoặc giữ nguyên; đang lưu vẫn khóa đóng.
 - Kiểm: assets browser36 đạt gồm mobile, hoàn nguyên giá trị, hủy xác nhận, không POST khi bỏ và lỗi lưu giữ nội dung.
 - Phạm vi: asset-editor nội bộ, không autosave và không bảo vệ reload/đóng tab; không thay DB/quyền.
+
+# 10/11/2026 — Focus mất khi dropdown bộ lọc tải lại
+
+- Triệu chứng: bỏ lọc bộ phận focus đúng input Tom Select ngay sau click, nhưng rơi về body sau response.
+- Phân loại/nguyên nhân: FE async DOM lifecycle; loadData hủy và tạo lại select, reviewer đo được trước/sau600ms trên RAM fixture.
+- Sửa: ghi nhận focus ngay trước rebuild và phục hồi về control mới chỉ khi control cũ đang được focus; áp dụng bộ phận/loại.
+- Kiểm: suite assets46 gồm focus bộ phận/loại sau response, payload còn lại và reset; không DB/host.
+- Phạm vi: dropdown được tái tạo khi tải danh sách; không suy thành nguyên nhân mọi lỗi dropdown gián đoạn khác.

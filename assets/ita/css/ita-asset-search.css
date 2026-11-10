@@ -1,0 +1,8 @@
+.asset-filter-summary{padding:12px 24px 16px;border-bottom:1px solid var(--ita-border)}
+.asset-filter-summary>p{margin:0 0 8px;font-size:13px}
+.asset-filter-list{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.asset-filter-list>.secondary-button{min-height:44px;max-width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;background:var(--ita-accent-soft);color:var(--ita-accent)}
+.asset-extra-filters>div{min-width:0}
+.asset-extra-filters :is(input,select){min-width:0;max-width:100%}
+@media(max-width:767px){.asset-filter-summary{padding-inline:16px}}
+@media(max-width:479px){.asset-extra-filters{grid-template-columns:minmax(0,1fr)}}

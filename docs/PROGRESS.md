@@ -1416,3 +1416,7 @@ F18.UI6 [x] local, FE: lưu tùy chọn collapsed trong browser, mobile độc l
 ### 10/11/2026 — F3.UI1 bảo vệ nội dung đang cập nhật tài sản
 
 F3.UI1 [x] local, FE: snapshot form, xác nhận bỏ thay đổi qua Hủy/X/Escape, giữ dữ liệu khi ở lại hoặc lỗi lưu; hoàn nguyên giá trị không hỏi thừa. Browser assets36 đạt trên API stub, node2file/diff check đạt. Không PHP/SQL/host. Commit chứa dòng này; ASSET_EDIT_GUARD_VERIFY_20261110.md.
+
+### 10/11/2026 — F3.UI2 tóm tắt và bỏ từng điều kiện tra cứu tài sản
+
+F3.UI2 [x] local, FE:7điều kiện dạng nút bỏ riêng, sync dropdown/focus sau response/reset, sửa khung lọc mobile. Browser assets46 đạt,4view Command/Focus đạt, Smarty/node3file/diff/detector đạt. Không PHP/SQL/host. Commit chứa dòng này; ASSET_FILTER_SUMMARY_VERIFY_20261110.md ghi cả lượt lỗi và giới hạn.
