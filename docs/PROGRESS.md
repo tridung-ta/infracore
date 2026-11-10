@@ -1397,3 +1397,6 @@ F18.UI2 [x] local: thay ảnh3D bằng SVG trong suốt, bounded columns, giảm
 ### 06/11/2026 — Phase18 luồng tuần tự và phân quyền tự động
 
 F18.5–F18.6 [x] local: user đã duyệt BE-GATE18 bổ sung, server ràng buộc introPOST/CSRF30phút → credentials → pending5phút → assigned confirmation, fullversion2; không modepicker/SQL/config/DB. Unit76+82, HTTP114, UI76/18ảnh, smoke7, auth756+29, routing16, lint8 đạt; reviewer resolved summaryalert và4ảnh đạt. Commit chứa dòng này; PHASE18_SEQUENTIAL_VERIFY.md/PHASE18_SEQUENTIAL_HOST_UAT.md. HostUAT/deploy chưa chạy.
+### 10/11/2026 — F18.UI3 điều hướng bàn phím sidebar
+
+F18.UI3 [x] local, FE: vòng Tab gồm control hiển thị, bỏ mục ẩn/disabled/inert và giữ Escape trả focus. Browser trước sửa tái hiện Shift+Tab390 lỗi; sau sửa10kiểm drawer390/600 và74kiểm hồi quy1366/768/390 đạt; node syntax2file/diff check đạt. Không PHP/DB/host/deploy. Commit chứa dòng này; xem UI_KEYBOARD_VERIFY_20261110.md.

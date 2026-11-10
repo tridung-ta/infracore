@@ -41,6 +41,10 @@
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { $('toast').hidden = true; }, 4000);
  }
+ function sidebarControls() {
+  return [...$('sidebar').querySelectorAll('a[href],button,input,select,textarea,[tabindex]')].filter(node=>
+   node.tabIndex>=0&&!node.disabled&&!node.closest('[inert]')&&node.getClientRects().length&&getComputedStyle(node).visibility==='visible');
+ }
  function setMobileMenu(open) {
   $('sidebar').classList.toggle('is-open',open);
   $('sidebar-backdrop').hidden = !open;
@@ -49,7 +53,7 @@
   $('menu-toggle').setAttribute('aria-expanded',String(expanded));
   $('menu-toggle').setAttribute('aria-label',innerWidth>=1200?(expanded?'Thu gọn menu điều hướng':'Mở rộng menu điều hướng'):(open?'Đóng menu điều hướng':'Mở menu điều hướng'));
   $('sidebar').inert = innerWidth<768 && !open;
-  if (open) $('sidebar').querySelector('a').focus();
+  if (open) sidebarControls()[0]?.focus();
  }
  function renderView() {
   const menuWasOpen=$('sidebar').classList.contains('is-open');
@@ -226,7 +230,8 @@
  document.addEventListener('keydown',(event)=>{
   if(event.key==='Escape'&&$('sidebar').classList.contains('is-open')){setMobileMenu(false);$('menu-toggle').focus();}
   if(event.key==='Tab'&&$('sidebar').classList.contains('is-open')){
-   const items=[...$('sidebar').querySelectorAll('a')];const first=items[0];const last=items.at(-1);
+   const items=sidebarControls();const first=items[0];const last=items.at(-1);
+   if(!first){event.preventDefault();$('menu-toggle').focus();return;}
    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
   }
