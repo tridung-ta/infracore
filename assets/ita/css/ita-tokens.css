@@ -67,3 +67,17 @@ html[data-ui-theme="focus"],body[data-ui-theme="focus"]{
  --bs-secondary-color:var(--ita-text-muted);--bs-link-color:var(--ita-accent);--bs-link-hover-color:var(--ita-text);--bs-tertiary-bg:var(--ita-surface-2);
  color-scheme:light;background:var(--ita-bg);color:var(--ita-text);
 }
+
+/* Login Focus uses calm slate surfaces; workspace Focus keeps its light palette. */
+html[data-ita-theme="a"][data-ui-theme="focus"] body.login-page{
+ color-scheme:dark;
+ --ita-bg:#14283b;--ita-surface:#1b3549;--ita-surface-2:#23475b;--ita-chrome:#183044;
+ --ita-text:#edf5fb;--ita-text-muted:#b6cad9;--ita-border:#526f84;--ita-outline:#7fa9bf;
+ --ita-accent:#72dbea;--ita-on-accent:#082535;--ita-accent-soft:#214d60;--ita-control-hover:#2b5268;
+ --ita-next-glass:#1b3549ed;--ita-next-light:#72dbea24;
+ --ita-dashboard-glass:#1b3549ed;--ita-dashboard-rim:#73a5bc;
+ --ita-dashboard-depth:0 12px 32px #06121f40,inset 0 1px 0 #b7edff1a;
+ --ita-danger:#ffadb6;--ita-danger-soft:#492d3c;--ita-success:#82e2c3;--ita-warning:#ffd294;
+ --ita-button-end:#46bfd4;--ita-button-shadow:0 6px 14px #06121f33;
+ --ita-login-pointer-halo:#72dbea0d;--ita-login-pointer-core:#72dbea24;
+}

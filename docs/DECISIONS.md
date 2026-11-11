@@ -284,3 +284,7 @@ User chốt hệ thống tự xác định quyền rồi xác nhận để vào,
 ### 10/11/2026 — Đồng bộ phát triển Command và Focus
 
 User yêu cầu tiếp tục phát triển song song, đồng bộ hai giao diện. Các nghiệp vụ mới/cải tiến phải dùng chung template/handler/contract dữ liệu khi có thể, chỉ khác token trình bày đã duyệt. Kiểm cùng luồng trên Command và Focus tại1366/768/390px; báo riêng phần chưa kiểm. Không lấy PASS của một theme thay cho theme còn lại. F3.UI4 áp dụng matrix6view cho xem trước thay đổi tài sản.
+
+### 11/11/2026 — Focus login bỏ nền trắng gắt
+
+User phản hồi Focus trắng khó nhìn hơn Command trong luồng giới thiệu/đăng nhập có ảnh3D. Áp dụng slate trầm/chữ sáng/cyan ở body.login-page Focus để đồng bộ độ tương phản; đây là điều chỉnh mới thay nền trắng chỉ trong luồng truy cập. Workspace/dashboard Focus sáng vẫn giữ theo quyết định cũ. Motion preference và quyền server không đổi.

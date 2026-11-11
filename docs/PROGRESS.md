@@ -1460,3 +1460,7 @@ F18.UI11 [x] local, FE:welcome một minh họa chính, signin model riêng khô
 ### 11/11/2026 — F18.UI12 minh họa hệ sinh thái chi tiết
 
 F18.UI12 [x] local, FE: ảnh3Doriginal máy chủ/laptop/switch/endpoints/icons nghiệp vụ, nềnalpha; tảiCSSasset dần vàCSS3Dfallback, tilt nhẹ, chung Command/Focus. Ecosystem59/signal53/steps76 đạt,12+18ảnh; PNGalpha/hash/roundtrip/Smarty/node/diff/detector đạt; review không finding. AssetCSS2,29MB chưa đo host; ECOSYSTEM_ART_VERIFY_20261111.md. Không PHP/DB/host; commit chứa dòng này.
+
+### 11/11/2026 — F18.UI13 Focus đăng nhập slate dễ nhìn
+
+F18.UI13 [x] local, FE: scoped token loginFocus bỏ trắng gắt, nền slate/chữ sáng/cyan, native dark controls; workspaceFocuskhôngđổi. Focus-slate31 đạt2theme3viewport/6ảnh, Smarty/node/diff đạt; review không finding. Detector2warningInter kếthừa giữtheobrief. LOGIN_FOCUS_SLATE_VERIFY_20261111.md; không PHP/DB/host; commit chứa dòng này.
