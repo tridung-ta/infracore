@@ -1489,3 +1489,6 @@ F18.UI20 [x] local, FE: geometryhandoff6giây qua nativePOST, FLIPscene520ms; sh
 ### 11/11/2026 — F18.UI21 đổi sang zoom dissolve
 
 F18.UI21 [x] local, FE: thaytrượt bằng zoomdissolve560ms tâm nút/exit120ms, fallbackscale/fade340ms; khôngđổilayout. Browsertheme50/fallback50/layout66 đạt; midpoint/node/diff/detector/review đạt. Không PHP/DB/host; THEME_DISSOLVE_VERIFY_20261111.md; commit chứa dòng này.
+### 11/11/2026 — F18.UI22 bố cục phân quyền
+
+F18.UI22 [x] local, FE: bước3cardcenter, role/scope và grants2cột, footerassigned/cancelcùngkhối; responsive/wrapgiữ CSRF/POST/escape. Browser47+76 đạt2theme3viewport, ảnh/diff/review đạt, detectorInterpinned. Không PHP/DB/host; PERMISSION_LAYOUT_VERIFY_20261111.md; commit chứa dòng này.

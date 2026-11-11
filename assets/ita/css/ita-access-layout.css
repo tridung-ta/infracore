@@ -35,3 +35,23 @@ html[data-ui-theme="focus"] .access-view-signin .login-ambient-network{opacity:.
  .welcome-art .login-visual-stage>.login-ambient-3d{transform:translate(-50%,-50%)}
 }
 @media(prefers-contrast:more),print{.login-visual-stage{display:none}}
+/* Permission confirmation: identity/scope beside grants; both actions share a footer. */
+.access-view-roles .access-main{max-width:1040px;padding-top:24px}
+.access-view-roles .roles-heading{max-width:none;margin:0 0 24px}
+.access-view-roles .roles-heading h1{font-size:clamp(28px,3vw,36px);margin:8px 0 10px}
+.access-view-roles .roles-heading p{margin:0;max-width:70ch}
+.access-view-roles .role-context{display:block;overflow-wrap:anywhere}
+.access-view-roles .access-permission-summary{max-width:none;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:24px 32px;padding:28px 32px}
+.permission-overview h2{overflow-wrap:anywhere}
+.permission-overview>p{font-size:13px;color:var(--ita-text-muted);line-height:1.75;margin:12px 0 20px}
+.permission-overview .access-scope{margin:0;padding-top:16px}
+.permission-overview dd{overflow-wrap:anywhere}
+.permission-features h3{font-size:14px;margin:0 0 14px;font-weight:650}
+.permission-features .access-grant-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin:0;padding-left:18px}
+.permission-features .access-grant-list li{min-width:0;overflow-wrap:anywhere;line-height:1.6}
+.permission-actions{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding-top:20px;border-top:1px solid var(--ita-border)}
+.permission-actions form{margin:0}
+.access-view-roles .access-permission-summary>.form-note{grid-column:1/-1;margin:0;font-size:12px;color:var(--ita-text-muted)}
+.access-view-roles .login-ambient-network{opacity:.25}
+@media(max-width:900px){.access-view-roles .access-permission-summary{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px}.permission-actions{align-items:stretch}.permission-actions form{flex:1 1 240px}.permission-actions button{width:100%}}
+@media(max-width:500px){.permission-features .access-grant-list{grid-template-columns:minmax(0,1fr);gap:10px}.access-view-roles .access-permission-summary{padding:24px 20px}.permission-actions button{font-size:13px;padding-inline:12px}}

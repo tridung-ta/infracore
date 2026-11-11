@@ -11,7 +11,7 @@
 <script src="/assets/ita/js/motion/ita-core.js?v=20261111-dissolve1" defer></script>
 <script src="/assets/ita/js/motion/ita-login-background.js?v=20261111-continuity1" defer></script>
 <script src="/assets/ita/js/ita-access-entry.js?v=20261111-continuity1" defer></script>
-<link rel="stylesheet" href="/assets/ita/css/ita-access-layout.css?v=20261111-slide3"></head>
+<link rel="stylesheet" href="/assets/ita/css/ita-access-layout.css?v=20261111-permission1"></head>
 <body class="login-page access-page access-view-{$itaAccessView|escape:'html'}">
 {include file="admin/ita/partials/login-background.tpl.html"}
 <header class="access-header">
@@ -47,7 +47,14 @@
  <button class="access-primary" type="submit">Đăng nhập →</button></form><p class="form-note">Chưa có quyền truy cập? Liên hệ Admin IT của bạn.</p><a class="access-back" href="/admin.php?op=ita&amp;act=login">← Quay lại trang giới thiệu</a></section>
 {else}
  <section class="roles-heading"><div class="role-context">Đã xác thực · {$itaUserName|escape:'html'}</div><h1>Xác nhận quyền truy cập.</h1><p>Hệ thống xác định quyền từ tài khoản của bạn. Xác nhận để tiếp tục vào không gian làm việc.</p></section>
- <section class="access-card access-permission-summary" aria-labelledby="permission-title"><span class="access-permission-status">Tài khoản đã được xác thực</span><h2 id="permission-title">{$itaAccessSummary.label|escape:'html'}</h2><p>Chức năng và phạm vi dữ liệu giữ đúng cấu hình đã được cấp. Việc xác nhận không thay đổi hoặc cấp thêm quyền.</p><dl class="access-scope"><dt>Phạm vi dữ liệu</dt><dd>{$itaAccessSummary.scope|escape:'html'}</dd></dl><ul class="access-grant-list">{foreach from=$itaAccessSummary.features item=feature}<li>{$feature|escape:'html'}</li>{/foreach}</ul><form method="post" action="/admin.php?op=ita&amp;act=access-context"><input type="hidden" name="csrf_token" value="{$itaCsrf|escape:'html'}"><button class="access-primary" name="context" value="assigned" type="submit">Xác nhận vào hệ thống →</button></form><p class="form-note">Phiên xác nhận có hiệu lực 5 phút. Nếu quyền chưa phù hợp, hãy liên hệ Admin IT.</p></section>
- <form class="access-cancel" method="post" action="/admin.php?op=ita&amp;act=access-context"><input type="hidden" name="csrf_token" value="{$itaCsrf|escape:'html'}"><button type="submit" class="access-secondary" name="context" value="cancel">Hủy và đăng nhập tài khoản khác</button></form>
+ <section class="access-card access-permission-summary" aria-labelledby="permission-title">
+  <div class="permission-overview"><h2 id="permission-title">{$itaAccessSummary.label|escape:'html'}</h2><p>Chức năng và phạm vi dữ liệu giữ đúng cấu hình đã được cấp. Việc xác nhận không thay đổi hoặc cấp thêm quyền.</p><dl class="access-scope"><dt>Phạm vi dữ liệu</dt><dd>{$itaAccessSummary.scope|escape:'html'}</dd></dl></div>
+  <div class="permission-features"><h3>Chức năng được cấp</h3><ul class="access-grant-list">{foreach from=$itaAccessSummary.features item=feature}<li>{$feature|escape:'html'}</li>{/foreach}</ul></div>
+  <div class="permission-actions">
+   <form method="post" action="/admin.php?op=ita&amp;act=access-context"><input type="hidden" name="csrf_token" value="{$itaCsrf|escape:'html'}"><button class="access-primary" name="context" value="assigned" type="submit">Xác nhận vào hệ thống →</button></form>
+   <form class="access-cancel" method="post" action="/admin.php?op=ita&amp;act=access-context"><input type="hidden" name="csrf_token" value="{$itaCsrf|escape:'html'}"><button type="submit" class="access-secondary" name="context" value="cancel">Hủy và đăng nhập tài khoản khác</button></form>
+  </div>
+  <p class="form-note">Phiên xác nhận có hiệu lực 5 phút. Nếu quyền chưa phù hợp, hãy liên hệ Admin IT.</p>
+ </section>
 {/if}
 </main></body></html>
