@@ -6,7 +6,7 @@ async page=>{
    await p.goto('http://127.0.0.1:18773/admin.php?op=ita&act=login');if(view==='signin'){await p.locator('#welcome-login').click();await p.waitForURL('**act=signin');}
    for(const theme of ['command','focus'])for(const width of [1366,768,390]){
     await p.setViewportSize({width,height:900});await p.evaluate(t=>ItaMotion.setEnabled(t==='command'),theme);
-    await p.evaluate(()=>Promise.all(document.body.getAnimations().map(a=>a.finished.catch(()=>{}))));
+    await p.evaluate(()=>ItaMotion.whenThemeSettled());
     const result=await p.evaluate(()=>{
      const rgb=s=>s.match(/[\d.]+/g).slice(0,3).map(Number),lum=c=>c.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0),ratio=(a,b)=>{const x=lum(rgb(a)),y=lum(rgb(b));return(Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
      const body=getComputedStyle(document.body),probe=document.createElement('span');probe.style.color='var(--ita-text-muted)';document.body.append(probe);const muted=getComputedStyle(probe).color;probe.remove();

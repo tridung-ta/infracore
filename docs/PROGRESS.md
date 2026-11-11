@@ -1477,3 +1477,6 @@ F18.UI16 [x] local, FE: ảnh và SVGnetwork cùng parenttransform, bỏ dịch 
 ### 11/11/2026 — F18.UI17 Focus nổi rõ và bố cục signin
 
 F18.UI17 [x] local, FE: tăng độ rõ ảnh/màu Focus, bỏ ambientmask/storyscrim che ảnh signin; tablet<=900 formtrước rộng tối đa480px, giảm mạch sau chữ. Browservisibility22/layout66/steps76/contrast31 đạt; cùng matrixCommand/Focus1366/768/390, keyboard/bounds/ảnh kiểm thật. Detector chỉInter pinned; không PHP/SQL/DB/host. FOCUS_SIGNIN_LAYOUT_VERIFY_20261111.md; commit chứa dòng này.
+### 11/11/2026 — F18.UI18 chuyển cảnh toàn trang khi đổi theme
+
+F18.UI18 [x] local, FE: ViewTransition slide620ms hai hướng cả nền/nội dung; sensitive/network/API fallback, reducedoff, rapidrevision và lifecyclecleanup. Browsertheme32/fallback50 đạt, midpointảnh kiểm thật, node/detector đạt; review không lỗi chặn sau sửa specificity. Không PHP/DB/host; THEME_SLIDE_VERIFY_20261111.md; commit chứa dòng này.

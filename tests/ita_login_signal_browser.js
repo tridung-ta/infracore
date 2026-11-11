@@ -13,7 +13,7 @@ async page=>{
   check(await p.locator('.login-ambient-packet').evaluateAll(ns=>ns.filter(n=>n.style.getPropertyValue('--to-x')==='830px'&&n.style.getPropertyValue('--to-y')==='440px').length===3),'Three data flows converge from both sides and above');
   for(const theme of ['command','focus'])for(const width of [1366,768,390]){
    await p.setViewportSize({width,height:900});await p.evaluate(t=>ItaMotion.setEnabled(t==='command'),theme);
-   await p.evaluate(()=>Promise.all(document.body.getAnimations().map(a=>a.finished.catch(()=>{}))));
+   await p.evaluate(()=>ItaMotion.whenThemeSettled());
    await p.locator('#username').scrollIntoViewIfNeeded();
    await p.waitForFunction(()=>{const s=document.querySelector('.login-visual-stage');if(!s)return true;const r=s.getBoundingClientRect();return s.dataset.running===((r.bottom>0&&r.top<innerHeight)?'on':'off');});
    const float=await p.locator('.login-visual-stage').getAttribute('data-running');

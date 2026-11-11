@@ -1,6 +1,7 @@
 async page=>{
  const c=await page.context().browser().newContext(),p=await c.newPage(),checks=[];
  const check=(ok,label)=>{if(!ok)throw Error(label);checks.push(label);};
+ await c.addInitScript(()=>{document.startViewTransition=undefined;});
  const settle=()=>p.evaluate(()=>Promise.all(document.body.getAnimations().map(a=>a.finished.catch(()=>{}))));
  try{
   for(const width of [1366,768,390]){

@@ -5,7 +5,7 @@ async page=>{
   for(const width of [1366,768,390])for(const theme of ['command','focus']){
    await c.clearCookies();await p.setViewportSize({width,height:900});
    await p.goto('http://127.0.0.1:18773/admin.php?op=ita&act=login');await p.locator('#welcome-login').click();await p.waitForURL('**act=signin');
-   await p.evaluate(t=>ItaMotion.setEnabled(t==='command'),theme);await p.waitForTimeout(450);
+   await p.evaluate(t=>ItaMotion.setEnabled(t==='command'),theme);await p.evaluate(()=>ItaMotion.whenThemeSettled());
    const card=await p.locator('.access-card').boundingBox(),story=await p.locator('.login-story').boundingBox(),image=await p.locator('.login-visual-stage').boundingBox();
    check(width<=900?card.y+card.height<=story.y:story.x+story.width<=card.x,theme+width+' logical responsive order and no column overlap');
    check(card.width>=Math.min(340,width-40)&&card.x>=0&&card.x+card.width<=width,theme+width+' form readable and bounded');

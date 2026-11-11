@@ -6,7 +6,7 @@ async page=>{
    await c.clearCookies();await p.setViewportSize({width,height:900});
    await p.goto('http://127.0.0.1:18773/admin.php?op=ita&act=login');
    if(view==='signin'){await p.locator('#welcome-login').click();await p.waitForURL('**act=signin');}
-   await p.evaluate(()=>ItaMotion.setEnabled(false));await p.waitForTimeout(450);
+   await p.evaluate(()=>ItaMotion.setEnabled(false));await p.evaluate(()=>ItaMotion.whenThemeSettled());
    await p.waitForFunction(()=>document.querySelector('.has-ecosystem-art'));
    await p.locator('.login-visual-stage').scrollIntoViewIfNeeded();await p.waitForTimeout(100);
    const styles=await p.evaluate(()=>{const scene=document.querySelector('.login-ambient-3d'),art=document.querySelector('.login-ambient-ecosystem'),root=document.querySelector('#login-ambient'),story=document.querySelector('.login-story');return{visibility:getComputedStyle(scene).visibility,opacity:+getComputedStyle(art).opacity,mask:getComputedStyle(root).maskImage,cover:story?getComputedStyle(story,'::before').display:null,bg:getComputedStyle(document.querySelector('.login-ambient-parallax'),'::before').backgroundImage};});

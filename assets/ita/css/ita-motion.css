@@ -12,3 +12,12 @@ body.sidebar-collapsed .motion-toggle::after{content:'FX';font-size:12px}
 @media(prefers-reduced-motion:no-preference){body[data-ticket-motion="on"] #lifecycle-detail:not([hidden]){animation:lifecycle-detail-in 180ms ease-out}}
 @keyframes lifecycle-detail-in{from{opacity:.6;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 html.ita-theme-sliding{overflow-x:clip}
+/* One authored slide across the complete theme, including the background. */
+html[data-ita-theme="a"].ita-theme-transition{--ita-slide-enter:100%;--ita-slide-exit:-25%}
+html[data-ita-theme="a"].ita-theme-transition[data-theme-direction="command"]{--ita-slide-enter:-100%;--ita-slide-exit:25%}
+html[data-ita-theme="a"].ita-theme-transition[data-theme-direction] #main{view-transition-name:none}
+html[data-ita-theme="a"].ita-theme-transition::view-transition-group(root){animation-duration:620ms}
+html[data-ita-theme="a"].ita-theme-transition::view-transition-old(root){animation:ita-theme-out 620ms cubic-bezier(.16,1,.3,1) both;mix-blend-mode:normal}
+html[data-ita-theme="a"].ita-theme-transition::view-transition-new(root){animation:ita-theme-in 620ms cubic-bezier(.16,1,.3,1) both;mix-blend-mode:normal}
+@keyframes ita-theme-out{to{transform:translateX(var(--ita-slide-exit));opacity:.35}}
+@keyframes ita-theme-in{from{transform:translateX(var(--ita-slide-enter))}to{transform:translateX(0)}}

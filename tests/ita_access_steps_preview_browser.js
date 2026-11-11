@@ -11,7 +11,7 @@ async page=>{
   for(const theme of ['command','focus'])for(const width of [1366,768,390])for(const view of ['login','signin','access-context']){
    if(view==='access-context')await signin();else{await fresh();await p.goto(url('login'));if(view==='signin'){await p.locator('#welcome-login').click();await p.waitForURL('**act=signin');}}
    await p.evaluate(t=>window.ItaMotion.setEnabled(t==='command'),theme);await p.setViewportSize({width,height:900});
-   await p.evaluate(()=>Promise.all(document.body.getAnimations().map(a=>a.finished.catch(()=>{}))));
+   await p.evaluate(()=>ItaMotion.whenThemeSettled());
    const measure=await p.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,steps:getComputedStyle(document.querySelector('.access-steps')).display,ambient:Number(getComputedStyle(document.getElementById('login-ambient')).opacity),safe:[...document.querySelectorAll('a,button,input')].filter(e=>e.getClientRects().length).every(e=>{const b=e.getBoundingClientRect();return b.left>=-1&&b.right<=innerWidth+1;})}));
    check(measure.overflow<=1&&measure.safe,theme+width+view+' bounds');check(measure.steps!=='none'&&await p.locator('.access-steps li').count()===3,theme+width+view+' three steps visible');check(measure.ambient>=.4,theme+width+view+' ambient visible');
    if(view==='login')check(await p.locator('.access-overview article').count()===3,'welcome feature explanations');
