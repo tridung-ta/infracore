@@ -14,13 +14,13 @@ async page=>{
      return{bg:body.backgroundColor,text:ratio(body.color,body.backgroundColor),muted:ratio(muted,body.backgroundColor),input:style?ratio(style.color,style.backgroundColor):21,scheme:body.colorScheme};
     });
     check(result.text>=4.5&&result.muted>=4.5&&result.input>=4.5,theme+view+width+' body, muted and input contrast');
-    if(theme==='focus')check(result.bg==='rgb(239, 244, 255)'&&result.scheme==='light','Focus login keeps the same light palette as workspace '+view+width);
+    if(theme==='focus')check(result.bg==='rgb(220, 231, 239)'&&result.scheme==='light','Focus login keeps the same calm light palette as workspace '+view+width);
     check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),theme+view+width+' layout bounded');
     if(theme==='focus')await p.screenshot({path:'.tmp/focus-match-'+view+'-'+width+'.png',fullPage:true});
    }
   }
   await p.goto('http://127.0.0.1:18767/#assets');await p.waitForFunction(()=>window.itaLiveContext);await p.evaluate(()=>ItaMotion.setEnabled(false));
-  check(await p.locator('body').evaluate(n=>getComputedStyle(n).getPropertyValue('--ita-bg').trim()==='#eff4ff'),'Workspace Focus keeps its approved light palette');
+  check(await p.locator('body').evaluate(n=>getComputedStyle(n).getPropertyValue('--ita-bg').trim()==='#dce7ef'),'Workspace Focus shares the calmer light palette');
   return{checks:checks.length,results:checks,scope:'Local fixtures, no DB/host'};
  }finally{await c.close();}
 }

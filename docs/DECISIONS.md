@@ -304,3 +304,6 @@ Theo yêu cầu user giữ nền/bố cục mới và chỉ đổi hiệu ứng:
 ### 11/11/2026 — Tỷ lệ hero thay chúthích đứng giữa
 
 User khoanhvùnggiữa UI27 vẫntrống. UI28 dùng widegrid420px+remaining/gap24 và stage500px; gom legend xuốngảnh, ẩn leader cũ. Không lấp bằng khung/thốngkê/chi tiết giả. Màn<1200 và các bước signin/phânquyền giữ bố cục đãduyệt.
+### 11/11/2026 — Focus sáng dịu, không trắng gắt
+
+Theo user yêu cầu, Focus vẫn light nhưng bg#dce7ef/surface#ecf2f7 và glass xanhghi; không quay về slate tối. Sharedtokens đồng bộ login/workspace; giữCommand, alpha glass vàlayout/PCB. Thay giátrịbaseFocus#eff4ff đãchốttrước, không thay quyền/auth.

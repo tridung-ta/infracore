@@ -1510,3 +1510,6 @@ F18.UI27 [x] local, FE:3chúthích/icon/leaderline static trongdesktopgutter>=12
 ### 11/11/2026 — F18.UI28 cân tỷ lệ vùng giữa hero
 
 F18.UI28 [x] local, FE: widehero420pxcopy/gap24/artstage500; legendvềflowdướiảnh, narrowgiữnguyên. Browser61+130 đạt2theme5widths/3steps; ảnh/diff/reviewđạt, detectorInter/scanaccenttheobrief. Không PHP/DB/host; HERO_BALANCE_VERIFY_20261111.md; commit chứa dòng này.
+### 11/11/2026 — F18.UI29 Focus xanhghi dịu
+
+F18.UI29 [x] local, FE: giảmwhite ởbgtokens/surface/glass, giữalpha vàpaletteCommand; outline rõ, cùngmàutrước/sauauth. Browser31+10+25+130 đạt contrast/states/menu/3steps; ảnh/diffđạt, detectorInterpinned/scanaccent. Không PHP/DB/host; FOCUS_CALM_VERIFY_20261111.md; commit chứa dòng này.

@@ -10,10 +10,10 @@ async page=>{
   const original=await p.locator('#dash-filters').evaluate(n=>JSON.stringify([...new FormData(n)]));
   await p.locator('#dash-department + .ts-wrapper .ts-control').click();
   check(await p.locator('#dash-department-ts-dropdown').isVisible(),'Department menu opens by pointer');
-  check(await p.locator('#dash-department-ts-dropdown').locator('..').evaluate(n=>{const s=getComputedStyle(n);return s.borderTopWidth==='2px'&&s.backgroundColor==='rgba(255, 255, 255, 0.5)'&&s.opacity==='1'&&s.backdropFilter==='blur(16px)';}),'Transparent glass and cyan frame, no text opacity fade');
+  check(await p.locator('#dash-department-ts-dropdown').locator('..').evaluate(n=>{const s=getComputedStyle(n);return s.borderTopWidth==='2px'&&s.backgroundColor==='rgba(231, 240, 247, 0.5)'&&s.opacity==='1'&&s.backdropFilter==='blur(16px)';}),'Tinted transparent glass and cyan frame, no text opacity fade');
   check(await p.locator('#dash-department-ts-dropdown .option').first().evaluate(n=>{const s=getComputedStyle(n);return s.opacity==='1'&&Number(s.fontWeight)>=600&&s.color==='rgb(16, 51, 75)';}),'Opaque dark option text');
   await p.emulateMedia({reducedMotion:'reduce'});
-  check(await p.locator('#dash-department-ts-dropdown').locator('..').evaluate(n=>getComputedStyle(n).backgroundColor==='rgb(255, 255, 255)'),'Solid menu accessibility fallback');
+  check(await p.locator('#dash-department-ts-dropdown').locator('..').evaluate(n=>getComputedStyle(n).backgroundColor==='rgb(236, 242, 247)'),'Solid tinted menu accessibility fallback');
   await p.emulateMedia({reducedMotion:'no-preference'});
   await p.keyboard.press('Escape');check(await p.locator('#dash-department-ts-dropdown').isHidden(),'Escape closes menu');
   check(await p.locator('#dash-filters').evaluate(n=>JSON.stringify([...new FormData(n)]))===original,'Opening menu preserves form payload');

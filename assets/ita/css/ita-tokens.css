@@ -19,20 +19,20 @@ html[data-ita-theme="a"],html[data-ita-theme="a"] body{
  --ita-button-end:#42badb;--ita-button-shadow:0 6px 14px #02081440;
 }
 html[data-ita-theme="a"][data-ui-theme="focus"],html[data-ita-theme="a"][data-ui-theme="focus"] body,html[data-ita-theme="a"] body[data-ui-theme="focus"]{
- --ita-bg:#eff4ff;--ita-surface:#ffffff;--ita-surface-2:#e8f3f9;--ita-chrome:#f7fbff;
- --ita-text:#10334b;--ita-text-muted:#3b5369;--ita-border:#c6dfe9;--ita-outline:#7aaec6;
+ --ita-bg:#dce7ef;--ita-surface:#ecf2f7;--ita-surface-2:#d4e2ec;--ita-chrome:#e5eef5;
+ --ita-text:#10334b;--ita-text-muted:#3b5369;--ita-border:#b0c8d8;--ita-outline:#5d829c;
  --ita-accent:#086e97;--ita-on-accent:#ffffff;--ita-accent-soft:#d5eaf3;--ita-control-hover:#e2f2f8;
  --ita-success:#16634b;--ita-success-soft:#e1f2ea;--ita-warning:#775000;--ita-warning-soft:#fff0d3;--ita-danger:#a22e43;--ita-danger-soft:#fbe6eb;
- --ita-next-glass:#ffffffa3;--ita-next-light:#76d4e92e;--ita-heading-surface:#f4faff;--ita-table-heading:#edf6fa;
+ --ita-next-glass:#e9f1f7a3;--ita-next-light:#76d4e92e;--ita-heading-surface:#e3edf4;--ita-table-heading:#dde9f1;
  --ita-elevation:0 20px 54px #2d628326;--ita-scrim:#16384fb3;
  --ita-galaxy-lavender:#d2bdf7;--ita-galaxy-sky:#9edcf6;--ita-galaxy-rose:#f4ddce;--ita-galaxy-mint:#a8e8d7;
- --ita-galaxy-panel:#ffffffad;--ita-galaxy-kpi:#ffffffb8;--ita-galaxy-rim:#7eafc7;
+ --ita-galaxy-panel:#e8f0f6ad;--ita-galaxy-kpi:#edf3f7b8;--ita-galaxy-rim:#7eafc7;
  --ita-galaxy-star:#dbcdf37a;--ita-galaxy-star-light:#ffffff;--ita-galaxy-shadow:0 12px 38px #39779c14;
  --ita-galaxy-drift:32s;--ita-galaxy-stars:46s;
- --ita-dashboard-glass:#ffffffb8;--ita-dashboard-rim:#7eafc7;--ita-frame-width:2px;
+ --ita-dashboard-glass:#e8f0f6b8;--ita-dashboard-rim:#7eafc7;--ita-frame-width:2px;
  --ita-dashboard-depth:0 12px 32px #39779c14,inset 0 1px 0 #ffffffed;
  --ita-button-end:#087795;--ita-button-shadow:0 6px 14px #07799c29;
- --ita-select-glass:#ffffff80;--ita-select-active:#086e9724;
+ --ita-select-glass:#e7f0f780;--ita-select-active:#086e9724;
  --ita-login-pointer-halo:#086e970b;--ita-login-pointer-core:#086e971c;--ita-art-shadow:#173b5826;
  --ita-login-focus-sky:#89d7ee70;--ita-login-focus-lilac:#c7bcf440;
 }
