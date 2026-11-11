@@ -5,16 +5,23 @@ async page=>{
   for(const width of [1366,768,390]){
    await p.setViewportSize({width,height:900});await c.clearCookies();
    await p.goto('http://127.0.0.1:18773/admin.php?op=ita&act=login');
+   await p.evaluate(()=>document.fonts.ready);
    await p.evaluate(async()=>{ItaMotion.setEnabled(true);await ItaMotion.whenThemeSettled();});
    for(const command of [false,true]){
+    const beforeLayout=await p.locator('#welcome-login').boundingBox();
+    const beforeRows=await p.locator('.access-main').evaluate(e=>({rows:getComputedStyle(e).gridTemplateRows,height:e.getBoundingClientRect().height,header:document.querySelector('.access-header').getBoundingClientRect().height,scrollY}));
     await p.evaluate(v=>ItaMotion.setEnabled(v),command);
     await p.waitForFunction(()=>document.getAnimations().some(a=>a.animationName==='ita-theme-in'));
     check(await p.evaluate(()=>document.getAnimations().some(a=>a.animationName==='ita-theme-out')),'old and new views animate '+width+command);
-    check(await p.evaluate(()=>document.getAnimations().find(a=>a.animationName==='ita-theme-in').effect.getTiming().duration===620),'authored slide duration '+width+command);
-    if(width===1366&&!command){await p.evaluate(()=>{for(const a of document.getAnimations().filter(a=>['ita-theme-in','ita-theme-out'].includes(a.animationName))){a.pause();a.currentTime=200;}});await p.screenshot({path:'.tmp/theme-slide-midpoint.png'});await p.evaluate(()=>{for(const a of document.getAnimations().filter(a=>['ita-theme-in','ita-theme-out'].includes(a.animationName)))a.play();});}
+    check(await p.evaluate(()=>document.getAnimations().find(a=>a.animationName==='ita-theme-in').effect.getTiming().duration===760),'authored slide duration '+width+command);
+    const duringLayout=await p.locator('#welcome-login').boundingBox();
+    const duringRows=await p.locator('.access-main').evaluate(e=>({rows:getComputedStyle(e).gridTemplateRows,height:e.getBoundingClientRect().height,header:document.querySelector('.access-header').getBoundingClientRect().height,scrollY}));
+    check(['x','y','width','height'].every(k=>Math.abs(beforeLayout[k]-duringLayout[k])<1)&&Math.abs(beforeRows.header-duringRows.header)<1,'layout and header unchanged during slide '+width+command);
+    if(width===1366&&!command){await p.evaluate(()=>{for(const a of document.getAnimations().filter(a=>['ita-theme-in','ita-theme-out'].includes(a.animationName))){a.pause();a.currentTime=380;}});await p.screenshot({path:'.tmp/theme-slide-midpoint.png'});await p.evaluate(()=>{for(const a of document.getAnimations().filter(a=>['ita-theme-in','ita-theme-out'].includes(a.animationName)))a.play();});}
     await p.evaluate(()=>ItaMotion.whenThemeSettled());
     check(await p.evaluate(v=>document.documentElement.dataset.uiTheme===(v?'command':'focus')&&!document.documentElement.classList.contains('ita-theme-transition'),command),'theme and cleanup '+width+command);
     check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no layout overflow '+width+command);
+    const afterLayout=await p.locator('#welcome-login').boundingBox();check(['x','y','width','height'].every(k=>Math.abs(beforeLayout[k]-afterLayout[k])<1),'layout unchanged after slide '+width+command);
    }
   }
   await p.locator('#welcome-login').click();await p.waitForURL('**act=signin');

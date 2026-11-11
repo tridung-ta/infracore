@@ -1480,3 +1480,6 @@ F18.UI17 [x] local, FE: tăng độ rõ ảnh/màu Focus, bỏ ambientmask/story
 ### 11/11/2026 — F18.UI18 chuyển cảnh toàn trang khi đổi theme
 
 F18.UI18 [x] local, FE: ViewTransition slide620ms hai hướng cả nền/nội dung; sensitive/network/API fallback, reducedoff, rapidrevision và lifecyclecleanup. Browsertheme32/fallback50 đạt, midpointảnh kiểm thật, node/detector đạt; review không lỗi chặn sau sửa specificity. Không PHP/DB/host; THEME_SLIDE_VERIFY_20261111.md; commit chứa dòng này.
+### 11/11/2026 — F18.UI19 push toàn khung, giữ header
+
+F18.UI19 [x] local, FE: slide±100%760ms/scale.985 snapshot, bỏ grayfade; nút theme184×48nowrap chữa headernhảy. Browsertheme44/signin66 đạt, đo layouttrước/trong/sau ở2theme3viewport; nhìn midpoint, detector/diff đạt, reviewkhôngfindingchặn. Không PHP/DB/host; THEME_PUSH_LAYOUT_VERIFY_20261111.md; commit chứa dòng này.
