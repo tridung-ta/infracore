@@ -11,7 +11,7 @@
 <script src="/assets/ita/js/motion/ita-core.js?v=20261111-scan1" defer></script>
 <script src="/assets/ita/js/motion/ita-login-circuit.js?v=20261111-pcb1" defer></script>
 <script src="/assets/ita/js/ita-access-entry.js?v=20261111-continuity1" defer></script>
-<link rel="stylesheet" href="/assets/ita/css/ita-access-layout.css?v=20261111-open1"><link rel="stylesheet" href="/assets/ita/css/ita-login-circuit.css?v=20261111-pcb1"></head>
+<link rel="stylesheet" href="/assets/ita/css/ita-access-layout.css?v=20261111-art-notes1"><link rel="stylesheet" href="/assets/ita/css/ita-login-circuit.css?v=20261111-pcb1"></head>
 <body class="login-page access-page access-view-{$itaAccessView|escape:'html'}">
 {include file="admin/ita/partials/login-background.tpl.html"}
 <header class="access-header">
@@ -28,6 +28,11 @@
 {if $itaAccessView == 'welcome'}
  <section class="welcome-copy"><h1>Từ từng thiết bị đến cả hệ thống.</h1><p>Quản lý tài sản, bàn giao và công việc IT trong một không gian chung. Mỗi người làm việc đúng chức năng và phạm vi được cấp.</p><div class="welcome-features"><span>Hồ sơ thiết bị</span><span>Bảo trì &amp; hỗ trợ</span><span>Phân quyền rõ ràng</span></div><form method="post" action="/admin.php?op=ita&amp;act=access-intro"><input type="hidden" name="csrf_token" value="{$itaCsrf|escape:'html'}"><button class="access-primary" id="welcome-login" type="submit">Đăng nhập →</button></form></section>
  <figure class="welcome-art"><div class="login-visual-stage" aria-hidden="true" inert></div>
+ <ul class="hero-art-notes" aria-hidden="true" inert>
+  <li><svg class="hero-note-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span>Hồ sơ thiết bị</span><svg class="hero-note-link" viewBox="0 0 80 32"><path d="M0 8h24l18 18h32"/><circle cx="74" cy="26" r="3"/></svg></li>
+  <li><svg class="hero-note-icon" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></svg><span>Phân bổ &amp; thu hồi</span><svg class="hero-note-link" viewBox="0 0 80 32"><path d="M0 8h24l18 18h32"/><circle cx="74" cy="26" r="3"/></svg></li>
+  <li><svg class="hero-note-icon" viewBox="0 0 24 24"><path d="m14 5 5-2-2 5 3 3a6 6 0 0 1-7 4l-6 6-4-4 6-6a6 6 0 0 1 4-7z"/></svg><span>Bảo trì &amp; hỗ trợ</span><svg class="hero-note-link" viewBox="0 0 80 32"><path d="M0 8h24l18 18h32"/><circle cx="74" cy="26" r="3"/></svg></li>
+ </ul>
  <svg class="welcome-diagram" viewBox="0 0 560 400" role="img" aria-labelledby="access-art-title"><title id="access-art-title">Minh họa máy chủ và thiết bị trong một hệ thống CNTT</title>
  <g class="diagram-links"><path d="M280 220v74H120v-58M280 294h160v-58M280 294v48"/><circle cx="280" cy="294" r="5"/><circle cx="120" cy="236" r="4"/><circle cx="440" cy="236" r="4"/></g>
  <g class="diagram-device"><rect x="218" y="48" width="124" height="172" rx="14"/><rect x="234" y="66" width="92" height="34" rx="6"/><rect x="234" y="110" width="92" height="34" rx="6"/><rect x="234" y="154" width="92" height="34" rx="6"/>

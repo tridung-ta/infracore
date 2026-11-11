@@ -70,3 +70,11 @@ html[data-ui-theme="focus"] .access-view-signin .login-ambient-network{opacity:.
 .access-page .login-ambient-network{mask-image:radial-gradient(ellipse 65% 44% at 88% 36%,var(--ita-text) 25%,var(--ita-transparent) 70%)}
 @media(max-width:900px){.access-page .login-ambient-network{mask-image:radial-gradient(ellipse 75% 40% at 70% 70%,var(--ita-text) 15%,var(--ita-transparent) 70%)}}
 @media(max-width:700px){.access-page .access-overview{padding:20px 0 0;gap:24px}.access-page .login-ambient-network{mask-image:radial-gradient(ellipse 80% 40% at 50% 80%,var(--ita-text) 12%,var(--ita-transparent) 70%)}}
+/* Labels occupy the real desktop gutter; narrow layouts keep their breathing space. */
+.hero-art-notes{position:absolute;left:-104px;top:0;width:150px;height:280px;margin:0;padding:0;list-style:none;pointer-events:none;color:var(--ita-text-muted)}
+.hero-art-notes li{position:absolute;left:0;width:100%;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;line-height:1.5;white-space:nowrap}
+.hero-art-notes li:nth-child(1){top:44px}.hero-art-notes li:nth-child(2){top:138px}.hero-art-notes li:nth-child(3){top:232px}
+.hero-note-icon{width:18px;height:18px;flex-shrink:0;fill:none;stroke:var(--ita-accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hero-note-link{position:absolute;left:100%;top:0;width:80px;height:32px;overflow:visible;fill:none;stroke:var(--ita-outline);stroke-width:1;opacity:.65;stroke-linecap:round;stroke-linejoin:round}
+.hero-note-link circle{fill:var(--ita-accent);stroke:none}
+@media(max-width:1199px){.hero-art-notes{display:none}}

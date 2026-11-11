@@ -1504,3 +1504,6 @@ F18.UI25 [x] local, FE:16tuyếnPCBsignal3–4.2s(8mobile), bỏmousehandler; fo
 ### 11/11/2026 — F18.UI26 chuyển theme quét tín hiệu
 
 F18.UI26 [x] local, FE: scan620ms và fade, không dịch/zoomnội dung; fallbackfade260ms, namedspaninertdọnlifecycle. Browser50+50 đạt, midpoint/node/diff/detector đạt. Không PHP/DB/host; THEME_SIGNAL_SCAN_VERIFY_20261111.md; commit chứa dòng này.
+### 11/11/2026 — F18.UI27 chú thích gutter cạnh ảnh
+
+F18.UI27 [x] local, FE:3chúthích/icon/leaderline static trongdesktopgutter>=1200px, narrowhidden; khôngkhung/shortcut hoặc đổi form. Browser53+130 đạt2theme5widths/3steps, ảnh/diff/reviewđạt; detectorInter/scanaccent theo brief. Không PHP/DB/host; HERO_ANNOTATIONS_VERIFY_20261111.md; commit chứa dòng này.
