@@ -14,13 +14,13 @@ async page=>{
     await settle();
     check(await p.evaluate(()=>!document.documentElement.classList.contains('ita-theme-sliding')&&document.documentElement.scrollWidth<=innerWidth+1),'slide cleans up and bounded '+width+command);
     const style=await p.locator('.login-ambient-ecosystem').evaluate(e=>{const s=getComputedStyle(e);return{mask:s.maskImage,filter:s.filter,transform:s.transform,opacity:+s.opacity};});
-    check(style.mask.includes('radial-gradient')&&!style.filter.includes('drop-shadow')&&style.transform==='none'&&(command?style.opacity<.8:style.opacity>=.9),'art blends without shadow/depth '+width+command);
-    check(await p.locator('.login-ambient-3d').evaluate(e=>e.parentElement.classList.contains('login-ambient-parallax')),'art and network share the same motion parent '+width+command);
+    check(style.mask.includes('radial-gradient')&&!style.filter.includes('drop-shadow')&&style.transform==='none'&&style.opacity>=.9,'foreground art blends without shadow/depth '+width+command);
+    check(await p.locator('.login-ambient-3d').evaluate(e=>e.parentElement.classList.contains('login-visual-stage')),'art is anchored in the content layout '+width+command);
     await p.mouse.move(width*.2,350);await p.waitForTimeout(50);
     const first=await p.evaluate(()=>({art:document.querySelector('.login-ambient-3d').getBoundingClientRect().x,network:document.querySelector('.login-ambient-network').getBoundingClientRect().x}));
     await p.mouse.move(width*.8,250);await p.waitForTimeout(80);
     const second=await p.evaluate(()=>({art:document.querySelector('.login-ambient-3d').getBoundingClientRect().x,network:document.querySelector('.login-ambient-network').getBoundingClientRect().x}));
-    check(Math.abs((second.art-first.art)-(second.network-first.network))<.1,'art and network move by identical delta '+width+command);
+    check(Math.abs(second.art-first.art)<.1&&Math.abs(second.network-first.network)<.1,'pointer does not move either layer '+width+command);
     check(await p.locator('.login-ambient-3d-world').evaluate(e=>!e.style.transform.includes('rotate')),'no pointer rotation '+width+command);
     check(await p.locator('.login-ambient-3d-float').evaluate(e=>getComputedStyle(e).animationName==='none'),'no artwork bob '+width+command);
     await p.screenshot({path:'.tmp/blend-slide-'+width+'-'+command+'.png',fullPage:true});

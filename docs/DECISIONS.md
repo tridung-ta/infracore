@@ -295,3 +295,6 @@ User làm rõ cần khớp giao diện sau đăng nhập. Cách hiểu F18.UI13 
 ### 11/11/2026 — Vùng chữ mở thay hộp đọc
 
 User phản hồi các ô vuông UI23 không phù hợp, muốn hòa nền hoặc bỏ viền. UI24 bỏ nềnđặc/viền/bo ở phần giới thiệu, storycopy, headingphânquyền, overview và assurance; dùng spacing/separator và chỉ giảm lineworkSVG phía sau chữ. Không khôi phục vệttrắngmờ, không maskảnh3D. Giữ surfaceform/cardxácnhận để thao tác rõ. Quyết định này thay hộpđọcUI23 trong luồngtruycập, không mở rộng sang dashboard hoặc backend.
+### 11/11/2026 — Nền PCB tự động, foreground3D độc lập
+
+User thay yêu cầu trước: nền mạch phải chuyển động nhanh/rõ tự động, không theo con trỏ; hình3D gắn với nội dung/nútĐăngnhập và bố cục. UI25 thay sharedpointerplaneUI16/UI20 bằng circuitcontroller độc lập và scene trong normalflow. Giữ palette, bố cục mởUI24, form/CSRF/quyềnserver. Không xóa controller/topologycũ, không áp nền này lên workspace. 16flowdesktop/8mobile, pause theo global/reduced/hidden; không có mousehalo. SVGboard geometry theo ảnhthamkhảo, không coi là dữ liệu networkthật.

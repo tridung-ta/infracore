@@ -1,0 +1,24 @@
+/* Circuit board motion owns the background; artwork belongs to document flow. */
+.login-page .login-ambient{inset:0;opacity:1;mask-image:none}
+.login-ambient .login-ambient-network,.login-ambient .login-ambient-cursor{display:none}
+.login-ambient-parallax{transform:none}
+.login-circuit-network{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85;mask-image:linear-gradient(to right,var(--ita-transparent) 8%,var(--ita-transparent) 48%,var(--ita-text) 84%),linear-gradient(to bottom,var(--ita-text),var(--ita-transparent) 25%,var(--ita-transparent) 68%,var(--ita-text) 96%);mask-composite:add}
+#login-circuit-reading-mask{mask-type:luminance}
+.login-circuit-mask-base{fill:var(--ita-mask-reveal)}
+.login-circuit-reading-cutouts rect{fill:var(--ita-mask-hide)}
+.login-circuit-trace{fill:none;stroke:var(--ita-accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.3;vector-effect:non-scaling-stroke}
+.login-circuit-terminal{fill:var(--ita-accent);opacity:.45}
+.login-circuit-packet{opacity:0;transform-origin:0 0;transform-box:view-box}
+.login-circuit-head,.login-circuit-halo{fill:var(--ita-accent)}
+.login-circuit-halo{opacity:.18}
+.login-circuit-tail{fill:none;stroke:var(--ita-accent);stroke-width:2.5;stroke-linecap:round;opacity:.8;vector-effect:non-scaling-stroke}
+html[data-ui-theme="focus"] .login-circuit-network{opacity:.75}
+html[data-ui-theme="focus"] .login-circuit-trace{opacity:.25}
+.login-page .login-visual-stage>.login-ambient-3d,.welcome-art .login-visual-stage>.login-ambient-3d{position:relative;inset:auto;width:100%;height:100%;transform:none}
+.login-page .login-visual-stage .login-ambient-3d-float{animation:none}
+.login-visual-stage>.login-ambient-3d:not(.has-ecosystem-art) .login-ambient-3d-world{width:260px;height:240px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotateX(-18deg) rotateY(-24deg)}
+.login-visual-stage .has-ecosystem-art .login-ambient-ecosystem{opacity:.9}
+html[data-ui-theme="focus"] .login-visual-stage .has-ecosystem-art .login-ambient-ecosystem{opacity:1;filter:contrast(1.08) saturate(1.06)}
+.login-ambient[data-running="off"] .login-circuit-packet{display:none}
+@media(max-width:700px){.login-circuit-network{opacity:.65}html[data-ui-theme="focus"] .login-circuit-network{opacity:.6}.login-circuit-trace{stroke-width:1.2}}
+@media(prefers-reduced-motion:reduce),(prefers-contrast:more),print{.login-circuit-packet{display:none}}

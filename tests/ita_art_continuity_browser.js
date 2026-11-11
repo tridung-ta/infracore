@@ -12,11 +12,11 @@ async page=>{
    const initial=await p.locator('.login-ambient-parallax').evaluate(e=>new DOMMatrix(getComputedStyle(e).transform).m41);
    await p.mouse.move(1100,400);await p.waitForTimeout(20);
    const first=await p.locator('.login-ambient-parallax').evaluate(e=>new DOMMatrix(getComputedStyle(e).transform).m41);
-   check(first>initial&&first<(1100/1366-.5)*64,'shared plane eases toward target '+command);
-   const cursor=await p.locator('.login-ambient-cursor').boundingBox();
-   check(Math.abs(cursor.x+cursor.width/2-1100)<1&&Math.abs(cursor.y+cursor.height/2-400)<1&&cursor.width===120,'compact cursor stays exactly aligned '+command);
+   check(first===initial&&first===0,'background plane ignores pointer '+command);
+   check(await p.locator('.login-ambient-cursor').evaluate(e=>getComputedStyle(e).display==='none'),'mouse spotlight is retired '+command);
+   const signal=await p.locator('.login-circuit-packet').first().getAttribute('transform');
    await p.waitForTimeout(500);
-   check(await p.locator('.login-ambient-parallax').evaluate(e=>Math.abs(new DOMMatrix(getComputedStyle(e).transform).m41-(1100/1366-.5)*64)<.1),'plane settles at exact target '+command);
+   check(await p.locator('.login-circuit-packet').first().getAttribute('transform')!==signal,'circuit moves independently without pointer '+command);
    const posted=p.waitForResponse(r=>r.url().includes('act=access-intro')&&r.request().method()==='POST');
    await p.locator('#welcome-login').click();await p.waitForURL('**act=signin');await posted;
    await p.waitForFunction(()=>window.artEntryProbe);

@@ -1498,3 +1498,6 @@ F18.UI23 [x] local, FE: thay fuzzyheadingmask bằng nềnđọcđặc/tokens, v
 ### 11/11/2026 — F18.UI24 bố cục mở, bỏ hộp đọc
 
 F18.UI24 [x] local, FE: theo yêu cầu user thay surfaceUI23 bằng nềntrongsuốt/khôngviền; phâncấpqua spacing/separator, maskchỉSVG giữtextquiet/ảnhkhôngmờ. Browser130+66+47 đạt2theme3viewport, ảnh/reviewđạt; detectorchỉInterpinned. Không PHP/DB/host; ACCESS_OPEN_LAYOUT_VERIFY_20261111.md; commit chứa dòng này.
+### 11/11/2026 — F18.UI25 nền PCB độc lập và ảnh trong bố cục
+
+F18.UI25 [x] local, FE:16tuyếnPCBsignal3–4.2s(8mobile), bỏmousehandler; foregroundscene đúngstage, maskSVGchừachữ, lifecycle/perfbudget. Browser68+130+66+17+59+50 đạt; node/diff/detector/ảnh/reviewđạt. Không PHP/DB/host/GPUthật; LOGIN_CIRCUIT_VERIFY_20261111.md; commit chứa dòng này.
