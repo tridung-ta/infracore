@@ -3,6 +3,12 @@
  'use strict';
  const button=document.getElementById('password-toggle');
  const password=document.getElementById('password');
+ document.getElementById('welcome-login')?.form?.addEventListener('submit',()=>{
+  const scene=document.querySelector('.login-ambient-3d'),motion=window.ItaMotion;
+  if(!scene||!(motion?.commandAmbientEnabled()||motion?.ambientEnabled()))return;
+  const r=scene.getBoundingClientRect();if(r.bottom<=0||r.top>=innerHeight)return;
+  try{sessionStorage.setItem('ita.access-art-entry',JSON.stringify({x:r.x,y:r.y,width:r.width,height:r.height,viewport:innerWidth,expires:Date.now()+6000}));}catch(error){}
+ });
  if(button&&password)button.addEventListener('click',()=>{
   const show=password.type==='password';password.type=show?'text':'password';
   button.textContent=show?'Ẩn':'Hiện';button.setAttribute('aria-pressed',String(show));

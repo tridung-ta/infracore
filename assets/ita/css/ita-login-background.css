@@ -20,8 +20,8 @@
 .login-ambient-rings{fill:none;stroke:var(--ita-accent);stroke-width:1.4}
 .login-ambient-ring{opacity:0;transform-box:view-box;transform-origin:var(--hub-x) var(--hub-y)}
 .login-ambient-packet{opacity:0;transform:translate(var(--from-x),var(--from-y));transform-box:view-box;transform-origin:0 0}
-.login-ambient-cursor{position:fixed;left:-90px;top:-90px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--ita-login-pointer-core),var(--ita-login-pointer-halo) 10%,var(--ita-transparent) 65%);opacity:0}
-.login-ambient-cursor::after{content:"";position:absolute;left:83px;top:83px;width:14px;height:14px;border:1px solid var(--ita-accent);border-radius:50%;opacity:.25}
+.login-ambient-cursor{position:fixed;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,var(--ita-login-pointer-core),var(--ita-login-pointer-halo) 16%,var(--ita-transparent) 66%);opacity:0;transition:opacity 140ms ease-out}
+.login-ambient-cursor::after{content:"";position:absolute;left:56px;top:56px;width:8px;height:8px;border:1px solid var(--ita-accent);border-radius:50%;opacity:.35}
 .login-ambient-trace-mask{mask-type:alpha}
 .login-ambient-mask-core{stop-color:var(--ita-accent);stop-opacity:1}
 .login-ambient-mask-edge{stop-color:var(--ita-accent);stop-opacity:0}

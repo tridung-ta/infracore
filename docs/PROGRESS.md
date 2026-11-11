@@ -1483,3 +1483,6 @@ F18.UI18 [x] local, FE: ViewTransition slide620ms hai hướng cả nền/nội 
 ### 11/11/2026 — F18.UI19 push toàn khung, giữ header
 
 F18.UI19 [x] local, FE: slide±100%760ms/scale.985 snapshot, bỏ grayfade; nút theme184×48nowrap chữa headernhảy. Browsertheme44/signin66 đạt, đo layouttrước/trong/sau ở2theme3viewport; nhìn midpoint, detector/diff đạt, reviewkhôngfindingchặn. Không PHP/DB/host; THEME_PUSH_LAYOUT_VERIFY_20261111.md; commit chứa dòng này.
+### 11/11/2026 — F18.UI20 ảnh chuyển vị trí và cursor mượt
+
+F18.UI20 [x] local, FE: geometryhandoff6giây qua nativePOST, FLIPscene520ms; sharedplane lerphữu hạn và cursor120pxbámtâm. Browser17+53+66 đạt, resize/gates/form/bounds; ảnhgiữaentry/node/diff/detector và review đạt. Không PHP/DB/host; ART_CONTINUITY_VERIFY_20261111.md; commit chứa dòng này.
