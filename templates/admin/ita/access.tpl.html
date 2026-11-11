@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="/assets/ita/css/ita-access-entry.css?v=20261111-signal1">
 <link rel="stylesheet" href="/assets/ita/css/ita-motion.css?v=20261030-motion1">
 <link rel="stylesheet" href="/assets/ita/css/ita-login-background.css?v=20261111-rack3d">
-<link rel="stylesheet" href="/assets/ita/css/ita-login-background-motion.css?v=20261111-rack3d">
+<link rel="stylesheet" href="/assets/ita/css/ita-login-background-motion.css?v=20261111-stage1">
 <script src="/assets/ita/js/motion/ita-core.js?v=20261106-ambient1" defer></script>
-<script src="/assets/ita/js/motion/ita-login-background.js?v=20261111-rack3d" defer></script>
+<script src="/assets/ita/js/motion/ita-login-background.js?v=20261111-stage1" defer></script>
 <script src="/assets/ita/js/ita-access-entry.js?v=20261106-access1" defer></script>
-</head>
+<link rel="stylesheet" href="/assets/ita/css/ita-access-layout.css?v=20261111-stage1"></head>
 <body class="login-page access-page access-view-{$itaAccessView|escape:'html'}">
 {include file="admin/ita/partials/login-background.tpl.html"}
 <header class="access-header">
@@ -27,7 +27,7 @@
 <main class="access-main {if $itaAccessView == 'welcome'}access-welcome{elseif $itaAccessView == 'signin'}access-login{/if}">
 {if $itaAccessView == 'welcome'}
  <section class="welcome-copy"><h1>Từ từng thiết bị đến cả hệ thống.</h1><p>Quản lý tài sản, bàn giao và công việc IT trong một không gian chung. Mỗi người làm việc đúng chức năng và phạm vi được cấp.</p><div class="welcome-features"><span>Hồ sơ thiết bị</span><span>Bảo trì &amp; hỗ trợ</span><span>Phân quyền rõ ràng</span></div><form method="post" action="/admin.php?op=ita&amp;act=access-intro"><input type="hidden" name="csrf_token" value="{$itaCsrf|escape:'html'}"><button class="access-primary" id="welcome-login" type="submit">Đăng nhập →</button></form></section>
- <figure class="welcome-art">
+ <figure class="welcome-art"><div class="login-visual-stage" aria-hidden="true" inert></div>
  <svg class="welcome-diagram" viewBox="0 0 560 400" role="img" aria-labelledby="access-art-title"><title id="access-art-title">Minh họa máy chủ và thiết bị trong một hệ thống CNTT</title>
  <g class="diagram-links"><path d="M280 220v74H120v-58M280 294h160v-58M280 294v48"/><circle cx="280" cy="294" r="5"/><circle cx="120" cy="236" r="4"/><circle cx="440" cy="236" r="4"/></g>
  <g class="diagram-device"><rect x="218" y="48" width="124" height="172" rx="14"/><rect x="234" y="66" width="92" height="34" rx="6"/><rect x="234" y="110" width="92" height="34" rx="6"/><rect x="234" y="154" width="92" height="34" rx="6"/>
@@ -37,7 +37,7 @@
  </svg><figcaption>Thiết bị kết nối. Công việc liền mạch.</figcaption></figure>
  <section class="access-overview" aria-label="Công việc trong InfraCore"><article><span>01</span><h2>Hồ sơ thiết bị</h2><p>Theo dõi tài sản, phân bổ và lịch sử bàn giao trong cùng một nơi.</p></article><article><span>02</span><h2>Bảo trì &amp; hỗ trợ</h2><p>Ghi nhận sự cố, xử lý công việc và theo dõi tình trạng thiết bị.</p></article><article><span>03</span><h2>Đúng quyền, đúng phạm vi</h2><p>Chức năng và dữ liệu được mở theo quyền tài khoản đang được cấp.</p></article></section>
 {elseif $itaAccessView == 'signin'}
- <section class="login-story"><h1>Trở lại không gian làm việc của bạn.</h1><p>Đăng nhập để tiếp tục quản lý thiết bị, theo dõi công việc và phối hợp cùng đội IT.</p><ol class="access-assurance"><li><strong>Xác thực tài khoản</strong><span>Dùng tên đăng nhập hoặc email đã được cấp.</span></li><li><strong>Xác nhận quyền truy cập</strong><span>Hệ thống xác định chức năng và phạm vi của bạn.</span></li><li><strong>Tiếp tục công việc</strong><span>Vào không gian làm việc sau khi hoàn tất xác nhận.</span></li></ol><div class="access-art" role="img" aria-label="Minh họa hạ tầng kết nối" hidden></div></section>
+ <section class="login-story"><h1>Trở lại không gian làm việc của bạn.</h1><p>Đăng nhập để tiếp tục quản lý thiết bị, theo dõi công việc và phối hợp cùng đội IT.</p><div class="login-visual-stage" aria-hidden="true" inert></div><ol class="access-assurance"><li><strong>Xác thực tài khoản</strong><span>Dùng tên đăng nhập hoặc email đã được cấp.</span></li><li><strong>Xác nhận quyền truy cập</strong><span>Hệ thống xác định chức năng và phạm vi của bạn.</span></li><li><strong>Tiếp tục công việc</strong><span>Vào không gian làm việc sau khi hoàn tất xác nhận.</span></li></ol><div class="access-art" role="img" aria-label="Minh họa hạ tầng kết nối" hidden></div></section>
  <section class="access-card" aria-labelledby="login-title"><h2 id="login-title">Đăng nhập InfraCore</h2><p>Xác thực tài khoản để tiếp tục bước phân quyền.</p>
  {if $itaError}<div class="access-error" role="alert">{$itaError|escape:'html'}</div>{/if}
  <form class="access-form" id="login-form" method="post" action="/admin.php?op=ita&amp;act=login">

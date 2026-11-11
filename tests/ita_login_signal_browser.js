@@ -12,7 +12,10 @@ async page=>{
   check(await p.locator('.login-ambient-packet').evaluateAll(ns=>ns.filter(n=>n.style.getPropertyValue('--to-x')==='830px'&&n.style.getPropertyValue('--to-y')==='440px').length===3),'Three data flows converge from both sides and above');
   for(const theme of ['command','focus'])for(const width of [1366,768,390]){
    await p.setViewportSize({width,height:900});await p.evaluate(t=>ItaMotion.setEnabled(t==='command'),theme);
-   check(await animations()===7,theme+' signal, orbit and depth active '+width);
+   await p.locator('#username').scrollIntoViewIfNeeded();
+   await p.waitForFunction(()=>{const s=document.querySelector('.login-visual-stage');if(!s)return true;const r=s.getBoundingClientRect();return s.dataset.running===((r.bottom>0&&r.top<innerHeight)?'on':'off');});
+   const float=await p.locator('.login-visual-stage').getAttribute('data-running');
+   check(await animations()===(float==='on'?7:6),theme+' signal/orbit active and offscreen rack paused '+width);
    check(await p.locator('#login-ambient').evaluate(n=>Number(getComputedStyle(n).opacity)>=.6),theme+' stronger visible backdrop '+width);
    check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),theme+' bounded layout '+width);
    check(await p.locator('#username').evaluate(n=>{const r=n.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===n;}),theme+' input remains above background '+width);
@@ -22,7 +25,7 @@ async page=>{
     await p.waitForFunction(({x,y})=>{const svg=document.querySelector('.login-ambient-network'),center=new DOMPoint(830,440).matrixTransform(svg.getScreenCTM()),orbit=document.querySelector('.login-ambient-pointer-orbit');const wanted=Math.atan2(y-center.y,x-center.x)*180/Math.PI,actual=parseFloat(orbit.style.transform.replace('rotate(',''));return Number.isFinite(actual)&&Math.abs(actual-wanted)<.01;},point);
    }
    check(true,theme+' orbit angle tracks pointer around core '+width);
-   check(await p.locator('.login-ambient-3d-world').evaluate(n=>!new DOMMatrix(getComputedStyle(n).transform).is2D&&n.style.transform.includes('rotateY')),theme+' 3D racks tilt with pointer '+width);
+   check(await p.locator('.login-ambient-3d-world').evaluate((n,running)=>!new DOMMatrix(getComputedStyle(n).transform).is2D&&(running?n.style.transform.includes('rotateY'):n.style.transform===''),float==='on'),theme+' 3D tilt runs only when visible '+width);
    await p.screenshot({path:'.tmp/login-signal-'+theme+'-'+width+'.png',fullPage:true});
   }
   const time=await p.evaluate(()=>document.getAnimations().find(a=>a.animationName==='ita-login-signal').currentTime);await p.waitForTimeout(100);

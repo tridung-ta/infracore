@@ -1452,3 +1452,7 @@ F18.UI9 [x] local, FE:3luồng vềhub, lớp mạch trôi ngang2chiều vàorbi
 ### 11/11/2026 — F18.UI10 cụm máy chủ CSS3D
 
 F18.UI10 [x] local, FE:3rack6mặt/perspective900, tilt theo chuột vàfloatnhẹ; Command/Focuschungtoken, SVGfallback vàgatesgiữ. Signal53/background39 đạt2theme3viewport,6ảnh; Smarty/node2file/diff/detector đạt. Không Threejs ngoàiPhase13, PHP/DB/host/GPUdevice; LOGIN_CSS3D_VERIFY_20261111.md; commit chứa dòng này.
+
+### 11/11/2026 — F18.UI11 bố cục minh họa3D có vùng riêng
+
+F18.UI11 [x] local, FE:welcome một minh họa chính, signin model riêng không bị form che; mobile formtrước, IO dừng modelngoàiviewport, chung Command/Focus. Layout40/signal53/steps76 đạt,12+18ảnh; Smarty/node3file/diff/detector đạt; review không finding chặn. Không PHP/DB/host/GPUdevice; ACCESS_ART_LAYOUT_VERIFY_20261111.md; commit chứa dòng này.
