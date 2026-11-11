@@ -13,7 +13,7 @@ async page=>{
     await settle();
     check(await p.evaluate(()=>!document.documentElement.classList.contains('ita-theme-sliding')&&document.documentElement.scrollWidth<=innerWidth+1),'slide cleans up and bounded '+width+command);
     const style=await p.locator('.login-ambient-ecosystem').evaluate(e=>{const s=getComputedStyle(e);return{mask:s.maskImage,filter:s.filter,transform:s.transform,opacity:+s.opacity};});
-    check(style.mask.includes('radial-gradient')&&style.filter==='none'&&style.transform==='none'&&style.opacity<.8,'art blends without shadow/depth '+width+command);
+    check(style.mask.includes('radial-gradient')&&!style.filter.includes('drop-shadow')&&style.transform==='none'&&(command?style.opacity<.8:style.opacity>=.9),'art blends without shadow/depth '+width+command);
     check(await p.locator('.login-ambient-3d').evaluate(e=>e.parentElement.classList.contains('login-ambient-parallax')),'art and network share the same motion parent '+width+command);
     await p.mouse.move(width*.2,350);await p.waitForTimeout(50);
     const first=await p.evaluate(()=>({art:document.querySelector('.login-ambient-3d').getBoundingClientRect().x,network:document.querySelector('.login-ambient-network').getBoundingClientRect().x}));

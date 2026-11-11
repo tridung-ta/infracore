@@ -1474,3 +1474,6 @@ F18.UI15 [x] local, FE: bỏ tilt/bob ảnh, mép mờ hòa nền, mouse dịch 
 ### 11/11/2026 — F18.UI16 chuyển động chung ảnh/nền
 
 F18.UI16 [x] local, FE: ảnh và SVGnetwork cùng parenttransform, bỏ dịch riêng world; giữ anchor khi cuộn/resize và không nhấp nhô. Browser50+53 đạt hai theme/ba viewport; node/detector đạt. Không PHP/DB/host; LOGIN_UNIFIED_MOTION_VERIFY_20261111.md. Commit chứa dòng này.
+### 11/11/2026 — F18.UI17 Focus nổi rõ và bố cục signin
+
+F18.UI17 [x] local, FE: tăng độ rõ ảnh/màu Focus, bỏ ambientmask/storyscrim che ảnh signin; tablet<=900 formtrước rộng tối đa480px, giảm mạch sau chữ. Browservisibility22/layout66/steps76/contrast31 đạt; cùng matrixCommand/Focus1366/768/390, keyboard/bounds/ảnh kiểm thật. Detector chỉInter pinned; không PHP/SQL/DB/host. FOCUS_SIGNIN_LAYOUT_VERIFY_20261111.md; commit chứa dòng này.

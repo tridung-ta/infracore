@@ -34,6 +34,7 @@ html[data-ita-theme="a"][data-ui-theme="focus"],html[data-ita-theme="a"][data-ui
  --ita-button-end:#087795;--ita-button-shadow:0 6px 14px #07799c29;
  --ita-select-glass:#ffffff80;--ita-select-active:#086e9724;
  --ita-login-pointer-halo:#086e970b;--ita-login-pointer-core:#086e971c;--ita-art-shadow:#173b5826;
+ --ita-login-focus-sky:#89d7ee70;--ita-login-focus-lilac:#c7bcf440;
 }
 :root,[data-bs-theme="dark"]{
  --ita-device-violet:#b9a0ff;--ita-device-blue:#79b8ff;--ita-device-pink:#f597c4;--ita-device-lime:#b5db74;--ita-device-orange:#ffa477;

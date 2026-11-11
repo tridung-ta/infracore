@@ -5,7 +5,12 @@
 .login-visual-stage>.login-ambient-3d.has-ecosystem-art{width:100%;height:100%}
 .has-ecosystem-art .login-ambient-3d-world{transform:none;transform-style:flat}
 .has-ecosystem-art .login-ambient-ecosystem{transform:none;opacity:.78;mask-image:radial-gradient(ellipse at 50% 45%,black 35%,transparent 74%)}
-html[data-ui-theme="focus"] .has-ecosystem-art .login-ambient-ecosystem{filter:none;opacity:.65}
+html[data-ui-theme="focus"] .has-ecosystem-art .login-ambient-ecosystem{filter:contrast(1.14) saturate(1.12);opacity:.96}
+.access-view-signin .login-ambient{mask-image:none}
+.access-page .login-story::before{display:none}
+html[data-ui-theme="focus"] .access-page .login-ambient-parallax::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 75% 45%,var(--ita-login-focus-sky),var(--ita-transparent) 55%),radial-gradient(ellipse at 48% 15%,var(--ita-login-focus-lilac),var(--ita-transparent) 60%)}
+html[data-ui-theme="focus"] .access-page .login-ambient-network{opacity:.52}
+html[data-ui-theme="focus"] .access-view-signin .login-ambient-network{opacity:.28}
 .login-ambient .login-ambient-parallax .login-ambient-3d .login-ambient-3d-float{animation:none}
 .welcome-art .login-visual-stage{height:360px;margin:0}
 .welcome-art .login-visual-stage>.login-ambient-3d{transform:translate(-50%,-50%)}
@@ -16,6 +21,11 @@ html[data-ui-theme="focus"] .has-ecosystem-art .login-ambient-ecosystem{filter:n
 .access-page .login-story h1{font-size:clamp(28px,2.8vw,36px)}
 .access-page .access-assurance{margin-top:16px;gap:14px}
 @media(max-width:1000px){.access-page .access-login{gap:28px}.login-visual-stage{height:260px}}
+@media(max-width:900px){
+ .access-page .access-login{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:20px}
+ .access-login>.access-card{grid-row:1;justify-self:center;width:100%;max-width:480px}
+ .access-login>.login-story{justify-self:center;width:100%;max-width:560px}
+}
 @media(max-width:700px){
  .access-page .access-login{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;padding-top:12px}
  .access-login>.access-card{grid-row:1}

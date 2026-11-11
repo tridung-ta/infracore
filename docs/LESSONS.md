@@ -369,3 +369,10 @@ Triệu chứng: sau chọn người nhận và chuyển390px, click Sau không 
 - Cách sửa: options helper so semantic catalog rồi chỉ rebuild nếu đổi; phục hồi focus chỉ khi node cũ mất; refreshThrottle0 cho local catalog, không sửa upstream/debounce API.
 - Kiểm: stability16 trên2theme3viewport, assets68 và filter25 đạt; catalog thay đổi/optgroup disabled/native fallback vẫn hoạt động.
 - Phạm vi: adapter danh mục local hiện có. Không coi đây là bằng chứng mọi timeout lịch sử chung nguyên nhân; chưa host/DB hoặc remote-loader contract.
+# 11/11/2026 — Scene chuyển xuống nền bị scrim của nội dung che
+
+- Triệu chứng: ảnh3DsigninFocus gần như mất dù asset tải và stage vẫn hiện. Phân loại: FE stacking/mask.
+- Bằng chứng: scene đã chuyển vào ambientparent; rootmask ngang giảm alpha bên trái, pseudo `.login-story::before` phủ toàn story bao gồm vùng stage. Screenshot trước sửa thấy ảnh mờ, computedstyles xác nhận cả hai lớp.
+- Sửa: signin bỏ maskroot và storyscrim, giữ alpha mép ảnh; Focus tăng opacity/contrast tĩnh. Rà lại cả welcome/signin và formtablet.
+- Verify: visibility22/layout66/steps76/contrast31 đạt; xem viewport sau scrollIntoView vì ảnh fixed trong screenshotfullpage chỉ vẽ tại viewport đang đứng.
+- Phạm vi: decorative scene đã chuyển xuống ambientlayer; không suy thành lỗi mọi ảnh hoặc auth.
