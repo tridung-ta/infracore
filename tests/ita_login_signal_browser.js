@@ -1,17 +1,19 @@
 async page=>{
  const c=await page.context().browser().newContext(),p=await c.newPage(),checks=[],errors=[];
  const check=(ok,label)=>{if(!ok)throw Error(label);checks.push(label);};p.on('pageerror',e=>errors.push(e.message));
- const animations=()=>p.evaluate(()=>document.getAnimations().filter(a=>['ita-login-signal','ita-login-depth'].includes(a.animationName)) .length);
+ const animations=()=>p.evaluate(()=>document.getAnimations().filter(a=>['ita-login-signal','ita-login-depth','ita-login-orbit'].includes(a.animationName)).length);
  try{
   await c.request.get('http://127.0.0.1:18773/__fixture?caps=1');
   await p.goto('http://127.0.0.1:18773/admin.php?op=ita&act=login');await p.locator('#welcome-login').click();await p.waitForURL('**act=signin');
+  check(await p.locator('.login-ambient-packet-tail').count()===6,'Six data flows have visible directional tails');
+  check(await p.locator('.login-ambient-core-orbit').count()===2,'Central hub has two orbit layers');
   for(const theme of ['command','focus'])for(const width of [1366,768,390]){
    await p.setViewportSize({width,height:900});await p.evaluate(t=>ItaMotion.setEnabled(t==='command'),theme);
-   check(await animations()===4,theme+' signal and depth active '+width);
+   check(await animations()===6,theme+' signal, orbit and depth active '+width);
    check(await p.locator('#login-ambient').evaluate(n=>Number(getComputedStyle(n).opacity)>=.6),theme+' stronger visible backdrop '+width);
    check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),theme+' bounded layout '+width);
    check(await p.locator('#username').evaluate(n=>{const r=n.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===n;}),theme+' input remains above background '+width);
-   check(await p.evaluate(()=>document.getAnimations().filter(a=>['ita-login-signal','ita-login-depth'].includes(a.animationName)).every(a=>a.effect.getKeyframes().every(f=>Object.keys(f).every(k=>['offset','computedOffset','easing','composite','transform','opacity'].includes(k))))),theme+' only transform and opacity '+width);
+   check(await p.evaluate(()=>document.getAnimations().filter(a=>['ita-login-signal','ita-login-depth','ita-login-orbit'].includes(a.animationName)).every(a=>a.effect.getKeyframes().every(f=>Object.keys(f).every(k=>['offset','computedOffset','easing','composite','transform','opacity'].includes(k))))),theme+' only transform and opacity '+width);
    await p.screenshot({path:'.tmp/login-signal-'+theme+'-'+width+'.png',fullPage:true});
   }
   const time=await p.evaluate(()=>document.getAnimations().find(a=>a.animationName==='ita-login-signal').currentTime);await p.waitForTimeout(100);

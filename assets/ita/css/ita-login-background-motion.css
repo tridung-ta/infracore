@@ -2,7 +2,10 @@
 .login-ambient[data-running="on"] .login-ambient-packet{animation:ita-login-packet 8s linear infinite;animation-delay:var(--packet-delay)}
 .login-ambient[data-running="on"] .login-ambient-ring{animation:ita-login-signal 6s ease-out infinite;animation-delay:var(--ring-delay)}
 .login-ambient[data-running="on"] .login-ambient-depth{animation:ita-login-depth 24s ease-in-out infinite alternate}
+.login-ambient[data-running="on"] .login-ambient-core-orbit{animation:ita-login-orbit 28s linear infinite}
+.login-ambient[data-running="on"] .login-ambient-core-outer{animation-duration:40s;animation-direction:reverse}
+@keyframes ita-login-orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes ita-login-signal{0%{transform:scale(.85);opacity:0}22%{opacity:.6}100%{transform:scale(1.45);opacity:0}}
 @keyframes ita-login-depth{from{transform:translate(-8px,5px);opacity:.65}to{transform:translate(8px,-5px);opacity:1}}
 @keyframes ita-login-packet{0%{transform:translate(var(--from-x),var(--from-y));opacity:0}12%{opacity:.9}88%{opacity:.9}100%{transform:translate(var(--to-x),var(--to-y));opacity:0}}
-@media(prefers-reduced-motion:reduce){.login-ambient :is(.login-ambient-packet,.login-ambient-ring,.login-ambient-depth){animation:none!important}.login-ambient-cursor{display:none}}
+@media(prefers-reduced-motion:reduce){.login-ambient :is(.login-ambient-packet,.login-ambient-ring,.login-ambient-depth,.login-ambient-core-orbit){animation:none!important}.login-ambient-cursor{display:none}}

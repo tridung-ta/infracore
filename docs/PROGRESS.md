@@ -1440,3 +1440,7 @@ F3.UI6 [x] local, FE: live validation sau blur, sửa đúng gỡ lỗi, ngày m
 ### 11/11/2026 — F18.UI7 nền đăng nhập nổi bật hơn
 
 F18.UI7 [x] local, FE: thêm mạch lớp sâu/vòng tín hiệu, tăng độ rõ Command/Focus, giữ halo nhỏ/form rõ và toàn bộ motion gates. Signal34/background39/accesssteps76 đạt;6view mới+18view hồi quy, Smarty/node/diff/detector đạt; review không finding. Không PHP/SQL/host, chưa benchmark GPU. LOGIN_SIGNAL_VERIFY_20261111.md; commit chứa dòng này.
+
+### 11/11/2026 — F18.UI8 điểm nhấn hạ tầng và luồng sáng
+
+F18.UI8 [x] local, FE:2orbit quanhhub và6luồng có đuôi/halo nhỏ, cùng SVG/handler Command/Focus; giữ pointer/form/motion gates. Signal36/background39 đạt; matrix6view và6ảnh, Smarty/node/diff/detector đạt; review không finding. Không PHP/DB/host, chưa GPUdevice; LOGIN_CORE_VERIFY_20261111.md; commit chứa dòng này.
