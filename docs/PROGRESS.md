@@ -1464,3 +1464,7 @@ F18.UI12 [x] local, FE: ảnh3Doriginal máy chủ/laptop/switch/endpoints/icons
 ### 11/11/2026 — F18.UI13 Focus đăng nhập slate dễ nhìn
 
 F18.UI13 [x] local, FE: scoped token loginFocus bỏ trắng gắt, nền slate/chữ sáng/cyan, native dark controls; workspaceFocuskhôngđổi. Focus-slate31 đạt2theme3viewport/6ảnh, Smarty/node/diff đạt; review không finding. Detector2warningInter kếthừa giữtheobrief. LOGIN_FOCUS_SLATE_VERIFY_20261111.md; không PHP/DB/host; commit chứa dòng này.
+
+### 11/11/2026 — F18.UI14 Focus sáng khớp trước/sau đăng nhập
+
+F18.UI14 [x] local, FE: sửa cách hiểu F18.UI13, gỡ scopedslate; Command tối/Focus sáng nhất quán, shadowảnh riêngFocus. Contrast/layout31 đạt2theme3viewport/6ảnh, Smarty/node/diff đạt, review không finding. Không PHP/DB/host; LOGIN_FOCUS_MATCH_VERIFY_20261111.md; commit chứa dòng này.

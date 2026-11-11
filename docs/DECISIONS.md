@@ -288,3 +288,7 @@ User yêu cầu tiếp tục phát triển song song, đồng bộ hai giao di�
 ### 11/11/2026 — Focus login bỏ nền trắng gắt
 
 User phản hồi Focus trắng khó nhìn hơn Command trong luồng giới thiệu/đăng nhập có ảnh3D. Áp dụng slate trầm/chữ sáng/cyan ở body.login-page Focus để đồng bộ độ tương phản; đây là điều chỉnh mới thay nền trắng chỉ trong luồng truy cập. Workspace/dashboard Focus sáng vẫn giữ theo quyết định cũ. Motion preference và quyền server không đổi.
+
+### 11/11/2026 — Làm rõ: giữ Command tối, Focus sáng xuyên suốt
+
+User làm rõ cần khớp giao diện sau đăng nhập. Cách hiểu F18.UI13 đổi riêng Focuslogin sang slate không đúng ý; F18.UI14 gỡ override đó. Command tối, Focus sáng dùng palette đã duyệt cả trước/sau đăng nhập; chỉ thêm bóng ảnh để dễ phân biệt nền sáng. Quyết định này thay mục Focuslogin slate cùng ngày, không đổi motion/quyền.

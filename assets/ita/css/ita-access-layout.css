@@ -4,6 +4,7 @@
 .login-visual-stage>.login-ambient-3d{left:50%;top:50%;transform:translate(-50%,-50%)}
 .login-visual-stage>.login-ambient-3d.has-ecosystem-art{width:100%;height:100%}
 .has-ecosystem-art .login-ambient-3d-world{transform:rotateX(-4deg) rotateY(-8deg) scale(.92)}
+html[data-ui-theme="focus"] .has-ecosystem-art .login-ambient-ecosystem{filter:drop-shadow(0 12px 16px var(--ita-art-shadow))}
 .welcome-art .login-visual-stage{height:360px;margin:0}
 .welcome-art .login-visual-stage>.login-ambient-3d{transform:translate(-50%,-50%)}
 .welcome-art.has-3d-stage .welcome-diagram{display:none}
