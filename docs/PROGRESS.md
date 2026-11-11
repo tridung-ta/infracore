@@ -1495,3 +1495,6 @@ F18.UI22 [x] local, FE: bước3cardcenter, role/scope và grants2cột, footera
 ### 11/11/2026 — F18.UI23 vùng chữ rõ, hài hòa
 
 F18.UI23 [x] local, FE: thay fuzzyheadingmask bằng nềnđọcđặc/tokens, viền1px/bo16px thốngnhất, giảmhaze và tăngchữ; storycopykhôngchestage. Browser130+47+66+17 đạt2theme3viewport/contrast>=4.5, ảnh/reviewđạt; detectorchỉInterpinned. Không PHP/DB/host; ACCESS_READING_VERIFY_20261111.md; commit chứa dòng này.
+### 11/11/2026 — F18.UI24 bố cục mở, bỏ hộp đọc
+
+F18.UI24 [x] local, FE: theo yêu cầu user thay surfaceUI23 bằng nềntrongsuốt/khôngviền; phâncấpqua spacing/separator, maskchỉSVG giữtextquiet/ảnhkhôngmờ. Browser130+66+47 đạt2theme3viewport, ảnh/reviewđạt; detectorchỉInterpinned. Không PHP/DB/host; ACCESS_OPEN_LAYOUT_VERIFY_20261111.md; commit chứa dòng này.

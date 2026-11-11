@@ -20,9 +20,9 @@ async page=>{
    const reading=await p.evaluate(view=>{
     const selectors=view==='login'?['.welcome-copy','.access-overview']:view==='signin'?['.login-story-copy','.access-assurance']:['.roles-heading'];
     const rgb=s=>s.match(/[\d.]+/g).slice(0,3).map(Number),lum=c=>c.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0),ratio=(a,b)=>{const x=lum(rgb(a)),y=lum(rgb(b));return(Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
-    return selectors.map(selector=>{const e=document.querySelector(selector),s=getComputedStyle(e);return{solid:s.backgroundColor!=='rgba(0, 0, 0, 0)'&&s.backgroundImage==='none'&&s.backdropFilter==='none',contrast:[...e.querySelectorAll('h1,h2,p,span,strong')].every(n=>ratio(getComputedStyle(n).color,s.backgroundColor)>=4.5),mask:getComputedStyle(e,'::before').display==='none'||getComputedStyle(e,'::before').content==='none'};});
+    return selectors.map(selector=>{const e=document.querySelector(selector),s=getComputedStyle(e);return{solid:s.backgroundColor==='rgba(0, 0, 0, 0)'&&s.backgroundImage==='none'&&s.backdropFilter==='none'&&s.borderLeftWidth==='0px'&&s.borderRightWidth==='0px'&&s.borderBottomWidth==='0px'&&s.borderRadius==='0px',contrast:[...e.querySelectorAll('h1,h2,p,span,strong')].every(n=>ratio(getComputedStyle(n).color,getComputedStyle(document.body).backgroundColor)>=4.5),mask:getComputedStyle(e,'::before').display==='none'||getComputedStyle(e,'::before').content==='none'};});
    },view);
-   check(reading.every(r=>r.solid),theme+width+view+' opaque reading surfaces without blur');
+   check(reading.every(r=>r.solid),theme+width+view+' unboxed transparent reading regions without blur');
    check(reading.every(r=>r.contrast),theme+width+view+' reading text contrast at least 4.5');
    check(reading.every(r=>r.mask),theme+width+view+' no fuzzy heading masks');
    await p.screenshot({path:'.tmp/access-build/steps-'+theme+'-'+view+'-'+width+'.png',fullPage:true});

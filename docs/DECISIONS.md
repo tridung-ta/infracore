@@ -292,3 +292,6 @@ User phản hồi Focus trắng khó nhìn hơn Command trong luồng giới thi
 ### 11/11/2026 — Làm rõ: giữ Command tối, Focus sáng xuyên suốt
 
 User làm rõ cần khớp giao diện sau đăng nhập. Cách hiểu F18.UI13 đổi riêng Focuslogin sang slate không đúng ý; F18.UI14 gỡ override đó. Command tối, Focus sáng dùng palette đã duyệt cả trước/sau đăng nhập; chỉ thêm bóng ảnh để dễ phân biệt nền sáng. Quyết định này thay mục Focuslogin slate cùng ngày, không đổi motion/quyền.
+### 11/11/2026 — Vùng chữ mở thay hộp đọc
+
+User phản hồi các ô vuông UI23 không phù hợp, muốn hòa nền hoặc bỏ viền. UI24 bỏ nềnđặc/viền/bo ở phần giới thiệu, storycopy, headingphânquyền, overview và assurance; dùng spacing/separator và chỉ giảm lineworkSVG phía sau chữ. Không khôi phục vệttrắngmờ, không maskảnh3D. Giữ surfaceform/cardxácnhận để thao tác rõ. Quyết định này thay hộpđọcUI23 trong luồngtruycập, không mở rộng sang dashboard hoặc backend.
