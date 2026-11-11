@@ -13,6 +13,7 @@
 .login-ambient-packet-tail{fill:none;stroke:var(--ita-accent);stroke-width:2.4;stroke-linecap:round;opacity:.7}
 .login-ambient-core-orbit{fill:none;stroke:var(--ita-accent);stroke-width:1.5;opacity:.65;transform-box:view-box;transform-origin:830px 440px}
 .login-ambient-core-outer{stroke-width:2;opacity:.4}
+.login-ambient-pointer-orbit{transform-box:view-box;transform-origin:830px 440px}
 .login-ambient-core-orbit .login-ambient-orbit-point{fill:var(--ita-accent);stroke:none}
 .login-ambient-circuits{fill:none;stroke:var(--ita-accent);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;opacity:.5}
 .login-ambient-circuits circle{fill:var(--ita-accent);stroke:none}

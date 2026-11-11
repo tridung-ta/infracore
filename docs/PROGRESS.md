@@ -1444,3 +1444,7 @@ F18.UI7 [x] local, FE: thêm mạch lớp sâu/vòng tín hiệu, tăng độ r�
 ### 11/11/2026 — F18.UI8 điểm nhấn hạ tầng và luồng sáng
 
 F18.UI8 [x] local, FE:2orbit quanhhub và6luồng có đuôi/halo nhỏ, cùng SVG/handler Command/Focus; giữ pointer/form/motion gates. Signal36/background39 đạt; matrix6view và6ảnh, Smarty/node/diff/detector đạt; review không finding. Không PHP/DB/host, chưa GPUdevice; LOGIN_CORE_VERIFY_20261111.md; commit chứa dòng này.
+
+### 11/11/2026 — F18.UI9 hội tụ và xoay theo con trỏ
+
+F18.UI9 [x] local, FE:3luồng vềhub, lớp mạch trôi ngang2chiều vàorbit offset360theoatan2chuột; không quayform/đổihalo. Signal44/background39 đạt Command/Focus1366/768/390,6ảnh; Smarty/node2file/diff/detector đạt; review không finding. Không PHP/DB/host/GPUdevice; LOGIN_CONVERGENCE_VERIFY_20261111.md; commit chứa dòng này.
