@@ -1436,3 +1436,7 @@ F3.UI5 [x] local, FE: giữ instance khi catalog không đổi; bỏ local-searc
 ### 11/11/2026 — F3.UI6 báo lỗi tại trường nhập tài sản
 
 F3.UI6 [x] local, FE: live validation sau blur, sửa đúng gỡ lỗi, ngày mua kiểm lại bảo hành; không POST/tự sửa giá trị/cướp focus. Dùng chung live/submit và Command/Focus. Live86/assets68/license32 browser đạt; pure PHP39, node2file/Smarty/diff đạt, review không finding. Matrix2theme3viewport và6ảnh; ASSET_LIVE_VALIDATION_VERIFY_20261111.md. Không PHP/DB/host; commit chứa dòng này.
+
+### 11/11/2026 — F18.UI7 nền đăng nhập nổi bật hơn
+
+F18.UI7 [x] local, FE: thêm mạch lớp sâu/vòng tín hiệu, tăng độ rõ Command/Focus, giữ halo nhỏ/form rõ và toàn bộ motion gates. Signal34/background39/accesssteps76 đạt;6view mới+18view hồi quy, Smarty/node/diff/detector đạt; review không finding. Không PHP/SQL/host, chưa benchmark GPU. LOGIN_SIGNAL_VERIFY_20261111.md; commit chứa dòng này.

@@ -1,0 +1,24 @@
+async page=>{
+ const c=await page.context().browser().newContext(),p=await c.newPage(),checks=[],errors=[];
+ const check=(ok,label)=>{if(!ok)throw Error(label);checks.push(label);};p.on('pageerror',e=>errors.push(e.message));
+ const animations=()=>p.evaluate(()=>document.getAnimations().filter(a=>['ita-login-signal','ita-login-depth'].includes(a.animationName)) .length);
+ try{
+  await c.request.get('http://127.0.0.1:18773/__fixture?caps=1');
+  await p.goto('http://127.0.0.1:18773/admin.php?op=ita&act=login');await p.locator('#welcome-login').click();await p.waitForURL('**act=signin');
+  for(const theme of ['command','focus'])for(const width of [1366,768,390]){
+   await p.setViewportSize({width,height:900});await p.evaluate(t=>ItaMotion.setEnabled(t==='command'),theme);
+   check(await animations()===4,theme+' signal and depth active '+width);
+   check(await p.locator('#login-ambient').evaluate(n=>Number(getComputedStyle(n).opacity)>=.6),theme+' stronger visible backdrop '+width);
+   check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),theme+' bounded layout '+width);
+   check(await p.locator('#username').evaluate(n=>{const r=n.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===n;}),theme+' input remains above background '+width);
+   check(await p.evaluate(()=>document.getAnimations().filter(a=>['ita-login-signal','ita-login-depth'].includes(a.animationName)).every(a=>a.effect.getKeyframes().every(f=>Object.keys(f).every(k=>['offset','computedOffset','easing','composite','transform','opacity'].includes(k))))),theme+' only transform and opacity '+width);
+   await p.screenshot({path:'.tmp/login-signal-'+theme+'-'+width+'.png',fullPage:true});
+  }
+  const time=await p.evaluate(()=>document.getAnimations().find(a=>a.animationName==='ita-login-signal').currentTime);await p.waitForTimeout(100);
+  check(await p.evaluate(t=>document.getAnimations().find(a=>a.animationName==='ita-login-signal').currentTime>t,time),'Signal animation time advances');
+  await p.emulateMedia({reducedMotion:'reduce'});await p.waitForFunction(()=>document.getElementById('login-ambient').dataset.running==='off');check(await animations()===0,'Reduced motion stops new animations');
+  await p.emulateMedia({reducedMotion:'no-preference'});await p.waitForFunction(()=>document.getElementById('login-ambient').dataset.running==='on');
+  await p.evaluate(()=>{window.UI_MOTION_ENABLED=false;dispatchEvent(new Event('ita:motion'));});check(await animations()===0,'Global off stops new animations');
+  check(errors.length===0,'No JS errors');return{checks:checks.length,results:checks,scope:'Actual app fixture with fake transport; no DB/host'};
+ }finally{await c.close();}
+}
