@@ -12,10 +12,17 @@ body.sidebar-collapsed .motion-toggle::after{content:'FX';font-size:12px}
 @media(prefers-reduced-motion:no-preference){body[data-ticket-motion="on"] #lifecycle-detail:not([hidden]){animation:lifecycle-detail-in 180ms ease-out}}
 @keyframes lifecycle-detail-in{from{opacity:.6;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 html.ita-theme-sliding{overflow-x:clip}
-/* A restrained zoom dissolve, anchored at the theme control, leaves layout intact. */
+/* A signal scan acknowledges the mode change without moving the composition. */
+.ita-theme-scan{position:fixed;left:0;top:0;width:2px;height:100dvh;background:var(--ita-accent);box-shadow:0 0 16px var(--ita-accent);pointer-events:none;view-transition-name:ita-theme-scan}
+html.ita-theme-transition{--ita-scan-from:0px;--ita-scan-to:100vw}
+html.ita-theme-transition[data-theme-direction="command"]{--ita-scan-from:100vw;--ita-scan-to:0px}
 html[data-ita-theme="a"].ita-theme-transition[data-theme-direction] #main{view-transition-name:none}
-html[data-ita-theme="a"].ita-theme-transition::view-transition-group(root){animation-duration:560ms}
-html[data-ita-theme="a"].ita-theme-transition::view-transition-old(root){animation:ita-theme-out 120ms ease-out both;transform-origin:var(--ita-theme-origin,50% 50%);mix-blend-mode:normal}
-html[data-ita-theme="a"].ita-theme-transition::view-transition-new(root){animation:ita-theme-in 560ms cubic-bezier(.22,1,.36,1) both;transform-origin:var(--ita-theme-origin,50% 50%);mix-blend-mode:normal}
-@keyframes ita-theme-out{from{transform:scale(1);opacity:1}to{transform:scale(1.025);opacity:0}}
-@keyframes ita-theme-in{from{transform:scale(.98);opacity:0}to{transform:scale(1);opacity:1}}
+html[data-ita-theme="a"].ita-theme-transition::view-transition-group(root){animation-duration:620ms;z-index:0}
+html[data-ita-theme="a"].ita-theme-transition::view-transition-old(root){animation:ita-theme-out 180ms ease-out both;mix-blend-mode:normal}
+html[data-ita-theme="a"].ita-theme-transition::view-transition-new(root){animation:ita-theme-in 420ms ease-out 60ms both;mix-blend-mode:normal}
+html.ita-theme-transition::view-transition-group(ita-theme-scan){animation:none;z-index:2}
+html.ita-theme-transition::view-transition-old(ita-theme-scan){display:none}
+html.ita-theme-transition::view-transition-new(ita-theme-scan){animation:ita-theme-scan 620ms cubic-bezier(.4,0,.2,1) both;mix-blend-mode:normal}
+@keyframes ita-theme-out{from{opacity:1}to{opacity:0}}
+@keyframes ita-theme-in{from{opacity:0}to{opacity:1}}
+@keyframes ita-theme-scan{0%{transform:translateX(var(--ita-scan-from));opacity:0}15%,75%{opacity:.65}100%{transform:translateX(var(--ita-scan-to));opacity:0}}

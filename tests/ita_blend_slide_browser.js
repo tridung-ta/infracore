@@ -10,7 +10,7 @@ async page=>{
    await p.waitForFunction(()=>document.querySelector('.has-ecosystem-art'));
    for(const command of [false,true]){
     await p.evaluate(v=>ItaMotion.setEnabled(v),command);
-    check(await p.evaluate(()=>document.body.getAnimations().some(a=>a.effect.getKeyframes().some(k=>String(k.transform).includes('scale(')))),'slide starts '+width+command);
+    check(await p.evaluate(()=>document.body.getAnimations().some(a=>a.effect.getKeyframes().some(k=>k.opacity!==undefined))),'slide starts '+width+command);
     await settle();
     check(await p.evaluate(()=>!document.documentElement.classList.contains('ita-theme-sliding')&&document.documentElement.scrollWidth<=innerWidth+1),'slide cleans up and bounded '+width+command);
     const style=await p.locator('.login-ambient-ecosystem').evaluate(e=>{const s=getComputedStyle(e);return{mask:s.maskImage,filter:s.filter,transform:s.transform,opacity:+s.opacity};});
@@ -48,7 +48,7 @@ async page=>{
   await p.evaluate(()=>{window.UI_MOTION_ENABLED=true;ItaMotion.setEnabled(true);});
   await p.waitForTimeout(450);await p.evaluate(()=>scrollTo(0,500));
   const before=await p.locator('#sidebar').boundingBox();
-  await p.evaluate(()=>{ItaMotion.setEnabled(false);const a=document.getElementById('main').getAnimations().find(a=>a.effect.getKeyframes().some(k=>String(k.transform).includes('scale(')));a.pause();a.currentTime=200;});
+  await p.evaluate(()=>{ItaMotion.setEnabled(false);const a=document.getElementById('main').getAnimations().find(a=>a.effect.getKeyframes().some(k=>k.opacity!==undefined));a.pause();a.currentTime=200;});
   const during=await p.locator('#sidebar').boundingBox();
   check(Math.abs(before.y-during.y)<1&&Math.abs(before.height-during.height)<1,'scrolled workspace keeps fixed sidebar geometry during slide');
   check(await p.evaluate(()=>getComputedStyle(document.body).transform==='none'),'workspace body never becomes fixed containing block');

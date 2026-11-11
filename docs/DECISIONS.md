@@ -298,3 +298,6 @@ User phản hồi các ô vuông UI23 không phù hợp, muốn hòa nền hoặ
 ### 11/11/2026 — Nền PCB tự động, foreground3D độc lập
 
 User thay yêu cầu trước: nền mạch phải chuyển động nhanh/rõ tự động, không theo con trỏ; hình3D gắn với nội dung/nútĐăngnhập và bố cục. UI25 thay sharedpointerplaneUI16/UI20 bằng circuitcontroller độc lập và scene trong normalflow. Giữ palette, bố cục mởUI24, form/CSRF/quyềnserver. Không xóa controller/topologycũ, không áp nền này lên workspace. 16flowdesktop/8mobile, pause theo global/reduced/hidden; không có mousehalo. SVGboard geometry theo ảnhthamkhảo, không coi là dữ liệu networkthật.
+### 11/11/2026 — Chuyển theme theo nền PCB
+
+Theo yêu cầu user giữ nền/bố cục mới và chỉ đổi hiệu ứng: UI26 thayzoomdissolve bằng vệtquétcyan/fade, không chuyển vị trí hoặc thu/phóng giao diện. Guard nhạy cảm/reduced/network giữ. Heroannotations được user yêu cầu tiếp theo là phần FE riêng, không mở rộng form/quyền.
