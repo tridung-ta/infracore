@@ -1468,3 +1468,6 @@ F18.UI13 [x] local, FE: scoped token loginFocus bỏ trắng gắt, nền slate/
 ### 11/11/2026 — F18.UI14 Focus sáng khớp trước/sau đăng nhập
 
 F18.UI14 [x] local, FE: sửa cách hiểu F18.UI13, gỡ scopedslate; Command tối/Focus sáng nhất quán, shadowảnh riêngFocus. Contrast/layout31 đạt2theme3viewport/6ảnh, Smarty/node/diff đạt, review không finding. Không PHP/DB/host; LOGIN_FOCUS_MATCH_VERIFY_20261111.md; commit chứa dòng này.
+### 11/11/2026 — F18.UI15 hòa nền và slide theme
+
+F18.UI15 [x] local, FE: bỏ tilt/bob ảnh, mép mờ hòa nền, mouse dịch nhẹ; Command/Focus slide hai hướng420ms, giữ form/focus và motion gates. Browser36+31+53 đạt,6ảnh blend, đã nhìn desktop2theme/mobileFocus; node/diff/detector đạt. Không PHP/DB/host; LOGIN_BLEND_SLIDE_VERIFY_20261111.md. Commit chứa dòng này; gói upload26file trước đó chưa có thay đổi này.

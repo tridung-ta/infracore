@@ -11,3 +11,4 @@ body.sidebar-collapsed .motion-toggle::after{content:'FX';font-size:12px}
 
 @media(prefers-reduced-motion:no-preference){body[data-ticket-motion="on"] #lifecycle-detail:not([hidden]){animation:lifecycle-detail-in 180ms ease-out}}
 @keyframes lifecycle-detail-in{from{opacity:.6;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+html.ita-theme-sliding{overflow-x:clip}

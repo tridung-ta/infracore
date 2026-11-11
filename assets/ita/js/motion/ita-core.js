@@ -1,7 +1,7 @@
 (() => {
  'use strict';
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'),registrations=[],animations=new Set();
- let preference=true,lastTheme='';
+ let preference=true,lastTheme='',themeSlide=null;
  try{preference=localStorage.getItem('ita.motion')!=='off';}catch(error){}
  const enabled=()=>window.UI_MOTION_ENABLED!==false&&preference&&!reduced.matches&&!document.hidden;
  // User-approved exception: Focus keeps task motion off, but may drift its backdrop.
@@ -44,14 +44,23 @@
   registrations.push(record);if(enabled())record.observer.observe(target,{childList:true,attributes:true,attributeFilter:['hidden','open']});
   if(active(record))play(target);
  }
- function setEnabled(value){preference=Boolean(value);try{localStorage.setItem('ita.motion',preference?'on':'off');}catch(error){}refresh();
-  if(enabled()){for(const button of document.querySelectorAll('[data-motion-toggle]'))animate(button,[{transform:'scale(.96)',opacity:.65},{transform:'scale(1)',opacity:1}],{duration:260,easing:'ease-out'});}
+ function stopThemeSlide(){themeSlide?.cancel();themeSlide=null;document.documentElement.classList.remove('ita-theme-sliding');}
+ function setEnabled(value){
+  const next=Boolean(value),changed=next!==preference;stopThemeSlide();preference=next;
+  try{localStorage.setItem('ita.motion',preference?'on':'off');}catch(error){}refresh();
+  // A live slide avoids screenshots of passwords, dialogs or license keys.
+  if(changed&&window.UI_MOTION_ENABLED!==false&&!reduced.matches&&!document.hidden&&!matchMedia('(prefers-contrast: more)').matches&&typeof document.body.animate==='function'){
+   document.documentElement.classList.add('ita-theme-sliding');
+   const surface=document.getElementById('main')||document.body;
+   themeSlide=surface.animate([{transform:`translateX(${next?-40:40}px)`,opacity:.7},{transform:'translateX(0)',opacity:1}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'});
+   const current=themeSlide;current.finished.catch(()=>{}).finally(()=>{if(themeSlide===current){themeSlide=null;document.documentElement.classList.remove('ita-theme-sliding');}});
+  }
  }
  window.ItaMotion={register,play,animate,cancel,setEnabled,enabled,ambientEnabled,commandAmbientEnabled,refresh};
  document.querySelectorAll('[data-motion-toggle]').forEach(button=>button.addEventListener('click',()=>setEnabled(!preference)));
- reduced.addEventListener('change',refresh);
- document.addEventListener('visibilitychange',refresh);
- addEventListener('pagehide',()=>{cancel();document.documentElement.dataset.focusGalaxy='off';document.documentElement.dataset.commandAmbient='off';registrations.forEach(record=>record.observer.disconnect());});
+ reduced.addEventListener('change',()=>{stopThemeSlide();refresh();});
+ document.addEventListener('visibilitychange',()=>{stopThemeSlide();refresh();});
+ addEventListener('pagehide',()=>{stopThemeSlide();cancel();document.documentElement.dataset.focusGalaxy='off';document.documentElement.dataset.commandAmbient='off';registrations.forEach(record=>record.observer.disconnect());});
  addEventListener('pageshow',event=>{if(event.persisted)refresh();});
  addEventListener('ita:view',()=>{cancel();syncGalaxy();for(const record of registrations)if(active(record))play(record.target);});
  refresh();

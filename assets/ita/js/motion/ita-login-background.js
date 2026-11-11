@@ -36,7 +36,7 @@
   plane.style.transform=`translate3d(${shiftX}px,${shiftY}px,0)`;lastX=shiftX;lastY=shiftY;
   if(world&&(!stage||stageVisible)){
    const illustrated=scene?.classList.contains('has-ecosystem-art');
-   world.style.transform=illustrated?`rotateX(${-4+(y/innerHeight-.5)*12}deg) rotateY(${-8+(x/innerWidth-.5)*24}deg) scale(.92)`:`rotateX(${-18+(y/innerHeight-.5)*20}deg) rotateY(${-24+(x/innerWidth-.5)*48}deg)`;
+   world.style.transform=illustrated?`translate3d(${(x/innerWidth-.5)*16}px,${(y/innerHeight-.5)*12}px,0)`:`rotateX(-18deg) rotateY(-24deg) translate3d(${(x/innerWidth-.5)*12}px,${(y/innerHeight-.5)*8}px,0)`;
   }
   cursor.style.transform=`translate3d(${x}px,${y}px,0)`;cursor.style.opacity='1';
  }
