@@ -34,10 +34,34 @@
   const refs=(input.getAttribute('aria-describedby')||'').split(/\s+/).filter(id=>id&&id!==input.id+'-error');
   if(refs.length)input.setAttribute('aria-describedby',refs.join(' '));else input.removeAttribute('aria-describedby');
  }
- document.addEventListener('reset',event=>{for(const input of event.target.querySelectorAll('input,textarea,select'))clearError(input);});
- document.addEventListener('input',event=>{const input=event.target;if(typeof input.setCustomValidity==='function')clearError(input);for(const pair of [['edit-purchase_date','edit-warranty_end'],['license-start','license-expire']])if(pair.includes(input.id)){const end=document.getElementById(pair[1]);if(end)clearError(end);}});
- document.addEventListener('invalid',event=>{
-  const input=event.target;input.setAttribute('aria-invalid','true');
+ const touched=new WeakSet();
+ const liveAsset=input=>input?.matches('input[name],textarea[name]')&&input.form?.id==='asset-edit-form';
+ function assetRules(input){
+  input.setCustomValidity('');
+  if(input.required&&['text','search','textarea'].includes(input.type)&&!input.value.trim())input.setCustomValidity('Vui lòng nhập nội dung, không chỉ khoảng trắng.');
+  if(input.id==='edit-purchase_price'&&input.value&&!/^(?:0|[1-9][0-9]{0,15})(?:\.[0-9]{1,2})?$/.test(input.value.trim()))input.setCustomValidity('Giá mua không âm, tối đa 16 chữ số và 2 số thập phân; dùng dấu chấm.');
+  const purchase=document.getElementById('edit-purchase_date');
+  if(input.id==='edit-warranty_end'&&purchase?.value&&input.value&&input.value<purchase.value)input.setCustomValidity('Ngày hết bảo hành không được trước ngày mua.');
+ }
+ function validateAsset(input){
+  prepare(input);assetRules(input);
+  if(input.validity.valid)clearError(input);else showError(input);
+ }
+ document.addEventListener('reset',event=>{for(const input of event.target.querySelectorAll('input,textarea,select')){clearError(input);touched.delete(input);}});
+ document.addEventListener('focusout',event=>{
+  const input=event.target;if(!liveAsset(input)||input.disabled)return;
+  touched.add(input);validateAsset(input);
+ });
+ document.addEventListener('input',event=>{
+  const input=event.target;
+  if(liveAsset(input)&&touched.has(input))validateAsset(input);else if(typeof input.setCustomValidity==='function')clearError(input);
+  for(const pair of [['edit-purchase_date','edit-warranty_end'],['license-start','license-expire']])if(pair.includes(input.id)){
+   const end=document.getElementById(pair[1]);
+   if(end){if(liveAsset(end)&&(touched.has(end)||end.value))validateAsset(end);else clearError(end);}
+  }
+ });
+ function showError(input){
+  input.setAttribute('aria-invalid','true');
   const label=input.labels?.[0]?.textContent.trim()||'Trường này',v=input.validity;
   let reason='Giá trị chưa đúng định dạng. Hãy kiểm tra hướng dẫn bên dưới trường.';
   if(v.customError)reason=input.validationMessage;
@@ -53,18 +77,17 @@
   if(!input.id)return;
   let note=document.getElementById(input.id+'-error');
   if(!note){note=document.createElement('small');note.id=input.id+'-error';note.className='danger-text';note.setAttribute('role','alert');input.after(note);input.setAttribute('aria-describedby',((input.getAttribute('aria-describedby')||'')+' '+note.id).trim());}
-  note.textContent=`${label}: ${reason}`;
- },true);
+  const message=`${label}: ${reason}`;if(note.textContent!==message)note.textContent=message;
+ }
+ document.addEventListener('invalid',event=>{if(liveAsset(event.target))touched.add(event.target);showError(event.target);},true);
  document.addEventListener('submit',event=>{
   const form=event.target;if(!(form instanceof HTMLFormElement))return;
   for(const input of form.querySelectorAll('input,textarea,select')){
    if(input.disabled||input.type==='password'||input.type==='hidden')continue;
    prepare(input);input.setCustomValidity('');
    if(input.required&&['text','search','textarea'].includes(input.type)&&!input.value.trim())input.setCustomValidity('Vui lòng nhập nội dung, không chỉ khoảng trắng.');
-   if(input.id==='edit-purchase_price'&&input.value&&!/^(?:0|[1-9][0-9]{0,15})(?:\.[0-9]{1,2})?$/.test(input.value.trim()))input.setCustomValidity('Giá mua không âm, tối đa 16 chữ số và 2 số thập phân; dùng dấu chấm.');
+   if(input.form?.id==='asset-edit-form')assetRules(input);
   }
-  const from=form.querySelector('#edit-purchase_date'),to=form.querySelector('#edit-warranty_end');
-  if(from?.value&&to?.value&&to.value<from.value)to.setCustomValidity('Ngày hết bảo hành không được trước ngày mua.');
   const start=form.querySelector('#license-start'),expiry=form.querySelector('#license-expire');
   if(start?.value&&expiry?.value&&expiry.value<start.value)expiry.setCustomValidity('Ngày hết hạn phải từ ngày bắt đầu trở đi.');
   if(!form.reportValidity()){event.preventDefault();event.stopImmediatePropagation();}

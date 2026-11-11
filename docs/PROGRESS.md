@@ -1432,3 +1432,7 @@ F3.UI4 [x] local, FE: preview trước/sau cập nhật theo form, không POST k
 ### 10/11/2026 — F3.UI5 ổn định dropdown hai giao diện
 
 F3.UI5 [x] local, FE: giữ instance khi catalog không đổi; bỏ local-search callback300ms gây mở lại menu cũ sau blur; chỉ restore focus khi control bị tháo. Có trace/tái hiện độc lập, stability16/assets68/filter25 đạt, node4file/Smarty/diff đạt, review không finding. Command/Focus1366/768/390. Không kết luận mọi timeout cũ chung nguyên nhân; ASSET_FILTER_STABILITY_VERIFY_20261110.md. Không PHP/DB/host; commit chứa dòng này.
+
+### 11/11/2026 — F3.UI6 báo lỗi tại trường nhập tài sản
+
+F3.UI6 [x] local, FE: live validation sau blur, sửa đúng gỡ lỗi, ngày mua kiểm lại bảo hành; không POST/tự sửa giá trị/cướp focus. Dùng chung live/submit và Command/Focus. Live86/assets68/license32 browser đạt; pure PHP39, node2file/Smarty/diff đạt, review không finding. Matrix2theme3viewport và6ảnh; ASSET_LIVE_VALIDATION_VERIFY_20261111.md. Không PHP/DB/host; commit chứa dòng này.
