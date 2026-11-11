@@ -1486,3 +1486,6 @@ F18.UI19 [x] local, FE: slide±100%760ms/scale.985 snapshot, bỏ grayfade; nút
 ### 11/11/2026 — F18.UI20 ảnh chuyển vị trí và cursor mượt
 
 F18.UI20 [x] local, FE: geometryhandoff6giây qua nativePOST, FLIPscene520ms; sharedplane lerphữu hạn và cursor120pxbámtâm. Browser17+53+66 đạt, resize/gates/form/bounds; ảnhgiữaentry/node/diff/detector và review đạt. Không PHP/DB/host; ART_CONTINUITY_VERIFY_20261111.md; commit chứa dòng này.
+### 11/11/2026 — F18.UI21 đổi sang zoom dissolve
+
+F18.UI21 [x] local, FE: thaytrượt bằng zoomdissolve560ms tâm nút/exit120ms, fallbackscale/fade340ms; khôngđổilayout. Browsertheme50/fallback50/layout66 đạt; midpoint/node/diff/detector/review đạt. Không PHP/DB/host; THEME_DISSOLVE_VERIFY_20261111.md; commit chứa dòng này.

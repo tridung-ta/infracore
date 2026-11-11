@@ -12,12 +12,10 @@ body.sidebar-collapsed .motion-toggle::after{content:'FX';font-size:12px}
 @media(prefers-reduced-motion:no-preference){body[data-ticket-motion="on"] #lifecycle-detail:not([hidden]){animation:lifecycle-detail-in 180ms ease-out}}
 @keyframes lifecycle-detail-in{from{opacity:.6;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 html.ita-theme-sliding{overflow-x:clip}
-/* One authored slide across the complete theme, including the background. */
-html[data-ita-theme="a"].ita-theme-transition{--ita-slide-enter:100%;--ita-slide-exit:-100%}
-html[data-ita-theme="a"].ita-theme-transition[data-theme-direction="command"]{--ita-slide-enter:-100%;--ita-slide-exit:100%}
+/* A restrained zoom dissolve, anchored at the theme control, leaves layout intact. */
 html[data-ita-theme="a"].ita-theme-transition[data-theme-direction] #main{view-transition-name:none}
-html[data-ita-theme="a"].ita-theme-transition::view-transition-group(root){animation-duration:760ms}
-html[data-ita-theme="a"].ita-theme-transition::view-transition-old(root){animation:ita-theme-out 760ms cubic-bezier(.65,0,.35,1) both;mix-blend-mode:normal}
-html[data-ita-theme="a"].ita-theme-transition::view-transition-new(root){animation:ita-theme-in 760ms cubic-bezier(.65,0,.35,1) both;mix-blend-mode:normal}
-@keyframes ita-theme-out{from{transform:translateX(0) scale(1);opacity:1}to{transform:translateX(var(--ita-slide-exit)) scale(.985);opacity:1}}
-@keyframes ita-theme-in{from{transform:translateX(var(--ita-slide-enter)) scale(.985)}to{transform:translateX(0) scale(1)}}
+html[data-ita-theme="a"].ita-theme-transition::view-transition-group(root){animation-duration:560ms}
+html[data-ita-theme="a"].ita-theme-transition::view-transition-old(root){animation:ita-theme-out 120ms ease-out both;transform-origin:var(--ita-theme-origin,50% 50%);mix-blend-mode:normal}
+html[data-ita-theme="a"].ita-theme-transition::view-transition-new(root){animation:ita-theme-in 560ms cubic-bezier(.22,1,.36,1) both;transform-origin:var(--ita-theme-origin,50% 50%);mix-blend-mode:normal}
+@keyframes ita-theme-out{from{transform:scale(1);opacity:1}to{transform:scale(1.025);opacity:0}}
+@keyframes ita-theme-in{from{transform:scale(.98);opacity:0}to{transform:scale(1);opacity:1}}
