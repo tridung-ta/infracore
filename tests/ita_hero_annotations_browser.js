@@ -10,6 +10,9 @@ async page=>{
    check(await p.locator('.hero-art-notes').evaluate(e=>e.inert&&getComputedStyle(e).pointerEvents==='none')&&await p.locator('.hero-art-notes a,.hero-art-notes button').count()===0,'decorative notes do not impersonate shortcuts '+width+command);
    if(width>=1200){
     const copy=await p.locator('.welcome-copy').boundingBox(),cta=await p.locator('#welcome-login').boundingBox();
+    const art=await p.locator('.login-visual-stage').boundingBox(),legend=await p.locator('.hero-art-notes').boundingBox();
+    check(art.x-copy.x-copy.width>=16&&art.x-copy.x-copy.width<=32&&art.width>=copy.width*1.4,'compact center gutter and larger illustration '+width+command);
+    check(legend.y>=art.y+art.height&&legend.x>=art.x&&legend.x+legend.width<=art.x+art.width,'legend anchored below image '+width+command);
     for(const note of await p.locator('.hero-art-notes li').all()){
      const r=await note.boundingBox();check(r.x>=copy.x+copy.width&&!(r.x<cta.x+cta.width&&r.x+r.width>cta.x&&r.y<cta.y+cta.height&&r.y+r.height>cta.y),'note avoids copy and CTA '+width+command);
     }

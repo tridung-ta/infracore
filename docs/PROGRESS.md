@@ -1507,3 +1507,6 @@ F18.UI26 [x] local, FE: scan620ms và fade, không dịch/zoomnội dung; fallba
 ### 11/11/2026 — F18.UI27 chú thích gutter cạnh ảnh
 
 F18.UI27 [x] local, FE:3chúthích/icon/leaderline static trongdesktopgutter>=1200px, narrowhidden; khôngkhung/shortcut hoặc đổi form. Browser53+130 đạt2theme5widths/3steps, ảnh/diff/reviewđạt; detectorInter/scanaccent theo brief. Không PHP/DB/host; HERO_ANNOTATIONS_VERIFY_20261111.md; commit chứa dòng này.
+### 11/11/2026 — F18.UI28 cân tỷ lệ vùng giữa hero
+
+F18.UI28 [x] local, FE: widehero420pxcopy/gap24/artstage500; legendvềflowdướiảnh, narrowgiữnguyên. Browser61+130 đạt2theme5widths/3steps; ảnh/diff/reviewđạt, detectorInter/scanaccenttheobrief. Không PHP/DB/host; HERO_BALANCE_VERIFY_20261111.md; commit chứa dòng này.

@@ -301,3 +301,6 @@ User thay yêu cầu trước: nền mạch phải chuyển động nhanh/rõ t�
 ### 11/11/2026 — Chuyển theme theo nền PCB
 
 Theo yêu cầu user giữ nền/bố cục mới và chỉ đổi hiệu ứng: UI26 thayzoomdissolve bằng vệtquétcyan/fade, không chuyển vị trí hoặc thu/phóng giao diện. Guard nhạy cảm/reduced/network giữ. Heroannotations được user yêu cầu tiếp theo là phần FE riêng, không mở rộng form/quyền.
+### 11/11/2026 — Tỷ lệ hero thay chúthích đứng giữa
+
+User khoanhvùnggiữa UI27 vẫntrống. UI28 dùng widegrid420px+remaining/gap24 và stage500px; gom legend xuốngảnh, ẩn leader cũ. Không lấp bằng khung/thốngkê/chi tiết giả. Màn<1200 và các bước signin/phânquyền giữ bố cục đãduyệt.
