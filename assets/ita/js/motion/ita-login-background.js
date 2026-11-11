@@ -7,6 +7,13 @@
  const stage=document.querySelector('.login-visual-stage');
  const scene=root.querySelector('.login-ambient-3d');
  if(stage&&scene){stage.append(scene);stage.classList.add('is-ready');stage.closest('.welcome-art')?.classList.add('has-3d-stage');}
+ if(stage&&scene){
+  const artwork=document.createElement('link');artwork.rel='stylesheet';artwork.media='print';
+  artwork.href='/assets/ita/css/ita-ecosystem-art.css?v=20261111-ecosystem2';
+  artwork.addEventListener('load',()=>{artwork.media='all';scene.classList.add('has-ecosystem-art');world?.style.removeProperty('transform');});
+  artwork.addEventListener('error',()=>{scene.dataset.artwork='fallback';});
+  document.head.append(artwork);
+ }
  const svg=root.querySelector('svg'),nodes=[...root.querySelectorAll('.login-ambient-nodes circle,.login-ambient-hubs circle')].map(node=>({node,x:Number(node.getAttribute('cx')),y:Number(node.getAttribute('cy'))}));
  const fine=matchMedia('(hover:hover) and (pointer:fine)'),reduced=matchMedia('(prefers-reduced-motion:reduce)'),contrast=matchMedia('(prefers-contrast:more)');
  let frame=0,point=null,leaving=false,lastX=0,lastY=0;
@@ -27,7 +34,10 @@
    if(distance<200)item.node.style.opacity=String(.55+.45*(1-distance/200));else item.node.style.removeProperty('opacity');
   }
   plane.style.transform=`translate3d(${shiftX}px,${shiftY}px,0)`;lastX=shiftX;lastY=shiftY;
-  if(world&&(!stage||stageVisible))world.style.transform=`rotateX(${-18+(y/innerHeight-.5)*20}deg) rotateY(${-24+(x/innerWidth-.5)*48}deg)`;
+  if(world&&(!stage||stageVisible)){
+   const illustrated=scene?.classList.contains('has-ecosystem-art');
+   world.style.transform=illustrated?`rotateX(${-4+(y/innerHeight-.5)*12}deg) rotateY(${-8+(x/innerWidth-.5)*24}deg) scale(.92)`:`rotateX(${-18+(y/innerHeight-.5)*20}deg) rotateY(${-24+(x/innerWidth-.5)*48}deg)`;
+  }
   cursor.style.transform=`translate3d(${x}px,${y}px,0)`;cursor.style.opacity='1';
  }
  addEventListener('pointermove',event=>{if(event.pointerType!=='mouse'||!fine.matches||!allowed())return;point={x:event.clientX,y:event.clientY};if(!frame)frame=requestAnimationFrame(draw);},{passive:true});

@@ -1456,3 +1456,7 @@ F18.UI10 [x] local, FE:3rack6mặt/perspective900, tilt theo chuột vàfloatnh�
 ### 11/11/2026 — F18.UI11 bố cục minh họa3D có vùng riêng
 
 F18.UI11 [x] local, FE:welcome một minh họa chính, signin model riêng không bị form che; mobile formtrước, IO dừng modelngoàiviewport, chung Command/Focus. Layout40/signal53/steps76 đạt,12+18ảnh; Smarty/node3file/diff/detector đạt; review không finding chặn. Không PHP/DB/host/GPUdevice; ACCESS_ART_LAYOUT_VERIFY_20261111.md; commit chứa dòng này.
+
+### 11/11/2026 — F18.UI12 minh họa hệ sinh thái chi tiết
+
+F18.UI12 [x] local, FE: ảnh3Doriginal máy chủ/laptop/switch/endpoints/icons nghiệp vụ, nềnalpha; tảiCSSasset dần vàCSS3Dfallback, tilt nhẹ, chung Command/Focus. Ecosystem59/signal53/steps76 đạt,12+18ảnh; PNGalpha/hash/roundtrip/Smarty/node/diff/detector đạt; review không finding. AssetCSS2,29MB chưa đo host; ECOSYSTEM_ART_VERIFY_20261111.md. Không PHP/DB/host; commit chứa dòng này.

@@ -1,21 +1,23 @@
 /* Artwork has its own layout space; interaction surfaces never cover the racks. */
-.login-visual-stage{position:relative;width:100%;height:230px;pointer-events:none;margin-block:20px}
+.login-visual-stage{position:relative;width:100%;height:300px;pointer-events:none;margin-block:20px}
 .login-visual-stage:not(.is-ready){display:none}
 .login-visual-stage>.login-ambient-3d{left:50%;top:50%;transform:translate(-50%,-50%)}
+.login-visual-stage>.login-ambient-3d.has-ecosystem-art{width:100%;height:100%}
+.has-ecosystem-art .login-ambient-3d-world{transform:rotateX(-4deg) rotateY(-8deg) scale(.92)}
 .welcome-art .login-visual-stage{height:360px;margin:0}
-.welcome-art .login-visual-stage>.login-ambient-3d{transform:translate(-50%,-50%) scale(1.25)}
+.welcome-art .login-visual-stage>.login-ambient-3d{transform:translate(-50%,-50%)}
 .welcome-art.has-3d-stage .welcome-diagram{display:none}
 .access-page.access-view-signin .login-ambient-network,.access-page.access-view-welcome .login-ambient-network{opacity:.35}
 .access-page.access-view-roles .login-ambient-3d{display:none}
 .access-page .access-login{align-items:start;padding-top:32px;gap:64px}
 .access-page .login-story h1{font-size:clamp(28px,2.8vw,36px)}
 .access-page .access-assurance{margin-top:16px;gap:14px}
-@media(max-width:1000px){.access-page .access-login{gap:28px}.login-visual-stage{height:210px}}
+@media(max-width:1000px){.access-page .access-login{gap:28px}.login-visual-stage{height:260px}}
 @media(max-width:700px){
  .access-page .access-login{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;padding-top:12px}
  .access-login>.access-card{grid-row:1}
  .access-page .login-story{margin-bottom:0}
  .welcome-art .login-visual-stage{height:260px}
- .welcome-art .login-visual-stage>.login-ambient-3d{transform:translate(-50%,-50%) scale(.9)}
+ .welcome-art .login-visual-stage>.login-ambient-3d{transform:translate(-50%,-50%)}
 }
 @media(prefers-contrast:more),print{.login-visual-stage{display:none}}

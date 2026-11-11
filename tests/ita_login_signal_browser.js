@@ -5,9 +5,10 @@ async page=>{
  try{
   await c.request.get('http://127.0.0.1:18773/__fixture?caps=1');
   await p.goto('http://127.0.0.1:18773/admin.php?op=ita&act=login');await p.locator('#welcome-login').click();await p.waitForURL('**act=signin');
+  await p.waitForFunction(()=>document.querySelector('.has-ecosystem-art'));
   check(await p.locator('.login-ambient-packet-tail').count()===6,'Six data flows have visible directional tails');
   check(await p.locator('.login-ambient-core-orbit').count()===2,'Central hub has two orbit layers');
-  check(await p.locator('.login-ambient-rack').count()===3&&await p.locator('.rack-face').count()===18,'Three server racks have six physical faces each');
+  check(await p.locator('.login-ambient-rack').count()===3&&await p.locator('.rack-face').count()===18,'CSS3D fallback rack geometry remains available');
   check(await p.locator('.login-ambient-3d').evaluate(n=>getComputedStyle(n).perspective==='900px'),'Rack scene uses real CSS perspective');
   check(await p.locator('.login-ambient-packet').evaluateAll(ns=>ns.filter(n=>n.style.getPropertyValue('--to-x')==='830px'&&n.style.getPropertyValue('--to-y')==='440px').length===3),'Three data flows converge from both sides and above');
   for(const theme of ['command','focus'])for(const width of [1366,768,390]){
