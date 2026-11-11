@@ -8,8 +8,8 @@
 .has-ecosystem-art .login-ambient-ecosystem{transform:none;opacity:.78;mask-image:radial-gradient(ellipse at 50% 45%,black 35%,transparent 74%)}
 html[data-ui-theme="focus"] .has-ecosystem-art .login-ambient-ecosystem{filter:contrast(1.14) saturate(1.12);opacity:.96}
 .access-view-signin .login-ambient{mask-image:none}
-.access-page .login-story::before{display:none}
-html[data-ui-theme="focus"] .access-page .login-ambient-parallax::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 75% 45%,var(--ita-login-focus-sky),var(--ita-transparent) 55%),radial-gradient(ellipse at 48% 15%,var(--ita-login-focus-lilac),var(--ita-transparent) 60%)}
+.access-page .welcome-copy::before,.access-page .login-story::before,.access-page .roles-heading::before{display:none}
+html[data-ui-theme="focus"] .access-page .login-ambient-parallax::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 80% 40%,var(--ita-login-focus-sky),var(--ita-transparent) 55%);opacity:.5}
 html[data-ui-theme="focus"] .access-page .login-ambient-network{opacity:.52}
 html[data-ui-theme="focus"] .access-view-signin .login-ambient-network{opacity:.28}
 .login-ambient .login-ambient-parallax .login-ambient-3d .login-ambient-3d-float{animation:none}
@@ -55,3 +55,16 @@ html[data-ui-theme="focus"] .access-view-signin .login-ambient-network{opacity:.
 .access-view-roles .login-ambient-network{opacity:.25}
 @media(max-width:900px){.access-view-roles .access-permission-summary{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px}.permission-actions{align-items:stretch}.permission-actions form{flex:1 1 240px}.permission-actions button{width:100%}}
 @media(max-width:500px){.permission-features .access-grant-list{grid-template-columns:minmax(0,1fr);gap:10px}.access-view-roles .access-permission-summary{padding:24px 20px}.permission-actions button{font-size:13px;padding-inline:12px}}
+/* Opaque reading surfaces replace the old fuzzy masks behind headings. */
+.access-page .welcome-copy,.login-story-copy,.access-page .roles-heading,.access-page .access-overview,.access-page .access-assurance{background:var(--ita-access-reading);border:1px solid var(--ita-access-reading-rim);border-radius:16px;box-shadow:none;backdrop-filter:none}
+.access-page .welcome-copy{padding:28px}
+.login-story-copy{padding:24px}
+.login-story-copy>p{color:var(--ita-text-muted);font-size:14px;line-height:1.8;margin:16px 0 0;max-width:45ch}
+.access-page .roles-heading{padding:20px 24px}
+.access-page .access-overview{padding:24px;gap:28px}
+.access-page .access-overview article{padding:0;border:0}
+.access-page .access-overview p{font-size:14px;line-height:1.75}
+.access-page .access-assurance{padding:20px}
+.access-page .welcome-features{font-size:13px}
+.access-page .welcome-art figcaption{font-size:12px}
+@media(max-width:700px){.access-page .welcome-copy,.login-story-copy,.access-page .roles-heading{padding:20px}.access-page .access-overview{padding:20px;gap:24px}}

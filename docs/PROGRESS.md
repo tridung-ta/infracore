@@ -1492,3 +1492,6 @@ F18.UI21 [x] local, FE: thaytrượt bằng zoomdissolve560ms tâm nút/exit120m
 ### 11/11/2026 — F18.UI22 bố cục phân quyền
 
 F18.UI22 [x] local, FE: bước3cardcenter, role/scope và grants2cột, footerassigned/cancelcùngkhối; responsive/wrapgiữ CSRF/POST/escape. Browser47+76 đạt2theme3viewport, ảnh/diff/review đạt, detectorInterpinned. Không PHP/DB/host; PERMISSION_LAYOUT_VERIFY_20261111.md; commit chứa dòng này.
+### 11/11/2026 — F18.UI23 vùng chữ rõ, hài hòa
+
+F18.UI23 [x] local, FE: thay fuzzyheadingmask bằng nềnđọcđặc/tokens, viền1px/bo16px thốngnhất, giảmhaze và tăngchữ; storycopykhôngchestage. Browser130+47+66+17 đạt2theme3viewport/contrast>=4.5, ảnh/reviewđạt; detectorchỉInterpinned. Không PHP/DB/host; ACCESS_READING_VERIFY_20261111.md; commit chứa dòng này.
