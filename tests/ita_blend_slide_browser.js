@@ -14,13 +14,23 @@ async page=>{
     check(await p.evaluate(()=>!document.documentElement.classList.contains('ita-theme-sliding')&&document.documentElement.scrollWidth<=innerWidth+1),'slide cleans up and bounded '+width+command);
     const style=await p.locator('.login-ambient-ecosystem').evaluate(e=>{const s=getComputedStyle(e);return{mask:s.maskImage,filter:s.filter,transform:s.transform,opacity:+s.opacity};});
     check(style.mask.includes('radial-gradient')&&style.filter==='none'&&style.transform==='none'&&style.opacity<.8,'art blends without shadow/depth '+width+command);
+    check(await p.locator('.login-ambient-3d').evaluate(e=>e.parentElement.classList.contains('login-ambient-parallax')),'art and network share the same motion parent '+width+command);
+    await p.mouse.move(width*.2,350);await p.waitForTimeout(50);
+    const first=await p.evaluate(()=>({art:document.querySelector('.login-ambient-3d').getBoundingClientRect().x,network:document.querySelector('.login-ambient-network').getBoundingClientRect().x}));
     await p.mouse.move(width*.8,250);await p.waitForTimeout(80);
+    const second=await p.evaluate(()=>({art:document.querySelector('.login-ambient-3d').getBoundingClientRect().x,network:document.querySelector('.login-ambient-network').getBoundingClientRect().x}));
+    check(Math.abs((second.art-first.art)-(second.network-first.network))<.1,'art and network move by identical delta '+width+command);
     check(await p.locator('.login-ambient-3d-world').evaluate(e=>!e.style.transform.includes('rotate')),'no pointer rotation '+width+command);
     check(await p.locator('.login-ambient-3d-float').evaluate(e=>getComputedStyle(e).animationName==='none'),'no artwork bob '+width+command);
     await p.screenshot({path:'.tmp/blend-slide-'+width+'-'+command+'.png',fullPage:true});
    }
   }
   await p.locator('#welcome-login').click();await p.waitForURL('**act=signin');
+  await p.locator('.login-visual-stage').scrollIntoViewIfNeeded();
+  await p.evaluate(()=>document.dispatchEvent(new Event('pointerleave')));await p.waitForTimeout(80);
+  check(await p.evaluate(()=>{const a=document.querySelector('.login-visual-stage').getBoundingClientRect(),b=document.querySelector('.login-ambient-3d').getBoundingClientRect();return Math.abs(a.x-b.x)<1&&Math.abs(a.y-b.y)<1;}),'shared scene follows placeholder when scrolling');
+  await p.setViewportSize({width:768,height:900});await p.waitForTimeout(80);
+  check(await p.evaluate(()=>{const a=document.querySelector('.login-visual-stage').getBoundingClientRect(),b=document.querySelector('.login-ambient-3d').getBoundingClientRect();return Math.abs(a.width-b.width)<1&&Math.abs(a.height-b.height)<1;}),'shared scene follows responsive size');
   await p.locator('#username').fill('fixture-user');await p.locator('#password').fill('not-a-real-password');
   await p.locator('#username').focus();
   await p.evaluate(()=>{ItaMotion.setEnabled(false);ItaMotion.setEnabled(true);ItaMotion.setEnabled(false);});await settle();

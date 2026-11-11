@@ -27,7 +27,7 @@ async page=>{
     await p.waitForFunction(({x,y})=>{const svg=document.querySelector('.login-ambient-network'),center=new DOMPoint(830,440).matrixTransform(svg.getScreenCTM()),orbit=document.querySelector('.login-ambient-pointer-orbit');const wanted=Math.atan2(y-center.y,x-center.x)*180/Math.PI,actual=parseFloat(orbit.style.transform.replace('rotate(',''));return Number.isFinite(actual)&&Math.abs(actual-wanted)<.01;},point);
    }
    check(true,theme+' orbit angle tracks pointer around core '+width);
-   check(await p.locator('.login-ambient-3d-world').evaluate((n,running)=>!n.style.transform.includes('rotate')&&(running?n.style.transform.includes('translate3d'):n.style.transform===''),float==='on'),theme+' gentle translation only when visible '+width);
+   check(await p.locator('.login-ambient-3d-world').evaluate(n=>n.style.transform===''),theme+' world has no independent pointer transform '+width);
    await p.screenshot({path:'.tmp/login-signal-'+theme+'-'+width+'.png',fullPage:true});
   }
   const time=await p.evaluate(()=>document.getAnimations().find(a=>a.animationName==='ita-login-signal').currentTime);await p.waitForTimeout(100);

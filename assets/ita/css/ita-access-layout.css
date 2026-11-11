@@ -6,7 +6,7 @@
 .has-ecosystem-art .login-ambient-3d-world{transform:none;transform-style:flat}
 .has-ecosystem-art .login-ambient-ecosystem{transform:none;opacity:.78;mask-image:radial-gradient(ellipse at 50% 45%,black 35%,transparent 74%)}
 html[data-ui-theme="focus"] .has-ecosystem-art .login-ambient-ecosystem{filter:none;opacity:.65}
-.login-visual-stage[data-running] .has-ecosystem-art .login-ambient-3d-float{animation:none}
+.login-ambient .login-ambient-parallax .login-ambient-3d .login-ambient-3d-float{animation:none}
 .welcome-art .login-visual-stage{height:360px;margin:0}
 .welcome-art .login-visual-stage>.login-ambient-3d{transform:translate(-50%,-50%)}
 .welcome-art.has-3d-stage .welcome-diagram{display:none}

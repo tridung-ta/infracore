@@ -1471,3 +1471,6 @@ F18.UI14 [x] local, FE: sửa cách hiểu F18.UI13, gỡ scopedslate; Command t
 ### 11/11/2026 — F18.UI15 hòa nền và slide theme
 
 F18.UI15 [x] local, FE: bỏ tilt/bob ảnh, mép mờ hòa nền, mouse dịch nhẹ; Command/Focus slide hai hướng420ms, giữ form/focus và motion gates. Browser36+31+53 đạt,6ảnh blend, đã nhìn desktop2theme/mobileFocus; node/diff/detector đạt. Không PHP/DB/host; LOGIN_BLEND_SLIDE_VERIFY_20261111.md. Commit chứa dòng này; gói upload26file trước đó chưa có thay đổi này.
+### 11/11/2026 — F18.UI16 chuyển động chung ảnh/nền
+
+F18.UI16 [x] local, FE: ảnh và SVGnetwork cùng parenttransform, bỏ dịch riêng world; giữ anchor khi cuộn/resize và không nhấp nhô. Browser50+53 đạt hai theme/ba viewport; node/detector đạt. Không PHP/DB/host; LOGIN_UNIFIED_MOTION_VERIFY_20261111.md. Commit chứa dòng này.
