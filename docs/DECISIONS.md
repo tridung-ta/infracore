@@ -322,3 +322,6 @@ Giữ shutter đã duyệt, chỉ tinh nhịp/easing và hủy khi thao tác; me
 
 ### 12/11/2026 — Menu thu/mở chậm hơn
 User yêu cầu chậm hơn một chút. UI34 dùng380ms thay240ms, khung chuyển chiều rộng liên tục bằng transform và countertransform nội dung, giữ workspace. Không đổi nhịp chuyển chức năng đã duyệt.
+
+### 12/11/2026 — Hiệu ứng cố định theo từng chức năng
+User chốt menu tạm ổn không sửa thêm; muốn mỗi chức năng một hiệu ứng. UI35 gán14preset cố định, không random; không dịch nội dung, giữ các guard và đồng bộCommand/Focus. Menu UI34 và wheel UI33 nguyên trạng.

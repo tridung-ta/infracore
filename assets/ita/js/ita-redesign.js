@@ -19,19 +19,13 @@
   const width=Math.min(innerWidth,rect.right)-left,height=innerHeight-top;
   if(width<=0||height<=0)return;
   if(document.querySelector('dialog[open],.modal.show'))return;
-  root.dataset.itaMenuMotion='shutter';
+  root.dataset.itaMenuMotion='scene';
   const line=document.createElement('div');line.className='ita-menu-shutter';line.inert=true;line.setAttribute('aria-hidden','true');
   Object.assign(line.style,{left:left+'px',top:top+'px',width:width+'px',height:height+'px'});
-  const columns=innerWidth<768?3:6;line.style.setProperty('--shutter-columns',columns);
-  for(let row=0;row<2;row++)for(let col=0;col<columns;col++){
-   const tile=document.createElement('span');tile.className='ita-menu-shutter-tile';line.append(tile);
-  }
   document.body.append(line);scan=line;
   try{
-   animations=[...line.children].map((tile,index)=>{
-    const col=index%columns,row=Math.floor(index/columns),distance=Math.abs(col-(columns-1)/2);
-    return tile.animate([{transform:'rotateY(0deg)',opacity:.86},{transform:`rotateY(${col<columns/2?-60:60}deg) rotateX(${row?-5:5}deg)`,opacity:.3,offset:.55},{transform:`rotateY(${col<columns/2?-88:88}deg) rotateX(${row?-8:8}deg)`,opacity:0}],{duration:380,delay:distance*18+row*12,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
-   });
+   if(!window.ItaMenuScenes){cancel();return;}
+   animations=window.ItaMenuScenes.create(line,root.dataset.itaView,innerWidth<768);
   }catch(error){cancel();return;}
   Promise.all(animations.map(animation=>animation.finished.catch(()=>{}))).then(()=>{if(scan===line){scan.remove();scan=null;animations=[];delete root.dataset.itaMenuMotion;}});
  }

@@ -6,9 +6,9 @@ async page=>{
   await p.locator('#local-review-bar details').evaluate(n=>n.open=false);
   for(const theme of ['command','focus'])for(const width of [1366,768,390]){
    await p.setViewportSize({width,height:768});await p.evaluate(m=>ItaMotion.setEnabled(m==='command'),theme);await p.evaluate(()=>ItaMotion.whenThemeSettled());
-   await p.evaluate(()=>location.hash='assets');await p.waitForFunction(()=>document.documentElement.dataset.itaView==='assets');await p.evaluate(()=>ItaRedesign.whenSettled());
+   await p.evaluate(()=>location.hash='imports');await p.waitForFunction(()=>document.documentElement.dataset.itaView==='imports');await p.evaluate(()=>ItaRedesign.whenSettled());
    const before=await p.locator('#main').boundingBox();
-   await p.evaluate(()=>location.hash='imports');await p.waitForFunction(()=>!!document.querySelector('.ita-menu-shutter'));
+   await p.evaluate(()=>location.hash='assets');await p.waitForFunction(()=>!!document.querySelector('.ita-menu-shutter'));
    check(await p.locator('.ita-menu-shutter-tile').count()===(width<768?6:12),'Tile count '+theme+width);
    check(await p.locator('.ita-menu-shutter').evaluate(n=>n.inert&&getComputedStyle(n).pointerEvents==='none'),'Inert curtain '+theme+width);
    check(await p.locator('#main').evaluate(n=>n.getAnimations().length===0&&getComputedStyle(n).transform==='none'),'No content movement '+theme+width);

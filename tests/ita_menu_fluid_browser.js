@@ -28,7 +28,7 @@ async page=>{
    }else await p.keyboard.press('Escape');
    await p.evaluate(()=>location.hash='imports');await p.waitForFunction(()=>!!document.querySelector('.ita-menu-shutter'));
    const timing=await p.locator('.ita-menu-shutter-tile').evaluateAll(nodes=>nodes.map(n=>n.getAnimations()[0].effect.getTiming()));
-   check(timing.every(t=>t.duration===380&&t.delay<=57),'Short stagger '+theme+width);
+   check(timing.every(t=>t.duration===380&&t.delay<=80),'Short stagger '+theme+width);
    await p.mouse.wheel(0,80);await p.waitForTimeout(30);check(await p.locator('.ita-menu-shutter').count()===0,'Scroll dismisses transition '+theme+width);
    await p.evaluate(()=>location.hash='assets');await p.waitForFunction(()=>document.documentElement.dataset.itaView==='assets');await p.evaluate(()=>ItaRedesign.whenSettled());
    check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'No horizontal overflow '+theme+width);

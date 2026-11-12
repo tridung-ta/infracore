@@ -28,5 +28,7 @@ html.ita-theme-transition::view-transition-new(ita-theme-scan){animation:ita-the
 @keyframes ita-theme-scan{0%{transform:translateX(var(--ita-scan-from));opacity:0}15%,75%{opacity:.65}100%{transform:translateX(var(--ita-scan-to));opacity:0}}
 .ita-menu-scan{position:fixed;width:2px;background:var(--ita-accent);box-shadow:0 0 16px var(--ita-accent);pointer-events:none;z-index:20}
 html[data-ita-menu-motion] .workspace{overflow-x:clip}
-.ita-menu-shutter{position:fixed;display:grid;grid-template-columns:repeat(var(--shutter-columns),1fr);grid-template-rows:1fr 1fr;perspective:1000px;overflow:hidden;pointer-events:none;z-index:20}
+.ita-menu-shutter{position:fixed;display:grid;grid-template-columns:repeat(var(--shutter-columns),1fr);grid-template-rows:repeat(var(--shutter-rows,2),1fr);perspective:1000px;overflow:hidden;pointer-events:none;z-index:20}
 .ita-menu-shutter-tile{background:var(--ita-chrome);background-image:linear-gradient(135deg,var(--ita-accent-soft),var(--ita-chrome) 65%);border:1px solid var(--ita-border);backface-visibility:hidden;pointer-events:none}
+.ita-menu-shutter[data-scene="iris"] .ita-menu-shutter-tile,.ita-menu-shutter[data-scene="orbit"] .ita-menu-shutter-tile{border-radius:50%}
+.ita-menu-shutter:is([data-scene="dissolve"],[data-scene="circuit"]) .ita-menu-shutter-tile{border:0}

@@ -1528,3 +1528,6 @@ F18.UI33 [x] local FE: wheel easing bước chuẩn, giữ anchor, không hủy 
 
 ### 12/11/2026 — F18.UI34 menu mở/thu liên tục380ms
 F18.UI34 [x] local FE: FLIPwidth qua transform, bù scale/vị trí child; main ổn định, pin không nhảy. Browser33 đạt cuối; sidebar67 đạt trước bù position; review finding đã sửa. SIDEBAR_UNFOLD_VERIFY_20261112.md. Không BE/host. Commit chứa dòng này.
+
+### 12/11/2026 — F18.UI35 mỗi chức năng một hiệu ứng
+F18.UI35 [x] local FE: 14preset riêng, overlay-only cả2theme, menu giữ nguyên. Browser351+46 đạt; node syntax, ảnh midpoint và review đạt. MENU_SCENES_VERIFY_20261112.md. Không BE/host. Commit chứa dòng này.
