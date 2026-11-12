@@ -2,8 +2,10 @@
 html[data-ita-theme="a"][data-ui-theme] .workspace>.topbar{position:sticky;top:calc(var(--review-height,0px) + 12px);z-index:24;height:auto;min-height:72px;background:var(--ita-chrome);padding-block:10px;isolation:isolate}
 .topbar>.topbar-left{order:1;flex:0 1 auto;max-width:32%;min-width:0}
 .topbar>.topbar-actions{order:3;flex-shrink:0;gap:10px}
-.topbar-feedback{order:2;flex:1;min-width:0;display:flex;gap:10px;align-items:center;position:relative;justify-content:center}
-.topbar-feedback #toast{position:static;inset:auto;transform:none;box-shadow:0 6px 18px var(--ita-accent-soft);background:var(--ita-accent-soft);color:var(--ita-text);border:1px solid var(--ita-outline);border-radius:12px;padding:10px 16px;min-width:0;max-width:680px;width:100%;font-size:13px;font-weight:600;line-height:1.45;text-align:center;text-wrap:pretty;max-height:5.4em;overflow-y:auto;overflow-wrap:anywhere;scrollbar-width:thin}
+.topbar-feedback{order:2;flex:1;min-width:0;min-height:44px;padding-right:54px;display:flex;gap:10px;align-items:center;position:relative;justify-content:center}
+.topbar-feedback #operation-history{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+.operation-notice-expired{display:none!important}
+.topbar-feedback #toast{position:static;inset:auto;transform:none;box-shadow:0 6px 18px var(--ita-accent-soft);background:var(--ita-accent-soft);color:var(--ita-text);border:1px solid var(--ita-outline);border-radius:12px;padding:10px 16px;min-width:0;max-width:680px;width:100%;font-size:13px;font-weight:600;line-height:1.45;text-align:center;text-wrap:pretty;height:44px;max-height:44px;overflow-y:auto;overflow-wrap:anywhere;scrollbar-width:thin}
 .topbar-feedback #toast[data-state="success"]{background:var(--ita-success-soft);border-color:var(--ita-success)}
 .topbar-feedback #toast[data-state="error"]{color:var(--ita-text)}
 .topbar-feedback #toast[data-state="error"]{background:var(--ita-danger-soft);border-color:var(--ita-danger)}
@@ -19,5 +21,8 @@ html[data-ita-theme="a"][data-ui-theme] .workspace>.topbar{position:sticky;top:c
 #operation-history-list small{display:block;color:var(--ita-text-muted);margin-top:4px}
 html{scroll-padding-top:var(--ita-sticky-offset,110px)}
 #main :is(input,button,select,textarea,[tabindex]){scroll-margin-top:var(--ita-sticky-offset,110px)}
-@media(max-width:1100px){html[data-ita-theme="a"][data-ui-theme] .workspace>.topbar{flex-wrap:wrap}.topbar>.topbar-left{max-width:calc(100% - 168px);flex:1}.topbar>.topbar-actions{order:2}.topbar-feedback{order:3;flex-basis:100%}.topbar-feedback #toast{font-size:13px}.topbar-feedback:has(#toast[hidden]){flex-basis:auto;margin-left:auto}.topbar .environment{display:none}}
+@media(max-width:1100px){html[data-ita-theme="a"][data-ui-theme] .workspace>.topbar{flex-wrap:wrap}.topbar>.topbar-left{max-width:calc(100% - 168px);flex:1}.topbar>.topbar-actions{order:2}.topbar-feedback{order:3;flex-basis:100%;min-height:44px}.topbar-feedback #toast{font-size:13px}.topbar .environment{display:none}}
+html[data-ita-theme="a"] #dashboard-live-panel>.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+html[data-ita-theme="a"] #dash-refresh{flex-shrink:0;min-height:44px}
+html[data-ita-theme="a"][data-ui-theme] #dashboard-live-panel{overflow:visible}
 @media print{.topbar-feedback{display:none}html[data-ita-theme="a"][data-ui-theme] .workspace>.topbar{position:static}}

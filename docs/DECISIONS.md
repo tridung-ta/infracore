@@ -331,3 +331,6 @@ User yêu cầu thanh trên đi theo cuộn và gom kết quả thành công/th�
 
 ### 12/11/2026 — Làm nổi thông báo trên thanh
 User muốn căn giữa và hiệu ứng nổi bật, không chữ thường. UI37 dùng khung semantic, textcenter và reveal280ms, giữ toàn bộ nguồn tin/history/sticky, không sửa menu.
+
+### 12/11/2026 — Notice chỉ hiện3giây
+User chốt thông báo trên thanh tựẩn khoảng3giây. UI38 thay ưu tiên6/10giây thành3giây, thêm timer thật; inline success/info cũngẩn, lỗi form/progress giữ tại chỗ. Historykhông mất, không đụng cảnh báo vận hành.

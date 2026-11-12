@@ -1537,3 +1537,6 @@ F18.UI36 [x] local FE: topbar bám cuộn; toast giữa thanh, historyRAM50, bri
 
 ### 12/11/2026 — F18.UI37 khung thông báo căn giữa nổi bật
 F18.UI37 [x] local FE: notice căn giữa, nền/viền trạng thái, reveal280ms và reducedcancel. Browser65 đạt gồm contrast/bounds; TOPBAR_NOTICE_POLISH_VERIFY_20261112.md. Không BE/host. Commit chứa dòng này.
+
+### 12/11/2026 — F18.UI38 tự ẩn3giây và sửa bố cục
+F18.UI38 [x] local FE: dismiss3000ms/tin mớireset, inline success/info expire, historygiữ; slot/history ổn định và bỏclip góc refresh. Browser52+65+24 đạt, node syntax/review và ảnh đạt; NOTICE_DISMISS_VERIFY_20261112.md. Không BE/host. Commit chứa dòng này.

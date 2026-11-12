@@ -379,3 +379,6 @@ Triệu chứng: sau chọn người nhận và chuyển390px, click Sau không 
 
 ### 12/11/2026 — Bridge thông báo phải bao phủ dialog và node role muộn
 Triệu chứng/phân loại: observer chỉ trong main bỏ status của dialog ngoài main; node asset-result tạo trước role cũng bị bỏ. Review xác định coverage và attach lặp parent/child cùng batch. Sửa: observe body có lọc topbar, theo dõi role mới và WeakSet chống attach trùng. Verify browser56 gồm externaldialog/late-role/exactone-record, UI save/mock409 thêm6 đạt. Áp dụng bridge DOM này, không suy mọi observer dự án có cùng lỗi.
+
+### 12/11/2026 — Kiểm thời gian thật và layout sau dismiss
+Triệu chứng: user upload nhưng notice không tựẩn; source UI37 không có timer, không phải cache. Thêm dismiss3000ms, reset khi tin mới, expire nguồn success/info. Review tái hiện nút history nhảy197px trên1920 do maxwidth/justify thay đổi; cố định history trong slot. Ảnh cho thấy refresh bị radius containerclip; bỏ overflowclip roottransparent. Verify timers52 + regression65 + cornerhit24 đạt. Không suy rằng mọi lỗi upload do source.
