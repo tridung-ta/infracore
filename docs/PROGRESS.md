@@ -1513,3 +1513,6 @@ F18.UI28 [x] local, FE: widehero420pxcopy/gap24/artstage500; legendvềflowdư�
 ### 11/11/2026 — F18.UI29 Focus xanhghi dịu
 
 F18.UI29 [x] local, FE: giảmwhite ởbgtokens/surface/glass, giữalpha vàpaletteCommand; outline rõ, cùngmàutrước/sauauth. Browser31+10+25+130 đạt contrast/states/menu/3steps; ảnh/diffđạt, detectorInterpinned/scanaccent. Không PHP/DB/host; FOCUS_CALM_VERIFY_20261111.md; commit chứa dòng này.
+
+### 12/11/2026 — F18.UI30 menu tự thu/mở và scan
+F18.UI30 [x] local FE: rail hover/focus/pin, nút trong sidebar; mobile drawer; scan/fade chức năng hai theme. Node syntax + browser 67+30 đạt; MENU_AUTO_SCAN_VERIFY_20261112.md. Không PHP/DB/host. Commit chứa dòng này.

@@ -307,3 +307,6 @@ User khoanhvùnggiữa UI27 vẫntrống. UI28 dùng widegrid420px+remaining/gap
 ### 11/11/2026 — Focus sáng dịu, không trắng gắt
 
 Theo user yêu cầu, Focus vẫn light nhưng bg#dce7ef/surface#ecf2f7 và glass xanhghi; không quay về slate tối. Sharedtokens đồng bộ login/workspace; giữCommand, alpha glass vàlayout/PCB. Thay giátrịbaseFocus#eff4ff đãchốttrước, không thay quyền/auth.
+
+### 12/11/2026 — Menu tự mở và chuyển chức năng đồng bộ
+Theo yêu cầu user, desktop/tablet dùng rail mặc định, hover/focus mở phủ không đổi kích thước nội dung; nút trong sidebar ghim mở. Mobile giữ nút topbar. Chuyển chức năng scan/fade cả Focus và Command, reduced/global-off vẫn tắt; không snapshot dữ liệu.

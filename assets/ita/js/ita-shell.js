@@ -21,9 +21,8 @@
  let loadSequence=0;
  let queryTimer;
  // Optional device preference; blocked storage must never prevent navigation.
- let desktopSidebarCollapsed=false;
- try{desktopSidebarCollapsed=localStorage.getItem('ita.sidebar.collapsed')==='1';}catch(error){}
- document.body.classList.toggle('sidebar-collapsed',innerWidth>=1200&&desktopSidebarCollapsed);
+ document.body.classList.add('sidebar-auto');
+ document.body.classList.remove('sidebar-collapsed');
  function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -61,7 +60,7 @@
   $('sidebar').classList.toggle('is-open',open);
   $('sidebar-backdrop').hidden = !open;
   document.body.classList.toggle('menu-open',open);
-  const expanded = innerWidth>=1200 ? !document.body.classList.contains('sidebar-collapsed') : open;
+  const expanded = innerWidth>=768 ? document.body.classList.contains('sidebar-expanded') : open;
   $('menu-toggle').setAttribute('aria-expanded',String(expanded));
   $('menu-toggle').setAttribute('aria-label',innerWidth>=1200?(expanded?'Thu gọn menu điều hướng':'Mở rộng menu điều hướng'):(open?'Đóng menu điều hướng':'Mở menu điều hướng'));
   $('sidebar').inert = innerWidth<768 && !open;
@@ -244,13 +243,7 @@
  }
  function updateFilters(){state.page=1;if(liveMode){clearTimeout(queryTimer);queryTimer=setTimeout(loadData,200);}else renderTable();}
  $('menu-toggle').addEventListener('click',()=>{
-  if(innerWidth>=1200){
-   const collapsed=document.body.classList.toggle('sidebar-collapsed');
-   desktopSidebarCollapsed=collapsed;
-   try{localStorage.setItem('ita.sidebar.collapsed',collapsed?'1':'0');}catch(error){}
-   setMobileMenu(false);revealCurrentDestination();
-  }
-  else setMobileMenu(!$('sidebar').classList.contains('is-open'));
+  setMobileMenu(!$('sidebar').classList.contains('is-open'));
  });
  $('sidebar-backdrop').addEventListener('click',()=>{setMobileMenu(false);$('menu-toggle').focus();});
  document.addEventListener('keydown',(event)=>{
@@ -276,7 +269,6 @@
  addEventListener('ita:refresh',()=>{state.page=1;loadData();});
  addEventListener('hashchange',changeView);
  addEventListener('resize',()=>{
-  document.body.classList.toggle('sidebar-collapsed',innerWidth>=1200&&desktopSidebarCollapsed);
   if(innerWidth>=768)setMobileMenu(false);
   else $('sidebar').inert=!$('sidebar').classList.contains('is-open');
   revealCurrentDestination();

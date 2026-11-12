@@ -26,3 +26,4 @@ html.ita-theme-transition::view-transition-new(ita-theme-scan){animation:ita-the
 @keyframes ita-theme-out{from{opacity:1}to{opacity:0}}
 @keyframes ita-theme-in{from{opacity:0}to{opacity:1}}
 @keyframes ita-theme-scan{0%{transform:translateX(var(--ita-scan-from));opacity:0}15%,75%{opacity:.65}100%{transform:translateX(var(--ita-scan-to));opacity:0}}
+.ita-menu-scan{position:fixed;width:2px;background:var(--ita-accent);box-shadow:0 0 16px var(--ita-accent);pointer-events:none;z-index:20}

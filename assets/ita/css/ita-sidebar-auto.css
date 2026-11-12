@@ -1,0 +1,26 @@
+/* Constant rail column; expansion overlays the content. */
+#sidebar-pin{display:none}
+@media(min-width:768px){
+ html[data-ita-theme="a"][data-ui-theme] body.sidebar-auto .sidebar{width:76px;margin:12px 0 12px 12px;padding:12px 8px;transform:none;background:var(--ita-chrome)}
+ html[data-ita-theme="a"] body.sidebar-auto .workspace{margin-left:96px}
+ html[data-ita-theme="a"] body.sidebar-auto #menu-toggle{display:none}
+ html[data-ita-theme="a"] body.sidebar-auto #sidebar-pin{display:grid;flex-shrink:0;align-self:center;min-width:44px;min-height:44px;margin-bottom:12px}
+ html[data-ita-theme="a"] body.sidebar-auto .sidebar>.brand{padding:0 0 16px;justify-content:center}
+ html[data-ita-theme="a"] body.sidebar-auto .sidebar :is(.brand-text,.nav-label,.nav-count,.nav-caption,.workspace-name,.demo-status){display:none}
+ html[data-ita-theme="a"] body.sidebar-auto .sidebar .main-nav a{justify-content:center;padding:10px;min-height:44px}
+ html[data-ita-theme="a"] body.sidebar-auto .sidebar .profile{flex-wrap:wrap;justify-content:center}
+ html[data-ita-theme="a"] body.sidebar-auto .sidebar>.motion-toggle{font-size:0;padding:8px;gap:0;justify-content:center}
+ html[data-ita-theme="a"] body.sidebar-auto .sidebar>.motion-toggle::before{width:24px}
+ html[data-ita-theme="a"][data-ui-theme] body.sidebar-auto.sidebar-expanded .sidebar{width:272px;padding-inline:14px}
+ html[data-ita-theme="a"] body.sidebar-auto.sidebar-expanded #sidebar-pin{position:absolute;right:12px;top:12px;z-index:1;margin-bottom:0}
+ html[data-ita-theme="a"] body.sidebar-auto.sidebar-expanded .sidebar>.brand{justify-content:flex-start;padding-right:46px;min-height:56px}
+ html[data-ita-theme="a"] body.sidebar-auto.sidebar-expanded .sidebar .brand-text{display:block;font-size:22px}
+ html[data-ita-theme="a"] body.sidebar-auto.sidebar-expanded .sidebar .brand small{font-size:8px;letter-spacing:.3px}
+ html[data-ita-theme="a"] body.sidebar-auto.sidebar-expanded .sidebar :is(.nav-label,.nav-count,.nav-caption,.demo-status){display:block}
+ html[data-ita-theme="a"] body.sidebar-auto.sidebar-expanded .sidebar .workspace-name{display:flex}
+ html[data-ita-theme="a"] body.sidebar-auto.sidebar-expanded .sidebar .main-nav a{justify-content:flex-start}
+ html[data-ita-theme="a"] body.sidebar-auto.sidebar-expanded .sidebar .profile{flex-wrap:nowrap}
+ html[data-ita-theme="a"] body.sidebar-auto.sidebar-expanded .sidebar>.motion-toggle{font-size:12px;gap:8px}
+ html[data-ita-theme="a"] body.sidebar-auto.sidebar-expanded .sidebar>.motion-toggle::after{content:none}
+}
+@media(max-width:767px){#menu-toggle{min-width:44px;min-height:44px}#sidebar-pin{display:none}}
