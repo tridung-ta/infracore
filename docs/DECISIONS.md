@@ -319,3 +319,6 @@ User bác bỏ chỉ thêm hướng trượt. UI32 bỏ slide/rise/zoom/scan men
 
 ### 12/11/2026 — Làm mượt thao tác, giữ hiệu ứng màn chắn
 Giữ shutter đã duyệt, chỉ tinh nhịp/easing và hủy khi thao tác; menu giữ nội dung đứng yên, cuộn wheel bước chuẩn có rAF, input mơ hồ dùng native. Nhận diện wheel best-effort, không thêm thư viện và không thay touchscroll/quyền.
+
+### 12/11/2026 — Menu thu/mở chậm hơn
+User yêu cầu chậm hơn một chút. UI34 dùng380ms thay240ms, khung chuyển chiều rộng liên tục bằng transform và countertransform nội dung, giữ workspace. Không đổi nhịp chuyển chức năng đã duyệt.

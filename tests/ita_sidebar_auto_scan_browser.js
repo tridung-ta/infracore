@@ -7,23 +7,23 @@ async page=>{
   await p.locator('#local-review-bar details').evaluate(n=>n.open=false);
   for(const mode of ['command','focus'])for(const width of [1366,768,390]){
    await p.setViewportSize({width,height:768});await p.evaluate(m=>ItaMotion.setEnabled(m==='command'),mode);await p.evaluate(()=>ItaMotion.whenThemeSettled());
-   await p.locator('#main').focus();await p.mouse.move(width-10,700);await p.waitForTimeout(220);
+   await p.locator('#main').focus();await p.mouse.move(width-10,700);await p.waitForTimeout(600);
    if(width>=768){
     check(await p.locator('#sidebar').evaluate(n=>n.getBoundingClientRect().width===76),'Default rail '+mode+width);
     check(await p.locator('#sidebar a').evaluateAll(nodes=>nodes.every(n=>!!n.getAttribute('aria-label'))),'Rail links named '+mode+width);
     const before=await p.locator('#main').boundingBox();
-    await p.locator('#sidebar-pin').hover();await p.waitForTimeout(220);
+    await p.locator('#sidebar-pin').hover();await p.waitForTimeout(600);
     check(await p.locator('#sidebar').evaluate(n=>n.getBoundingClientRect().width===272),'Hover expands '+mode+width);
     const after=await p.locator('#main').boundingBox();check(before.x===after.x&&before.width===after.width,'Content stable '+mode+width);
     check(await p.locator('#sidebar-pin').evaluate(n=>{const r=n.getBoundingClientRect(),b=n.closest('aside').getBoundingClientRect();return r.width>=44&&r.left>=b.left&&r.right<=b.right;}),'Pin fits '+mode+width);
-    await p.locator('#sidebar a[data-view="inventory"]').focus();await p.mouse.move(width-10,700);await p.waitForTimeout(220);
+    await p.locator('#sidebar a[data-view="inventory"]').focus();await p.mouse.move(width-10,700);await p.waitForTimeout(600);
     check(await p.locator('body').evaluate(n=>n.classList.contains('sidebar-expanded')),'Keyboard retains expanded '+mode+width);
-    await p.keyboard.press('Escape');await p.waitForTimeout(220);
+    await p.keyboard.press('Escape');await p.waitForTimeout(600);
     check(await p.locator('#sidebar').evaluate(n=>n.getBoundingClientRect().width===76),'Escape collapses '+mode+width);
-    await p.locator('#sidebar-pin').click();await p.locator('#main').focus();await p.mouse.move(width-10,700);await p.waitForTimeout(220);
+    await p.locator('#sidebar-pin').click();await p.locator('#main').focus();await p.mouse.move(width-10,700);await p.waitForTimeout(600);
     check(await p.locator('#sidebar-pin').getAttribute('aria-pressed')==='true','Pinned remains '+mode+width);
-    await p.locator('#sidebar-pin').click();await p.locator('#main').focus();await p.mouse.move(width-10,700);await p.waitForTimeout(220);
-    await p.locator('#sidebar a[data-view="assets"]').click();await p.mouse.move(width-10,700);await p.waitForTimeout(250);
+    await p.locator('#sidebar-pin').click();await p.locator('#main').focus();await p.mouse.move(width-10,700);await p.waitForTimeout(600);
+    await p.locator('#sidebar a[data-view="assets"]').click();await p.mouse.move(width-10,700);await p.waitForTimeout(600);
     check(await p.locator('#sidebar').evaluate(n=>n.getBoundingClientRect().width===76),'Click navigation then leave collapses '+mode+width);
    }else{
     await p.locator('#menu-toggle').click();check(await p.locator('#sidebar').evaluate(n=>n.classList.contains('is-open')),'Mobile explicit open '+mode);

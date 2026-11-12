@@ -1525,3 +1525,6 @@ F18.UI32 [x] local FE: màn chắn gập3D tự tan, main đứng yên; thay UI3
 
 ### 12/11/2026 — F18.UI33 cuộn menu và nhịp chuyển cảnh
 F18.UI33 [x] local FE: wheel easing bước chuẩn, giữ anchor, không hủy mở do focus lặp; shutter mềm/nhanh và ngắt theo thao tác. Browser60+67+30 đạt, node syntax3JS đạt; review heuristic đã sửa. MENU_FLUID_VERIFY_20261112.md. Không BE/host. Commit chứa dòng này.
+
+### 12/11/2026 — F18.UI34 menu mở/thu liên tục380ms
+F18.UI34 [x] local FE: FLIPwidth qua transform, bù scale/vị trí child; main ổn định, pin không nhảy. Browser33 đạt cuối; sidebar67 đạt trước bù position; review finding đã sửa. SIDEBAR_UNFOLD_VERIFY_20261112.md. Không BE/host. Commit chứa dòng này.
