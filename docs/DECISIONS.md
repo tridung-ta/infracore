@@ -313,3 +313,6 @@ Theo yêu cầu user, desktop/tablet dùng rail mặc định, hover/focus mở 
 
 ### 12/11/2026 — Hiệu ứng theo nhóm chức năng
 User muốn nhiều kiểu chuyển trang. UI31 dùng profile cố định theo nhóm, không random: ngang/đi lên/zoom/scan; biên độ nhỏ, không dịch sidebar/topbar, giữ reduced và global-off. Không thay auth hoặc nghiệp vụ.
+
+### 12/11/2026 — Thay hẳn ngôn ngữ chuyển cảnh
+User bác bỏ chỉ thêm hướng trượt. UI32 bỏ slide/rise/zoom/scan menu, thay màn chắn gập để lộ nội dung đứng yên, đồng bộ2theme. UI31 được thay thế; theme login không đổi.

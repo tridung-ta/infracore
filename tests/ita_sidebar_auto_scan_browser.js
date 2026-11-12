@@ -30,17 +30,17 @@ async page=>{
     await p.keyboard.press('Escape');check(await p.locator('#sidebar').evaluate(n=>n.inert),'Mobile closed inert '+mode);
    }
    await p.evaluate(()=>location.hash='imports');await p.waitForFunction(()=>document.querySelector('#imports-panel').hidden===false);
-   check(await p.locator('.ita-menu-scan').count()===1,'Scan starts '+mode+width);
-   check(await p.locator('.ita-menu-scan').evaluate(n=>n.inert&&getComputedStyle(n).pointerEvents==='none'),'Scan inert '+mode+width);
-   await p.evaluate(()=>ItaRedesign.whenSettled());check(await p.locator('.ita-menu-scan').count()===0,'Scan cleaned '+mode+width);
+   check(await p.locator('.ita-menu-shutter').count()===1,'Scan starts '+mode+width);
+   check(await p.locator('.ita-menu-shutter').evaluate(n=>n.inert&&getComputedStyle(n).pointerEvents==='none'),'Scan inert '+mode+width);
+   await p.evaluate(()=>ItaRedesign.whenSettled());check(await p.locator('.ita-menu-shutter').count()===0,'Scan cleaned '+mode+width);
    check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'No horizontal overflow '+mode+width);
    await p.screenshot({path:'.tmp/sidebar-auto-'+mode+'-'+width+'.png'});
    await p.evaluate(()=>location.hash='assets');await p.evaluate(()=>ItaRedesign.whenSettled());
   }
   await p.emulateMedia({reducedMotion:'reduce'});await p.evaluate(()=>location.hash='alerts');await p.waitForTimeout(80);
-  check(await p.locator('.ita-menu-scan').count()===0,'Reduced motion suppresses scan');
+  check(await p.locator('.ita-menu-shutter').count()===0,'Reduced motion suppresses scan');
   await p.emulateMedia({reducedMotion:'no-preference'});await p.evaluate(()=>{window.UI_MOTION_ENABLED=false;location.hash='assets';});await p.waitForTimeout(80);
-  check(await p.locator('.ita-menu-scan').count()===0,'Global off suppresses scan');
+  check(await p.locator('.ita-menu-shutter').count()===0,'Global off suppresses scan');
   check(errors.length===0,'No JS errors');return{passed:checks.length,checks};
  }finally{await c.close();}
 }

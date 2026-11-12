@@ -1519,3 +1519,6 @@ F18.UI30 [x] local FE: rail hover/focus/pin, nút trong sidebar; mobile drawer; 
 
 ### 12/11/2026 — F18.UI31 chuyển chức năng đa dạng
 F18.UI31 [x] local FE: slide/rise/zoom/scan theo nhóm menu, main only; Command/Focus đồng bộ. Node syntax và browser99+30 đạt; review không blocker. MENU_MOTION_VARIANTS_VERIFY_20261112.md. Không BE/DB/host. Commit chứa dòng này.
+
+### 12/11/2026 — F18.UI32 thay chuyển động nội dung bằng shutter
+F18.UI32 [x] local FE: màn chắn gập3D tự tan, main đứng yên; thay UI31 theo phản hồi user. Browser46+67+30 đạt; review không blocker. MENU_SHUTTER_VERIFY_20261112.md. Không BE/host. Commit chứa dòng này.
