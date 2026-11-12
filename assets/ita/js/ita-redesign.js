@@ -30,7 +30,7 @@
   try{
    animations=[...line.children].map((tile,index)=>{
     const col=index%columns,row=Math.floor(index/columns),distance=Math.abs(col-(columns-1)/2);
-    return tile.animate([{transform:'rotateY(0deg)',opacity:1},{transform:`rotateY(${col<columns/2?-88:88}deg) rotateX(${row?-8:8}deg)`,opacity:0}],{duration:430,delay:distance*34+row*24,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'});
+    return tile.animate([{transform:'rotateY(0deg)',opacity:.86},{transform:`rotateY(${col<columns/2?-60:60}deg) rotateX(${row?-5:5}deg)`,opacity:.3,offset:.55},{transform:`rotateY(${col<columns/2?-88:88}deg) rotateX(${row?-8:8}deg)`,opacity:0}],{duration:380,delay:distance*18+row*12,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
    });
   }catch(error){cancel();return;}
   Promise.all(animations.map(animation=>animation.finished.catch(()=>{}))).then(()=>{if(scan===line){scan.remove();scan=null;animations=[];delete root.dataset.itaMenuMotion;}});
@@ -41,5 +41,9 @@
  document.addEventListener('visibilitychange',cancel);
  addEventListener('pagehide',cancel);
  addEventListener('resize',cancel);
+ addEventListener('wheel',cancel,{passive:true});
+ addEventListener('touchmove',cancel,{passive:true});
+ document.addEventListener('pointerdown',cancel,{passive:true});
+ document.addEventListener('keydown',event=>{if(['Tab','Escape'].includes(event.key))cancel();});
  window.ItaRedesign=Object.freeze({enabled:()=>true,transition,whenSettled:()=>Promise.all(animations.map(a=>a.finished.catch(()=>{})))});
 })();

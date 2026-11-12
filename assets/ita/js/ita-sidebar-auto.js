@@ -5,17 +5,22 @@
  if(!sidebar||!button)return;
  const desktop=matchMedia('(min-width:768px)'),hover=matchMedia('(hover:hover)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
  let pinned=false,hovered=false,timer,animation;
+ const nav=sidebar.querySelector('.main-nav');
  function show(open){
-  clearTimeout(timer);animation?.cancel();
+  clearTimeout(timer);
   if(!desktop.matches)open=false;
   const changed=document.body.classList.contains('sidebar-expanded')!==open;
+  const anchor=changed?[...nav.children].find(n=>n.getBoundingClientRect().bottom>nav.getBoundingClientRect().top):null;
+  const offset=anchor?anchor.getBoundingClientRect().top-nav.getBoundingClientRect().top:0;
+  if(changed)animation?.cancel();
   document.body.classList.toggle('sidebar-expanded',open);
+  if(anchor)nav.scrollTop+=anchor.getBoundingClientRect().top-nav.getBoundingClientRect().top-offset;
   button.setAttribute('aria-expanded',String(open));
   button.setAttribute('aria-pressed',String(pinned));
   button.setAttribute('aria-label',pinned?'Bỏ ghim menu điều hướng':'Ghim menu điều hướng');
   button.title=pinned?'Bỏ ghim menu':'Ghim menu mở';
   if(changed&&!reduced.matches&&window.UI_MOTION_ENABLED!==false){
-   animation=sidebar.animate([{transform:open?'translateX(-20px)':'translateX(12px)',opacity:.8},{transform:'translateX(0)',opacity:1}],{duration:180,easing:'cubic-bezier(.16,1,.3,1)'});
+   animation=sidebar.animate([{transform:open?'translateX(-10px)':'translateX(6px)',opacity:.9},{transform:'translateX(0)',opacity:1}],{duration:240,easing:'cubic-bezier(.22,1,.36,1)'});
   }
  }
  function leave(){clearTimeout(timer);timer=setTimeout(()=>{if(!pinned&&!hovered&&!sidebar.contains(document.activeElement))show(false);},160);}

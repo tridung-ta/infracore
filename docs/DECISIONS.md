@@ -316,3 +316,6 @@ User muốn nhiều kiểu chuyển trang. UI31 dùng profile cố định theo 
 
 ### 12/11/2026 — Thay hẳn ngôn ngữ chuyển cảnh
 User bác bỏ chỉ thêm hướng trượt. UI32 bỏ slide/rise/zoom/scan menu, thay màn chắn gập để lộ nội dung đứng yên, đồng bộ2theme. UI31 được thay thế; theme login không đổi.
+
+### 12/11/2026 — Làm mượt thao tác, giữ hiệu ứng màn chắn
+Giữ shutter đã duyệt, chỉ tinh nhịp/easing và hủy khi thao tác; menu giữ nội dung đứng yên, cuộn wheel bước chuẩn có rAF, input mơ hồ dùng native. Nhận diện wheel best-effort, không thêm thư viện và không thay touchscroll/quyền.
