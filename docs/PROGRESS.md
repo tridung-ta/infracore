@@ -1516,3 +1516,6 @@ F18.UI29 [x] local, FE: giảmwhite ởbgtokens/surface/glass, giữalpha vàpal
 
 ### 12/11/2026 — F18.UI30 menu tự thu/mở và scan
 F18.UI30 [x] local FE: rail hover/focus/pin, nút trong sidebar; mobile drawer; scan/fade chức năng hai theme. Node syntax + browser 67+30 đạt; MENU_AUTO_SCAN_VERIFY_20261112.md. Không PHP/DB/host. Commit chứa dòng này.
+
+### 12/11/2026 — F18.UI31 chuyển chức năng đa dạng
+F18.UI31 [x] local FE: slide/rise/zoom/scan theo nhóm menu, main only; Command/Focus đồng bộ. Node syntax và browser99+30 đạt; review không blocker. MENU_MOTION_VARIANTS_VERIFY_20261112.md. Không BE/DB/host. Commit chứa dòng này.

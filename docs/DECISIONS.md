@@ -310,3 +310,6 @@ Theo user yêu cầu, Focus vẫn light nhưng bg#dce7ef/surface#ecf2f7 và glas
 
 ### 12/11/2026 — Menu tự mở và chuyển chức năng đồng bộ
 Theo yêu cầu user, desktop/tablet dùng rail mặc định, hover/focus mở phủ không đổi kích thước nội dung; nút trong sidebar ghim mở. Mobile giữ nút topbar. Chuyển chức năng scan/fade cả Focus và Command, reduced/global-off vẫn tắt; không snapshot dữ liệu.
+
+### 12/11/2026 — Hiệu ứng theo nhóm chức năng
+User muốn nhiều kiểu chuyển trang. UI31 dùng profile cố định theo nhóm, không random: ngang/đi lên/zoom/scan; biên độ nhỏ, không dịch sidebar/topbar, giữ reduced và global-off. Không thay auth hoặc nghiệp vụ.
