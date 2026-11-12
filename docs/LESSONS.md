@@ -376,3 +376,6 @@ Triệu chứng: sau chọn người nhận và chuyển390px, click Sau không 
 - Sửa: signin bỏ maskroot và storyscrim, giữ alpha mép ảnh; Focus tăng opacity/contrast tĩnh. Rà lại cả welcome/signin và formtablet.
 - Verify: visibility22/layout66/steps76/contrast31 đạt; xem viewport sau scrollIntoView vì ảnh fixed trong screenshotfullpage chỉ vẽ tại viewport đang đứng.
 - Phạm vi: decorative scene đã chuyển xuống ambientlayer; không suy thành lỗi mọi ảnh hoặc auth.
+
+### 12/11/2026 — Bridge thông báo phải bao phủ dialog và node role muộn
+Triệu chứng/phân loại: observer chỉ trong main bỏ status của dialog ngoài main; node asset-result tạo trước role cũng bị bỏ. Review xác định coverage và attach lặp parent/child cùng batch. Sửa: observe body có lọc topbar, theo dõi role mới và WeakSet chống attach trùng. Verify browser56 gồm externaldialog/late-role/exactone-record, UI save/mock409 thêm6 đạt. Áp dụng bridge DOM này, không suy mọi observer dự án có cùng lỗi.

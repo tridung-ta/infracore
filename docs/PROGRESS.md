@@ -1531,3 +1531,6 @@ F18.UI34 [x] local FE: FLIPwidth qua transform, bù scale/vị trí child; main 
 
 ### 12/11/2026 — F18.UI35 mỗi chức năng một hiệu ứng
 F18.UI35 [x] local FE: 14preset riêng, overlay-only cả2theme, menu giữ nguyên. Browser351+46 đạt; node syntax, ảnh midpoint và review đạt. MENU_SCENES_VERIFY_20261112.md. Không BE/host. Commit chứa dòng này.
+
+### 12/11/2026 — F18.UI36 topbar sticky và thông báo thao tác
+F18.UI36 [x] local FE: topbar bám cuộn; toast giữa thanh, historyRAM50, bridge status/alert cảdialog; login marker chỉ trình bày khi có livecontext. Browser56+6 đạt, node3JS và ảnh/review đạt; TOPBAR_FEEDBACK_VERIFY_20261112.md. Không PHP/DB/host. Commit chứa dòng này.

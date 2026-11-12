@@ -39,6 +39,7 @@
   return node;
  }
  function notify(message) {
+  if(window.ItaOperationFeedback){window.ItaOperationFeedback.show(message);return;}
   $('toast').textContent = message;
   $('toast').hidden = false;
   clearTimeout(toastTimer);

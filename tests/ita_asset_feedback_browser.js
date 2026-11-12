@@ -40,7 +40,7 @@ async (page) => {
    }
    return json(route,{success:false,message:'Unexpected mock API'},404);
   });
-  p.on('pageerror',e=>errors.push(e.message));await p.goto('http://127.0.0.1:18766/#assets');
+  p.on('pageerror',e=>errors.push(e.message));await p.goto('http://127.0.0.1:18767/#assets');
   await p.locator('#asset-rows tr').first().waitFor();await p.waitForFunction(()=>!!window.itaLiveContext);
   return {p,context,posts,queries,reject:value=>rejectSave=value,inactive:()=>categories[0].status='inactive',failCategories:()=>categoryFailure=true};
  }
@@ -58,6 +58,14 @@ async (page) => {
   check(await p.locator('#asset-result').isVisible(),'Saved asset feedback remains visible outside hidden originating panel');
   check((await p.locator('#asset-result').textContent()).includes('Đã lưu'),'Actual save success is announced');
   check(admin.posts.at(-1).version==='v1'&&admin.posts.at(-1).operation==='update','Update version/payload unchanged');
+  await p.waitForFunction(()=>document.getElementById('operation-history-list').textContent.includes('Đã lưu thay đổi tài sản.'));
+  check(true,'Real mocked save success reaches topbar history');
+  await p.evaluate(()=>document.getElementById('assets-panel').hidden=false);await details(p);await p.getByRole('button',{name:'Sửa thông tin',exact:true}).click();
+  admin.reject(true);await p.locator('#edit-location').fill('QA failed feedback');await p.locator('#asset-editor-save').click();
+  await p.locator('#asset-edit-message').filter({hasText:'Mã tài sản đã tồn tại.'}).waitFor();
+  await p.waitForFunction(()=>document.getElementById('operation-history-list').textContent.includes('Mã tài sản đã tồn tại.'));
+  check(await p.locator('#asset-editor').evaluate(n=>n.open),'Rejected save preserves editor');
+  check(await p.locator('#toast').getAttribute('data-state')==='error','Actual mocked409 reaches topbar as error');
   return {checks:results.length,results,scope:'Actual UI/API mock, hidden originating panel; no DB/host'};
  }finally{await admin.context.close();}
 }

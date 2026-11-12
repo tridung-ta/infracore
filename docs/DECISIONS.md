@@ -325,3 +325,6 @@ User yêu cầu chậm hơn một chút. UI34 dùng380ms thay240ms, khung chuy�
 
 ### 12/11/2026 — Hiệu ứng cố định theo từng chức năng
 User chốt menu tạm ổn không sửa thêm; muốn mỗi chức năng một hiệu ứng. UI35 gán14preset cố định, không random; không dịch nội dung, giữ các guard và đồng bộCommand/Focus. Menu UI34 và wheel UI33 nguyên trạng.
+
+### 12/11/2026 — Thông báo thao tác ở topbar
+User yêu cầu thanh trên đi theo cuộn và gom kết quả thành công/thất bại vào khoảng giữa; Trung tâm cảnh báo độc lập. Chọn sticky, RAM50 thông báo lần mở trang, giữ inline lỗi để sửa form. Login success dùng marker UI60giây và live context hiện có, không auth/DB mới.
