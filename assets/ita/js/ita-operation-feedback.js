@@ -4,7 +4,8 @@
  const bar=document.querySelector('.topbar'),output=document.getElementById('toast'),history=document.getElementById('operation-history');
  if(!bar||!output||!history)return;
  const list=document.getElementById('operation-history-list'),count=document.getElementById('operation-count'),records=[],seen=new WeakMap(),observed=new WeakSet();
- let current=null;
+ let current=null,reveal=null;
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)');
  function show(text,state='info',source='Hệ thống'){
   text=String(text||'').trim();if(!text)return;
   const record={text,state,source,time:Date.now()};records.unshift(record);records.length=Math.min(50,records.length);
@@ -16,6 +17,8 @@
   if(current?.source==='Đăng nhập'&&state!=='error'&&Date.now()-current.time<6000)return;
   if(current?.state==='error'&&state!=='error'&&Date.now()-current.time<10000)return;
   current=record;output.setAttribute('aria-live',state==='error'?'assertive':'polite');output.textContent=text;output.dataset.state=state;output.hidden=false;
+  reveal?.cancel();
+  if(window.UI_MOTION_ENABLED!==false&&!reduced.matches&&!document.hidden)reveal=output.animate([{opacity:.35,transform:'scale(.97)'},{opacity:1,transform:'scale(1)'}],{duration:280,easing:'cubic-bezier(.16,1,.3,1)'});
  }
  function read(node,changedText=false){
   if(node.closest('.topbar,#alerts-panel,#dash-alerts,.field-guidance')||node.hidden||node.closest('[hidden]')||!node.getClientRects().length)return;
@@ -49,4 +52,7 @@
  document.addEventListener('pointerdown',event=>{if(!history.contains(event.target))history.open=false;});
  const resize=new ResizeObserver(()=>document.documentElement.style.setProperty('--ita-sticky-offset',(bar.getBoundingClientRect().height+Math.max(0,bar.getBoundingClientRect().top)+16)+'px'));resize.observe(bar);
  window.ItaOperationFeedback=Object.freeze({show});
+ reduced.addEventListener('change',()=>reveal?.cancel());
+ document.addEventListener('visibilitychange',()=>reveal?.cancel());
+ addEventListener('pagehide',()=>reveal?.cancel());
 })();

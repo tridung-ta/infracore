@@ -328,3 +328,6 @@ User chốt menu tạm ổn không sửa thêm; muốn mỗi chức năng một 
 
 ### 12/11/2026 — Thông báo thao tác ở topbar
 User yêu cầu thanh trên đi theo cuộn và gom kết quả thành công/thất bại vào khoảng giữa; Trung tâm cảnh báo độc lập. Chọn sticky, RAM50 thông báo lần mở trang, giữ inline lỗi để sửa form. Login success dùng marker UI60giây và live context hiện có, không auth/DB mới.
+
+### 12/11/2026 — Làm nổi thông báo trên thanh
+User muốn căn giữa và hiệu ứng nổi bật, không chữ thường. UI37 dùng khung semantic, textcenter và reveal280ms, giữ toàn bộ nguồn tin/history/sticky, không sửa menu.

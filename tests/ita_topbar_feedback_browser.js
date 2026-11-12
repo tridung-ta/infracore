@@ -11,6 +11,7 @@ async page=>{
    check(await p.locator('#toast').textContent()==='Đã cập nhật thiết bị thành công.','Success topbar '+theme+width);
    await p.evaluate(()=>ItaOperationFeedback.show('Xóa thất bại. Dữ liệu vẫn được giữ.','error','Tài sản'));
    check(await p.locator('#toast').getAttribute('data-state')==='error','Error state '+theme+width);
+   check(await p.locator('#toast').evaluate(n=>{const s=getComputedStyle(n),lum=color=>{const rgb=color.match(/[\d.]+/g).slice(0,3).map(Number).map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;});return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722;};const a=lum(s.color),b=lum(s.backgroundColor);return(Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5;}),'Notice text contrast '+theme+width);
    check(await p.locator('#toast').evaluate(n=>{const a=n.getBoundingClientRect(),b=n.closest('header').getBoundingClientRect();return a.left>=b.left&&a.right<=b.right+1&&a.bottom<=b.bottom+1;}),'Message fits '+theme+width);
    await p.locator('#operation-history summary').click();check(await p.locator('#operation-history-list').textContent().then(t=>t.includes('thành công')&&t.includes('thất bại')),'History both outcomes '+theme+width);
    check(await p.locator('.operation-history-panel').evaluate(n=>{const r=n.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1;}),'History bounds '+theme+width);
@@ -35,6 +36,9 @@ async page=>{
   await p.setViewportSize({width:390,height:768});await p.evaluate(()=>ItaOperationFeedback.show('Không thể lưu. '+('Nội dung hỗ trợ dài cần được đọc đầy đủ. '.repeat(40)),'error'));
   check(await p.locator('.topbar').evaluate(n=>n.getBoundingClientRect().height<innerHeight/2)&&await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Long notice bounded on mobile');
   check(await p.locator('#toast').getAttribute('aria-live')==='assertive','Error announcement assertive');
+  const appearance=await p.evaluate(()=>{ItaOperationFeedback.show('Kiểm tra thông báo nổi bật.','error');const n=document.getElementById('toast'),s=getComputedStyle(n);return{align:s.textAlign,border:s.borderTopWidth,animation:n.getAnimations()[0]?.effect.getTiming().duration};});
+  check(appearance.align==='center'&&appearance.border==='1px','Centered outlined notice');check(appearance.animation===280,'Notice reveal280ms');
+  await p.emulateMedia({reducedMotion:'reduce'});check(await p.locator('#toast').evaluate(n=>n.getAnimations().length===0),'Reduced motion cancels reveal');
   check(errors.length===0,'No JS errors');return{passed:checks.length,scope:'Local RAM; injected presentation outcomes/login marker, no real DB writes'};
  }finally{await c.close();}
 }
