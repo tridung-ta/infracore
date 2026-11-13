@@ -4,7 +4,28 @@
  const $=id=>document.getElementById(id);
  const roles={admin_it:'Admin IT',system_manager:'Quản lý hệ thống',support_technician:'Hỗ trợ kỹ thuật'};
  let deletion=null,deleting=false,deleteRequest=0;const deleteUncertain=new Set();
- const deleteDialog=$('user-delete-dialog');
+ // A cached Smarty partial must not stop account listing or the existing controls.
+ function ensureDeleteDialog(){
+  const ids=['user-delete-form','user-delete-title','user-delete-description','user-delete-target','user-delete-message','user-delete-username','user-delete-password','user-delete-cancel','user-delete-submit'];
+  const existing=$('user-delete-dialog');
+  if(existing&&ids.every(id=>existing.querySelector('#'+id)))return existing;
+  existing?.remove();
+  const dialog=el('dialog');dialog.id='user-delete-dialog';dialog.setAttribute('aria-labelledby','user-delete-title');dialog.setAttribute('aria-describedby','user-delete-description');
+  const form=el('form');form.id='user-delete-form';
+  const heading=el('div');heading.className='dialog-heading';const title=el('h2','Xóa vĩnh viễn tài khoản');title.id='user-delete-title';heading.append(title);
+  const description=el('p','Tài khoản bị xóa khỏi DB và mất quyền đăng nhập. Không thể hoàn tác bằng nút bấm; lịch sử nghiệp vụ được giữ lại.');description.id='user-delete-description';
+  const target=el('p');target.id='user-delete-target';const message=el('p');message.id='user-delete-message';message.className='admin-message';message.setAttribute('role','status');message.setAttribute('aria-live','polite');
+  const fields=el('div');fields.className='scope-options';
+  for(const [key,label,type,autocomplete] of [['username','Nhập đúng tên đăng nhập cần xóa','text','off'],['password','Mật khẩu Admin IT của bạn','password','current-password']]){
+   const field=el('div'),caption=el('label',label),input=el('input');input.id='user-delete-'+key;input.type=type;input.className='form-control';input.required=true;input.autocomplete=autocomplete;if(key==='username')input.maxLength=100;caption.htmlFor=input.id;field.append(caption,input);fields.append(field);
+  }
+  const actions=el('div');actions.className='confirmation-actions';
+  for(const [key,label,type,style] of [['cancel','Hủy','button','secondary-button'],['submit','Xóa vĩnh viễn','submit','primary-button']]){
+   const button=el('button',label);button.id='user-delete-'+key;button.type=type;button.className=style;if(key==='cancel')button.autofocus=true;actions.append(button);
+  }
+  form.append(heading,description,target,message,fields,actions);dialog.append(form);document.body.append(dialog);return dialog;
+ }
+ const deleteDialog=ensureDeleteDialog();
  function canDelete(){const user=window.itaLiveContext?.user;return user?.role==='admin_it'&&window.ItaPolicy.can('access.manage',true)&&window.ItaPolicy.can('scope.store',true);}
  function closeDeletion(){if(deleting)return;deleteRequest++;deletion=null;$('user-delete-form').reset();if(deleteDialog.open)deleteDialog.close();}
  async function openDeletion(user){

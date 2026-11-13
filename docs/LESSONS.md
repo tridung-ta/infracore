@@ -382,3 +382,7 @@ Triệu chứng/phân loại: observer chỉ trong main bỏ status của dialog
 
 ### 12/11/2026 — Kiểm thời gian thật và layout sau dismiss
 Triệu chứng: user upload nhưng notice không tựẩn; source UI37 không có timer, không phải cache. Thêm dismiss3000ms, reset khi tin mới, expire nguồn success/info. Review tái hiện nút history nhảy197px trên1920 do maxwidth/justify thay đổi; cố định history trong slot. Ảnh cho thấy refresh bị radius containerclip; bỏ overflowclip roottransparent. Verify timers52 + regression65 + cornerhit24 đạt. Không suy rằng mọi lỗi upload do source.
+
+
+### 13/11/2026 — Dialog mới không được làm dừng danh sách tài khoản
+Triệu chứng: user thấy bảng trống/bộ lọc nằm dưới sau upload. Tái hiện bằng JS mới + HTML bỏ user-delete-dialog: null.addEventListener, 0 hàng/filterAfterTable=true. Nguyên nhân có bằng chứng ở local: gắn listener bắt buộc trước init account nên partial thiếu làm dừng module. Sửa: tái tạo dialog DOM tĩnh khi thiếu và bump cache key; không nới guard server. Kiểm: cùng fixture errors=[]/3 hàng/filterBefore; browser 322 checks đủ/thiếu markup, 2 theme/3 widths/2 chế độ quyền đạt. Phạm vi: hỗ trợ rollout HTML/JS lệch; chưa chứng minh nguyên nhân cache cụ thể trên host. ACCOUNT_DELETE_COMPAT_20261113.md.

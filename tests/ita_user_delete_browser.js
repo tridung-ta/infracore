@@ -2,12 +2,13 @@ async(page)=>{
  const browser=page.context().browser(),base='http://127.0.0.1:18767';let checks=0;
  const assert=(v,m)=>{if(!v)throw Error(m);checks++;};
  const headers={'X-Local-Review':'mock-only'};
- for(const capabilities of [false,true])for(const theme of ['command','focus'])for(const width of [1366,768,390]){
+ for(const legacyDialog of [false,true])for(const capabilities of [false,true])for(const theme of ['command','focus'])for(const width of [1366,768,390]){
   const context=await browser.newContext({viewport:{width,height:900}}),p=await context.newPage();let posts=0,removed=false,fail=false;const errors=[];
   p.on('pageerror',e=>errors.push(e.message));
   try{
    await context.request.post(base+'/review/control',{headers,data:{reset:true}});
    await p.addInitScript(theme=>localStorage.setItem('ita.motion',theme==='focus'?'off':'on'),theme);
+   if(legacyDialog)await p.route(base+'/',async route=>{const response=await route.fetch();await route.fulfill({response,body:(await response.text()).replace(/<dialog id="user-delete-dialog"[\s\S]*?<\/dialog>/,'')});});
    await p.route('**/admin.php?*',async route=>{
     const req=route.request(),a=new URL(req.url()).searchParams.get('act');
     const reply=(data,status=200,message='')=>route.fulfill({status,contentType:'application/json',body:JSON.stringify({success:status===200,data,message})});
@@ -30,6 +31,7 @@ async(page)=>{
    });
    await p.goto(base+'/#users');const button=p.getByRole('button',{name:'Xóa vĩnh viễn tài khoản MOCK-C',exact:true});await button.waitFor();
    assert(await p.locator('html').getAttribute('data-ui-theme')===theme,'Actual theme matches requested variant');
+   assert(await p.locator('#user-delete-dialog').count()===1,'Exactly one confirmation dialog with current or cached partial');
    assert(await p.getByRole('button',{name:'Xóa vĩnh viễn tài khoản MOCK-admin',exact:true}).count()===0,'Self deletion not offered');
    await button.click();await p.locator('#user-delete-dialog').waitFor({state:'visible'});
    const bounds=await p.locator('#user-delete-dialog').boundingBox();assert(bounds.x>=0&&bounds.x+bounds.width<=width+1,'Dialog fits viewport');
@@ -66,5 +68,5 @@ async(page)=>{
   await tab.route('**/admin.php?op=ita&act=login',route=>route.fulfill({contentType:'text/html',body:'<h1>Login fixture</h1>'}));
   await tab.goto(base+'/');await tab.waitForURL('**/admin.php?op=ita&act=login');assert(polls===2,'Network/server failure does not log out; later scheduled 401 redirects without interaction');
  }finally{await w.close();}
- return {passed:checks,scope:'Real UI; 2 themes x 3 widths x 2 permission modes; routed mock transport, no DB/host'};
+ return {passed:checks,scope:'Real UI; current/missing dialog x 2 themes x 3 widths x 2 permission modes; routed mock transport, no DB/host'};
 }
