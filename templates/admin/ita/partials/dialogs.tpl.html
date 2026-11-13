@@ -6,8 +6,7 @@
   <p id="user-delete-description">Tài khoản bị xóa khỏi DB và mất quyền đăng nhập. Không thể hoàn tác bằng nút bấm; lịch sử nghiệp vụ được giữ lại.</p>
   <p id="user-delete-target"></p>
   <p id="user-delete-message" class="admin-message" role="status" aria-live="polite"></p>
-  <div class="scope-options">
-   <div><label for="user-delete-username">Nhập đúng tên đăng nhập cần xóa</label><input id="user-delete-username" class="form-control" required autocomplete="off" maxlength="100"></div>
+  <div class="scope-options" style="grid-template-columns:minmax(0,1fr)">
    <div><label for="user-delete-password">Mật khẩu Admin IT của bạn</label><input id="user-delete-password" type="password" class="form-control" required autocomplete="current-password"></div>
   </div>
   <div class="confirmation-actions"><button type="button" id="user-delete-cancel" class="secondary-button" autofocus>Hủy</button><button type="submit" id="user-delete-submit" class="primary-button">Xóa vĩnh viễn</button></div>

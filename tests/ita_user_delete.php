@@ -81,6 +81,18 @@ foreach (['MyISAM','InnoDB'] as $engine) {
     checkDelete((new ItaUserObjects($db))->current(1,2)===null,'Deleted account cannot authenticate');
 }
 foreach (['system_manager','support_technician'] as $role) { $db=new ItaDb();deniedDelete(fn()=>serviceDelete($db,actorDelete($role))->preview(2),403); }
+// Each Admin must reauthenticate with their own credential, regardless of target role.
+$db=new ItaDb();$db->roles[2]['role']='admin_it';$db->native[2]['password']=md5('other-admin-fixture');
+$service=serviceDelete($db);$input=inputDelete($service);$input['actor_password']='other-admin-fixture';
+deniedDelete(fn()=>$service->delete($input,'192.0.2.1'),401);
+checkDelete(isset($db->native[2])&&isset($db->native[1]),'Another admin password cannot authorize actor');
+$input['actor_password']='admin-fixture';$service->delete($input,'192.0.2.1');
+checkDelete(!isset($db->native[2])&&isset($db->native[1]),'Admin can remove another Admin while retaining self');
+$db=new ItaDb();$db->roles[2]['role']='admin_it';$db->native[2]['password']=md5('other-admin-fixture');
+$service=serviceDelete($db,actorDelete('admin_it',2));$preview=$service->preview(1);
+$service->delete(['user_id'=>1,'username'=>$preview['username'],'version'=>$preview['version'],'actor_password'=>'other-admin-fixture'],'192.0.2.2');
+checkDelete(!isset($db->native[1])&&isset($db->native[2]),'Second Admin authenticates by own ID, not first Admin ID');
+deniedDelete(fn()=>$service->preview(2),409);
 $db=new ItaDb();deniedDelete(fn()=>serviceDelete($db)->preview(1),409);
 $db=new ItaDb();$db->native[2]['type']=0;deniedDelete(fn()=>serviceDelete($db)->preview(2),403);
 $db=new ItaDb();unset($db->native[2]);deniedDelete(fn()=>serviceDelete($db)->preview(2),404);

@@ -341,3 +341,7 @@ Mở rộng modal hướng dẫn hiện có thành cẩm nang 12 chủ đề b�
 
 ### 13/11/2026 — Xóa vĩnh viễn tài khoản theo yêu cầu người dùng
 Người dùng xác nhận xóa vật lý khỏi DB, chỉ Admin IT cao nhất được thao tác, có thông báo thành công và buộc tài khoản bị xóa quay về đăng nhập. Ngoại lệ giới hạn cho chính tài khoản và các hàng quyền; giữ lịch sử, chặn liên kết nghiệp vụ, self/last-admin và tài khoản nền được bảo vệ. Không chạy xóa trên host trong quá trình build; không đổi schema/engine. Heartbeat 10 giây xác thực lại nhưng không gia hạn idle. MyISAM có audit yêu cầu bền vững trước native DELETE và trả kết quả chưa rõ nếu lỗi hậu ghi. Xem BE_GATE_ACCOUNT_DELETE_20261113.md và ACCOUNT_DELETE_VERIFY_20261113.md.
+
+
+### 13/11/2026 — Bỏ nhập tên đích khi xóa tài khoản
+Theo yêu cầu user, UI chỉ hiển thị tài khoản sẽ xóa và nhập mật khẩu của chính Admin trong phiên; không bắt gõ lại tên. Server vẫn nhận ID/tên/version từ preview và giữ guard. Admin khác không dùng chung credential; có thể quản lý nhiều Admin, luôn chặn self-delete. Không đổi PHP runtime hoặc SQL. Quyết định này thay bước nhập tên trong mô tả gate/UI trước đó.

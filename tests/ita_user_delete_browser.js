@@ -34,10 +34,12 @@ async(page)=>{
    assert(await p.locator('#user-delete-dialog').count()===1,'Exactly one confirmation dialog with current or cached partial');
    assert(await p.getByRole('button',{name:'Xóa vĩnh viễn tài khoản MOCK-admin',exact:true}).count()===0,'Self deletion not offered');
    await button.click();await p.locator('#user-delete-dialog').waitFor({state:'visible'});
+   assert(await p.locator('#user-delete-username').count()===0,'No account-name confirmation field, including cached old HTML');
+   assert((await p.locator('#user-delete-target').textContent()).includes('MOCK-C'),'Target account remains visible');
    const bounds=await p.locator('#user-delete-dialog').boundingBox();assert(bounds.x>=0&&bounds.x+bounds.width<=width+1,'Dialog fits viewport');
    await p.screenshot({path:`.tmp/delete-${capabilities}-${theme}-${width}.png`});
    await p.locator('#user-delete-cancel').click();assert(posts===0,'Cancel sends no POST');
-   await button.click();await p.locator('#user-delete-username').fill('MOCK-C');await p.locator('#user-delete-password').fill('wrong');await p.locator('#user-delete-submit').click();
+   await button.click();await p.locator('#user-delete-password').fill('wrong');await p.locator('#user-delete-submit').click();
    await p.locator('#user-delete-message').filter({hasText:'Mật khẩu quản trị'}).waitFor();assert(p.url().includes('#users'),'Wrong confirmation password keeps admin signed in');
    await p.locator('#user-delete-password').fill('MOCK-ONLY');await p.locator('#user-delete-submit').click();
    await p.locator('#admin-message').filter({hasText:'Đã xóa vĩnh viễn tài khoản MOCK-C thành công.'}).waitFor();
@@ -45,7 +47,7 @@ async(page)=>{
    assert(await p.locator('#user-delete-password').inputValue()==='','Password cleared after success');
    if(capabilities&&theme==='command'&&width===1366){
     removed=false;fail=true;await p.reload();await button.waitFor();await button.click();
-    await p.locator('#user-delete-username').fill('MOCK-C');await p.locator('#user-delete-password').fill('MOCK-ONLY');await p.locator('#user-delete-submit').click();
+    await p.locator('#user-delete-password').fill('MOCK-ONLY');await p.locator('#user-delete-submit').click();
     await p.locator('#admin-message').filter({hasText:'Kết quả xóa chưa rõ'}).waitFor();
     assert(await button.isDisabled(),'Uncertain result locks retry');
     assert(await p.locator('#user-delete-password').inputValue()==='','Password cleared on server failure');

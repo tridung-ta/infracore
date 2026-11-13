@@ -1581,3 +1581,7 @@ F18.FILECLEAN02 [x] Repo: lưu trữ thêm 121 tệp/10 thư mục cache Python 
 
 ### 13/11/2026 — F18.ACCOUNTDELETE02 tương thích partial cũ
 F18.ACCOUNTDELETE02 [x] FE: dialog thiếu không làm dừng danh sách/bộ lọc; DOM fallback + cache key. Browser 322 đạt; repro trước/sau có log; không BE/SQL/host. ACCOUNT_DELETE_COMPAT_20261113.md. Commit chứa dòng này.
+
+
+### 13/11/2026 — F18.ACCOUNTDELETE03 xác nhận chỉ bằng mật khẩu
+F18.ACCOUNTDELETE03 [x] FE: bỏ ô nhập tên đích, giữ tên hiển thị và payload preview; loại ô cũ khi cache partial. PHP 62 x 2 và browser 370 đạt, có 2 Admin mật khẩu khác nhau; render/syntax đạt. ACCOUNT_DELETE_PASSWORD_ONLY_20261113.md. Không PHP runtime/SQL/host. Commit chứa dòng này.

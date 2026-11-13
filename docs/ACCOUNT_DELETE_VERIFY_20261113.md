@@ -4,7 +4,7 @@
 
 Admin IT có quyền quản lý tài khoản và phạm vi toàn đơn vị mới thấy và được server cho dùng nút **Xóa vĩnh viễn**. Không chỉ dựa vào capability `access.manage`; vai trò khác có capability này cũng bị chặn. Hoạt động trong cả chế độ quyền vai trò và quyền chức năng, đồng bộ Command/Focus.
 
-Preview kiểm tra tài khoản và liên kết dữ liệu trước khi mở xác nhận. Người quản trị phải nhập chính xác tên đăng nhập đích và mật khẩu của mình. POST có CSRF, rate limit xác thực lại và phiên bản HMAC được kiểm tra lại dưới khóa quyền ITA. Chặn tự xóa, khác đơn vị, tài khoản quản trị nền (type khác 1), engine chưa hỗ trợ và liên kết nghiệp vụ chưa xử lý an toàn. Chặn tự xóa và tái kiểm tra Admin IT còn hoạt động bảo đảm luôn còn Admin IT thực hiện thao tác.
+Preview kiểm tra tài khoản và liên kết dữ liệu trước khi mở xác nhận. Theo yêu cầu bổ sung, hộp xác nhận hiển thị tên tài khoản đích nhưng chỉ yêu cầu mật khẩu của Admin đang thao tác, không bắt nhập lại tên tài khoản. Payload vẫn lấy ID/tên/version từ preview và server kiểm tra lại. POST có CSRF, rate limit xác thực lại và phiên bản HMAC được kiểm tra lại dưới khóa quyền ITA. Chặn tự xóa, khác đơn vị, tài khoản quản trị nền (type khác 1), engine chưa hỗ trợ và liên kết nghiệp vụ chưa xử lý an toàn. Chặn tự xóa và tái kiểm tra Admin IT còn hoạt động bảo đảm luôn còn Admin IT thực hiện thao tác.
 
 Xóa vật lý đúng tài khoản `dc_users` và các hàng quyền của tài khoản đó trong `ita_user_roles`, `ita_user_scopes`, `ita_user_permissions` (nếu có). Không xóa tài sản, bàn giao, bảo trì hay lịch sử. Các quan hệ user_id, *_by, technician_id, assigned_to, dc_estores.owner_id và FK thực được kiểm tra. Quan hệ còn dữ liệu sẽ chặn xóa; không tự cascade hoặc gán sang người khác. Không tái sử dụng ID tài khoản đã xóa.
 
@@ -69,7 +69,7 @@ Lưu ý SHOW GRANTS trong phpMyAdmin có thể là tài khoản khác runtime PH
 
 1. Backup DB, dùng tài khoản thử nghiệm không liên kết nghiệp vụ; mở nó trong trình duyệt riêng và Admin IT ở trình duyệt khác.
 2. Vai trò khác không thấy nút; POST trực tiếp không được vượt guard. Admin không có nút tự xóa, người quản trị cuối không thể tự loại mình.
-3. Admin mở preview, thử hủy/sai tên/sai mật khẩu: tài khoản vẫn còn. Tài khoản có bàn giao/ticket/quan hệ store phải bị chặn và không mất dữ liệu.
+3. Admin mở preview, kiểm tên đích đang hiển thị, thử hủy/sai mật khẩu: tài khoản vẫn còn. Với nhiều Admin, nhập mật khẩu của chính người đang đăng nhập; mật khẩu của Admin khác không được chấp nhận. Tài khoản có bàn giao/ticket/quan hệ store phải bị chặn và không mất dữ liệu.
 4. Với tài khoản thử đủ điều kiện, xác nhận xóa: có thông báo thành công, dòng biến mất; đọc DB xác nhận native và hàng quyền đã mất, audit vẫn còn.
 5. Tab tài khoản vừa xóa tự về login theo nhịp khoảng 10 giây khi tab hoạt động; thử thao tác ngay phải bị từ chối. Không đăng nhập lại được. Thử cả Command/Focus và tab ngủ rồi mở lại.
 6. Nếu 503/mất phản hồi: không bấm lại; kiểm bản backup, DB và `user.delete_attempt`/`user.delete` để xác định kết quả. Không coi nút bị khóa là bằng chứng rollback.
