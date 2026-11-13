@@ -1,5 +1,13 @@
 # Dọn workspace ngày 13/11/2026
 
+## Đợt bổ sung sau khi xuất XML
+
+- Chuyển thêm 121 tệp/812.261 byte trong 10 thư mục: 8 bản đóng gói tạm `.tmp/host-upload-*` và 2 cache Python `tests/__pycache__`, `scripts/__pycache__`.
+- Nơi lưu: `D:\InfraCore-Archive\cleanup-extra-20261113`; `MANIFEST.json` ghi đường dẫn, kích thước và SHA-256; `SUMMARY.json` xác nhận mã băm sau chuyển khớp toàn bộ.
+- Không thấy tham chiếu tới các bản đóng gói tạm này trong scripts/tests/includes/assets ITA được tìm kiếm. Không chuyển file tracked, mã nguồn hay gói bàn giao trong artifacts.
+- Giữ `host-infracore.xml` do người dùng vừa xuất cho kết nối host; không đọc hoặc đưa nội dung kết nối vào báo cáo/Git. Giữ các môi trường local và dependency còn dùng.
+- Kiểm tra sau chuyển: HTTP guard cô lập 109 đạt; không có tracked file bị xóa. Không kiểm DB/host trong tác vụ này.
+
 ## Đã thực hiện
 
 - Chuyển 843 tệp (119.517.079 byte), thuộc 622 mục, sang `D:\InfraCore-Archive\cleanup-20261113\payload`. Không xóa vĩnh viễn.
