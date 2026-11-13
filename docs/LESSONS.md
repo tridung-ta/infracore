@@ -386,3 +386,7 @@ Triệu chứng: user upload nhưng notice không tựẩn; source UI37 không c
 
 ### 13/11/2026 — Dialog mới không được làm dừng danh sách tài khoản
 Triệu chứng: user thấy bảng trống/bộ lọc nằm dưới sau upload. Tái hiện bằng JS mới + HTML bỏ user-delete-dialog: null.addEventListener, 0 hàng/filterAfterTable=true. Nguyên nhân có bằng chứng ở local: gắn listener bắt buộc trước init account nên partial thiếu làm dừng module. Sửa: tái tạo dialog DOM tĩnh khi thiếu và bump cache key; không nới guard server. Kiểm: cùng fixture errors=[]/3 hàng/filterBefore; browser 322 checks đủ/thiếu markup, 2 theme/3 widths/2 chế độ quyền đạt. Phạm vi: hỗ trợ rollout HTML/JS lệch; chưa chứng minh nguyên nhân cache cụ thể trên host. ACCOUNT_DELETE_COMPAT_20261113.md.
+
+
+### 13/11/2026 — Không coi mọi user_id là cùng loại liên kết khi xóa
+Triệu chứng: host chặn dc_pm_import_results. Đối chiếu source xác nhận bảng này có history completed và batch resume bỏ qua terminal; kết quả LEFT JOIN đọc được khi tài khoản mất. Generic guard chặn đúng theo chính sách cũ nhưng chưa phân loại history/grant/business. Theo gate mới, giữ terminal+completed, vẫn chặn pending/failed/FK; dọn riêng EMPLOYEE PM grants và khóa import bằng đúng lock writer, giữ version và business refs. Verify PHP115 x2 + legacy2, hồi quy77/756/19, không DB. Phạm vi ngoại lệ chỉ PM import đã kết thúc; không tự bỏ qua mọi bảng lịch sử hoặc nới guard khác.

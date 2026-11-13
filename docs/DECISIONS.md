@@ -345,3 +345,7 @@ Người dùng xác nhận xóa vật lý khỏi DB, chỉ Admin IT cao nhất �
 
 ### 13/11/2026 — Bỏ nhập tên đích khi xóa tài khoản
 Theo yêu cầu user, UI chỉ hiển thị tài khoản sẽ xóa và nhập mật khẩu của chính Admin trong phiên; không bắt gõ lại tên. Server vẫn nhận ID/tên/version từ preview và giữ guard. Admin khác không dùng chung credential; có thể quản lý nhiều Admin, luôn chặn self-delete. Không đổi PHP runtime hoặc SQL. Quyết định này thay bước nhập tên trong mô tả gate/UI trước đó.
+
+
+### 13/11/2026 — Xóa tài khoản có lịch sử import PM
+User duyệt BE-GATE ACCOUNTDELETE04. Chỉ coi import applied/skipped_duplicate + batch completed là lịch sử giữ nguyên; không nới FK thật. Xóa đúng các quyền dc_pm_user_roles EMPLOYEE hoạt động, bảo vệ PM ADMIN/PM/HR/custom/mất role, khác store. Dùng cùng pmidentity advisory lock với PM import; legacy UI bật thì từ chối. Không thay schema/engine hoặc source PM cũ, không xóa history/active business data. Admin role-mode thiếu nút là gate riêng ACCOUNTADMIN01 chưa duyệt; không đổi private rollout flag trong đợt này.

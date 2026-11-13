@@ -1585,3 +1585,7 @@ F18.ACCOUNTDELETE02 [x] FE: dialog thiếu không làm dừng danh sách/bộ l�
 
 ### 13/11/2026 — F18.ACCOUNTDELETE03 xác nhận chỉ bằng mật khẩu
 F18.ACCOUNTDELETE03 [x] FE: bỏ ô nhập tên đích, giữ tên hiển thị và payload preview; loại ô cũ khi cache partial. PHP 62 x 2 và browser 370 đạt, có 2 Admin mật khẩu khác nhau; render/syntax đạt. ACCOUNT_DELETE_PASSWORD_ONLY_20261113.md. Không PHP runtime/SQL/host. Commit chứa dòng này.
+
+
+### 13/11/2026 — F18.ACCOUNTDELETE04 tài khoản nhập từ PM
+F18.ACCOUNTDELETE04 [x] BE local: giữ import terminal/batch completed, dọn PM EMPLOYEE grants đúng scope dưới pmidentity lock; bảo vệ role PM khác/FK/batch mở/business refs. PHP 115 x 2 + legacy guard 2, hồi quy 77/756/19, lint đạt; review không chặn. BE_GATE_ACCOUNT_DELETE_PM_LINKS_20261113.md đã duyệt; ACCOUNT_DELETE_PM_VERIFY_20261113.md; không DB/host/migration. Commit chứa dòng này.
