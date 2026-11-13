@@ -1558,3 +1558,7 @@ F18.CLEAN04 [x] tests: boundsvisible/wrapper và canonicalbadge/cachecontract; f
 
 ### 13/11/2026 — F18.CLEAN05 chốt hồi quy sau làm sạch
 F18.CLEAN05 [x] QA: accountnotice13 theo policy3s;12suite hồi quy11đạtngay+1followupđạt, matrix98/menu351. 3bugFEtrong HANDOVER_RETEST được đóng bằng CLEAN01/02/03; testcũ CLEAN04/05. CODE_CLEANUP_20261113.md cókếtquả/giớihạn. TLS/SQLpermission/legacyPHP/DBUAT vẫn mở, không deploy.
+
+
+### 13/11/2026 — F18.FILECLEAN01 dọn workspace
+F18.FILECLEAN01 [x] Repo: lưu trữ 843 tệp/119.517.079 byte ngoài webroot, SHA-256 đạt; di chuyển SQL tham chiếu và cập nhật fixture. PHP lint + HTTP guard 109 đạt; không xóa source/DB/config. Xem WORKSPACE_CLEANUP_20261113.md.

@@ -12,7 +12,7 @@ $schema = 'infracore_auth_qa_' . bin2hex(random_bytes(5));
 $db->query('CREATE DATABASE `' . $schema . '` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci');
 $bundle = str_replace('dung_infracore',$schema,file_get_contents($root.'/database/host/phase01_create_ita_tables.sql'));
 $migration = str_replace('dung_infracore',$schema,file_get_contents($root.'/database/migrations/005_ita_auth.sql'));
-$source = file_get_contents($root.'/dung_infracore.sql');
+$source = file_get_contents($root.'/database/reference/dung_infracore.sql');
 if (!preg_match('/^CREATE TABLE `dc_users` \([\s\S]*?^\) [^;]+;/m',$source,$table)) {
     throw new RuntimeException('Missing reference user schema');
 }
