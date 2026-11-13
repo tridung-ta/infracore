@@ -1546,3 +1546,6 @@ QA.HANDOVER13 [!] Kiểm HEAD8047f74 + workingruntimehash trong HANDOVER_RETEST_
 
 ### 13/11/2026 — F18.CLEAN01 sửa khởi tạo hạ tầng mạng
 F18.CLEAN01 [x] FE: label TomSelect antoàn và đồng bộ catalog qua adapter, cachekey mới. Browser35 + node syntax đạt; CODE_CLEANUP_20261113.md. Không BE/host. Commit chứa dòng này.
+
+### 13/11/2026 — F18.CLEAN02 sửa tràn bảng tài sản
+F18.CLEAN02 [x] FE: cuộn riêng asset-table-wrap; giữ filter/menu ngoài wrapper. Browser68 đạt; CODE_CLEANUP_20261113.md. Không BE/host. Commit chứa dòng này.

@@ -7,3 +7,6 @@ Phạm vi: sửa các regression FE đã tái hiện, bảo trì test theo contr
 Label lookup nhận cả for gốc và for của input Tom Select, có null guard; không throw trước activate. Khi catalog bộ phận thay đổi dùng ItaSelect.options để giữ instance/giá trị và đồng bộ menu. Không thay route/payload/version/quyền. Layout cachekey network cập nhật.
 
 Verify: node --check đạt; tests/ita_redesign_network_live_browser.js qua Playwright cleanup13:35 đạt, cả3vai trò, scope/filter/paging/edit/delete/409/no-auto-retry/CSRF/version/lazy3D/recovery/responsive1366/768/390 và không JS error. Fixture SQL/API giả, chưa host/DB thật.
+
+## F18.CLEAN02 — Cuộn riêng bảng tài sản
+Bổ sung asset-table-wrap vào rule overflow-x:auto dùng cho wrapper, không clip toàn panel/filter. Browser ita_redesign_assets_browser68 đạt gồm1366/768/390, form payload, lịch sử/so sánh,3themeformstates và các tình huống lỗi. Không đổi nghiệp vụ/API; cachekey layoutrefine mới.

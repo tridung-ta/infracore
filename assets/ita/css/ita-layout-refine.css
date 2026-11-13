@@ -14,7 +14,8 @@ html[data-ita-theme="a"] #main #audit-panel>#audit-filters,
 html[data-ita-theme="a"] #main #users-panel>#user-filters,
 html[data-ita-theme="a"] #main #licenses-panel>#license-live>#license-search-form{margin-inline:24px}
 /* Keep wide table actions reachable without widening or clipping the whole page. */
-html[data-ita-theme="a"] #main .table-scroll{overflow-x:auto;max-width:100%;min-width:0;overscroll-behavior-inline:contain;scrollbar-color:var(--ita-outline) var(--ita-surface)}
+html[data-ita-theme="a"] #main .table-scroll,
+html[data-ita-theme="a"] #main #assets-panel .asset-table-wrap{overflow-x:auto;max-width:100%;min-width:0;overscroll-behavior-inline:contain;scrollbar-color:var(--ita-outline) var(--ita-surface)}
 html[data-ita-theme="a"] .panel-heading{flex-wrap:wrap}
 html[data-ita-theme="a"] .panel-heading>div{min-width:0}
 @media(max-width:767px){
