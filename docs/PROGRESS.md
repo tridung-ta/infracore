@@ -1543,3 +1543,6 @@ F18.UI38 [x] local FE: dismiss3000ms/tin mớireset, inline success/info expire,
 
 ### 13/11/2026 — QA trước bàn giao
 QA.HANDOVER13 [!] Kiểm HEAD8047f74 + workingruntimehash trong HANDOVER_RETEST_20261113.md. PHP39/39, trackedlint129, JS54 đạt; browser36/47 vòngchính +5fixturefollowup đạt, còn3bugthật/3assertioncũ. Python9/12, PDF/errorfixturefollowup đãgiảithích; SQLpreset lệch18cặp; legacyPHP5lỗi/1582file. TLS hosthostname mismatch xácminh13Nov. Chưa DB/hostUAT, chưa nên chốtnghiệmthu. Không sửa mãứngdụng hoặc thayđổisẵn củauser.
+
+### 13/11/2026 — F18.CLEAN01 sửa khởi tạo hạ tầng mạng
+F18.CLEAN01 [x] FE: label TomSelect antoàn và đồng bộ catalog qua adapter, cachekey mới. Browser35 + node syntax đạt; CODE_CLEANUP_20261113.md. Không BE/host. Commit chứa dòng này.

@@ -1,0 +1,9 @@
+# Làm sạch code sau kiểm thử bàn giao — 13/11/2026
+
+Phạm vi: sửa các regression FE đã tái hiện, bảo trì test theo contract hiện tại. Giữ thay đổi có sẵn, không xóa source cũ, không SQL/PHP/config/deploy hoặc dữ liệu thật. Skill Feature Development/Code Review được áp dụng; không rewrite lớn.
+
+## F18.CLEAN01 — Khởi tạo mạng với Tom Select
+
+Label lookup nhận cả for gốc và for của input Tom Select, có null guard; không throw trước activate. Khi catalog bộ phận thay đổi dùng ItaSelect.options để giữ instance/giá trị và đồng bộ menu. Không thay route/payload/version/quyền. Layout cachekey network cập nhật.
+
+Verify: node --check đạt; tests/ita_redesign_network_live_browser.js qua Playwright cleanup13:35 đạt, cả3vai trò, scope/filter/paging/edit/delete/409/no-auto-retry/CSRF/version/lazy3D/recovery/responsive1366/768/390 và không JS error. Fixture SQL/API giả, chưa host/DB thật.

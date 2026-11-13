@@ -84,12 +84,17 @@
   $('network-nav').hidden=!allowed();$('network-filters').hidden=$('network-limit-help').hidden=!allowed();if(location.hash!=='#network'){sequence++;controller?.abort();busy=false;return;}
   if(!allowed()){sequence++;controller?.abort();busy=false;$('network-content').hidden=true;visible={nodes:[],links:[]};dispatchEvent(new CustomEvent('ita:network-render'));message('Bạn không có quyền xem hạ tầng mạng.');return;}
   const departments=window.itaLiveContext.departments||[],selected=$('network-department').value;
-  $('network-department').replaceChildren(new Option('Tất cả bộ phận',''),...departments.map(d=>new Option(d.label,d.value)));$('network-department').value=selected;
+  const options=[new Option('Tất cả bộ phận',''),...departments.map(d=>new Option(d.label,d.value))];
+  if(window.ItaSelect)window.ItaSelect.options($('network-department'),options,selected);
+  else{$('network-department').replaceChildren(...options);$('network-department').value=selected;}
   load();
  }
  $('network-description').textContent='Liên kết khai báo giữa các tài sản phần cứng; không quét hoặc giám sát mạng.';$('network-badge').textContent='Dữ liệu hệ thống';
  $('network-nav').querySelector('.nav-label').textContent='Hạ tầng mạng';
- document.querySelector('label[for="network-search"]').textContent='Tìm mã hoặc tên thiết bị';document.querySelector('label[for="network-department"]').textContent='Bộ phận';
+ for(const [id,text] of [['network-search','Tìm mã hoặc tên thiết bị'],['network-department','Bộ phận']]){
+  const label=document.querySelector(`label[for="${id}"],label[for="${id}-ts-control"]`);
+  if(label)label.textContent=text;
+ }
  $('network-show-3d').textContent='Xem 3D';$('network-svg-title').textContent='Kết nối thiết bị được khai báo';$('network-graph').setAttribute('aria-label','Sơ đồ liên kết, có thể cuộn');
  document.querySelector('#network-panel table caption').textContent='Liên kết trong bộ lọc · 20 dòng/trang';document.querySelectorAll('#network-panel th')[3].textContent='Dung lượng mô tả';document.querySelectorAll('#network-panel th')[4].textContent='Cổng / thao tác';
  $('network-flow-play').parentElement.hidden=true;
