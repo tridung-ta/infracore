@@ -1570,3 +1570,10 @@ F18.FILECLEAN02 [x] Repo: lưu trữ thêm 121 tệp/10 thư mục cache Python 
 | Mã | Chức năng | Vùng | Trạng thái | Commit | Verify | Ghi chú |
 |---|---|---|---|---|---|---|
 | F18.GUIDE01 | Hướng dẫn từng bước 12 chủ đề trong ứng dụng | FE | [x] local | Commit chứa dòng này | Build preview đạt; Playwright ita_manual_browser.js 42/42; diff check đạt | MANUAL_VERIFY_20261113.md; PHP/DB/host/UAT chưa chạy |
+
+
+### 13/11/2026 — F18.ACCOUNTDELETE01 xóa vĩnh viễn tài khoản
+
+| Mã | Chức năng | Vùng | Trạng thái | Commit | Verify | Ghi chú |
+|---|---|---|---|---|---|---|
+| F18.ACCOUNTDELETE01 | Admin IT xóa tài khoản khỏi DB và kiểm tra phiên đang mở | FE/BE | [x] local | Commit chứa dòng này | Service/auth 57 x 2; browser 150; hồi quy 77/756/29/19; HTTP guard 109; render/lint đạt | BE_GATE_ACCOUNT_DELETE_20261113.md; ACCOUNT_DELETE_VERIFY_20261113.md; DB/host UAT chưa chạy |

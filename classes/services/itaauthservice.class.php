@@ -98,7 +98,7 @@ class ItaAuthService
         if ($changed!==1 && $this->credential($user)!==$row) { throw new ItaHttpError(401,self::REJECTED); }
     }
 
-    public function current(): ?ItaUserObjectInfo
+    public function current(bool $touchActivity=true): ?ItaUserObjectInfo
     {
         $id = $_SESSION['ita_user_id'] ?? null;
         if (!is_int($id) || ($_SESSION['ita_store_id'] ?? 0) !== (int) $this->config['store_id']) {
@@ -122,7 +122,7 @@ class ItaAuthService
             // Turning the rollout off invalidates its sessions rather than restoring full grants.
             ItaSession::clearAccess();return null;
         }
-        $_SESSION['ita_seen'] = time();
+        if ($touchActivity) { $_SESSION['ita_seen'] = time(); }
         return $user;
     }
 }

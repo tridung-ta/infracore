@@ -3,6 +3,20 @@
  if(document.body.dataset.mode!=='live')return;
  const $=id=>document.getElementById(id);
  const roles={admin_it:'Admin IT',system_manager:'Quản lý hệ thống',support_technician:'Hỗ trợ kỹ thuật'};
+ let deletion=null,deleting=false,deleteRequest=0;const deleteUncertain=new Set();
+ const deleteDialog=$('user-delete-dialog');
+ function canDelete(){const user=window.itaLiveContext?.user;return user?.role==='admin_it'&&window.ItaPolicy.can('access.manage',true)&&window.ItaPolicy.can('scope.store',true);}
+ function closeDeletion(){if(deleting)return;deleteRequest++;deletion=null;$('user-delete-form').reset();if(deleteDialog.open)deleteDialog.close();}
+ async function openDeletion(user){
+  if(!canDelete()||deleting||deleteUncertain.has(user.id))return;
+  const request=++deleteRequest;
+  try{
+   const target=await api('user-delete-preview',{id:user.id});
+   if(request!==deleteRequest||location.hash!=='#users')return;
+   deletion=target;$('user-delete-form').reset();$('user-delete-message').textContent='';$('user-delete-target').textContent=`Tài khoản sẽ xóa: ${target.username}`;
+   deleteDialog.showModal();$('user-delete-cancel').focus();
+  }catch(error){if(request===deleteRequest)adminStatus(error.message,true);}
+ }
  const state={users:1,filters:{}};let userRequest=0;
  let openedView='';
  let creating=false,createUncertain=false,accessSaving=false,accessRequest=0,profileState=null;const accessUncertain=new Set(),profileUncertain=new Set();
@@ -58,7 +72,7 @@
   }catch(error){
    throw new Error(body?'Chưa xác nhận được kết quả lưu. Hãy kiểm tra danh sách trước khi gửi lại.':'Không tải được dữ liệu. Vui lòng thử lại.');
   }finally{clearTimeout(timeout);}
-  if(response.status===401&&!(action==='user-password-reset'&&result.message==='Mật khẩu quản trị xác nhận không đúng.')){location.assign('/admin.php?op=ita&act=login');throw new Error('Phiên đã hết hạn.');}
+  if(response.status===401&&!(['user-password-reset','user-delete'].includes(action)&&result.message==='Mật khẩu quản trị xác nhận không đúng.')){location.assign('/admin.php?op=ita&act=login');throw new Error('Phiên đã hết hạn.');}
   if(!response.ok||!result.success){const error=new Error(result.message||'Chưa thực hiện được yêu cầu.');error.status=response.status;throw error;}return result.data;
  }
  function pager(name,data){
@@ -81,6 +95,7 @@
       for(const [mode,label] of [['profile','Sửa thông tin'],['password','Đặt lại mật khẩu']]){const action=el('button',label);action.type='button';action.className='secondary-button';action.setAttribute('aria-label',`${label} ${user.username}`);action.disabled=profileUncertain.has(user.id);action.addEventListener('click',()=>openProfile(user.id,user.username,mode));cell.append(' ',action);}
      }
      if(window.ItaPolicy.enabled()&&Number(user.enabled)===1){const remove=el('button','Xóa quyền ITA');remove.type='button';remove.className='secondary-button';remove.setAttribute('aria-label',`Xóa quyền ITA của ${user.username}`);remove.disabled=accessUncertain.has(user.id);remove.addEventListener('click',()=>removeAccess(user.id,user.username));cell.append(' ',remove);}
+     if(canDelete()&&Number(user.id)!==Number(window.itaLiveContext.user.id)){const remove=el('button','Xóa vĩnh viễn');remove.type='button';remove.className='secondary-button';remove.setAttribute('aria-label',`Xóa vĩnh viễn tài khoản ${user.username}`);remove.disabled=deleteUncertain.has(user.id);remove.addEventListener('click',()=>openDeletion(user));cell.append(' ',remove);}
     }
     else cell.textContent='Chỉ xem';row.append(cell);return row;
    }));
@@ -220,6 +235,26 @@
  addEventListener('ita:view',()=>{if(location.hash!=='#users'){accessRequest++;clearPasswords();closeProfile();$('access-form').hidden=true;}});
  for(const name of ['users'])for(const direction of ['previous','next'])$(name+'-'+direction).addEventListener('click',()=>{state[name]+=direction==='next'?1:-1;users();});
  window.ItaAdmin={api,el,pager};
+ $('user-delete-cancel').addEventListener('click',closeDeletion);
+ deleteDialog.addEventListener('cancel',event=>{if(deleting)event.preventDefault();else closeDeletion();});
+ deleteDialog.addEventListener('close',()=>{deletion=null;$('user-delete-form').reset();});
+ $('user-delete-form').addEventListener('submit',async event=>{
+  event.preventDefault();if(deleting||!deletion||!canDelete())return;
+  const target=deletion;
+  if($('user-delete-username').value!==target.username){$('user-delete-message').textContent='Tên đăng nhập xác nhận chưa khớp.';$('user-delete-username').focus();return;}
+  const payload={user_id:target.id,username:target.username,version:target.version,actor_password:$('user-delete-password').value};
+  deleting=true;$('user-delete-submit').disabled=true;$('user-delete-cancel').disabled=true;$('user-delete-message').textContent='Đang xóa tài khoản…';
+  try{
+   await api('user-delete',{},payload);deleting=false;closeDeletion();
+   const refreshed=await users();
+   announce($('admin-message'),`Đã xóa vĩnh viễn tài khoản ${target.username} thành công.`+(refreshed?'':' Chưa tải lại được danh sách.'));
+  }catch(error){
+   if(!error.status||error.status>=500){deleteUncertain.add(target.id);deleting=false;closeDeletion();await users();adminStatus(error.message+' Không gửi lại; kiểm tra DB và nhật ký trước.',true);}
+   else{$('user-delete-message').textContent=error.message;if([403,404,409].includes(error.status)){deleting=false;closeDeletion();adminStatus(error.message,true);}}
+  }finally{delete payload.actor_password;$('user-delete-password').value='';deleting=false;$('user-delete-submit').disabled=false;$('user-delete-cancel').disabled=false;}
+ });
+ addEventListener('ita:view',()=>{if(location.hash!=='#users')closeDeletion();});
+ addEventListener('pagehide',()=>{$('user-delete-password').value='';});
  $('user-filters').addEventListener('submit',event=>{event.preventDefault();state.filters={q:$('user-search').value.trim(),access_status:$('user-status').value,department_id:$('user-department').value};state.users=1;users();});
  $('user-filter-reset').addEventListener('click',()=>{$('user-filters').reset();state.filters={};state.users=1;users();});
  const userPanel=$('users-panel'),filterForm=$('user-filters');userPanel.insertBefore(filterForm,$('admin-message'));

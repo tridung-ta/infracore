@@ -36,7 +36,7 @@ class ItaApplication
                 return;
             }
             $this->db = ItaDb::connect($this->config);
-            $this->user = (new ItaAuthService($this->db, $this->config))->current();
+            $this->user = (new ItaAuthService($this->db, $this->config))->current($this->action!=='session-status');
             if (!$this->user) {
                 $this->unauthenticated();
                 return;
@@ -228,6 +228,23 @@ class ItaApplication
 
     private function api(): void
     {
+        if ($this->action==='session-status') {
+            if ($_SERVER['REQUEST_METHOD']!=='GET') { throw new ItaHttpError(405,'Chỉ hỗ trợ GET.'); }
+            header('Cache-Control: no-store, private');
+            $this->json(['success'=>true,'data'=>['authenticated'=>true],'message'=>'']);return;
+        }
+        if (in_array($this->action,['user-delete-preview','user-delete'],true)) {
+            require_once __DIR__.'/itauserdeletionservice.class.php';
+            header('Cache-Control: no-store, private');
+            $service=new ItaUserDeletionService($this->db,$this->user,$this->config);
+            if ($this->action==='user-delete-preview') {
+                if ($_SERVER['REQUEST_METHOD']!=='GET') { throw new ItaHttpError(405,'Chỉ hỗ trợ GET.'); }
+                $data=$service->preview(ItaInput::positiveInt($_GET['id'] ?? null));
+                $this->json(['success'=>true,'data'=>$data,'message'=>'']);return;
+            }
+            $this->requirePost();$service->delete($this->readJson(8192),$_SERVER['REMOTE_ADDR'] ?? '');
+            $this->json(['success'=>true,'data'=>null,'message'=>'Đã xóa vĩnh viễn tài khoản thành công.']);return;
+        }
         if (in_array($this->action,['incidents','incident-label','incident-triage'],true)) {
             $this->incidentAdmin();return;
         }

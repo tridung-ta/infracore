@@ -337,3 +337,7 @@ User chốt thông báo trên thanh tựẩn khoảng3giây. UI38 thay ưu tiên
 
 ### 13/11/2026 — F18.GUIDE01 (quyết định tự chọn FE)
 Mở rộng modal hướng dẫn hiện có thành cẩm nang 12 chủ đề bằng details native, có nhãn nút rõ ràng và nội dung đối chiếu màn hình hiện hành. Không tạo route/endpoint hoặc lưu trạng thái người dùng. Chưa kết luận người mới sử dụng thành thạo trước UAT.
+
+
+### 13/11/2026 — Xóa vĩnh viễn tài khoản theo yêu cầu người dùng
+Người dùng xác nhận xóa vật lý khỏi DB, chỉ Admin IT cao nhất được thao tác, có thông báo thành công và buộc tài khoản bị xóa quay về đăng nhập. Ngoại lệ giới hạn cho chính tài khoản và các hàng quyền; giữ lịch sử, chặn liên kết nghiệp vụ, self/last-admin và tài khoản nền được bảo vệ. Không chạy xóa trên host trong quá trình build; không đổi schema/engine. Heartbeat 10 giây xác thực lại nhưng không gia hạn idle. MyISAM có audit yêu cầu bền vững trước native DELETE và trả kết quả chưa rõ nếu lỗi hậu ghi. Xem BE_GATE_ACCOUNT_DELETE_20261113.md và ACCOUNT_DELETE_VERIFY_20261113.md.

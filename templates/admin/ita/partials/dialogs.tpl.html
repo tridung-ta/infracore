@@ -1,2 +1,15 @@
 <dialog id="asset-dialog" aria-labelledby="dialog-title"><div class="dialog-heading"><div><h2 id="dialog-title"></h2><p class="dialog-meta">Hồ sơ tài sản · MOCK</p></div><button type="button" class="icon-button" id="close-dialog" aria-label="Đóng chi tiết"><svg class="ita-icon" aria-hidden="true"><use href="#ita-icon-close"/></svg></button></div><dl id="asset-details" class="detail-grid"></dl><p class="muted">Thông tin mẫu chỉ đọc. Thao tác cập nhật sẽ có sau khi kết nối backend.</p></dialog>
 <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message"><div class="dialog-heading"><h2 id="confirm-title">Xác nhận thao tác</h2></div><p id="confirm-message"></p><div class="confirmation-actions"><button type="button" id="confirm-cancel" class="secondary-button" autofocus>Hủy</button><button type="button" id="confirm-accept" class="primary-button">Xác nhận</button></div></dialog>
+<dialog id="user-delete-dialog" aria-labelledby="user-delete-title" aria-describedby="user-delete-description">
+ <form id="user-delete-form">
+  <div class="dialog-heading"><h2 id="user-delete-title">Xóa vĩnh viễn tài khoản</h2></div>
+  <p id="user-delete-description">Tài khoản bị xóa khỏi DB và mất quyền đăng nhập. Không thể hoàn tác bằng nút bấm; lịch sử nghiệp vụ được giữ lại.</p>
+  <p id="user-delete-target"></p>
+  <p id="user-delete-message" class="admin-message" role="status" aria-live="polite"></p>
+  <div class="scope-options">
+   <div><label for="user-delete-username">Nhập đúng tên đăng nhập cần xóa</label><input id="user-delete-username" class="form-control" required autocomplete="off" maxlength="100"></div>
+   <div><label for="user-delete-password">Mật khẩu Admin IT của bạn</label><input id="user-delete-password" type="password" class="form-control" required autocomplete="current-password"></div>
+  </div>
+  <div class="confirmation-actions"><button type="button" id="user-delete-cancel" class="secondary-button" autofocus>Hủy</button><button type="submit" id="user-delete-submit" class="primary-button">Xóa vĩnh viễn</button></div>
+ </form>
+</dialog>
