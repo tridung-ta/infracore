@@ -1540,3 +1540,6 @@ F18.UI37 [x] local FE: notice căn giữa, nền/viền trạng thái, reveal280
 
 ### 12/11/2026 — F18.UI38 tự ẩn3giây và sửa bố cục
 F18.UI38 [x] local FE: dismiss3000ms/tin mớireset, inline success/info expire, historygiữ; slot/history ổn định và bỏclip góc refresh. Browser52+65+24 đạt, node syntax/review và ảnh đạt; NOTICE_DISMISS_VERIFY_20261112.md. Không BE/host. Commit chứa dòng này.
+
+### 13/11/2026 — QA trước bàn giao
+QA.HANDOVER13 [!] Kiểm HEAD8047f74 + workingruntimehash trong HANDOVER_RETEST_20261113.md. PHP39/39, trackedlint129, JS54 đạt; browser36/47 vòngchính +5fixturefollowup đạt, còn3bugthật/3assertioncũ. Python9/12, PDF/errorfixturefollowup đãgiảithích; SQLpreset lệch18cặp; legacyPHP5lỗi/1582file. TLS hosthostname mismatch xácminh13Nov. Chưa DB/hostUAT, chưa nên chốtnghiệmthu. Không sửa mãứngdụng hoặc thayđổisẵn củauser.
