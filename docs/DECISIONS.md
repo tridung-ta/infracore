@@ -334,3 +334,6 @@ User muốn căn giữa và hiệu ứng nổi bật, không chữ thường. UI
 
 ### 12/11/2026 — Notice chỉ hiện3giây
 User chốt thông báo trên thanh tựẩn khoảng3giây. UI38 thay ưu tiên6/10giây thành3giây, thêm timer thật; inline success/info cũngẩn, lỗi form/progress giữ tại chỗ. Historykhông mất, không đụng cảnh báo vận hành.
+
+### 13/11/2026 — F18.GUIDE01 (quyết định tự chọn FE)
+Mở rộng modal hướng dẫn hiện có thành cẩm nang 12 chủ đề bằng details native, có nhãn nút rõ ràng và nội dung đối chiếu màn hình hiện hành. Không tạo route/endpoint hoặc lưu trạng thái người dùng. Chưa kết luận người mới sử dụng thành thạo trước UAT.

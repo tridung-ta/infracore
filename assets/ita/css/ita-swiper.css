@@ -19,5 +19,14 @@
 .ita-quick-guide .modal-header>.icon-button{margin-inline-start:auto;flex-shrink:0}
 .ita-guide-card{padding:16px;box-sizing:border-box;min-height:220px}
 .ita-guide-card>.bi{font-size:28px;color:var(--ita-accent)}
+.ita-manual{margin-top:24px;line-height:1.7;overflow-wrap:anywhere}
+.ita-manual h3{font-size:21px}
+.ita-manual details{border-top:1px solid var(--ita-border);padding:14px 0}
+.ita-manual summary{cursor:pointer;font-weight:600;min-height:44px;align-content:center}
+.ita-manual summary:focus-visible{outline:2px solid var(--ita-accent);outline-offset:3px}
+.ita-manual ol{padding-inline-start:24px}
+.ita-manual li+li{margin-top:8px}
+.ita-manual dd{margin:0 0 14px}
+#quick-guide-open{width:auto;gap:6px;padding-inline:10px;display:inline-flex;align-items:center}
 @media(max-width:767px){.ita-login-features{margin:16px 0 24px}.ita-feature{padding:14px}.ita-feature svg{height:65px}.ita-feature h3{font-size:18px}.ita-feature p{font-size:14px}.ita-login-features .ita-carousel:not(.swiper-initialized) .swiper-slide{margin-bottom:10px}.ita-guide-card{min-height:250px;padding:8px}}
 @media(prefers-reduced-motion:reduce){.ita-carousel .swiper-wrapper,.ita-carousel .swiper-slide{transition-duration:0s!important}}

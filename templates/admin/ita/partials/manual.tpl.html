@@ -1,0 +1,52 @@
+<section class="ita-manual" aria-labelledby="ita-manual-title">
+ <h3 id="ita-manual-title">Cẩm nang sử dụng từng bước</h3>
+ <p>Chọn chủ đề bên dưới để mở hướng dẫn. Bắt đầu với mục 1 nếu đây là lần đầu bạn dùng InfraCore. Các thao tác chỉ xuất hiện khi tài khoản có quyền tương ứng.</p>
+ <details open><summary>1. Bắt đầu: menu, quyền và chế độ xem thử</summary>
+  <ol><li>Đăng nhập bằng tài khoản được cấp. Kiểm tra tên và vai trò ở cuối menu trái.</li><li>Trên máy tính, đưa chuột hoặc dùng phím Tab vào menu để mở; bấm nút ghim nếu muốn giữ menu mở. Trên điện thoại, dùng nút mở menu rồi chọn chức năng.</li><li>Chọn <strong>Tài sản CNTT</strong> để tra thiết bị; <strong>Bảo trì &amp; hỗ trợ</strong> để xử lý sự cố; <strong>Phân bổ &amp; thu hồi</strong> để giao hoặc nhận lại máy.</li><li>Đọc nhãn chế độ ở màn hình. <strong>MOCK / xem thử</strong> là dữ liệu minh họa; thao tác mô phỏng không chứng minh dữ liệu đã lưu vào hệ thống thật. Nút “chưa kết nối” chưa sử dụng được.</li></ol>
+  <p><strong>Về quyền:</strong> Admin IT quản trị theo quyền được cấp; Quản lý hệ thống và Hỗ trợ kỹ thuật dùng các chức năng trong phạm vi được giao. Không thấy menu hoặc thiết bị? Kiểm tra bộ lọc rồi liên hệ Admin IT để kiểm tra quyền và bộ phận phụ trách.</p>
+ </details>
+ <details><summary>2. Tìm tài sản và đọc hồ sơ thiết bị</summary>
+  <ol><li>Mở <strong>Tài sản CNTT</strong>. Nhập mã hoặc tên thiết bị vào ô tìm kiếm.</li><li>Chọn thêm loại, bộ phận, trạng thái hoặc các bộ lọc cần thiết. Bỏ bớt điều kiện nếu không có kết quả.</li><li>Mở chi tiết đúng dòng; đối chiếu mã, số seri và bộ phận để tránh nhầm thiết bị trùng tên.</li><li>Xem thông tin, lịch sử phân bổ và bảo trì. Dùng phân trang để xem các dòng tiếp theo.</li></ol>
+  <p><strong>Kết quả cần thấy:</strong> hồ sơ đúng thiết bị trong phạm vi của bạn. Danh sách trống có thể do bộ lọc hoặc quyền, không đồng nghĩa hệ thống đã mất dữ liệu.</p>
+ </details>
+ <details><summary>3. Thêm, sửa và đổi trạng thái tài sản</summary>
+  <ol><li>Trong <strong>Tài sản CNTT</strong>, chọn thao tác thêm hoặc sửa nếu được cấp quyền.</li><li>Điền các trường bắt buộc trên form; dùng mã tài sản duy nhất, chọn đúng loại và bộ phận. Kiểm tra ngày mua, giá và số seri theo chứng từ.</li><li>Khi sửa, mở <strong>Xem trước thay đổi</strong> để đối chiếu. Khi đổi trạng thái, đọc yêu cầu và nhập lý do nếu màn hình yêu cầu.</li><li>Bấm <strong>Lưu tài sản</strong> một lần; đợi kết quả. Sau thông báo thành công, mở lại hồ sơ để kiểm tra.</li></ol>
+  <p><strong>Nếu báo lỗi:</strong> sửa trường được chỉ rõ. Mã bị trùng thì tra hồ sơ đã có trước khi tạo mã khác. Nếu có người vừa cập nhật, tải lại hồ sơ và đối chiếu trước khi lưu lại. Hủy hoặc đóng form không lưu thay đổi.</p>
+ </details>
+ <details><summary>4. Nhập hàng loạt bằng Excel</summary>
+  <ol><li>Mở <strong>Import / Export → Hướng dẫn &amp; file mẫu</strong>, tải mẫu của hệ thống.</li><li>Giữ nguyên thứ tự cột. Bảy cột đầu: asset_code, category_code, name, serial_no, purchase_date, department_code, status. Dùng mã loại và mã bộ phận đang có, không dùng ID hoặc tên hiển thị.</li><li>Ngày theo yyyy-mm-dd, ví dụ 2026-11-13. Trạng thái: in_use (đang sử dụng), maintenance (bảo trì), broken (hỏng), retired (thanh lý). Thanh lý cần lý do và quyền Admin IT.</li><li>Lưu .xlsx, tối đa 5 MB và 5.000 dòng; không dùng công thức, macro hoặc liên kết ngoài.</li><li>Sang <strong>Nhập tài sản</strong>, chọn file rồi bấm <strong>Kiểm tra &amp; xem trước file</strong>. Chọn file đơn thuần chưa nhập tài sản.</li><li>Đọc tổng dòng, hợp lệ và cần sửa. Nếu có lỗi, tải Excel lỗi khi có thể, sửa file gốc theo từng dòng rồi kiểm tra lại.</li><li>Đối chiếu toàn bộ lô trước khi xác nhận. Xác nhận nhập cả lô, không chỉ trang đang xem. Sau thành công, tìm lại mã tài sản trong danh sách.</li></ol>
+  <p><strong>Nếu chờ lâu hoặc mất kết nối:</strong> kiểm tra trạng thái lô trước khi nhập lại để tránh gửi lặp.</p>
+ </details>
+ <details><summary>5. Giao thiết bị, xác nhận nhận và thu hồi</summary>
+  <ol><li>Mở <strong>Phân bổ &amp; thu hồi</strong>; chọn thiết bị theo mã/tên hoặc dùng tìm nhanh.</li><li>Kiểm tra hồ sơ và thông báo đủ điều kiện. Thiết bị đang được giao hoặc đã thanh lý không thể giao tiếp.</li><li>Chọn giao cho nhân viên hoặc bộ phận; tìm và chọn đúng người/bộ phận nhận. Điền hạn thu hồi nếu có và ghi chú tình trạng.</li><li>Bấm <strong>Xác nhận giao thiết bị</strong>. Kiểm tra lượt bàn giao đang mở và lịch sử.</li><li>Người nhận có quyền phù hợp dùng <strong>Xác nhận tôi đã nhận thiết bị</strong> khi nút xuất hiện. Bàn giao cho bộ phận hoặc người không có quyền ITA chưa có xác nhận điện tử.</li><li>Khi nhận lại máy, nhập <strong>Lý do/tình trạng khi thu hồi</strong> và bấm <strong>Xác nhận thu hồi thiết bị</strong>; kiểm tra lịch sử cập nhật.</li><li>Chọn lượt bàn giao trong lịch sử để tải biên bản PDF khi có quyền.</li></ol>
+ </details>
+ <details><summary>6. Tạo và xử lý phiếu bảo trì / hỗ trợ</summary>
+  <ol><li>Mở <strong>Bảo trì &amp; hỗ trợ</strong>. Tìm và chọn thiết bị để tự điền ID; kiểm tra đúng thiết bị trước khi tạo phiếu.</li><li>Chọn sửa chữa hoặc bảo trì định kỳ, mức ưu tiên và mô tả rõ hiện trạng: lỗi gì, xảy ra khi nào, ảnh hưởng công việc ra sao.</li><li>Bấm <strong>Tạo phiếu</strong>. Thiết bị chuyển sang bảo trì khi tạo thành công.</li><li>Mở phiếu để phân công kỹ thuật viên và cập nhật nội dung xử lý theo quyền. Chọn kết quả phù hợp với tình trạng thực tế; đọc thông báo xác nhận trước khi hoàn tất.</li><li>Kiểm tra lại trạng thái phiếu, thiết bị và lịch sử bảo trì; không coi việc đóng cửa sổ là đã hoàn tất phiếu.</li></ol>
+ </details>
+ <details><summary>7. Quản lý phần mềm và giấy phép</summary>
+  <ol><li>Mở <strong>Phần mềm &amp; giấy phép</strong>, tìm tên phần mềm rồi mở chi tiết.</li><li>Đối chiếu thời hạn, tổng số chỗ, số chỗ đã cấp và cảnh báo. Khi thêm/sửa, nhập thông tin theo hợp đồng và lưu khi có quyền.</li><li>Khi cấp chỗ, chọn đúng đối tượng và kiểm tra số chỗ còn lại. Khi không còn sử dụng, thực hiện thu hồi và kiểm tra lại lịch sử.</li><li>Key được che khi tra cứu. Chỉ Admin IT được xem đầy đủ theo quyền; mỗi lần xem được ghi nhật ký. Không đưa key vào ghi chú sự cố hoặc ảnh gửi hỗ trợ.</li></ol>
+ </details>
+ <details><summary>8. Đọc cảnh báo, vòng đời và dự báo ngân sách</summary>
+  <ol><li>Mở chuông hoặc trang cảnh báo để xem thiết bị, giấy phép hoặc lịch bảo trì cần chú ý. Mở hồ sơ liên quan để kiểm tra trước khi xử lý.</li><li>Ở <strong>Vòng đời tài sản</strong>, chọn bộ lọc, xem tuổi đời và danh sách đề xuất thay thế. Đối chiếu tình trạng thực tế và lịch sử lỗi.</li><li>Ở <strong>Dự báo &amp; ngân sách</strong>, chọn năm, bộ phận và loại; kiểm tra định mức và kế hoạch mở rộng nếu được phép cấu hình.</li><li>Đọc từng khoản bảo trì, thay thế và mua thêm trước khi xuất. Dự báo là dữ liệu hỗ trợ lập kế hoạch, cần quản lý xem xét trước khi mua sắm.</li></ol>
+ </details>
+ <details><summary>9. Xuất Excel và báo cáo PDF</summary>
+  <ol><li>Chọn đúng loại báo cáo và các bộ lọc trước khi xuất. Với xuất tài sản, bộ lọc tìm kiếm/loại/bộ phận/năm mua/bảo hành lấy từ danh sách; trạng thái chọn ở tab xuất.</li><li>Bấm nút xuất Excel hoặc PDF khi được cấp quyền và đã kết nối. Xuất tài sản tối đa 5.000 dòng mỗi file; thu hẹp bộ lọc nếu vượt giới hạn.</li><li>Mở file tải về, đối chiếu tiêu đề, kỳ báo cáo, bộ phận và số liệu với bộ lọc đã chọn. Kiểm tra thư mục tải xuống hoặc thông báo của trình duyệt nếu chưa thấy file.</li></ol>
+ </details>
+ <details><summary>10. Tem QR, kiểm kê và báo sự cố</summary>
+  <ol><li>Mở <strong>QR &amp; kiểm kê</strong>, chọn thiết bị và thao tác tem có sẵn theo quyền. Đối chiếu mã/seri trước khi in và dán.</li><li>Quét tem mở hồ sơ có thể yêu cầu đăng nhập và quyền truy cập. Không dùng tem của thiết bị khác để thử ghi kết quả.</li><li>Trong đợt kiểm kê, chọn đúng bộ phận/đợt và thiết bị; ghi kết quả, tình trạng và ghi chú rồi lưu. Kiểm tra số lượng đã kiểm trước khi đóng đợt; đợt đã đóng bị khóa.</li><li>Tem báo sự cố là luồng riêng, không yêu cầu tài khoản IT. Nội dung vào hàng chờ; người có quyền phải duyệt thì mới tạo phiếu bảo trì.</li></ol>
+ </details>
+ <details><summary>11. Tài khoản, nhật ký và hạ tầng mạng</summary>
+  <p><strong>Tài khoản &amp; phân quyền:</strong> Admin IT chọn tài khoản, kiểm tra vai trò, quyền và bộ phận phụ trách trước khi lưu. Nếu người dùng bị từ chối truy cập, đối chiếu cả quyền chức năng và phạm vi bộ phận.</p>
+  <p><strong>Nhật ký thao tác:</strong> lọc theo thông tin cần tra, xem người thực hiện, thời gian và thay đổi để đối chiếu sự cố. Nhật ký không thay thế thao tác khôi phục dữ liệu.</p>
+  <p><strong>Hạ tầng mạng:</strong> đọc nhãn MOCK/kết nối trước khi sử dụng; chọn nút thiết bị để xem thông tin. Sơ đồ minh họa không có nghĩa hệ thống đang tự quét hoặc giám sát mạng thực tế.</p>
+ </details>
+ <details><summary>12. Không thao tác được? Kiểm tra theo tình huống</summary>
+  <dl><dt>Nút bị mờ / chưa kết nối</dt><dd>Đọc ghi chú trên màn hình; kiểm tra trường bắt buộc, thiết bị đã chọn, chế độ MOCK và quyền tài khoản.</dd>
+  <dt>Không có dữ liệu</dt><dd>Xóa bớt bộ lọc, kiểm tra trang hiện tại và bộ phận phụ trách. Nếu vẫn thiếu, cung cấp mã thiết bị cho Admin IT kiểm tra.</dd>
+  <dt>Không có quyền / 403</dt><dd>Liên hệ Admin IT để đối chiếu quyền và phạm vi; đổi URL không giúp cấp thêm quyền.</dd>
+  <dt>Phiên hết hạn</dt><dd>Ghi lại nội dung đang soạn nếu cần, đăng nhập lại rồi mở hồ sơ mới nhất trước khi tiếp tục.</dd>
+  <dt>Dữ liệu vừa bị thay đổi</dt><dd>Tải lại hồ sơ, đối chiếu bản hiện tại và nhập lại thay đổi cần thiết.</dd>
+  <dt>Lỗi mạng / chưa rõ đã lưu chưa</dt><dd>Kiểm tra danh sách, lịch sử hoặc trạng thái lô trước khi gửi lại. Khi cần hỗ trợ, ghi chức năng, mã thiết bị/phiếu, thời điểm và thông báo lỗi; không gửi mật khẩu hoặc key giấy phép.</dd></dl>
+ </details>
+ <p><strong>Mẹo:</strong> thông báo thao tác có thể tự ẩn sau 3 giây; mở lịch sử thông báo trên thanh trên để đọc lại trong phiên hiện tại. Mở lại cẩm nang bằng nút dấu hỏi. Dùng Tab để chuyển mục, Enter hoặc phím cách để mở/đóng chủ đề, Esc để đóng cửa sổ.</p>
+</section>

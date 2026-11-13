@@ -1564,3 +1564,9 @@ F18.CLEAN05 [x] QA: accountnotice13 theo policy3s;12suite hồi quy11đạtngay+
 F18.FILECLEAN01 [x] Repo: lưu trữ 843 tệp/119.517.079 byte ngoài webroot, SHA-256 đạt; di chuyển SQL tham chiếu và cập nhật fixture. PHP lint + HTTP guard 109 đạt; không xóa source/DB/config. Xem WORKSPACE_CLEANUP_20261113.md.
 
 F18.FILECLEAN02 [x] Repo: lưu trữ thêm 121 tệp/10 thư mục cache Python và bản đóng gói tạm; SHA-256 khớp. HTTP guard 109 đạt, không đổi source/DB/host. Xem WORKSPACE_CLEANUP_20261113.md.
+
+### 13/11/2026 — F18.GUIDE01 cẩm nang sử dụng
+
+| Mã | Chức năng | Vùng | Trạng thái | Commit | Verify | Ghi chú |
+|---|---|---|---|---|---|---|
+| F18.GUIDE01 | Hướng dẫn từng bước 12 chủ đề trong ứng dụng | FE | [x] local | Commit chứa dòng này | Build preview đạt; Playwright ita_manual_browser.js 42/42; diff check đạt | MANUAL_VERIFY_20261113.md; PHP/DB/host/UAT chưa chạy |
