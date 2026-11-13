@@ -6,6 +6,7 @@
  const list=document.getElementById('operation-history-list'),count=document.getElementById('operation-count'),records=[],seen=new WeakMap(),observed=new WeakSet(),sourceTimers=new WeakMap();
  let current=null,reveal=null,dismissTimer=0;
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ const transientSources=new Set(['asset-result','asset-edit-message','category-message','admin-message','user-profile-message','user-password-message','handover-message','ticket-message','license-message','forecast-message','lifecycle-message','incident-admin-message','inventory-message','dash-message','import-summary']);
  function dismiss(){clearTimeout(dismissTimer);dismissTimer=0;reveal?.cancel();output.hidden=true;output.textContent='';current=null;}
  function show(text,state='info',source='Hệ thống'){
   text=String(text||'').trim();if(!text)return;
@@ -32,7 +33,9 @@
   const signature=state+'|'+text;if(!changedText&&seen.get(node)===signature)return;seen.set(node,signature);
   show(text,state,document.getElementById('breadcrumb-current')?.textContent||'Hệ thống');
   clearTimeout(sourceTimers.get(node));
-  if(state==='success'||state==='info')sourceTimers.set(node,setTimeout(()=>{if(node.textContent.trim()===text)node.classList.add('operation-notice-expired');},3000));
+  const transient=transientSources.has(node.id)||node.dataset.operationExpire==='true';
+  const denied=/^(Bạn (chưa|không)|Chưa được cấp|Không có quyền|Không được phép)/u.test(text);
+  if(transient&&!denied&&(state==='success'||state==='info'))sourceTimers.set(node,setTimeout(()=>{if(node.textContent.trim()===text)node.classList.add('operation-notice-expired');},3000));
  }
  const selector='[role="status"],[role="alert"],#network-message,#load-error-message';
  function observe(node){

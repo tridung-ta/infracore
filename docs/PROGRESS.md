@@ -1549,3 +1549,6 @@ F18.CLEAN01 [x] FE: label TomSelect antoàn và đồng bộ catalog qua adapter
 
 ### 13/11/2026 — F18.CLEAN02 sửa tràn bảng tài sản
 F18.CLEAN02 [x] FE: cuộn riêng asset-table-wrap; giữ filter/menu ngoài wrapper. Browser68 đạt; CODE_CLEANUP_20261113.md. Không BE/host. Commit chứa dòng này.
+
+### 13/11/2026 — F18.CLEAN03 chuẩn hóa metadata thông báo
+F18.CLEAN03 [x] FE: error/hold tách riêng, bridge nhận đúngerror; giữ guardexpiry cósẵn vàpermissionhint. Browser12/10/65/54 đạt, node3JS; CODE_CLEANUP_20261113.md. Không BE/host. Commit chứa dòng này.

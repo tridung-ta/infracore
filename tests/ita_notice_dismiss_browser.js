@@ -18,7 +18,8 @@ async page=>{
   }
   await p.evaluate(()=>{document.getElementById('operation-clear').click();ItaOperationFeedback.show('Tin đầu.','success');});await p.waitForTimeout(2000);
   await p.evaluate(()=>ItaOperationFeedback.show('Tin mới phải đủ3giây.','error'));await p.waitForTimeout(1300);check(await p.locator('#toast').isVisible(),'Old timer cannot hide new notice');await p.waitForTimeout(1900);check(await p.locator('#toast').isHidden(),'New notice expires independently');
-  await p.evaluate(()=>{const n=document.getElementById('dash-message');n.textContent='Đã tải xong dữ liệu QA.';});await p.waitForTimeout(100);check(await p.locator('#dash-message').isVisible(),'Inline success initially visible');await p.waitForTimeout(3100);check(await p.locator('#dash-message').isHidden(),'Inline success also expires');
+  await p.evaluate(()=>{const n=document.getElementById('dash-message');n.textContent='Đã tải xong dữ liệu QA.';for(const [id,text] of [['capability-view-denied','Bạn chưa được cấp quyền dùng chức năng này.'],['qa-persistent-status','Chưa có hồ sơ phù hợp. Hãy đổi bộ lọc.']]){let node=document.getElementById(id);if(!node){node=document.createElement('p');node.id=id;document.getElementById('main').prepend(node);}node.setAttribute('role','status');node.textContent=text;node.hidden=false;}});await p.waitForTimeout(100);check(await p.locator('#dash-message').isVisible(),'Inline success initially visible');await p.waitForTimeout(3100);check(await p.locator('#dash-message').isHidden(),'Inline success also expires');
+  check(await p.locator('#capability-view-denied').isVisible(),'Permission guidance persists');check(await p.locator('#qa-persistent-status').isVisible(),'Persistent context status survives');
   return{passed:checks.length,scope:'Real elapsed timers in local RAM browser, no host/DB'};
  }finally{await c.close();}
 }
