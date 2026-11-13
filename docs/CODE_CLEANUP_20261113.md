@@ -13,3 +13,6 @@ Bổ sung asset-table-wrap vào rule overflow-x:auto dùng cho wrapper, không c
 
 ## F18.CLEAN03 — Tách cờ lỗi khỏi giữ thông báo
 ItaUi.autoDismiss truyền data-error rõ ràng; admin truyền error và hold riêng, tránh coi success/pending là error. Giữ nguyên bản giới hạn inline-expire/permissionhint có sẵn của user, đã được kiểm lại; chỉ topbarẩn3giây, lỗi inline không bịẩn. Không thay request/API/quyền. Verify: userfilters12, contract10, topbar65, timer54 đạt; node syntax3JS đạt. Test timer giữ hai assertion permission/context có sẵn.
+
+## F18.CLEAN04 — Bảo trì các bài kiểm tra cũ
+Forecast/admin bounds đo cả wrapper ts-control, bỏ control opacity0/visibilityhidden thay vì bắt input nội bộ offscreen. Alert reminder kiểm canonical hidden tách khỏi railCSS; vẫn kiểmbell/count/session/noPOST và asset loadonce/versionedURL, không pin URL cache từ bản giao diện cũ. Browser42/14/18 đạt; không thay assertion quyền/CSRF/payload. ErrorHTTPfixture bổ sung class ItaAccessContext và error_log riêng, giữ temp guard có sẵn;56checks HTTP/Smarty đạt không DB. Không sửaSQLbackfill để ép testPhase14 PASS: chênh lệch18cặp permissionmởrộng cần rà scope riêng.

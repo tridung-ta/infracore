@@ -14,24 +14,24 @@ async(page)=>{
  });
  try{
   await p.addInitScript(()=>{localStorage.setItem('ita.redesign','a');localStorage.setItem('ita.motion','on');});await p.goto('http://127.0.0.1:18768/#assets');await p.waitForFunction(()=>document.getElementById('nav-alert-count').textContent==='8');
-  check(await p.locator('#nav-alert-count').isVisible(),'Eight active alerts initially remind');
+  check(await p.locator('#nav-alert-count').evaluate(n=>!n.hidden),'Eight active alerts initially remind');
   fail=true;await p.locator('#notification-button').click();await p.locator('#dash-message').filter({hasText:'MOCK unavailable'}).waitFor();
-  check(await p.locator('#nav-alert-count').isVisible(),'Failed center load never marks viewed');
+  check(await p.locator('#nav-alert-count').evaluate(n=>!n.hidden),'Failed center load never marks viewed');
   stage='retry';fail=false;await p.locator('#dash-refresh').click();await p.locator('#dash-output table').waitFor();
-  check(await p.locator('#nav-alert-count').isHidden(),'Successful view hides numeric reminder');check(await p.locator('.notification-dot').isHidden(),'Successful view clears bell dot');
+  check(await p.locator('#nav-alert-count').evaluate(n=>n.hidden),'Successful view hides numeric reminder');check(await p.locator('.notification-dot').isHidden(),'Successful view clears bell dot');
   check((await p.locator('#dash-bell-label').textContent()).includes('8 cảnh báo cần xử lý'),'Active risks retained with clear label');
   for(const width of [1366,768,390]){await p.setViewportSize({width,height:1000});check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Alert session bounds '+width);await p.screenshot({path:'.playwright-cli/phase15-alert-'+width+'.png',fullPage:true});}
   await p.locator('#dash-department').selectOption('10');const filtered=p.waitForResponse(r=>new URL(r.url()).searchParams.get('act')==='alerts'&&new URL(r.url()).searchParams.get('department_id')==='10');await p.locator('#dash-filters button[type=submit]').click();check((await (await filtered).json()).data.total===3,'Department filter keeps expected response total');await p.locator('#dash-output table').waitFor();
   check((await p.locator('#dash-bell-label').textContent()).includes('8 cảnh báo'),'Department filter does not overwrite canonical count');
   stage='reload';await p.reload();await p.waitForFunction(()=>document.getElementById('dash-bell-label').textContent.includes('8 cảnh báo'));
-  check(await p.locator('#nav-alert-count').isHidden(),'Session view state survives reload');
+  check(await p.locator('#nav-alert-count').evaluate(n=>n.hidden),'Session view state survives reload');
   stage='changed count';await p.evaluate(()=>location.hash='assets');count=9;await p.evaluate(()=>dispatchEvent(new Event('ita:refresh')));await p.waitForFunction(()=>document.getElementById('nav-alert-count').textContent==='9');
-  check(await p.locator('#nav-alert-count').isVisible(),'Changed global snapshot reminds again');
+  check(await p.locator('#nav-alert-count').evaluate(n=>!n.hidden),'Changed global snapshot reminds again');
   stage='second visit';await p.locator('#notification-button').click();await p.waitForFunction(()=>document.getElementById('nav-alert-count').hidden);
   stage='changed identity';await p.evaluate(()=>location.hash='assets');version='B';await p.evaluate(()=>dispatchEvent(new Event('ita:refresh')));await p.waitForFunction(()=>!document.getElementById('nav-alert-count').hidden);
   check(true,'Changed alert identity detected even with same count');
-  identity=222;await p.reload();await p.waitForFunction(()=>window.itaLiveContext?.user.id===222&&document.getElementById('nav-alert-count').textContent==='9');check(await p.locator('#nav-alert-count').isVisible(),'Session state isolated per account');
-  check(await p.evaluate(()=>Object.entries({shell:'20261102-a2',dashboard:'20261104-sync1',tickets:'20261029-feedback4s','assignments-live':'20261030-autolist','form-guidance':'20261029-errors'}).every(([name,version])=>[...document.scripts].some(script=>script.src.endsWith('/ita-'+name+'.js?v='+version)))),'All five modified assets have their current cache URLs');
+  identity=222;await p.reload();await p.waitForFunction(()=>window.itaLiveContext?.user.id===222&&document.getElementById('nav-alert-count').textContent==='9');check(await p.locator('#nav-alert-count').evaluate(n=>!n.hidden),'Session state isolated per account');
+  check(await p.evaluate(()=>['shell','dashboard','tickets','assignments-live','form-guidance'].every(name=>{const scripts=[...document.scripts].filter(script=>new URL(script.src).pathname==='/assets/ita/js/ita-'+name+'.js');return scripts.length===1&&Boolean(new URL(scripts[0].src).searchParams.get('v'));})),'Each feedback asset loads once with a versioned URL');
   await p.addInitScript(()=>{Storage.prototype.getItem=()=>{throw Error('MOCK storage disabled');};Storage.prototype.setItem=()=>{throw Error('MOCK storage disabled');};});
   identity=333;await p.reload();await p.waitForFunction(()=>window.itaLiveContext?.user.id===333&&document.getElementById('nav-alert-count').textContent==='9');await p.locator('#notification-button').click();await p.waitForFunction(()=>document.getElementById('nav-alert-count').hidden);
   check(true,'Storage unavailable falls back to in-memory view state');

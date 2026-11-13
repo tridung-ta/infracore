@@ -1552,3 +1552,6 @@ F18.CLEAN02 [x] FE: cuộn riêng asset-table-wrap; giữ filter/menu ngoài wra
 
 ### 13/11/2026 — F18.CLEAN03 chuẩn hóa metadata thông báo
 F18.CLEAN03 [x] FE: error/hold tách riêng, bridge nhận đúngerror; giữ guardexpiry cósẵn vàpermissionhint. Browser12/10/65/54 đạt, node3JS; CODE_CLEANUP_20261113.md. Không BE/host. Commit chứa dòng này.
+
+### 13/11/2026 — F18.CLEAN04 bảo trì QA
+F18.CLEAN04 [x] tests: boundsvisible/wrapper và canonicalbadge/cachecontract; fixtureerrorHTTP class/logger đúng. Browser42/14/18 và HTTP56 đạt; giữ assertionsbảomật, SQLpermissiongap chưađổi. CODE_CLEANUP_20261113.md. Không BE/host. Commit chứa dòng này.

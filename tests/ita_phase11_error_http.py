@@ -1,6 +1,7 @@
 """Local HTTP error boundary tests: actual PHP/Smarty, isolated transport fixtures, no DB."""
 import http.client
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -35,12 +36,15 @@ with tempfile.TemporaryDirectory(prefix='ita-errors-', dir=ROOT / 'tmp') as fold
     (base / 'started.php').write_text("<?php require __DIR__.'/classes/security/itaerrorresponse.class.php'; echo 'ONLY_EXISTING_BYTES'; flush(); ItaErrorResponse::send(500,'DO_NOT_APPEND');", encoding='utf-8')
     (base / 'application.php').write_text("<?php define('ROOT_PATH'," + root_literal + "); foreach (['security/itaerrorresponse','security/itahttperror','security/itainput','services/itaapplication'] as $c) require ROOT_PATH.'classes/'.$c.'.class.php'; class ItaDb { public static function configuration() { throw new RuntimeException('CONFIG_SECRET_SENTINEL'); } } (new ItaApplication())->run();", encoding='utf-8')
     (base / 'sessions').mkdir()
-    (base / 'login.php').write_text("<?php define('ROOT_PATH'," + root_literal + "); require ROOT_PATH.'classes/security/itaerrorresponse.class.php'; require ROOT_PATH.'classes/services/itaapplication.class.php'; session_save_path(__DIR__.'/sessions'); session_start(); $_SESSION['ita_csrf']='CSRF_SECRET_SENTINEL'; $app=new ItaApplication(); (new ReflectionProperty($app,'action'))->setValue($app,'login'); (new ReflectionMethod($app,'error'))->invoke($app,403,'<img src=x> Login rejected');", encoding='utf-8')
+    (base / 'login.php').write_text("<?php define('ROOT_PATH'," + root_literal + "); require ROOT_PATH.'classes/security/itaerrorresponse.class.php'; require ROOT_PATH.'classes/services/itaapplication.class.php'; require ROOT_PATH.'classes/security/itaaccesscontext.class.php'; session_save_path(__DIR__.'/sessions'); session_start(); $_SESSION['ita_csrf']='CSRF_SECRET_SENTINEL'; $app=new ItaApplication(); (new ReflectionProperty($app,'action'))->setValue($app,'login'); (new ReflectionMethod($app,'error'))->invoke($app,403,'<img src=x> Login rejected');", encoding='utf-8')
     with socket.socket() as probe:
         probe.bind(('127.0.0.1', 0))
         port = probe.getsockname()[1]
     log = open(base / 'server.log', 'wb')
-    process = subprocess.Popen([shutil.which('php'), '-d', 'log_errors=1', '-d', 'display_errors=1', '-d', 'output_buffering=0', '-S', f'127.0.0.1:{port}', '-t', str(base)], stdout=log, stderr=log)
+    private_temp = pathlib.Path(os.environ.get('ITA_TEST_TEMP', tempfile.gettempdir())).resolve()
+    if private_temp.is_relative_to(ROOT):
+        raise RuntimeError('Set ITA_TEST_TEMP to a writable directory outside the webroot')
+    process = subprocess.Popen([os.environ.get('ITA_TEST_PHP') or shutil.which('php'), '-d', 'sys_temp_dir=' + str(private_temp), '-d', 'log_errors=1', '-d', 'error_log=', '-d', 'display_errors=1', '-d', 'output_buffering=0', '-S', f'127.0.0.1:{port}', '-t', str(base)], stdout=log, stderr=log)
     try:
         for _ in range(100):
             try:

@@ -57,7 +57,7 @@ async(page)=>{
    await p.locator('#forecast-retry').click();await p.locator('#forecast-message').filter({hasText:'Đã tính dự báo'}).waitFor();
    for(const width of [1366,768,390]){
     await p.setViewportSize({width,height:1000});await p.locator('#forecast-config').evaluate(n=>n.open=true);
-    const bounds=await p.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,bad:[...document.querySelectorAll('#forecast-panel input,#forecast-panel select,#forecast-panel button')].filter(n=>n.offsetParent!==null).map(n=>n.getBoundingClientRect()).filter(b=>b.x<0||b.right>innerWidth+1).length}));
+    const bounds=await p.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,bad:[...document.querySelectorAll('#forecast-panel input,#forecast-panel select,#forecast-panel button,#forecast-panel .ts-control')].filter(n=>n.offsetParent!==null&&getComputedStyle(n).opacity!=='0'&&getComputedStyle(n).visibility!=='hidden').map(n=>n.getBoundingClientRect()).filter(b=>b.x<0||b.right>innerWidth+1).length}));
     check(bounds.scroll<=bounds.width+1&&bounds.bad===0,role+' bounds '+width);
     if(role==='admin_it')await p.screenshot({path:`.playwright-cli/phase09-${width}.png`,fullPage:true});
    }
