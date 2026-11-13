@@ -1555,3 +1555,6 @@ F18.CLEAN03 [x] FE: error/hold tách riêng, bridge nhận đúngerror; giữ gu
 
 ### 13/11/2026 — F18.CLEAN04 bảo trì QA
 F18.CLEAN04 [x] tests: boundsvisible/wrapper và canonicalbadge/cachecontract; fixtureerrorHTTP class/logger đúng. Browser42/14/18 và HTTP56 đạt; giữ assertionsbảomật, SQLpermissiongap chưađổi. CODE_CLEANUP_20261113.md. Không BE/host. Commit chứa dòng này.
+
+### 13/11/2026 — F18.CLEAN05 chốt hồi quy sau làm sạch
+F18.CLEAN05 [x] QA: accountnotice13 theo policy3s;12suite hồi quy11đạtngay+1followupđạt, matrix98/menu351. 3bugFEtrong HANDOVER_RETEST được đóng bằng CLEAN01/02/03; testcũ CLEAN04/05. CODE_CLEANUP_20261113.md cókếtquả/giớihạn. TLS/SQLpermission/legacyPHP/DBUAT vẫn mở, không deploy.

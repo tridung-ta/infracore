@@ -1,5 +1,7 @@
 # Kiểm thử trước bàn giao — 13/11/2026
 
+> Cập nhật sau đợt làm sạch: 3 lỗi FE và các bài test giao diện lỗi thời bên dưới đã được sửa/kiểm lại trong [CODE_CLEANUP_20261113.md](CODE_CLEANUP_20261113.md). Nội dung bên dưới giữ kết quả trước sửa để đối chiếu. HTTPS host, rà SQL quyền mở rộng, legacy PHP và UAT DB/host vẫn chưa đóng.
+
 **Chưa nên ký nghiệm thu hoàn tất.** Source có đủ 10 nhóm yêu cầu, nhưng lần rà này phát hiện 3 lỗi ứng dụng cần xử lý, HTTPS host chưa hợp lệ và còn thiếu nghiệm thu DB/host thật.
 
 ## Phiên bản và phạm vi

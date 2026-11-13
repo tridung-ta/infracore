@@ -7,8 +7,12 @@ async(page)=>{
   await reset();await p.goto('http://127.0.0.1:18767/#users');
   await p.getByRole('button',{name:'Xóa quyền ITA của MOCK-C',exact:true}).click();await p.locator('#confirm-accept').click();
   await p.locator('#admin-message').filter({hasText:'Đã xóa quyền'}).waitFor();check(await inView(),'Revoke success visible at mobile');
-  await p.waitForTimeout(4300);check(await p.locator('#admin-message').isVisible(),'Success remains beyond old 4-second timeout');
   await p.locator('#admin-message .account-feedback-close').click();check(await p.locator('#admin-message').isHidden(),'Explicit close dismisses result');
+  await reset();await p.reload();
+  await p.getByRole('button',{name:'Xóa quyền ITA của MOCK-C',exact:true}).click();await p.locator('#confirm-accept').click();
+  await p.locator('#admin-message').filter({hasText:'Đã xóa quyền'}).waitFor();
+  await p.waitForTimeout(3300);check(await p.locator('#admin-message').isHidden(),'Success follows approved three-second policy');
+  check(await p.locator('#operation-history-list').textContent().then(text=>text.includes('Đã xóa quyền')),'Expired result remains in operation history');
   await reset();await p.reload();
   let posts=0;await p.route('**/admin.php?op=ita&act=access-revoke',r=>{posts++;return r.abort();});
   await p.getByRole('button',{name:'Xóa quyền ITA của MOCK-C',exact:true}).click();await p.locator('#confirm-accept').click();
