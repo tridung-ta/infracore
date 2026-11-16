@@ -47,6 +47,34 @@ class ItaAccessService
         }
     }
 
+    /** Role-mode revocation keeps shared native accounts, scopes and history. */
+    public function revoke(array $input): void
+    {
+        if ($this->actor->capabilitiesEnabled) {
+            require_once __DIR__.'/itacapabilityaccessservice.class.php';
+            (new ItaCapabilityAccessService($this->db,$this->actor))->revoke($input);return;
+        }
+        $this->actor->requireAdmin();$id=ItaInput::positiveInt($input['user_id'] ?? null);
+        if ($id===$this->actor->id) { throw new ItaHttpError(409,'Không thể thu hồi quyền của chính tài khoản đang đăng nhập.'); }
+        $this->db->beginTransaction();
+        try {
+            $rows=$this->db->fetchAll('SELECT r.user_id,r.role,r.enabled,r.auth_revision FROM ita_user_roles r
+                WHERE r.store_id=? AND EXISTS (SELECT 1 FROM dc_users u WHERE u.store_id=r.store_id AND u.id=r.user_id AND u.status=1) FOR UPDATE','i',[$this->actor->storeId]);
+            // Inactive native accounts are absent from the active-admin scan but their grant still needs a lock.
+            $target=$this->db->fetchOne('SELECT enabled,auth_revision FROM ita_user_roles WHERE store_id=? AND user_id=? FOR UPDATE','ii',[$this->actor->storeId,$id]);
+            $before=(new ItaUserObjects($this->db))->access($this->actor,$id);
+            $this->validateActorAndLastAdmin($rows,$id,(string)($before['role'] ?? ''),false);
+            ItaPermissions::recheck($this->db,$this->actor,'access.manage');
+            if (!hash_equals($before['version'],ItaInput::text($input['version'] ?? '',64))) { throw new ItaHttpError(409,'Quyền tài khoản đã thay đổi. Hãy mở lại trước khi thu hồi.'); }
+            if ((int)($before['enabled'] ?? 0)!==1) { throw new ItaHttpError(409,'Tài khoản đã không còn quyền truy cập ITA.'); }
+            if (!$target || (int)$target['auth_revision']>=4294967295) { throw new ItaHttpError(503,'Phiên bản bảo vệ tài khoản đã đạt giới hạn hoặc không còn hợp lệ. Cần quản trị kiểm tra trước khi thu hồi.'); }
+            $changed=$this->db->execute('UPDATE ita_user_roles SET enabled=0,auth_revision=auth_revision+1,updated_by=? WHERE store_id=? AND user_id=? AND enabled=1 AND auth_revision=? AND auth_revision<4294967295','iiii',[$this->actor->id,$this->actor->storeId,$id,(int)$target['auth_revision']]);
+            if ($changed!==1) { throw new ItaHttpError(409,'Quyền tài khoản đã thay đổi hoặc đạt giới hạn phiên bản. Hãy tải lại danh sách.'); }
+            (new ItaAuditService($this->db,$this->actor))->record('user.access_update','user',$id,['before'=>['enabled'=>true],'after'=>['enabled'=>false]]);
+            $this->db->commit();
+        } catch (Throwable $error) { $this->db->rollBack();throw $error; }
+    }
+
     private function validateScopes(array $scopes): void
     {
         if (!$scopes) {

@@ -8,7 +8,7 @@ class ItaUserCreationService
     public function create(array $input): array
     {
         $this->actor->requireCapability('access.manage');
-        if (!$this->actor->capabilitiesEnabled) { throw new ItaHttpError(503,'Cần hoàn tất kích hoạt quyền chức năng trước khi tạo tài khoản mới.'); }
+        if (!$this->actor->capabilitiesEnabled) { $this->actor->requireAdmin(); }
         $this->actor->requireCapability('scope.store');
         $data=ItaUserCreationInput::validate($input,$this->actor);$data['store_id']=$this->actor->storeId;
         $fields=ItaUserCreationInput::nativeFields($this->db->fetchAll('SHOW COLUMNS FROM dc_users'),$data);
@@ -58,15 +58,22 @@ class ItaUserCreationService
     private function checkActor(array $permissions): void
     {
         $current=(new ItaUserObjects($this->db))->current($this->actor->storeId,$this->actor->id);
-        if (!$current || $current->revision!==$this->actor->revision || !$current->can('access.manage') || !$current->can('scope.store')
+        if (!$current || (!$this->actor->capabilitiesEnabled && !$current->isAdmin())
+            || $current->revision!==$this->actor->revision || !$current->can('access.manage') || !$current->can('scope.store')
             || array_diff($permissions,$current->permissions)) { throw new ItaHttpError(403,'Quyền quản trị đã thay đổi. Hãy đăng nhập lại.'); }
     }
 
     private function writeAccess(int $id,array $data): void
     {
-        // Metadata role is the least-privileged legacy preset, not native Admin.
-        $this->db->execute("INSERT INTO ita_user_roles (store_id,user_id,role,enabled,updated_by) VALUES (?,?,'support_technician',1,?)",'iii',[$this->actor->storeId,$id,$this->actor->id]);
+        // Capability mode keeps support metadata; role mode persists the validated selected role.
+        if ($this->actor->capabilitiesEnabled) {
+            $this->db->execute("INSERT INTO ita_user_roles (store_id,user_id,role,enabled,updated_by) VALUES (?,?,'support_technician',1,?)",'iii',[$this->actor->storeId,$id,$this->actor->id]);
+        } else {
+            $this->db->execute('INSERT INTO ita_user_roles (store_id,user_id,role,enabled,updated_by) VALUES (?,?,?,1,?)','iisi',[$this->actor->storeId,$id,$data['role'],$this->actor->id]);
+        }
         foreach ($data['department_ids'] as $scope) { $this->db->execute('INSERT INTO ita_user_scopes (store_id,user_id,department_id,active) VALUES (?,?,?,1)','iii',[$this->actor->storeId,$id,$scope]); }
-        foreach ($data['permissions'] as $key) { $this->db->execute('INSERT INTO ita_user_permissions (store_id,user_id,permission_key,active,updated_by) VALUES (?,?,?,1,?)','iisi',[$this->actor->storeId,$id,$key,$this->actor->id]); }
+        if ($this->actor->capabilitiesEnabled) {
+            foreach ($data['permissions'] as $key) { $this->db->execute('INSERT INTO ita_user_permissions (store_id,user_id,permission_key,active,updated_by) VALUES (?,?,?,1,?)','iisi',[$this->actor->storeId,$id,$key,$this->actor->id]); }
+        }
     }
 }

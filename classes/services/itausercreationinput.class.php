@@ -19,15 +19,23 @@ class ItaUserCreationInput
             || !is_string($input['password_confirmation'] ?? null) || !hash_equals($password,$input['password_confirmation'])) {
             throw new ItaHttpError(422,'Mật khẩu không hợp lệ: cần ít nhất 6 ký tự và tối đa 72 byte, không chứa ký tự NUL hoặc chỉ gồm khoảng trắng/ký tự vô hình. Nhập lại mật khẩu phải giống hệt.');
         }
-        $permissions=ItaPermissions::validate($input['permissions'] ?? null);
-        ItaPermissions::dependencies($permissions);
+        $role='support_technician';
+        if ($actor->capabilitiesEnabled) {
+            $permissions=ItaPermissions::validate($input['permissions'] ?? null);ItaPermissions::dependencies($permissions);
+        } else {
+            $actor->requireAdmin();$role=$input['role'] ?? null;
+            if (!is_string($role) || !in_array($role,['admin_it','system_manager','support_technician'],true)) {
+                throw new ItaHttpError(422,'Hãy chọn vai trò IT hợp lệ cho tài khoản mới.');
+            }
+            $permissions=ItaPermissions::preset($role);
+        }
         if (!$permissions) { throw new ItaHttpError(422,'Hãy chọn ít nhất một quyền sử dụng.'); }
         if (array_diff($permissions,$actor->permissions)) { throw new ItaHttpError(403,'Không được cấp quyền ngoài phạm vi được ủy quyền.'); }
         $raw=$input['department_ids'] ?? null;
         if (!is_array($raw) || count($raw)>500) { throw new ItaHttpError(422,'Danh sách bộ phận không hợp lệ.'); }
         $scopes=array_values(array_unique(array_map([ItaInput::class,'positiveInt'],$raw)));sort($scopes);
         if (!in_array('scope.store',$permissions,true) && !$scopes) { throw new ItaHttpError(422,'Hãy chọn bộ phận phụ trách hoặc quyền phạm vi toàn hệ thống.'); }
-        return ['username'=>$username,'fullname'=>$name,'email'=>$email,'password'=>$password,'permissions'=>$permissions,'department_ids'=>$scopes];
+        return ['username'=>$username,'fullname'=>$name,'email'=>$email,'password'=>$password,'permissions'=>$permissions,'department_ids'=>$scopes,'role'=>$role];
     }
 
     public static function nativeFields(array $columns,array $data): array

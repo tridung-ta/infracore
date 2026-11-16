@@ -78,11 +78,14 @@ class ItaUserObjects
         $user['department_ids'] = array_map(fn($r)=>(int) $r['department_id'], $scopes);
         if (ItaPermissions::enabled()) {
             $user['permissions']=array_column($this->db->fetchAll('SELECT permission_key FROM ita_user_permissions WHERE store_id=? AND user_id=? AND active=1 ORDER BY permission_key','ii',[$actor->storeId,$userId]),'permission_key');
-            $revision=$this->db->fetchOne('SELECT auth_revision FROM ita_user_roles WHERE store_id=? AND user_id=?','ii',[$actor->storeId,$userId]);
             $user['capabilities_enabled']=true;
-            sort($user['department_ids']);
-            $user['version']=hash('sha256',json_encode([$user,$revision],JSON_THROW_ON_ERROR));
+        } else {
+            $user['permissions']=ItaPermissions::preset((string)($user['role'] ?? ''));
+            $user['capabilities_enabled']=false;
         }
+        $revision=$this->db->fetchOne('SELECT auth_revision FROM ita_user_roles WHERE store_id=? AND user_id=?','ii',[$actor->storeId,$userId]);
+        sort($user['department_ids']);
+        $user['version']=hash('sha256',json_encode([$user,$revision],JSON_THROW_ON_ERROR));
         return $user;
     }
 }

@@ -253,9 +253,7 @@ class ItaApplication
         }
         if ($this->action==='access-revoke') {
             $this->requirePost();
-            if (!$this->user->capabilitiesEnabled) { throw new ItaHttpError(503,'Cần bật quyền chức năng để xóa quyền ITA.'); }
-            require_once __DIR__.'/itacapabilityaccessservice.class.php';
-            (new ItaCapabilityAccessService($this->db,$this->user))->revoke($this->readJson(16384));
+            (new ItaAccessService($this->db,$this->user))->revoke($this->readJson(16384));
             $this->json(['success'=>true,'data'=>null,'message'=>'Đã xóa quyền truy cập ITA.']);return;
         }
         if (in_array($this->action,['user-profile','user-profile-save','user-password-reset'],true)) {

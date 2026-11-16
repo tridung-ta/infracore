@@ -1,9 +1,9 @@
 <?php
 /** Actual account services, synthetic transport only; no configuration or DB connection. */
 if (PHP_SAPI!=='cli') { http_response_code(404);exit; }
-define('ITA_CAPABILITIES_ENABLED',true);
+define('ITA_CAPABILITIES_ENABLED',!in_array('--roles',$argv,true));
 foreach (['security/itahttperror','security/itainput','dao/itauserobjectinfo','dao/itauserobjects','security/italoginlimiter',
-    'services/itaauditservice','services/italicensereveal','services/itauserprofileservice','services/itacapabilityaccessservice','security/itasession','services/itaapplication'] as $file) {
+    'services/itaauditservice','services/italicensereveal','services/itauserprofileservice','services/itacapabilityaccessservice','services/itaaccessservice','security/itasession','services/itaapplication'] as $file) {
     require_once __DIR__.'/../classes/'.$file.'.class.php';
 }
 class ItaDb
@@ -25,8 +25,9 @@ class ItaDb
         $this->binds($sql,$types,$params);$id=$params[1]??1;
         if($sql==='SHOW COLUMNS FROM dc_users')return array_map(fn($field)=>['Field'=>$field,'Type'=>'varchar('.($field==='password_hash'?($this->shortHashColumn?20:255):50).')'],['username','fullname','email','password','password_hash']);
         if(str_starts_with($sql,'SELECT user_id,enabled,auth_revision'))return array_values($this->roles);
+        if(str_starts_with($sql,'SELECT r.user_id,r.role,r.enabled,r.auth_revision'))return array_values(array_filter($this->roles,fn($r)=>($this->native[$r['user_id']]['status']??0)===1));
         if(str_starts_with($sql,'SELECT s.department_id')||str_starts_with($sql,'SELECT department_id'))return $id===2?[['department_id'=>10]]:[];
-        if(str_starts_with($sql,'SELECT permission_key')){$keys=$this->permissions[$id]??[];sort($keys);return array_map(fn($key)=>['permission_key'=>$key],$keys);}
+        if(str_starts_with($sql,'SELECT permission_key')){if(!ItaPermissions::enabled())throw new RuntimeException('Role mode must not read detailed permission table');$keys=$this->permissions[$id]??[];sort($keys);return array_map(fn($key)=>['permission_key'=>$key],$keys);}
         if(str_starts_with($sql,'SELECT id FROM dc_users'))return $this->duplicate?[['id'=>9]]:[];
         if(str_starts_with($sql,'SELECT p.user_id'))return [['user_id'=>1]];
         throw new RuntimeException('Unexpected synthetic list query');
@@ -60,7 +61,7 @@ class ItaDb
             if($this->casFail)return 0;$id=$params[3];$this->native[$id]['password_hash']=$params[0];$this->native[$id]['password']=$params[1];return 1;
         }
         if(str_starts_with($sql,'UPDATE ita_user_roles SET auth_revision')){if($this->revisionFail)throw new RuntimeException('Synthetic revision fault');$this->roles[$params[2]]['auth_revision']++;return 1;}
-        if(str_starts_with($sql,'UPDATE ita_user_roles SET enabled=0')){$this->roles[$params[2]]['enabled']=0;$this->roles[$params[2]]['auth_revision']++;return 1;}
+        if(str_starts_with($sql,'UPDATE ita_user_roles SET enabled=0')){if($this->casFail)return 0;$this->roles[$params[2]]['enabled']=0;$this->roles[$params[2]]['auth_revision']++;return 1;}
         throw new RuntimeException('Unexpected synthetic write');
     }
     public function beginTransaction(): void {$this->begins++;$this->before=[$this->roles,$this->audits,$this->limits];}
@@ -70,7 +71,7 @@ class ItaDb
 $checks=0;
 function ckProfile(bool $ok,string $label): void {global $checks;if(!$ok)throw new RuntimeException($label);$checks++;}
 function rejectProfile(callable $fn,int $status): void {try{$fn();throw new RuntimeException('Expected denial');}catch(ItaHttpError $e){ckProfile($e->status===$status,'Expected status '.$status.' got '.$e->status);}}
-function profileActor(?array $keys=null): ItaUserObjectInfo {return new ItaUserObjectInfo(['id'=>1,'store_id'=>1,'username'=>'mock-admin','fullname'=>'MOCK Admin','role'=>'admin_it','auth_revision'=>3,'permissions'=>$keys??ItaPermissions::KEYS]);}
+function profileActor(?array $keys=null,string $role='admin_it'): ItaUserObjectInfo {return new ItaUserObjectInfo(['id'=>1,'store_id'=>1,'username'=>'mock-admin','fullname'=>'MOCK Admin','role'=>$role,'auth_revision'=>3,'permissions'=>$keys??ItaPermissions::KEYS]);}
 function profileService(ItaDb $db,?ItaUserObjectInfo $actor=null): ItaUserProfileService {return new ItaUserProfileService($db,$actor??profileActor(),['auth_key'=>'synthetic-profile-hmac-only']);}
 function resetInput(ItaUserProfileService $service): array {return ['user_id'=>2,'version'=>$service->read(2)['version'],'password'=>'new123','password_confirmation'=>'new123','actor_password'=>'admin-fixture'];}
 $db=new ItaDb();$s=profileService($db);$dto=$s->read(2);
@@ -94,7 +95,7 @@ foreach(['wrong-admin','short','mismatch','blank','long','nul','type','missing']
     if($case==='missing'){unset($db->native[2]);$expected=404;}
     $before=$db->native;rejectProfile(fn()=>$s->resetPassword($input,'192.0.2.1'),$expected);ckProfile($before===$db->native,'Rejected '.$case.' leaves native unchanged');
 }
-$db=new ItaDb();$s=profileService($db,profileActor(['access.read','scope.store']));rejectProfile(fn()=>$s->read(2),403);
+$db=new ItaDb();$s=profileService($db,ITA_CAPABILITIES_ENABLED?profileActor(['access.read','scope.store']):profileActor(null,'support_technician'));rejectProfile(fn()=>$s->read(2),403);
 $db=new ItaDb();$s=profileService($db);$input=resetInput($s);$db->actorChanged=true;rejectProfile(fn()=>$s->resetPassword($input,'192.0.2.1'),403);ckProfile($db->native[2]['password_hash']==='','Reauth changed before mutation blocks reset');
 foreach(['auditFail','casFail','revisionFail','commitFail'] as $fault){
     $db=new ItaDb();$s=profileService($db);$input=resetInput($s);$db->$fault=true;
@@ -108,17 +109,44 @@ ckProfile($db->native[2]['username']==='mock-renamed'&&$db->native[2]['email']==
 ckProfile($db->native[2]['password_hash']==='','Profile edit never changes credential');rejectProfile(fn()=>$s->update($input),409);
 $db=new ItaDb();$s=profileService($db);$input['version']=$s->read(2)['version'];$db->duplicate=true;rejectProfile(fn()=>$s->update($input),409);
 $db=new ItaDb();$s=profileService($db);$input['version']=$s->read(2)['version'];$input['fullname']=str_repeat('a',51);rejectProfile(fn()=>$s->update($input),422);
-$db=new ItaDb();$owner=profileActor();$access=(new ItaUserObjects($db))->access($owner,2);(new ItaCapabilityAccessService($db,$owner))->revoke(['user_id'=>2,'version'=>$access['version']]);
+$db=new ItaDb();$owner=profileActor();$access=(new ItaUserObjects($db))->access($owner,2);(new ItaAccessService($db,$owner))->revoke(['user_id'=>2,'version'=>$access['version']]);
 ckProfile($db->roles[2]['enabled']===0&&$db->native[2]['status']===1,'Revoke changes ITA only');
 ckProfile($db->permissions[2]===['asset.read'],'Revoke leaves permissions intact');
-$db=new ItaDb();$access=(new ItaUserObjects($db))->access($owner,1);rejectProfile(fn()=>(new ItaCapabilityAccessService($db,$owner))->revoke(['user_id'=>1,'version'=>$access['version']]),409);
+$db=new ItaDb();$access=(new ItaUserObjects($db))->access($owner,1);rejectProfile(fn()=>(new ItaAccessService($db,$owner))->revoke(['user_id'=>1,'version'=>$access['version']]),409);
+foreach (['target','actor','disabled'] as $change) {
+    $db=new ItaDb();$access=(new ItaUserObjects($db))->access($owner,2);
+    if ($change==='target')$db->roles[2]['auth_revision']++;
+    elseif ($change==='actor')$db->roles[1]['auth_revision']++;
+    else $db->roles[2]['enabled']=0;
+    rejectProfile(fn()=>(new ItaAccessService($db,$owner))->revoke(['user_id'=>2,'version'=>$access['version']]),$change==='actor'?403:409);
+    ckProfile($db->native[2]['status']===1,'Rejected revoke never locks native account');
+}
+if (!ITA_CAPABILITIES_ENABLED) {
+    $db=new ItaDb();$db->native[2]['status']=0;$before=(new ItaUserObjects($db))->access($owner,2);
+    (new ItaAccessService($db,$owner))->revoke(['user_id'=>2,'version'=>$before['version']]);
+    ckProfile($db->roles[2]['enabled']===0&&$db->native[2]['status']===0,'Inactive native account grant can be revoked without changing native status');
+    $db=new ItaDb();$db->native[2]['status']=0;$db->roles[2]['auth_revision']=4294967295;$before=(new ItaUserObjects($db))->access($owner,2);
+    rejectProfile(fn()=>(new ItaAccessService($db,$owner))->revoke(['user_id'=>2,'version'=>$before['version']]),503);
+    ckProfile($db->roles[2]['enabled']===1,'Inactive target revision overflow is checked under its own row lock');
+    $db=new ItaDb();$db->casFail=true;$before=(new ItaUserObjects($db))->access($owner,2);
+    rejectProfile(fn()=>(new ItaAccessService($db,$owner))->revoke(['user_id'=>2,'version'=>$before['version']]),409);
+    ckProfile($db->roles[2]['enabled']===1&&!$db->audits,'Failed role grant CAS does not report success or write audit');
+    $db=new ItaDb();$dto=(new ItaUserObjects($db))->access($owner,2);
+    ckProfile($dto['capabilities_enabled']===false&&strlen($dto['version'])===64&&$dto['permissions']===ItaPermissions::preset('support_technician'),'Role-mode access DTO has real preset and version');
+    foreach (['system_manager','support_technician'] as $role) {
+        rejectProfile(fn()=>(new ItaAccessService($db,profileActor(null,$role)))->revoke(['user_id'=>2,'version'=>$dto['version']]),403);
+    }
+    $db->auditFail=true;
+    try {(new ItaAccessService($db,$owner))->revoke(['user_id'=>2,'version'=>$dto['version']]);throw new RuntimeException('Expected audit fault');}
+    catch (RuntimeException $e) {ckProfile($e->getMessage()==='Synthetic audit fault'&&$db->roles[2]['enabled']===1,'Audit failure rolls role revoke back');}
+}
 $db=new ItaDb();$s=profileService($db);$input=resetInput($s);$db->shortHashColumn=true;rejectProfile(fn()=>$s->resetPassword($input,'192.0.2.1'),503);ckProfile($db->native[2]['password_hash']==='','Insufficient hash column refuses before native write');
 $db=new ItaDb();$s=profileService($db);$input=resetInput($s);$input['actor_password']='wrong';
 for($i=0;$i<5;$i++)rejectProfile(fn()=>$s->resetPassword($input,'192.0.2.1'),401);
 rejectProfile(fn()=>$s->resetPassword($input,'192.0.2.1'),429);ckProfile($db->native[2]['password_hash']==='','Limiter prevents native mutation');
 $db=new ItaDb();$s=profileService($db);$input=resetInput($s);$db->roles[1]['auth_revision']++;rejectProfile(fn()=>$s->resetPassword($input,'192.0.2.1'),403);ckProfile($db->native[2]['password_hash']==='','Stale actor revision cannot reset');
 $db=new ItaDb();$s=profileService($db);$input=resetInput($s);$input['password']=$input['password_confirmation']='old-fixture';rejectProfile(fn()=>$s->resetPassword($input,'192.0.2.1'),422);ckProfile($db->native[2]['password_hash']===''&&!$db->audits,'Same password is rejected without native change or success audit');
-$db=new ItaDb();$limited=profileActor(['access.read','access.manage','scope.store']);rejectProfile(fn()=>profileService($db,$limited)->read(2),403);
+$db=new ItaDb();$limited=ITA_CAPABILITIES_ENABLED?profileActor(['access.read','access.manage','scope.store']):profileActor(null,'system_manager');rejectProfile(fn()=>profileService($db,$limited)->read(2),403);
 foreach(['user-profile-save','user-password-reset','access-revoke'] as $action){
     $db=new ItaDb();$app=(new ReflectionClass(ItaApplication::class))->newInstanceWithoutConstructor();
     foreach(['db'=>$db,'user'=>profileActor(),'config'=>['auth_key'=>'synthetic-profile-hmac-only'],'action'=>$action] as $key=>$value)(new ReflectionProperty(ItaApplication::class,$key))->setValue($app,$value);
@@ -129,5 +157,5 @@ foreach(['user-profile-save','user-password-reset','access-revoke'] as $action){
 $db=new ItaDb();$s=profileService($db);$db->missingOrigin=true;rejectProfile(fn()=>$s->read(2),403);ckProfile(!$db->writes,'Existing mapped account without creation audit is protected');
 $db=new ItaDb();$db->native[2]['password_hash']=password_hash('modern-fixture',PASSWORD_DEFAULT);$s=profileService($db);$input=resetInput($s);$input['password']=$input['password_confirmation']='old-fixture';rejectProfile(fn()=>$s->resetPassword($input,'192.0.2.1'),422);ckProfile(!$db->audits,'Distinct old MD5 password cannot be reused');
 $db=new ItaDb();$db->roles[2]['auth_revision']=4294967295;$s=profileService($db);$input=resetInput($s);rejectProfile(fn()=>$s->resetPassword($input,'192.0.2.1'),503);ckProfile($db->native[2]['password_hash']==='','Revision overflow denied before native write');
-$access=(new ItaUserObjects($db))->access(profileActor(),2);rejectProfile(fn()=>(new ItaCapabilityAccessService($db,profileActor()))->revoke(['user_id'=>2,'version'=>$access['version']]),503);ckProfile($db->roles[2]['enabled']===1,'Revoke overflow leaves access unchanged');
+$access=(new ItaUserObjects($db))->access(profileActor(),2);rejectProfile(fn()=>(new ItaAccessService($db,profileActor()))->revoke(['user_id'=>2,'version'=>$access['version']]),503);ckProfile($db->roles[2]['enabled']===1,'Revoke overflow leaves access unchanged');
 echo "$checks profile/password/revoke service checks passed; synthetic transport, no DB or atomicity proof.\n";

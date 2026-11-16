@@ -390,3 +390,10 @@ Triệu chứng: user thấy bảng trống/bộ lọc nằm dưới sau upload.
 
 ### 13/11/2026 — Không coi mọi user_id là cùng loại liên kết khi xóa
 Triệu chứng: host chặn dc_pm_import_results. Đối chiếu source xác nhận bảng này có history completed và batch resume bỏ qua terminal; kết quả LEFT JOIN đọc được khi tài khoản mất. Generic guard chặn đúng theo chính sách cũ nhưng chưa phân loại history/grant/business. Theo gate mới, giữ terminal+completed, vẫn chặn pending/failed/FK; dọn riêng EMPLOYEE PM grants và khóa import bằng đúng lock writer, giữ version và business refs. Verify PHP115 x2 + legacy2, hồi quy77/756/19, không DB. Phạm vi ngoại lệ chỉ PM import đã kết thúc; không tự bỏ qua mọi bảng lịch sử hoặc nới guard khác.
+
+
+### 16/11/2026 — Kiểm role mode độc lập với bản MOCK capability
+Triệu chứng: Admin IT host chỉ thấy phân quyền/xóa trong khi MOCK có đầy đủ. Đối chiếu: UI và service khóa tạo/profile/reset/revoke theo cờ capability; role cao nhất không bật rollout. Theo gate duyệt, role mode có luồng riêng đúng role/preset/version, không dùng permission table hoặc fake provenance. Verify PHP role45/profile92 và cap139/83, browser252 đủ 2mode/2theme/3widths; không DB/host. Áp dụng nhóm quản lý tài khoản này, không tự bật flag toàn hệ thống.
+
+### 16/11/2026 — Đọc script QA trước khi chạy, kể cả tên checks
+Một lần gọi nhầm ita_phase02_checks.php: đây là integration có reset fixture, không phải pure test. Script chờ handshake tới 127.0.0.1:18767, đã xác minh cổng do Node RAM mock nắm và dừng đúng PHP PID trước SQL. Không tính PASS. Lần sau đọc entrypoint, đích kết nối và thao tác ghi trước khi gọi; chỉ script transport giả/read-only đã đối chiếu mới chạy theo mặc định. Không suy từ tên file, local hoặc schema QA rằng đã được phép ghi DB.

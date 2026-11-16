@@ -27,6 +27,7 @@
  }
  const deleteDialog=ensureDeleteDialog();
  function canDelete(){const user=window.itaLiveContext?.user;return user?.role==='admin_it'&&window.ItaPolicy.can('access.manage',true)&&window.ItaPolicy.can('scope.store',true);}
+ function canManageAccounts(){const admin=window.itaLiveContext?.user?.role==='admin_it';return window.ItaPolicy.can('access.manage',admin)&&window.ItaPolicy.can('scope.store',admin);}
  function closeDeletion(){if(deleting)return;deleteRequest++;deletion=null;$('user-delete-form').reset();if(deleteDialog.open)deleteDialog.close();}
  async function openDeletion(user){
   if(!canDelete()||deleting||deleteUncertain.has(user.id))return;
@@ -103,7 +104,7 @@
  async function users(){
   const request=++userRequest;
   $('users-panel').querySelector('thead th:nth-child(3)').textContent=window.ItaPolicy.enabled()?'Quyền sử dụng':'Vai trò IT';
-  $('user-create-open').hidden=!window.ItaPolicy.enabled()||!window.ItaPolicy.can('access.manage')||!window.ItaPolicy.can('scope.store')||createUncertain;
+  $('user-create-open').hidden=!canManageAccounts()||createUncertain;
   adminStatus('Đang tải tài khoản…');
   try{
    const data=await api('users',{page:state.users,...state.filters});if(request!==userRequest)return false;state.users=data.page;
@@ -112,10 +113,10 @@
     const cell=el('td');
     if(window.ItaPolicy.can('access.manage',window.itaLiveContext.user.role==='admin_it')){
      const button=el('button','Phân quyền');button.type='button';button.className='secondary-button';button.setAttribute('aria-label',`Phân quyền ${user.username}`);button.addEventListener('click',()=>editAccess(user.id));cell.append(button);
-     if(window.ItaPolicy.enabled()&&window.ItaPolicy.can('scope.store')){
+     if(canManageAccounts()){
       for(const [mode,label] of [['profile','Sửa thông tin'],['password','Đặt lại mật khẩu']]){const action=el('button',label);action.type='button';action.className='secondary-button';action.setAttribute('aria-label',`${label} ${user.username}`);action.disabled=profileUncertain.has(user.id);action.addEventListener('click',()=>openProfile(user.id,user.username,mode));cell.append(' ',action);}
      }
-     if(window.ItaPolicy.enabled()&&Number(user.enabled)===1){const remove=el('button','Xóa quyền ITA');remove.type='button';remove.className='secondary-button';remove.setAttribute('aria-label',`Xóa quyền ITA của ${user.username}`);remove.disabled=accessUncertain.has(user.id);remove.addEventListener('click',()=>removeAccess(user.id,user.username));cell.append(' ',remove);}
+     if(Number(user.enabled)===1){const remove=el('button','Xóa quyền ITA');remove.type='button';remove.className='secondary-button';remove.setAttribute('aria-label',`Xóa quyền ITA của ${user.username}`);remove.disabled=accessUncertain.has(user.id);remove.addEventListener('click',()=>removeAccess(user.id,user.username));cell.append(' ',remove);}
      if(canDelete()&&Number(user.id)!==Number(window.itaLiveContext.user.id)){const remove=el('button','Xóa vĩnh viễn');remove.type='button';remove.className='secondary-button';remove.setAttribute('aria-label',`Xóa vĩnh viễn tài khoản ${user.username}`);remove.disabled=deleteUncertain.has(user.id);remove.addEventListener('click',()=>openDeletion(user));cell.append(' ',remove);}
     }
     else cell.textContent='Chỉ xem';row.append(cell);return row;
@@ -128,7 +129,7 @@
  }
  async function removeAccess(id,name){
   if(accessSaving||accessUncertain.has(id)){adminStatus('Đang xử lý hoặc kết quả trước chưa rõ. Hãy kiểm tra lại tài khoản trước khi tiếp tục.');return;}
-  if(!window.ItaPolicy.enabled()||!window.ItaPolicy.can('access.manage'))return;
+  if(!window.ItaPolicy.can('access.manage',window.itaLiveContext?.user?.role==='admin_it'))return;
   accessSaving=true;const request=++accessRequest;closeProfile();$('access-form').hidden=true;let posted=false;
   try{
    adminStatus('Đang kiểm tra quyền truy cập của tài khoản…');const target=await api('access',{id});
@@ -247,9 +248,10 @@
  });
  $('access-cancel').addEventListener('click',()=>{if(accessSaving)return;accessRequest++;clearPasswords();$('access-form').hidden=true;announce($('admin-message'),'Đã đóng biểu mẫu. Chưa tạo tài khoản hoặc thay đổi quyền.');});
  $('user-create-open').addEventListener('click',()=>{
-  if(accessSaving||!window.ItaPolicy.enabled()||!window.ItaPolicy.can('access.manage')||!window.ItaPolicy.can('scope.store')||createUncertain)return;
+  if(accessSaving||!canManageAccounts()||createUncertain)return;
   accessRequest++;
   closeProfile();createMode(true);feedback.hidden=true;$('access-title').textContent='Thêm tài khoản & chọn quyền';$('access-user-id').value='';$('access-enabled').checked=true;
+  $('access-role').value='support_technician';
   $('scope-options').replaceChildren(...window.itaLiveContext.departments.map(d=>{const label=el('label'),box=el('input');box.type='checkbox';box.value=d.value;label.className='checkbox-label';label.append(box,el('span',d.label));return label;}));
   window.ItaPermissionEditor.open({capabilities_enabled:true,permissions:[],version:''});$('access-form').hidden=false;$('user-create-username').focus();
  });

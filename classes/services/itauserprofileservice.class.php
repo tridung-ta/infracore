@@ -86,7 +86,7 @@ class ItaUserProfileService
 
     private function authorize(): void
     {
-        if (!$this->actor->capabilitiesEnabled) { throw new ItaHttpError(503,'Cần bật quyền chức năng để quản lý tài khoản nền.'); }
+        if (!$this->actor->capabilitiesEnabled) { $this->actor->requireAdmin(); }
         $this->actor->requireCapability('access.manage');$this->actor->requireCapability('scope.store');
     }
 

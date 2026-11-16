@@ -1589,3 +1589,10 @@ F18.ACCOUNTDELETE03 [x] FE: bỏ ô nhập tên đích, giữ tên hiển thị 
 
 ### 13/11/2026 — F18.ACCOUNTDELETE04 tài khoản nhập từ PM
 F18.ACCOUNTDELETE04 [x] BE local: giữ import terminal/batch completed, dọn PM EMPLOYEE grants đúng scope dưới pmidentity lock; bảo vệ role PM khác/FK/batch mở/business refs. PHP 115 x 2 + legacy guard 2, hồi quy 77/756/19, lint đạt; review không chặn. BE_GATE_ACCOUNT_DELETE_PM_LINKS_20261113.md đã duyệt; ACCOUNT_DELETE_PM_VERIFY_20261113.md; không DB/host/migration. Commit chứa dòng này.
+
+
+### 16/11/2026 — F18.ACCOUNTADMIN01 đồng bộ Admin IT
+
+| Mã | Chức năng | Vùng | Trạng thái | Commit | Verify | Ghi chú |
+|---|---|---|---|---|---|---|
+| F18.ACCOUNTADMIN01 | Tạo/sửa/reset/thu hồi ITA cho Admin IT ở cả hai chế độ quyền | FE/BE | [x] local | Commit chứa dòng này | Role create45/cap139; profile92/83; browser252; auth756/29/race13; context76/82; deletion115x2; routing19/guard109/render/lint đạt | BE-GATE được user duyệt 16/11; ADMIN_ROLE_MANAGEMENT_VERIFY_20261116.md; DB/host UAT chưa chạy |

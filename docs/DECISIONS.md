@@ -349,3 +349,7 @@ Theo yêu cầu user, UI chỉ hiển thị tài khoản sẽ xóa và nhập m�
 
 ### 13/11/2026 — Xóa tài khoản có lịch sử import PM
 User duyệt BE-GATE ACCOUNTDELETE04. Chỉ coi import applied/skipped_duplicate + batch completed là lịch sử giữ nguyên; không nới FK thật. Xóa đúng các quyền dc_pm_user_roles EMPLOYEE hoạt động, bảo vệ PM ADMIN/PM/HR/custom/mất role, khác store. Dùng cùng pmidentity advisory lock với PM import; legacy UI bật thì từ chối. Không thay schema/engine hoặc source PM cũ, không xóa history/active business data. Admin role-mode thiếu nút là gate riêng ACCOUNTADMIN01 chưa duyệt; không đổi private rollout flag trong đợt này.
+
+
+### 16/11/2026 — Admin IT quản lý tài khoản trong role mode
+User duyệt BE-GATE ACCOUNTADMIN01. Không bật capability flag chỉ để hiện nút. Khi cờ tắt, Admin IT tạo đúng role/scopes mà không đọc/ghi bảng permission chi tiết; profile/reset giữ provenance và native type, revoke giữ native/history với self/last-admin/revision/CAS. DTO access có preset/version cả role mode. Đã rà/hoàn thiện thay đổi dở dang cùng phạm vi; không đưa thay đổi SQL/manual/UAT không liên quan vào commit. SQL/schema/private config không đổi, host do user deploy. Verify và giới hạn ở ADMIN_ROLE_MANAGEMENT_VERIFY_20261116.md.
