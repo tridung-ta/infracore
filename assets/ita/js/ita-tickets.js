@@ -2,7 +2,7 @@
  'use strict';
  const $=id=>document.getElementById(id),live=document.body.dataset.mode==='live';
  let current=null,page=1,total=0,busy=false,stale=false,started=false,techPage=1,techTotal=0,feedbackTimer,pickerPage=1,pickerTotal=0,pickerPerPage=5,pickerQuery='';
- let statPage=1,statTotal=0,statPerPage=20,statFilter=null;
+ let statPage=1,statTotal=0,statPerPage=20,statFilter=null,selectedAsset=null;
  const role=()=>window.itaLiveContext?.user.role,admin=()=>role()==='admin_it';
  const el=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n;};
  const labels={pending:'Đang chờ xử lý',resolved:'Đã hoàn tất',failed:'Chưa khắc phục',repair:'Sửa chữa',periodic:'Bảo trì định kỳ',low:'Thấp',medium:'Vừa',high:'Cao',critical:'Nghiêm trọng','ticket.assign':'Gán người xử lý','ticket.cost':'Điều chỉnh chi phí',in_use:'Đang sử dụng',maintenance:'Bảo trì',broken:'Hỏng',retired:'Đã thanh lý'};
@@ -60,6 +60,7 @@
   $('ticket-stat-prev').disabled=busy||statPage<=1;
   $('ticket-stat-next').disabled=busy||statPage*statPerPage>=statTotal;
   $('ticket-picker-results').querySelectorAll('[data-unavailable]').forEach(n=>n.disabled=true);
+  $('ticket-create-submit').disabled=busy||!selectedAsset;
   if(stale)$('ticket-record').querySelectorAll('button[type=submit]').forEach(n=>n.disabled=true);
  }
  async function task(fn){if(busy)return;busy=true;controls();$('ticket-live').setAttribute('aria-busy','true');message('Đang thực hiện yêu cầu…');try{await fn();if($('ticket-message').textContent==='Đang thực hiện yêu cầu…')message('Đã tải dữ liệu.');}catch(e){message(e.message,true);}finally{busy=false;controls();$('ticket-live').removeAttribute('aria-busy');}}
@@ -78,9 +79,20 @@
   message(`Đã tải danh sách: ${total} phiếu. ${total?'Chọn Mở phiếu để xem chi tiết.':'Chưa có phiếu phù hợp với bộ lọc.'}`);
  }
  function chooseAsset(asset){
+  if(busy||asset.status==='retired')return;
+  selectedAsset={...asset};
   $('ticket-asset').value=asset.id;
-  const selected=$('ticket-selected-asset');selected.textContent=`Đã chọn: ${asset.code||asset.asset_code||'#'+asset.id} · ${asset.name||'Thiết bị'} · ID ${asset.id}`;selected.hidden=false;
+  $('ticket-selected-identity').textContent=`${asset.code||asset.asset_code} · ${asset.name||'Thiết bị'}`;
+  $('ticket-selected-state').textContent=displayLabel(asset.status);
+  $('ticket-selected-asset').hidden=false;
+  controls();
   $('ticket-picker').open=false;$('ticket-type').focus();
+ }
+ function clearAsset(focus=false){
+  selectedAsset=null;$('ticket-asset').value='';$('ticket-selected-asset').hidden=true;
+  $('ticket-selected-identity').textContent='';$('ticket-selected-state').textContent='';
+  $('ticket-picker').open=true;controls();
+  if(focus)$('ticket-asset-search').focus();
  }
  async function findAssets(nextPage=1){
   $('ticket-picker-status').textContent='Đang tìm thiết bị…';$('ticket-picker-results').replaceChildren();$('ticket-picker-pagination').hidden=true;
@@ -88,7 +100,7 @@
    const data=await api('data',{q:pickerQuery,page:nextPage});
    pickerPage=data.pagination.page;pickerTotal=data.pagination.total;pickerPerPage=data.pagination.per_page;
    $('ticket-picker-results').replaceChildren(...data.assets.map(asset=>{
-    const row=el('li',''),info=el('div','');info.append(el('strong',`${asset.code} · ${asset.name}`),el('small',`${asset.department} · ${displayLabel(asset.status)} · ID ${asset.id}`));
+    const row=el('li',''),info=el('div','');info.append(el('strong',`${asset.code} · ${asset.name}`),el('small',`${asset.department} · ${displayLabel(asset.status)}`));
     const select=el('button',asset.status==='retired'?'Đã thanh lý':'Chọn thiết bị');select.type='button';select.className='secondary-button';select.setAttribute('aria-label',`Chọn ${asset.code} · ${asset.name}`);
     if(asset.status==='retired'){select.dataset.unavailable='true';select.disabled=true;}else select.addEventListener('click',()=>chooseAsset(asset));
     row.append(info,select);return row;
@@ -102,7 +114,7 @@
  $('ticket-asset-search').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();startAssetSearch();}});
  $('ticket-picker-prev').addEventListener('click',()=>task(()=>findAssets(pickerPage-1)));
  $('ticket-picker-next').addEventListener('click',()=>task(()=>findAssets(pickerPage+1)));
- $('ticket-asset').addEventListener('input',()=>{$('ticket-selected-asset').hidden=true;$('ticket-selected-asset').textContent='';});
+ $('ticket-change-asset').addEventListener('click',()=>clearAsset(true));
  async function technicians(nextPage=1){
   const data=await api('ticket-technicians',{asset_id:current.ticket.asset_id,page:nextPage});techPage=data.page;techTotal=data.total;
   window.ItaSelect?.destroy($('ticket-technician'));$('ticket-technician').replaceChildren(new Option('Chọn kỹ thuật viên',''),...data.rows.map(r=>new Option(`${r.fullname||r.username} (#${r.id})`,r.id)));
@@ -126,13 +138,15 @@
  }
  function transitionFields(){const closing=$('ticket-to-status').value!=='pending';$('ticket-handled').required=closing;$('ticket-handled').disabled=!closing;$('ticket-cost').readOnly=!closing||(!window.ItaPolicy.can('ticket.cost',admin())&&!!current?.ticket.handled_date);}
  async function save(body){
-  stale=true;const result=await api('ticket-save',{}, {id:current?.ticket.id,version:current?.ticket.version,...body});message('Đã lưu, đang đọc lại…');
+  stale=true;const result=await api('ticket-save',{}, {id:current?.ticket.id,version:current?.ticket.version,...body});
+  if(body.operation==='create'){clearAsset();$('ticket-issue').value='';}
+  message('Đã lưu, đang đọc lại…');
   try{await listing();if(result.id)await detail(result.id);else if(current)await detail(current.ticket.id);stale=false;if(body.operation==='create')$('ticket-create-section').open=false;message('Đã lưu và đọc lại phiếu.');dispatchEvent(new Event('ita:refresh'));return true;}
   catch(error){message('Đã lưu nhưng chưa tải lại được. Mở lại phiếu trước khi tiếp tục.',true);$('ticket-record').hidden=true;return false;}
  }
  $('ticket-dismiss').addEventListener('click',()=>{$('ticket-feedback').hidden=true;});
  $('ticket-retry').addEventListener('click',()=>task(async()=>{await listing();if(current)await detail(current.ticket.id);}));
- document.querySelector('.ticket-create-link').addEventListener('click',e=>{e.preventDefault();$('ticket-create-section').open=true;$('ticket-asset').focus({preventScroll:true});$('ticket-create-section').scrollIntoView({behavior:'instant',block:'start'});});
+ document.querySelector('.ticket-create-link').addEventListener('click',e=>{e.preventDefault();$('ticket-create-section').open=true;$(selectedAsset?'ticket-type':'ticket-asset-search').focus({preventScroll:true});$('ticket-create-section').scrollIntoView({behavior:'instant',block:'start'});});
  $('ticket-close-record').addEventListener('click',()=>{$('ticket-record').hidden=true;selectRecord(null);$('ticket-filter-asset').focus();});
  $('ticket-live').addEventListener('invalid',e=>{const label=document.querySelector(`label[for="${e.target.id}"]`)?.textContent||'Thông tin nhập';message(`${label}: ${e.target.validationMessage}`,true,false);},true);
  $('ticket-filter').addEventListener('submit',e=>{e.preventDefault();task(async()=>{page=1;await listing();if(current)await detail(current.ticket.id);});});
@@ -141,7 +155,12 @@
   $(`ticket-history-${direction}`).addEventListener('click',()=>task(()=>detail(current.ticket.id,current.page+delta)));
   $(`ticket-tech-${direction}`).addEventListener('click',()=>task(()=>technicians(techPage+delta)));
  }
- $('ticket-create').addEventListener('submit',e=>{e.preventDefault();task(()=>save({operation:'create',asset_id:$('ticket-asset').value,type:$('ticket-type').value,severity:$('ticket-severity').value,note:$('ticket-issue').value}));});
+ $('ticket-create').addEventListener('submit',e=>{
+  e.preventDefault();if(busy)return;
+  if(!selectedAsset){message('Hãy tìm và chọn thiết bị trước khi tạo phiếu.',true,false);$('ticket-picker').open=true;$('ticket-asset-search').focus();return;}
+  if(!$('ticket-create').reportValidity())return;
+  task(()=>save({operation:'create',asset_id:selectedAsset.id,type:$('ticket-type').value,severity:$('ticket-severity').value,note:$('ticket-issue').value}));
+ });
  $('ticket-assign').addEventListener('submit',e=>{e.preventDefault();task(()=>save({operation:'assign',technician_id:$('ticket-technician').value,note:$('ticket-assign-note').value}));});
  $('ticket-transition').addEventListener('submit',e=>{e.preventDefault();task(()=>save({operation:'transition',status:$('ticket-to-status').value,handled_date:$('ticket-handled').value,cost:$('ticket-cost').value,note:$('ticket-resolution').value}));});
  $('ticket-cost-form').addEventListener('submit',e=>{e.preventDefault();task(async()=>{const old=current.ticket.cost,next=$('ticket-correct-cost').value,note=$('ticket-cost-reason').value;const confirmed=await window.ItaUi.confirm({title:'Xác nhận tổng chi phí mới',message:money(old)+' VND → '+money(next)+' VND. Đây là tổng chi phí của phiếu, không phải số tiền cộng thêm. Lý do: '+note,confirmLabel:'Lưu chi phí mới'});if(!confirmed){message('Đã hủy điều chỉnh. Chi phí chưa thay đổi.');return;}if(await save({operation:'cost',cost:next,note}))message('Đã lưu tổng chi phí '+money(next)+' VND và đọc lại phiếu.');});});
@@ -168,7 +187,7 @@
  $('ticket-stat-next').addEventListener('click',()=>task(()=>statistics(statPage+1)));
  addEventListener('ita:asset',event=>{
   if(!window.ItaPolicy.can('ticket.read',true))return;const dialog=$('asset-dialog');dialog.querySelector('.asset-ticket-link')?.remove();dialog.querySelector('.asset-ticket-history')?.remove();
-  const link=el('button','Phiếu & lịch sử bảo trì');link.type='button';link.className='secondary-button asset-ticket-link';link.addEventListener('click',()=>{dialog.close();$('ticket-filter-asset').value=event.detail.id;$('ticket-asset').value=event.detail.id;$('ticket-selected-asset').hidden=true;location.hash='tickets';if(started)task(async()=>{page=1;await listing();});});dialog.append(link);
+  const link=el('button','Phiếu & lịch sử bảo trì');link.type='button';link.className='secondary-button asset-ticket-link';link.addEventListener('click',()=>{dialog.close();$('ticket-filter-asset').value=event.detail.id;clearAsset();location.hash='tickets';if(started)task(async()=>{page=1;await listing();});});dialog.append(link);
   const history=el('details','');history.className='asset-ticket-history';history.append(el('summary','Xem lịch sử bảo trì của thiết bị'));
   const content=el('div',''),feedback=el('p','');feedback.setAttribute('role','status');history.append(feedback,content);dialog.append(history);
   let loaded=false,loading=false;

@@ -39,6 +39,11 @@ async(page)=>{
   });
   await p.addInitScript(()=>{localStorage.setItem('ita.redesign','a');localStorage.setItem('ita.motion','on');});await p.goto('http://127.0.0.1:18768/#tickets');await p.locator('#ticket-live').waitFor({state:'visible'});
   await p.locator('#ticket-create-section>summary').click();
+  check(await p.locator('#ticket-create-submit').isDisabled(),`Create disabled without selection ${role}`);
+  check(await p.locator('#ticket-asset').getAttribute('type')==='hidden'&&await p.locator('#ticket-asset').inputValue()==='',`No visible or default asset ID ${role}`);
+  await p.locator('#ticket-issue').fill('QA draft');
+  await p.locator('#ticket-create').evaluate(n=>n.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})));
+  check(posts.length===0,`Unselected form never posts ${role}`);
   if(role==='admin_it'){
    await p.locator('#ticket-asset-search').fill('none');await p.locator('#ticket-asset-search').press('Enter');await p.waitForFunction(()=>document.getElementById('ticket-picker-status').textContent.includes('Không tìm thấy'));
    check(await p.locator('#ticket-picker-results li').count()===0,'Empty asset lookup explains recovery');
@@ -59,8 +64,23 @@ async(page)=>{
   await p.locator('#ticket-picker-prev').click();await p.waitForFunction(()=>document.querySelectorAll('#ticket-picker-results li').length===5);
   await p.locator('#ticket-picker-results li').first().locator('button').click();
   check(await p.locator('#ticket-asset').inputValue()==='7'&&await p.locator('#ticket-selected-asset').isVisible(),`Selected asset fills ticket ID ${role}`);
-  if(role==='admin_it'){await p.locator('#ticket-asset').fill('7');check(await p.locator('#ticket-selected-asset').isHidden(),'Manual ID entry clears previous selection label');}
+  check((await p.locator('#ticket-selected-asset').textContent()).includes('Đang sử dụng'),`Selected asset shows status ${role}`);
+  await p.locator('#ticket-change-asset').click();
+  check(await p.locator('#ticket-create-submit').isDisabled()&&await p.locator('#ticket-asset').inputValue()==='',`Change asset clears selection and disables create ${role}`);
+  check(await p.locator('#ticket-issue').inputValue()==='QA draft',`Change preserves draft ${role}`);
+  await p.locator('#ticket-picker-results li').first().locator('button').click();
+  if(role==='admin_it')for(const motion of ['on','off']){
+   await p.evaluate(async value=>{window.ItaMotion.setEnabled(value==='on');await window.ItaMotion.whenThemeSettled();},motion);
+   check(await p.locator('html').getAttribute('data-ui-theme')===(motion==='on'?'command':'focus'),`Theme settled ${motion}`);
+   for(const width of [1366,768,390]){
+    await p.setViewportSize({width,height:1000});
+    check(await p.locator('#ticket-selected-asset').evaluate(n=>{const r=n.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&document.documentElement.scrollWidth<=innerWidth;}),`Selected device bounds ${motion}/${width}`);
+    await p.screenshot({path:`.playwright-cli/ticket-selected-${motion}-${width}.png`,fullPage:true});
+   }
+  }
   await p.locator('#ticket-issue').fill('QA <img src=x> issue');await p.locator('#ticket-create button[type=submit]').click();await p.locator('#ticket-record').waitFor({state:'visible'});
+  check(posts[0].body.asset_id===7,`Payload uses selected asset ${role}`);
+  check(await p.locator('#ticket-asset').inputValue()===''&&await p.locator('#ticket-create-submit').isDisabled(),`Success clears selected device ${role}`);
   return {context,p,posts,fail:value=>fail=value,statsCost:value=>statsCost=value};
  }
  for(const role of ['admin_it','system_manager','support_technician']){
@@ -98,7 +118,11 @@ async(page)=>{
     await p.waitForFunction(()=>document.querySelector('.asset-ticket-history').textContent.includes('Gán người xử lý'));
     check((await p.locator('.asset-ticket-history').textContent()).includes('Đang chờ xử lý'),'Inline asset history merges state and assignment audit');
     await p.locator('#asset-dialog .dialog-close').count().then(async count=>{if(count)await p.locator('#asset-dialog .dialog-close').click();else await p.evaluate(()=>document.getElementById('asset-dialog').close());});
-    await p.evaluate(()=>location.hash='tickets');await p.locator('.ticket-create-link').click();s.fail('server');await p.locator('#ticket-create button[type=submit]').click();await p.waitForFunction(()=>document.getElementById('ticket-message').textContent.includes('HTTP 503'));
+    await p.evaluate(()=>location.hash='tickets');await p.locator('.ticket-create-link').click();
+    await p.locator('#ticket-asset-search').fill('QA');await p.locator('#ticket-asset-find').click();
+    await p.waitForFunction(()=>!document.getElementById('ticket-live').hasAttribute('aria-busy'));
+    await p.locator('#ticket-picker-results li').first().locator('button').click();await p.locator('#ticket-issue').fill('QA retry draft');
+    s.fail('server');await p.locator('#ticket-create button[type=submit]').click();await p.waitForFunction(()=>document.getElementById('ticket-message').textContent.includes('HTTP 503'));
     check((await p.locator('#ticket-message').textContent()).includes('QA backend unavailable'),'Backend rejection shown with HTTP status');
     const writes=s.posts.length;await p.locator('#ticket-retry').click();await p.waitForFunction(()=>!document.getElementById('ticket-live').hasAttribute('aria-busy'));
     check(s.posts.length===writes,'Recovery reload never repeats a write');

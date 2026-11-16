@@ -1608,3 +1608,6 @@ F18.RELEASEHARDEN01 [x] SQL artifact local: thêm18 cặp inventory/incident, st
 
 ### 16/11/2026 — F18.RELEASEHARDEN02 proof visibility trước xóa
 F18.RELEASEHARDEN02 [x] BE local: direct schema/global SELECT proof từ connection thực, không coi metadata rỗng là vắng bảng; fail-closed role/table/partial revoke/query lỗi, không log raw grants. Grant28/deletion128x2/legacy2/browser376/guard109/hồi quy đạt; DELETION_VISIBILITY_VERIFY_20261116.md. Gate đã duyệt; không GRANT/config/SQLhost/deploy. Commit chứa dòng này. Tiếp tục kiểm cuối/push source theo yêu cầu user; SSL và DB host UAT riêng.
+
+### 16/11/2026 — F18.TICKETPICKER01
+F18.TICKETPICKER01 [x] FE local: chọn thiết bị thay nhập ID khi tạo phiếu; khóa chưa chọn, đổi/reset, Command/Focus. Browser mock101 + JS syntax/diff đạt; TICKET_DEVICE_SELECTION_VERIFY_20261116.md. Không PHP/SQL/DB/host; commit chứa dòng này.

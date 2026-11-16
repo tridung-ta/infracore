@@ -44,6 +44,14 @@
 #tickets-panel .ticket-create-section form { padding:0 20px 20px; margin:0; }
 .ticket-fields { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-bottom:18px; }
 .ticket-fields>div { min-width:0; }
+#tickets-panel .ticket-create-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#tickets-panel .ticket-selected-asset { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 0; margin-bottom:18px; border-bottom:1px solid var(--ita-border); }
+#tickets-panel .ticket-selected-asset[hidden] { display:none; }
+#tickets-panel .ticket-selected-asset>div { min-width:0; overflow-wrap:anywhere; }
+#tickets-panel .ticket-selected-asset strong,#tickets-panel .ticket-selected-asset span { display:block; }
+#tickets-panel .ticket-selected-asset span { margin-top:6px; }
+#tickets-panel .ticket-selected-asset button { flex-shrink:0; }
+@media(max-width:600px){#tickets-panel .ticket-create-fields { grid-template-columns:1fr; }#tickets-panel .ticket-selected-asset { align-items:flex-start; flex-direction:column; }}
 .ticket-fields small { display:block; margin-top:7px; font-size:11px; }
 .ticket-form-footer { display:flex; align-items:center; justify-content:space-between; gap:16px; }
 .ticket-form-footer small { font-size:12px; max-width:54ch; }
