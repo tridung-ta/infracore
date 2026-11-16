@@ -1604,3 +1604,7 @@ F18.PREPUSH01 [x] Repo/QA local: ignore artifact/cache/XML riêng, bỏ đườn
 
 ### 16/11/2026 — F18.RELEASEHARDEN01 backfill đủ preset
 F18.RELEASEHARDEN01 [x] SQL artifact local: thêm18 cặp inventory/incident, static contract106/106 PASS, giữ NULL/empty-store/engine/revision/transaction/ROLLBACK guards. BACKFILL_PERMISSION_VERIFY_20261116.md; gate đã duyệt. Không SQL/DB/host hoặc flag change. Commit chứa dòng này. RELEASEHARDEN02 đang hoàn thiện kiểm chứng trước commit.
+
+
+### 16/11/2026 — F18.RELEASEHARDEN02 proof visibility trước xóa
+F18.RELEASEHARDEN02 [x] BE local: direct schema/global SELECT proof từ connection thực, không coi metadata rỗng là vắng bảng; fail-closed role/table/partial revoke/query lỗi, không log raw grants. Grant28/deletion128x2/legacy2/browser376/guard109/hồi quy đạt; DELETION_VISIBILITY_VERIFY_20261116.md. Gate đã duyệt; không GRANT/config/SQLhost/deploy. Commit chứa dòng này. Tiếp tục kiểm cuối/push source theo yêu cầu user; SSL và DB host UAT riêng.

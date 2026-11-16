@@ -353,3 +353,7 @@ User duyệt BE-GATE ACCOUNTDELETE04. Chỉ coi import applied/skipped_duplicate
 
 ### 16/11/2026 — Admin IT quản lý tài khoản trong role mode
 User duyệt BE-GATE ACCOUNTADMIN01. Không bật capability flag chỉ để hiện nút. Khi cờ tắt, Admin IT tạo đúng role/scopes mà không đọc/ghi bảng permission chi tiết; profile/reset giữ provenance và native type, revoke giữ native/history với self/last-admin/revision/CAS. DTO access có preset/version cả role mode. Đã rà/hoàn thiện thay đổi dở dang cùng phạm vi; không đưa thay đổi SQL/manual/UAT không liên quan vào commit. SQL/schema/private config không đổi, host do user deploy. Verify và giới hạn ở ADMIN_ROLE_MANAGEMENT_VERIFY_20261116.md.
+
+
+### 16/11/2026 — Source hardening được duyệt trước push
+User duyệt RELEASEHARDEN01/02. Backfill106 cặp giữ guard/dry-run; xóa tài khoản chỉ khi connection chứng minh direct schema/global SELECT, các grant không chứng minh được bị chặn. Không tự cấp quyền DB hoặc bật capability. Chấp nhận fail-closed với role-only/partial revoke thay vì suy đoán visibility. Sửa source rồi push nhánh hiện tại đã được user yêu cầu, không merge main/tag nghiệm thu/deploy. SSL và DB/UAT host vẫn ngoài sourcefix.

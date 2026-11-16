@@ -55,6 +55,26 @@ async(page)=>{
    assert(errors.length===0,'No JS exceptions');
   }finally{await context.close();}
  }
+ // Unproven schema visibility is a preview refusal, never a destructive POST.
+ for(const capabilities of [false,true]){
+  const deniedContext=await browser.newContext(),deniedPage=await deniedContext.newPage();let writes=0;
+  try{
+   await deniedContext.request.post(base+'/review/control',{headers,data:{reset:true}});
+   deniedPage.on('request',request=>{if(request.method()==='POST'&&request.url().includes('/admin.php'))writes++;});
+   await deniedPage.route('**/admin.php?*',async route=>{
+    const action=new URL(route.request().url()).searchParams.get('act');
+    if(action==='session-status')return route.fulfill({contentType:'application/json',body:'{"success":true,"data":{"authenticated":true}}'});
+    if(action==='user-delete-preview')return route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({success:false,message:'Chưa chứng minh được quyền SELECT toàn bộ schema. Chưa xóa tài khoản.'})});
+    const response=await route.fetch();if(!(response.headers()['content-type']||'').includes('application/json'))return route.fulfill({response});
+    const result=await response.json();if(result.data?.user)result.data.user.capabilities_enabled=capabilities;return route.fulfill({response,json:result});
+   });
+   await deniedPage.goto(base+'/#users');await deniedPage.getByRole('button',{name:'Xóa vĩnh viễn tài khoản MOCK-C',exact:true}).click();
+   await deniedPage.locator('#admin-message').filter({hasText:'Chưa chứng minh được quyền SELECT'}).waitFor();
+   assert(writes===0,'Visibility refusal never posts deletion');
+   assert(await deniedPage.locator('#user-delete-dialog').isHidden(),'Visibility refusal does not ask for confirmation/password');
+   assert(await deniedPage.locator('#user-rows tr').count()===3,'Visibility refusal retains account rows');
+  }finally{await deniedContext.close();}
+ }
  // Capabilities alone must never reveal the destructive control to a non-admin.
  const c=await browser.newContext(),p=await c.newPage();
  try{

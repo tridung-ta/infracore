@@ -397,3 +397,7 @@ Triệu chứng: Admin IT host chỉ thấy phân quyền/xóa trong khi MOCK c�
 
 ### 16/11/2026 — Đọc script QA trước khi chạy, kể cả tên checks
 Một lần gọi nhầm ita_phase02_checks.php: đây là integration có reset fixture, không phải pure test. Script chờ handshake tới 127.0.0.1:18767, đã xác minh cổng do Node RAM mock nắm và dừng đúng PHP PID trước SQL. Không tính PASS. Lần sau đọc entrypoint, đích kết nối và thao tác ghi trước khi gọi; chỉ script transport giả/read-only đã đối chiếu mới chạy theo mặc định. Không suy từ tên file, local hoặc schema QA rằng đã được phép ghi DB.
+
+
+### 16/11/2026 — Metadata rỗng không chứng minh không có liên kết
+Triệu chứng/rủi ro source: INFORMATION_SCHEMA chỉ hiện các bảng connection được phép thấy; runtime hạn chế có thể bỏ sót PM/business dependencies khi xóa. Chưa chứng minh host bị cấu hình như vậy. Theo gate duyệt, thêm proof direct schema/global SELECT từ connection, chặn grant không chứng minh/partial revoke và recheck trước native DELETE. Không log grant/auth clause. Grant28/deletion128x2/browser376 đạt bằng pure/fake transport; chưa DB thật. Không tổng quát thành kiểm mọi grant qua role hoặc coi mock là chứng minh DB engine/visibility thật.

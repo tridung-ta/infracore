@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__.'/itauserdeletionpmlinks.class.php';
+require_once __DIR__.'/itadeletionvisibility.class.php';
 /** Permanent account removal. Shared MyISAM accounts cannot be rolled back. */
 class ItaUserDeletionService
 {
@@ -14,7 +15,7 @@ class ItaUserDeletionService
 
     public function preview(int $id): array
     {
-        $this->authorize();
+        $this->authorize();ItaDeletionVisibility::requireComplete($this->db);
         $snapshot=$this->snapshot($id);
         $this->dependencies($id);
         return ['id'=>$id,'username'=>$snapshot['native']['username'],'version'=>$this->version($snapshot)];
@@ -22,7 +23,7 @@ class ItaUserDeletionService
 
     public function delete(array $input, string $address): void
     {
-        $this->authorize();$lock=$this->pm->acquire();
+        $this->authorize();ItaDeletionVisibility::requireComplete($this->db);$lock=$this->pm->acquire();
         try { $this->deleteLocked($input,$address); }
         finally {
             try { $this->pm->release($lock); } catch (Throwable) { /* Connection closure releases advisory locks; preserve confirmed mutation result. */ }
@@ -68,6 +69,7 @@ class ItaUserDeletionService
                 $sql.=" AND NOT EXISTS (SELECT 1 FROM `$table` WHERE `$column`=?".($store?' AND store_id=?':'').$condition.')';
                 $types.='i'.($store?'i':'');$params[]=$id;if ($store) { $params[]=$this->actor->storeId; }
             }
+            ItaDeletionVisibility::requireComplete($this->db);
             $attempted=true;
             if ($this->db->execute($sql,$types,$params)!==1) {
                 $attempted=false;throw new ItaHttpError(409,'Tài khoản hoặc liên kết đã thay đổi. Chưa xóa; hãy tải lại danh sách.');

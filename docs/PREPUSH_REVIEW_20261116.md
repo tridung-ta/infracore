@@ -1,6 +1,10 @@
 # Rà soát trước push — 16/11/2026
 
-## Kết luận tại thời điểm rà soát
+## Cập nhật sau khi user duyệt hardening
+
+Đã sửa danh sách SQL backfill (106/106) và guard chứng minh visibility của connection thực trước xóa. Chi tiết ở BACKFILL_PERMISSION_VERIFY_20261116.md và DELETION_VISIBILITY_VERIFY_20261116.md; hai vấn đề source nêu dưới đây đã được xử lý, review không còn finding chặn trong phạm vi này. Có thể tiếp tục push nhánh source đã được user yêu cầu sau kiểm tra cuối; không đồng nghĩa đã xử lý SSL hoặc nghiệm thu DB/host. Phần dưới giữ nguyên bằng chứng của lượt rà soát ban đầu.
+
+## Kết luận tại thời điểm rà soát ban đầu (trước duyệt)
 
 Chưa đủ cơ sở tuyên bố “không còn lỗi” hoặc sẵn sàng nghiệm thu production. User yêu cầu rà xong rồi mới push nên **chưa push**. Đã fetch metadata GitHub, không ghi gì lên remote, không merge main. Nhánh hiện tại feature/ita-phase18-access-entry; HEAD kiểm 878190c, có 136 commit chưa có trên refs origin tại thời điểm fetch.
 

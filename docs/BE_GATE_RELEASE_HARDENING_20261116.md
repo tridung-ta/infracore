@@ -1,6 +1,6 @@
 # BE-GATE F18.RELEASEHARDEN01/02 — Hai việc còn lại trước bàn giao
 
-Trạng thái: đề xuất, chờ duyệt. Chưa sửa SQL backfill hoặc backend kiểm visibility. Không push/release/deploy trong lượt rà soát này.
+Trạng thái: user đã duyệt ngày 16/11/2026. Hai mục source đã được sửa và kiểm thử local: BACKFILL_PERMISSION_VERIFY_20261116.md và DELETION_VISIBILITY_VERIFY_20261116.md. Cho phép tiếp tục push nhánh hiện tại theo yêu cầu user; không merge main/gắn tag nghiệm thu/deploy hoặc thực thi SQL host.
 
 ## F18.RELEASEHARDEN01 — Backfill quyền còn thiếu
 
@@ -26,4 +26,4 @@ Verify dự kiến: metadata thiếu do privilege vẫn bị chặn trước ghi
 
 Ngày 16/11/2026, HTTPS mặc định xác minh thất bại vì certificate hostname mismatch cho infracore.dung.derasoft.com. Quản trị hosting cần cấp/gắn chứng chỉ đúng tên miền. Không thay cấu hình server hoặc bỏ kiểm TLS để làm test xanh; không nằm trong hai thay đổi source trên.
 
-Trả lời mong muốn: Duyệt hai mục / Duyệt có chỉnh sửa / Không. Sau khi phạm vi code được duyệt/sửa/verify, tiếp tục bước push GitHub đã được user yêu cầu; không tự merge main hoặc gắn tag nghiệm thu.
+Sau khi source được commit và quét lại, tiếp tục bước push GitHub đã được user yêu cầu. SSL/DB/host UAT vẫn là phần vận hành riêng, không coi kết quả source/mock là nghiệm thu production.

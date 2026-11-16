@@ -16,6 +16,9 @@ class ItaDb
     public string $pmEngine='InnoDB';
     public array $pmRoles=[],$pmImports=[],$pmMissing=[],$lockEvents=[];
     private bool $pmLocked=false;
+    public array $grantRows=[['grant'=>'GRANT SELECT ON `synthetic_delete_qa`.* TO `mock`@`localhost`']];
+    public bool $grantFailure=false,$grantLostAfterCleanup=false;
+    public int $grantChecks=0,$metadataReads=0;
     public function __construct()
     {
         $this->native=[1=>['id'=>1,'username'=>'admin','fullname'=>'Admin','password'=>md5('admin-fixture'),'password_hash'=>'','status'=>1,'type'=>1],
@@ -27,7 +30,13 @@ class ItaDb
     public function fetchAll(string $sql,string $types='',array $params=[]): array
     {
         $this->binds($sql,$types,$params);
+        if ($sql==='SHOW GRANTS FOR CURRENT_USER()') {
+            $this->grantChecks++;
+            if ($this->grantFailure) { throw new RuntimeException('Synthetic-grant-query-sensitive-detail'); }
+            return $this->grantLostAfterCleanup&&$this->deleted?[]:$this->grantRows;
+        }
         if (str_contains($sql,'information_schema.TABLES')) {
+            $this->metadataReads++;
             if (str_contains($sql,"'dc_pm_user_roles'")) {
                 return !$this->pmEnabled?[]:array_map(fn($t)=>['TABLE_NAME'=>$t,'ENGINE'=>$this->pmEngine],array_values(array_diff(['dc_pm_user_roles','dc_pm_roles','dc_pm_import_results','dc_pm_import_logs'],$this->pmMissing)));
             }
@@ -115,6 +124,22 @@ if (ITA_LEGACY_UI_ENABLED) {
     deniedDelete(fn()=>$service->delete($input,'192.0.2.1'),409);
     checkDelete(isset($db->native[2])&&!$db->deleted&&!$db->lockEvents,'Legacy UI on refuses mutation before advisory acquisition');
     echo "$checks legacy PM guard checks passed; synthetic transport, no DB.\n";exit;
+}
+foreach (['preview','delete'] as $operation) {
+    $db=pmDeleteDb();$service=serviceDelete($db);$input=inputDelete($service);$db->grantRows=[];$reads=$db->metadataReads;
+    deniedDelete(fn()=>$operation==='preview'?$service->preview(2):$service->delete($input,'192.0.2.1'),503);
+    checkDelete(isset($db->native[2])&&$db->pmRoles&&!$db->deleted&&!$db->audit&&!$db->lockEvents,'Unproven visibility blocks before writes/PM locks');
+    checkDelete($db->metadataReads===$reads,'Privilege-hidden tables are not treated as absent');
+}
+$db=new ItaDb();$db->grantFailure=true;
+try { serviceDelete($db)->preview(2);throw new RuntimeException('Expected grant refusal'); } catch (ItaHttpError $e) {
+    checkDelete($e->status===503&&!str_contains($e->getMessage(),'Synthetic-grant-query-sensitive-detail'),'Grant query failure is sanitized and fail-closed');
+}
+foreach (['MyISAM','InnoDB'] as $engine) {
+    $db=pmDeleteDb();$db->engine=$engine;$service=serviceDelete($db);$input=inputDelete($service);$db->grantLostAfterCleanup=true;
+    deniedDelete(fn()=>$service->delete($input,'192.0.2.1'),503);
+    checkDelete(isset($db->native[2])&&$db->pmRoles&&isset($db->roles[2])&&!$db->deleted,'Lost grants immediately before native DELETE roll back access cleanup');
+    checkDelete($engine==='MyISAM'?count($db->audit)===1&&$db->audit[0][2]==='user.delete_attempt':!$db->audit,'Visibility refusal does not leave a success audit');
 }
 foreach (['applied','skipped_duplicate'] as $status) {
     $db=pmDeleteDb();$db->pmImports[0]['status']=$status;$history=$db->pmImports;$service=serviceDelete($db);
