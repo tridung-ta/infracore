@@ -202,6 +202,42 @@ UNION ALL
 SELECT 'support_technician' AS role, 'ticket.statistics_self' AS permission_key
 UNION ALL
 SELECT 'support_technician' AS role, 'report.maintenance' AS permission_key
+UNION ALL
+SELECT 'admin_it' AS role, 'inventory.read' AS permission_key
+UNION ALL
+SELECT 'admin_it' AS role, 'inventory.create' AS permission_key
+UNION ALL
+SELECT 'admin_it' AS role, 'inventory.record' AS permission_key
+UNION ALL
+SELECT 'admin_it' AS role, 'inventory.close' AS permission_key
+UNION ALL
+SELECT 'admin_it' AS role, 'incident.read' AS permission_key
+UNION ALL
+SELECT 'admin_it' AS role, 'incident.triage' AS permission_key
+UNION ALL
+SELECT 'admin_it' AS role, 'incident.label' AS permission_key
+UNION ALL
+SELECT 'system_manager' AS role, 'inventory.read' AS permission_key
+UNION ALL
+SELECT 'system_manager' AS role, 'inventory.record' AS permission_key
+UNION ALL
+SELECT 'system_manager' AS role, 'incident.read' AS permission_key
+UNION ALL
+SELECT 'system_manager' AS role, 'incident.triage' AS permission_key
+UNION ALL
+SELECT 'system_manager' AS role, 'incident.label' AS permission_key
+UNION ALL
+SELECT 'system_manager' AS role, 'inventory.create' AS permission_key
+UNION ALL
+SELECT 'system_manager' AS role, 'inventory.close' AS permission_key
+UNION ALL
+SELECT 'support_technician' AS role, 'inventory.read' AS permission_key
+UNION ALL
+SELECT 'support_technician' AS role, 'inventory.record' AS permission_key
+UNION ALL
+SELECT 'support_technician' AS role, 'incident.read' AS permission_key
+UNION ALL
+SELECT 'support_technician' AS role, 'incident.triage' AS permission_key
 ) p ON p.role=r.role
 WHERE r.store_id=@store_id AND r.enabled=1 AND @ok=1;
 SELECT COUNT(*) INTO @inserted FROM ita_user_permissions WHERE store_id=@store_id;

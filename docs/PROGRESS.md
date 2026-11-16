@@ -1600,3 +1600,7 @@ F18.ACCOUNTDELETE04 [x] BE local: giữ import terminal/batch completed, dọn P
 
 ### 16/11/2026 — F18.PREPUSH01 rà soát trước GitHub
 F18.PREPUSH01 [x] Repo/QA local: ignore artifact/cache/XML riêng, bỏ đường dẫn PHP cứng trong SQL static test, targeted scan1195 blobs/136 commits không high-confidence finding, PHP134/JS220 syntax đạt. PREPUSH_REVIEW_20261116.md. Backfill88/106 FAIL đúng, visibility xóa chưa chứng minh, TLS host mismatch; RELEASEHARDEN01/02 [G] chờ gate riêng. User yêu cầu rà xong mới push: chưa push/merge/deploy. Không stage thay đổi user không liên quan. Commit chứa dòng này.
+
+
+### 16/11/2026 — F18.RELEASEHARDEN01 backfill đủ preset
+F18.RELEASEHARDEN01 [x] SQL artifact local: thêm18 cặp inventory/incident, static contract106/106 PASS, giữ NULL/empty-store/engine/revision/transaction/ROLLBACK guards. BACKFILL_PERMISSION_VERIFY_20261116.md; gate đã duyệt. Không SQL/DB/host hoặc flag change. Commit chứa dòng này. RELEASEHARDEN02 đang hoàn thiện kiểm chứng trước commit.
