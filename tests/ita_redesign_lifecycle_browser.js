@@ -73,8 +73,29 @@ async(page)=>{
    check(await p.locator('#lifecycle-content').isHidden(),`Configuration error removes stale results ${role}`);
    await p.locator('#lifecycle-retry').click();await p.locator('#lifecycle-content').waitFor({state:'visible'});
    check(requests.every(r=>r.method==='GET'),`Read-only transport ${role}`);
-   if(role==='admin_it')for(const width of [1366,768,390]){
-    await p.setViewportSize({width,height:1000});check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`No document overflow ${width}`);check(await p.locator('#lifecycle-filters').evaluate(n=>{const r=n.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth;}),`Filter bounds ${width}`);if(width===390)check(await p.locator('#lifecycle-rows .lifecycle-score').first().evaluate(n=>{const r=n.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth;}),'Mobile score visible without horizontal scrolling');await p.screenshot({path:`.playwright-cli/phase08-${width}.png`,fullPage:true});
+   if(role==='admin_it'){
+    await p.locator('#lifecycle-rows button').first().click();await p.locator('#lifecycle-detail').waitFor({state:'visible'});
+    await p.locator('.lifecycle-detail-source>summary').click();
+    for(const motion of ['on','off']){
+     await p.evaluate(async value=>{ItaMotion.setEnabled(value==='on');await ItaMotion.whenThemeSettled();},motion);
+     check(await p.locator('html').getAttribute('data-ui-theme')===(motion==='on'?'command':'focus'),`Correct theme ${motion}`);
+     for(const width of [1366,768,390]){
+      await p.setViewportSize({width,height:1000});
+      check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`No document overflow ${motion}/${width}`);
+      for(const selector of ['#lifecycle-filters','#lifecycle-detail','#lifecycle-detail-parts','#lifecycle-group-tables'])check(await p.locator(selector).evaluate(n=>{const r=n.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth;}),`Content bounds ${selector}/${motion}/${width}`);
+      check(await p.locator('#lifecycle-detail-parts dt').first().evaluate(n=>parseFloat(getComputedStyle(n).fontSize)>=14),`Readable detail labels ${motion}/${width}`);
+      check(await p.locator('#lifecycle-rows small').first().evaluate(n=>parseFloat(getComputedStyle(n).fontSize)>=13),`Readable table metadata ${motion}/${width}`);
+      check(await p.locator('#lifecycle-rows td').first().evaluate(n=>parseFloat(getComputedStyle(n).fontSize)>=14),`Table font wins cascade ${motion}/${width}`);
+      check(await p.locator('#lifecycle-detail-parts dt').first().evaluate(n=>{
+       const rgb=value=>value.match(/[\d.]+/g).map(Number),linear=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;},lum=c=>.2126*linear(c[0])+.7152*linear(c[1])+.0722*linear(c[2]);
+       let parent=n,bg;while(parent){const value=rgb(getComputedStyle(parent).backgroundColor);if(value.length===3||value[3]===1){bg=value;break;}parent=parent.parentElement;}
+       if(!bg)return false;const fg=rgb(getComputedStyle(n).color),a=lum(fg),b=lum(bg);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5;
+      }),`Detail label contrast at least 4.5 ${motion}/${width}`);
+      check(await p.locator('.lifecycle-body').evaluate(n=>getComputedStyle(n).backgroundColor.match(/rgba.*,[ ]*0\)/)===null),`Solid reading surface ${motion}/${width}`);
+      if(width===390)check(await p.locator('.lifecycle-group-wrap:not([hidden]) td').first().getAttribute('data-label')!==null,`Mobile group labels ${motion}`);
+      await p.screenshot({path:`.playwright-cli/lifecycle-readable-${motion}-${width}.png`,fullPage:true});
+     }
+    }
    }
   }finally{await context.close();}
  }

@@ -1614,3 +1614,6 @@ F18.TICKETPICKER01 [x] FE local: chọn thiết bị thay nhập ID khi tạo ph
 
 ### 16/11/2026 — F18.TICKETPICKER02
 F18.TICKETPICKER02 [x] FE local: danh sách khi mở form + tự lọc từ ký tự đầu, Tất cả thiết bị, phân trang/IME/chống phản hồi cũ. Browser mock107 + JS syntax/diff/detector đạt. TICKET_AUTOCOMPLETE_VERIFY_20261116.md; không PHP/SQL/DB/host; commit chứa dòng này.
+
+### 16/11/2026 — F18.LIFECYCLELAYOUT01
+F18.LIFECYCLELAYOUT01 [x] FE local: rà toàn trang Vòng đời tài sản Command/Focus, surface đặc, chữ/bảng/detail/nhóm responsive. Browser mock120 + groups30 + syntax/diff/detector đạt; LIFECYCLE_LAYOUT_VERIFY_20261116.md. Không PHP/SQL/DB/host; commit chứa dòng này.
