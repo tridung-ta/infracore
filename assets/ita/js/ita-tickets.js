@@ -3,6 +3,7 @@
  const $=id=>document.getElementById(id),live=document.body.dataset.mode==='live';
  let current=null,page=1,total=0,busy=false,stale=false,started=false,techPage=1,techTotal=0,feedbackTimer,pickerPage=1,pickerTotal=0,pickerPerPage=5,pickerQuery='';
  let statPage=1,statTotal=0,statPerPage=20,statFilter=null,selectedAsset=null;
+ let pickerBusy=false,pickerRevision=0,pickerTimer,pickerComposing=false;
  const role=()=>window.itaLiveContext?.user.role,admin=()=>role()==='admin_it';
  const el=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n;};
  const labels={pending:'Đang chờ xử lý',resolved:'Đã hoàn tất',failed:'Chưa khắc phục',repair:'Sửa chữa',periodic:'Bảo trì định kỳ',low:'Thấp',medium:'Vừa',high:'Cao',critical:'Nghiêm trọng','ticket.assign':'Gán người xử lý','ticket.cost':'Điều chỉnh chi phí',in_use:'Đang sử dụng',maintenance:'Bảo trì',broken:'Hỏng',retired:'Đã thanh lý'};
@@ -55,8 +56,8 @@
   $('ticket-prev').disabled=busy||page<=1;$('ticket-next').disabled=busy||page*20>=total;
   $('ticket-history-prev').disabled=busy||!current||current.page<=1;$('ticket-history-next').disabled=busy||!current||current.page*20>=current.total;
   $('ticket-tech-prev').disabled=busy||techPage<=1;$('ticket-tech-next').disabled=busy||techPage*20>=techTotal;
-  $('ticket-picker-prev').disabled=busy||pickerPage<=1;
-  $('ticket-picker-next').disabled=busy||pickerPage*pickerPerPage>=pickerTotal;
+  $('ticket-picker-prev').disabled=busy||pickerBusy||pickerPage<=1;
+  $('ticket-picker-next').disabled=busy||pickerBusy||pickerPage*pickerPerPage>=pickerTotal;
   $('ticket-stat-prev').disabled=busy||statPage<=1;
   $('ticket-stat-next').disabled=busy||statPage*statPerPage>=statTotal;
   $('ticket-picker-results').querySelectorAll('[data-unavailable]').forEach(n=>n.disabled=true);
@@ -79,7 +80,8 @@
   message(`Đã tải danh sách: ${total} phiếu. ${total?'Chọn Mở phiếu để xem chi tiết.':'Chưa có phiếu phù hợp với bộ lọc.'}`);
  }
  function chooseAsset(asset){
-  if(busy||asset.status==='retired')return;
+  if(busy||pickerBusy||asset.status==='retired'||!asset.id||!asset.code||!asset.name)return;
+  clearTimeout(pickerTimer);pickerRevision++;
   selectedAsset={...asset};
   $('ticket-asset').value=asset.id;
   $('ticket-selected-identity').textContent=`${asset.code||asset.asset_code} · ${asset.name||'Thiết bị'}`;
@@ -95,9 +97,14 @@
   if(focus)$('ticket-asset-search').focus();
  }
  async function findAssets(nextPage=1){
+  clearTimeout(pickerTimer);
+  const revision=++pickerRevision,query=$('ticket-asset-search').value.trim();
+  pickerBusy=true;controls();$('ticket-picker-results').setAttribute('aria-busy','true');
   $('ticket-picker-status').textContent='Đang tìm thiết bị…';$('ticket-picker-results').replaceChildren();$('ticket-picker-pagination').hidden=true;
   try{
-   const data=await api('data',{q:pickerQuery,page:nextPage});
+   const data=await api('data',{q:query,page:nextPage});
+   if(revision!==pickerRevision)return;
+   pickerQuery=query;
    pickerPage=data.pagination.page;pickerTotal=data.pagination.total;pickerPerPage=data.pagination.per_page;
    $('ticket-picker-results').replaceChildren(...data.assets.map(asset=>{
     const row=el('li',''),info=el('div','');info.append(el('strong',`${asset.code} · ${asset.name}`),el('small',`${asset.department} · ${displayLabel(asset.status)}`));
@@ -105,16 +112,34 @@
     if(asset.status==='retired'){select.dataset.unavailable='true';select.disabled=true;}else select.addEventListener('click',()=>chooseAsset(asset));
     row.append(info,select);return row;
    }));
-   $('ticket-picker-status').textContent=pickerTotal?`Tìm thấy ${pickerTotal} thiết bị. Chọn thiết bị để điền vào phiếu.`:'Không tìm thấy thiết bị. Thử mã, tên hoặc số seri khác.';
+   $('ticket-picker-status').textContent=pickerTotal?`${query?'Kết quả tìm kiếm':'Danh sách trong phạm vi'}: ${pickerTotal} thiết bị. Bấm Chọn thiết bị để tiếp tục.`:'Không tìm thấy thiết bị. Thử mã, tên hoặc số seri khác.';
    $('ticket-picker-page').textContent=`Trang ${pickerPage} · ${pickerTotal} thiết bị`;$('ticket-picker-pagination').hidden=!pickerTotal;
-  }catch(error){$('ticket-picker-status').textContent='Chưa tải được thiết bị. Bấm Tìm thiết bị để thử lại.';throw error;}
+  }catch(error){if(revision!==pickerRevision)return;$('ticket-picker-status').textContent='Chưa tải được thiết bị. '+error.message+' Bấm Tìm thiết bị để thử lại.';}
+  finally{if(revision===pickerRevision){pickerBusy=false;$('ticket-picker-results').removeAttribute('aria-busy');controls();}}
  }
- function startAssetSearch(){pickerQuery=$('ticket-asset-search').value.trim();return task(()=>findAssets(1));}
+ function startAssetSearch(){
+  clearTimeout(pickerTimer);
+  if(busy){if($('ticket-create-section').open)pickerTimer=setTimeout(startAssetSearch,250);return;}
+  return findAssets(1);
+ }
+ function queueAssetSearch(){
+  clearTimeout(pickerTimer);pickerRevision++;pickerBusy=false;
+  $('ticket-picker-results').replaceChildren();$('ticket-picker-pagination').hidden=true;
+  $('ticket-picker-results').removeAttribute('aria-busy');
+  if(selectedAsset)clearAsset();controls();
+  $('ticket-picker-status').textContent='Đang chờ từ khóa…';
+  if(!pickerComposing)pickerTimer=setTimeout(startAssetSearch,250);
+ }
  $('ticket-asset-find').addEventListener('click',startAssetSearch);
- $('ticket-asset-search').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();startAssetSearch();}});
- $('ticket-picker-prev').addEventListener('click',()=>task(()=>findAssets(pickerPage-1)));
- $('ticket-picker-next').addEventListener('click',()=>task(()=>findAssets(pickerPage+1)));
- $('ticket-change-asset').addEventListener('click',()=>clearAsset(true));
+ $('ticket-asset-search').addEventListener('input',queueAssetSearch);
+ $('ticket-asset-search').addEventListener('compositionstart',()=>{pickerComposing=true;clearTimeout(pickerTimer);});
+ $('ticket-asset-search').addEventListener('compositionend',()=>{pickerComposing=false;queueAssetSearch();});
+ $('ticket-asset-search').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing){event.preventDefault();startAssetSearch();}});
+ $('ticket-picker-prev').addEventListener('click',()=>findAssets(pickerPage-1));
+ $('ticket-picker-next').addEventListener('click',()=>findAssets(pickerPage+1));
+ $('ticket-show-all').addEventListener('click',()=>{$('ticket-asset-search').value='';if(selectedAsset)clearAsset();findAssets(1);});
+ $('ticket-change-asset').addEventListener('click',()=>{clearAsset(true);$('ticket-asset-search').value='';findAssets(1);});
+ $('ticket-create-section').addEventListener('toggle',()=>{if($('ticket-create-section').open&&!selectedAsset&&live&&window.itaLiveContext)findAssets(1);});
  async function technicians(nextPage=1){
   const data=await api('ticket-technicians',{asset_id:current.ticket.asset_id,page:nextPage});techPage=data.page;techTotal=data.total;
   window.ItaSelect?.destroy($('ticket-technician'));$('ticket-technician').replaceChildren(new Option('Chọn kỹ thuật viên',''),...data.rows.map(r=>new Option(`${r.fullname||r.username} (#${r.id})`,r.id)));

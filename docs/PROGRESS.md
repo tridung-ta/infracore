@@ -1611,3 +1611,6 @@ F18.RELEASEHARDEN02 [x] BE local: direct schema/global SELECT proof từ connect
 
 ### 16/11/2026 — F18.TICKETPICKER01
 F18.TICKETPICKER01 [x] FE local: chọn thiết bị thay nhập ID khi tạo phiếu; khóa chưa chọn, đổi/reset, Command/Focus. Browser mock101 + JS syntax/diff đạt; TICKET_DEVICE_SELECTION_VERIFY_20261116.md. Không PHP/SQL/DB/host; commit chứa dòng này.
+
+### 16/11/2026 — F18.TICKETPICKER02
+F18.TICKETPICKER02 [x] FE local: danh sách khi mở form + tự lọc từ ký tự đầu, Tất cả thiết bị, phân trang/IME/chống phản hồi cũ. Browser mock107 + JS syntax/diff/detector đạt. TICKET_AUTOCOMPLETE_VERIFY_20261116.md; không PHP/SQL/DB/host; commit chứa dòng này.

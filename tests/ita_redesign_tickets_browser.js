@@ -16,6 +16,7 @@ async(page)=>{
    if(act==='data'&&url.searchParams.has('q')&&!url.searchParams.has('department_id')){
     const q=url.searchParams.get('q'),requested=Number(url.searchParams.get('page'));lookups.push({q,page:requested});
     if(q==='deny')return json(route,null,403,'QA lookup denied');
+    if(q==='slow')await new Promise(resolve=>setTimeout(resolve,600));
     const found=q==='none'?[]:Array.from({length:6},(_,i)=>({...asset(),id:7+i,code:`QA-${7+i}`,name:i===0?'QA <img src=x>':'Thiết bị kiểm thử '+i,department:'QA',status:i===1?'retired':'in_use'}));
     return json(route,{assets:found.slice((requested-1)*5,requested*5),pagination:{page:requested,per_page:5,total:found.length}});
    }
@@ -39,16 +40,29 @@ async(page)=>{
   });
   await p.addInitScript(()=>{localStorage.setItem('ita.redesign','a');localStorage.setItem('ita.motion','on');});await p.goto('http://127.0.0.1:18768/#tickets');await p.locator('#ticket-live').waitFor({state:'visible'});
   await p.locator('#ticket-create-section>summary').click();
+  await p.waitForFunction(()=>document.querySelectorAll('#ticket-picker-results li').length===5);
+  check(lookups.some(q=>q.q===''),`Opening form loads selectable list ${role}`);
   check(await p.locator('#ticket-create-submit').isDisabled(),`Create disabled without selection ${role}`);
   check(await p.locator('#ticket-asset').getAttribute('type')==='hidden'&&await p.locator('#ticket-asset').inputValue()==='',`No visible or default asset ID ${role}`);
   await p.locator('#ticket-issue').fill('QA draft');
   await p.locator('#ticket-create').evaluate(n=>n.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})));
   check(posts.length===0,`Unselected form never posts ${role}`);
   if(role==='admin_it'){
+   await p.locator('#ticket-asset-search').fill('D');
+   await p.waitForFunction(()=>document.getElementById('ticket-picker-status').textContent.includes('Kết quả tìm kiếm'));
+   check(lookups.at(-1).q==='D', 'One character automatically searches without clicking');
+   await p.locator('#ticket-show-all').click();
+   await p.waitForFunction(()=>document.getElementById('ticket-picker-status').textContent.includes('Danh sách trong phạm vi'));
+   check(await p.locator('#ticket-asset-search').inputValue()==='', 'Show all clears keyword');
+   await p.locator('#ticket-asset-search').fill('slow');await p.locator('#ticket-asset-find').click();
+   await p.locator('#ticket-asset-search').fill('none');await p.locator('#ticket-asset-find').click();
+   await p.waitForFunction(()=>document.getElementById('ticket-picker-status').textContent.includes('Không tìm thấy'));
+   await p.waitForTimeout(650);
+   check(await p.locator('#ticket-picker-results li').count()===0,'Late previous search cannot overwrite newer results');
    await p.locator('#ticket-asset-search').fill('none');await p.locator('#ticket-asset-search').press('Enter');await p.waitForFunction(()=>document.getElementById('ticket-picker-status').textContent.includes('Không tìm thấy'));
    check(await p.locator('#ticket-picker-results li').count()===0,'Empty asset lookup explains recovery');
    await p.locator('#ticket-asset-search').fill('deny');await p.locator('#ticket-asset-find').click();await p.waitForFunction(()=>document.getElementById('ticket-picker-status').textContent.includes('Chưa tải được'));
-   check((await p.locator('#ticket-message').textContent()).includes('HTTP 403'),'Asset lookup denial is visible');
+   check((await p.locator('#ticket-picker-status').textContent()).includes('HTTP 403'),'Asset lookup denial is visible');
   }
   await p.locator('#ticket-asset-search').fill('QA');await p.locator('#ticket-asset-search').press('Enter');await p.waitForFunction(()=>document.querySelectorAll('#ticket-picker-results li').length===5&&!document.getElementById('ticket-live').hasAttribute('aria-busy'));
   check(posts.length===0,`Enter in lookup never submits ticket ${role}`);
@@ -68,6 +82,7 @@ async(page)=>{
   await p.locator('#ticket-change-asset').click();
   check(await p.locator('#ticket-create-submit').isDisabled()&&await p.locator('#ticket-asset').inputValue()==='',`Change asset clears selection and disables create ${role}`);
   check(await p.locator('#ticket-issue').inputValue()==='QA draft',`Change preserves draft ${role}`);
+  await p.waitForFunction(()=>document.querySelectorAll('#ticket-picker-results li').length===5&&!document.getElementById('ticket-picker-results').hasAttribute('aria-busy'));
   await p.locator('#ticket-picker-results li').first().locator('button').click();
   if(role==='admin_it')for(const motion of ['on','off']){
    await p.evaluate(async value=>{window.ItaMotion.setEnabled(value==='on');await window.ItaMotion.whenThemeSettled();},motion);
