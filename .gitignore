@@ -34,6 +34,15 @@ desktop.ini
 /.playwright-cli/
 /assets/ita/preview/index.html
 
+# Generated handoff files, local caches and private FTP connection exports
+/artifacts/
+/.cache/
+/tmp/
+/sites.xml
+/host-infracore.xml
+__pycache__/
+*.pyc
+
 # Reviewed schema-only ITA migrations; keep all other SQL dumps ignored
 !/database/migrations/001_ita_foundation.sql
 !/database/migrations/002_ita_assets.sql

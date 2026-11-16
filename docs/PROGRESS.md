@@ -1596,3 +1596,7 @@ F18.ACCOUNTDELETE04 [x] BE local: giữ import terminal/batch completed, dọn P
 | Mã | Chức năng | Vùng | Trạng thái | Commit | Verify | Ghi chú |
 |---|---|---|---|---|---|---|
 | F18.ACCOUNTADMIN01 | Tạo/sửa/reset/thu hồi ITA cho Admin IT ở cả hai chế độ quyền | FE/BE | [x] local | Commit chứa dòng này | Role create45/cap139; profile92/83; browser252; auth756/29/race13; context76/82; deletion115x2; routing19/guard109/render/lint đạt | BE-GATE được user duyệt 16/11; ADMIN_ROLE_MANAGEMENT_VERIFY_20261116.md; DB/host UAT chưa chạy |
+
+
+### 16/11/2026 — F18.PREPUSH01 rà soát trước GitHub
+F18.PREPUSH01 [x] Repo/QA local: ignore artifact/cache/XML riêng, bỏ đường dẫn PHP cứng trong SQL static test, targeted scan1195 blobs/136 commits không high-confidence finding, PHP134/JS220 syntax đạt. PREPUSH_REVIEW_20261116.md. Backfill88/106 FAIL đúng, visibility xóa chưa chứng minh, TLS host mismatch; RELEASEHARDEN01/02 [G] chờ gate riêng. User yêu cầu rà xong mới push: chưa push/merge/deploy. Không stage thay đổi user không liên quan. Commit chứa dòng này.
