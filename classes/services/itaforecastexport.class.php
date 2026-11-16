@@ -27,7 +27,7 @@ class ItaForecastExport
         $rows=self::table($document);
         return match($format) {
             'xlsx'=>ItaExcel::write(['Dự báo ngân sách CNTT — VND','','','','',''],$rows),
-            'pdf'=>ItaForecastPdf::render($rows),
+            'pdf'=>ItaForecastPdf::render($rows,'Dự báo ngân sách CNTT',true),
             default=>throw new ItaHttpError(422,'Chỉ hỗ trợ Excel hoặc PDF.'),
         };
     }
