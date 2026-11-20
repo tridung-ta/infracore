@@ -67,6 +67,9 @@
  function chart(title,names,values,headers,rows){const card=node('section');
   card.className='dash-chart-card';
   card.append(node('h3',title));
+  card.dataset.chartKind=headers.length===6?'status':headers.length===4?'fault':'replacement';
+  const help=node('p',headers.length===6?'Đối chiếu số lượng ở từng trạng thái. Tổng nhóm gồm cả thiết bị đã thanh lý.':headers.length===4?'Tỷ lệ thiết bị có phiếu sửa chữa trong 12 tháng lịch, trên phần cứng đang phân tích.':'Số thiết bị đạt ngưỡng thay thế theo cấu hình vòng đời hiện hành.');
+  help.className='dash-chart-help';card.append(help);
   const canvas=node('div');
   canvas.className='dash-chart';
   canvas.setAttribute('role','img');
@@ -78,7 +81,7 @@
   }const c=echarts.init(canvas,null,{renderer:'svg'});
   charts.push(c);
   const color=getComputedStyle(document.body);
-  c.setOption({animation:false,textStyle:{color:color.getPropertyValue('--ita-text').trim()},legend:headers.length===6?{top:0,textStyle:{color:color.getPropertyValue('--ita-text').trim()}}:undefined,grid:{left:65,right:25,top:headers.length===6?45:25,bottom:70},xAxis:{type:'category',data:names,axisLabel:{interval:0,rotate:20}},yAxis:{type:'value',min:0},series:headers.length===6?['in_use','maintenance','broken','retired'].map((status,i)=>({name:headers[i+2],type:'bar',stack:'status',barMaxWidth:60,data:rows.map(r=>r[i+2]),itemStyle:{color:color.getPropertyValue(['--ita-success','--ita-warning','--ita-danger','--ita-text-muted'][i]).trim()}})):[{type:'bar',data:values,barMaxWidth:60,itemStyle:{color:color.getPropertyValue('--ita-accent').trim()}}]});
+  c.setOption({animation:false,textStyle:{fontFamily:'Inter, system-ui, sans-serif',color:color.getPropertyValue('--ita-text').trim()},tooltip:{trigger:'axis',renderMode:'richText'},legend:headers.length===6?{top:0,type:'scroll',textStyle:{color:color.getPropertyValue('--ita-text').trim()}}:undefined,grid:{left:12,right:20,top:headers.length===6?50:20,bottom:names.length>8?65:20,containLabel:true},dataZoom:names.length>8?[{type:'slider',startValue:0,endValue:7,bottom:4,height:20}]:[],xAxis:{type:'category',data:names,axisLabel:{interval:0,width:90,overflow:'truncate',color:color.getPropertyValue('--ita-text-muted').trim()},axisTick:{show:false}},yAxis:{type:'value',min:0,minInterval:headers.length===4?undefined:1,axisLabel:{color:color.getPropertyValue('--ita-text-muted').trim()},splitLine:{lineStyle:{color:color.getPropertyValue('--ita-border').trim()}}},series:headers.length===6?['in_use','maintenance','broken','retired'].map((status,i)=>({name:headers[i+2],type:'bar',stack:'status',barMaxWidth:60,data:rows.map(r=>r[i+2]),itemStyle:{color:color.getPropertyValue(['--ita-success','--ita-warning','--ita-danger','--ita-text-muted'][i]).trim()}})):[{type:'bar',data:values,barMaxWidth:60,itemStyle:{color:color.getPropertyValue('--ita-accent').trim()}}]});
   const o=new ResizeObserver(()=>c.resize());
   o.observe(canvas);
   observers.push(o);
@@ -93,17 +96,19 @@
   const grid=node('div');
   grid.className='kpi-grid';
   const s=d.summary;
-  for(const [name,value] of [['Sổ tài sản',s.total],['Đang quản lý (không thanh lý)',s.managed],['Tỷ lệ lỗi · '+s.failed_assets+'/'+s.analyzed,s.fault_rate===null?'Chưa có mẫu số':(100*s.fault_rate).toFixed(1)+'%'],['Đề xuất thay thế',s.replace]]){const card=node('article');
+  for(const [name,value,detail] of [['Sổ tài sản',s.total,'Gồm cả thiết bị đã thanh lý'],['Đang quản lý',s.managed,'Không gồm thiết bị đã thanh lý'],['Tỷ lệ lỗi',s.fault_rate===null?'Chưa có mẫu số':(100*s.fault_rate).toFixed(1)+'%',s.failed_assets+'/'+s.analyzed+' thiết bị trong 12 tháng lịch'],['Đề xuất thay thế',s.replace,'Theo điểm và ngưỡng vòng đời']]){const card=node('article');
   card.className='kpi';
-  card.append(node('span',name),node('strong',value));
+  card.append(node('span',name),node('strong',value),node('small',detail));
   grid.append(card);
-  }$('dash-output').append(grid,node('p','Tỷ lệ lỗi: phần cứng chưa thanh lý có ít nhất một phiếu repair mở trong 12 tháng lịch / phần cứng đang phân tích. Sổ tài sản gồm cả thanh lý.'));
-  if(d.config?.using_defaults)$('dash-output').append(node('p','Đang dùng giá trị mặc định'));
+  }$('dash-output').append(grid);
+  if(d.config?.using_defaults){const note=node('p','Đang dùng giá trị mặc định cho cấu hình vòng đời. Kết quả đề xuất cần được đối chiếu trước khi lập kế hoạch.');note.className='dash-default-note';$('dash-output').append(note);}
   const g=d.groups;
   chart('Tình trạng theo nhóm',g.map(r=>r.name),g.map(r=>r.total),['Nhóm','Tổng','Đang dùng','Bảo trì','Hỏng','Thanh lý'],g.map(r=>[r.name,r.total,r.by_status.in_use,r.by_status.maintenance,r.by_status.broken,r.by_status.retired]));
   chart('Tỷ lệ lỗi (%)',g.map(r=>r.name),g.map(r=>r.fault_rate===null?null:r.fault_rate*100),['Nhóm','Có sửa chữa','Mẫu số','Tỷ lệ lỗi'],g.map(r=>[r.name,r.failed_assets,r.analyzed,r.fault_rate===null?'Chưa có mẫu số':(r.fault_rate*100).toFixed(1)+'%']));
   chart('Thiết bị đề xuất thay thế',g.map(r=>r.name),g.map(r=>r.replace),['Nhóm','Thay thế','Thiếu điểm'],g.map(r=>[r.name,r.replace,r.missing_scores]));
-  $('dash-output').append(node('p','Các bảng hiển thị 20 dòng/trang. Biểu đồ và KPI giữ toàn bộ dữ liệu trong bộ lọc; chuyển trang bảng không tải lại số liệu.'));
+  const heading=node('div');heading.className='dash-replacement-heading';
+  heading.append(node('h3','Thiết bị cần xem xét thay thế'),node('p','Ưu tiên theo điểm gốc. Bảng hiển thị 20 dòng/trang; KPI và biểu đồ giữ toàn bộ dữ liệu trong bộ lọc.'));
+  $('dash-output').append(heading);
   $('dash-output').append(pagedTable(['Mã','Thiết bị','Điểm','Nhóm'],d.replacements.map(r=>[r.asset_code,r.name,r.score_display,tiers[r.tier]]),'Đề xuất theo điểm gốc, hiển thị 3 số lẻ; điểm có thể vượt 1'));
   }
  function render(d,reminderReady=true){dispose();
@@ -136,12 +141,13 @@
   tableBusy(true);
   exportRequest?.abort();
   $('dash-previous').disabled=$('dash-next').disabled=true;
-  dispose();
   request?.abort();
   request=new AbortController();
   const action=view==='alerts'?'alerts':view==='reports'||window.ItaPolicy.maintenance()?'report-preview':'dashboard';
   const query=new URLSearchParams({op:'ita',act:action,...applied,page:String(page)});
   $('dash-output').setAttribute('aria-busy','true');
+  panel.dataset.loadState='loading';
+  $('dash-refresh').disabled=true;
   $('dash-message').textContent='Đang tải…';
   $('dash-export').hidden=true;
   try{const [r,reminderReady]=await Promise.all([fetch('/admin.php?'+query,{signal:request.signal,cache:'no-store'}),action==='alerts'?initialBell(true):Promise.resolve(true)]);
@@ -149,9 +155,10 @@
   if(!r.ok||!result.success)throw Error(result.message||'Chưa tải được số liệu.');
   if(id!==sequence)return;
   render(result.data,reminderReady);
+  panel.dataset.loadState='ready';
   $('dash-message').textContent='Đã tải số liệu. Không tự làm mới.';
-  }catch(e){if(id===sequence&&e.name!=='AbortError')$('dash-message').textContent=(e instanceof SyntaxError?'Máy chủ trả phản hồi không hợp lệ.':e.message)+' Dữ liệu cũ (nếu có) giữ nguyên mốc; bấm Làm mới để thử lại.';
-  }finally{if(id===sequence){$('dash-output').setAttribute('aria-busy','false');tableBusy(false);}
+  }catch(e){if(id===sequence&&e.name!=='AbortError'){panel.dataset.loadState='error';$('dash-message').textContent=(e instanceof SyntaxError?'Máy chủ trả phản hồi không hợp lệ.':e.message)+' Dữ liệu cũ (nếu có) giữ nguyên mốc; bấm Làm mới để thử lại.';}
+  }finally{if(id===sequence){$('dash-refresh').disabled=false;$('dash-output').setAttribute('aria-busy','false');tableBusy(false);}
   }}
  function initialBell(force=false){if(!window.ItaPolicy.can('alert.read',!window.ItaPolicy.maintenance()))return Promise.resolve(false);
   if(badgeLoaded&&!force)return badgeWork||Promise.resolve(true);

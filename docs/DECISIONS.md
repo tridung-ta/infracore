@@ -357,3 +357,7 @@ User duyệt BE-GATE ACCOUNTADMIN01. Không bật capability flag chỉ để hi
 
 ### 16/11/2026 — Source hardening được duyệt trước push
 User duyệt RELEASEHARDEN01/02. Backfill106 cặp giữ guard/dry-run; xóa tài khoản chỉ khi connection chứng minh direct schema/global SELECT, các grant không chứng minh được bị chặn. Không tự cấp quyền DB hoặc bật capability. Chấp nhận fail-closed với role-only/partial revoke thay vì suy đoán visibility. Sửa source rồi push nhánh hiện tại đã được user yêu cầu, không merge main/tag nghiệm thu/deploy. SSL và DB/UAT host vẫn ngoài sourcefix.
+
+### 20/11/2026 — Tổng quan local trước, không upload
+
+User yêu cầu chỉnh Tổng quan từ đầu đến cuối và gửi bản local trước, không tự upload lên host. Quyết định tự chọn: giữ nhận diện Command/Focus và API/phân quyền hiện có, chỉnh lớp trình bày, tạo preview chỉ static loopback có nhãn MOCK vì phiên này không kết nối DB. Không áp quyền push của lượt cũ cho lần này. Không gom các thay đổi sẵn của workspace vào commit giao diện.

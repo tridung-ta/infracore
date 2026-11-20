@@ -171,3 +171,7 @@ F16.1: tem QR cục bộ/in tem, mở hồ sơ sau auth và scope. F16.2: snapsh
 ## Phase17 — Quét để báo sự cố
 
 F17.1 tem báo lỗi riêng có token/cấp/thu hồi; F17.2 tiếp nhận công khai giới hạn dữ liệu, CSRF/Origin/quota/idempotency, không tự đổi tài sản; F17.3 IT duyệt/từ chối trong scope, duyệt qua ticket service hiện có với version/audit/transaction. User cho phép build sau gate17 ngày05/11/2026. Mặc định tắt; SQL/grants/key/cờ và UAT do user thực hiện sau. Không thay QR hồ sơ cũ, không agent DB/host/server. Xem PHASE17_VERIFY và PHASE17_HOST_UAT; source/local không phải nghiệm thu host.
+
+## Bổ sung local theo yêu cầu ngày 20/11/2026
+
+F18.OVERVIEWLAYOUT01 [FE]: hoàn thiện toàn trang Tổng quan trên nền Command/Focus hiện hành, giữ contract số liệu/quyền, kiểm responsive và trạng thái tải/lỗi, bàn giao bản local trước. Không push, upload hoặc deploy. Xem OVERVIEW_LOCAL_VERIFY_20261120.md.

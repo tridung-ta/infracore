@@ -1,0 +1,88 @@
+/* Overview composition; scoped to preserve shared alerts and report screens. */
+html[data-ita-theme="a"][data-ita-view="overview"] #main #dashboard-live-panel{
+ padding:0;background:var(--ita-transparent);border:0;box-shadow:none;
+}
+html[data-ita-theme="a"][data-ita-view="overview"] #main #dashboard-live-panel>.panel-heading{
+ padding:0 0 12px;gap:16px;border-bottom:1px solid var(--ita-border);
+}
+html[data-ita-theme="a"][data-ita-view="overview"] #main #dash-filters{
+ display:flex;align-items:end;flex-wrap:wrap;gap:16px;padding:20px;margin:16px 0;
+ background:var(--ita-surface);border:1px solid var(--ita-border);border-radius:16px;box-shadow:none;
+}
+html[data-ita-theme="a"][data-ita-view="overview"] #main #dash-filters>div{flex:1 1 230px;min-width:0}
+html[data-ita-theme="a"][data-ita-view="overview"] #main #dash-filters>button{min-height:44px}
+html[data-ita-theme="a"][data-ita-view="overview"] #main #dash-output:has(>.kpi-grid){
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;
+}
+html[data-ita-theme="a"][data-ita-view="overview"] #main #dash-output>.kpi-grid{
+ grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;
+ margin:0;border:0;background:var(--ita-transparent);overflow:visible;
+}
+html[data-ita-theme="a"][data-ita-view="overview"] #main #dash-output .kpi{
+ padding:20px;min-height:156px;gap:12px;border:var(--ita-frame-width) solid var(--ita-dashboard-rim);
+ border-radius:16px;background:var(--ita-surface);box-shadow:none;
+}
+html[data-ita-theme="a"][data-ita-view="overview"] #main #dash-output .kpi>span{
+ font-size:14px;font-weight:500;color:var(--ita-text);line-height:1.5;
+}
+html[data-ita-theme="a"][data-ita-view="overview"] #main #dash-output .kpi>strong{
+ font-size:32px;font-weight:650;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+}
+html[data-ita-theme="a"][data-ita-view="overview"] #main #dash-output .kpi>small{
+ margin-top:auto;font-size:12px;line-height:1.6;color:var(--ita-text-muted);
+}
+html[data-ita-theme="a"][data-ita-view="overview"] #main #dash-output>.dash-chart-card{
+ grid-column:auto;grid-row:auto;padding:24px;margin:0;border:1px solid var(--ita-border);
+ border-radius:16px;box-shadow:none;background:var(--ita-surface);
+}
+html[data-ita-theme="a"][data-ita-view="overview"] #main #dash-output>.dash-chart-card[data-chart-kind="status"]{
+ grid-column:1/-1;grid-row:auto;
+}
+html[data-ita-theme="a"][data-ita-view="overview"] #main #dash-output h3{
+ font-size:18px;line-height:1.5;letter-spacing:-.02em;margin:0 0 8px;
+}
+html[data-ita-theme="a"][data-ita-view="overview"] #main #dash-output .dash-chart-help{
+ font-size:13px;line-height:1.7;color:var(--ita-text-muted);margin:0 0 20px;max-width:75ch;min-height:44px;
+}
+html[data-ita-theme="a"][data-ita-view="overview"] #main .dash-chart{height:280px}
+html[data-ita-theme="a"][data-ita-view="overview"] #main .dash-table{
+ border:1px solid var(--ita-border);border-radius:10px;margin:16px 0 0;background:var(--ita-surface);
+ scrollbar-color:var(--ita-text-muted) var(--ita-surface-2);
+}
+html[data-ita-theme="a"][data-ita-view="overview"] #main .dash-table table{min-width:480px}
+html[data-ita-theme="a"][data-ita-view="overview"] #main [data-chart-kind="status"] table{min-width:640px}
+html[data-ita-theme="a"][data-ita-view="overview"] #main .dash-table :is(th,td){
+ padding:12px 16px;font-size:13px;line-height:1.6;font-variant-numeric:tabular-nums;
+}
+html[data-ita-theme="a"][data-ita-view="overview"] #main .dash-table th{background:var(--ita-surface-2);color:var(--ita-text);font-weight:600}
+html[data-ita-theme="a"][data-ita-view="overview"] #main .dash-table caption{padding:12px 16px;line-height:1.6}
+html[data-ita-theme="a"][data-ita-view="overview"] #main .dash-table tbody tr:hover{background:var(--ita-surface-2)}
+html[data-ita-theme="a"][data-ita-view="overview"] #main [data-dash-paged]>.pagination-controls{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;
+}
+html[data-ita-theme="a"][data-ita-view="overview"] #main .dash-default-note{
+ grid-column:1/-1;grid-row:auto;margin:0;padding:12px 16px;background:var(--ita-surface-2);
+ border:1px solid var(--ita-border);border-radius:10px;color:var(--ita-text-muted);line-height:1.7;
+}
+html[data-ita-theme="a"][data-ita-view="overview"] #main .dash-replacement-heading{grid-column:1/-1;padding-top:8px}
+html[data-ita-theme="a"][data-ita-view="overview"] #main .dash-replacement-heading p{font-size:13px;line-height:1.7;color:var(--ita-text-muted);margin:0;max-width:75ch}
+html[data-ita-theme="a"][data-ita-view="overview"] #main .dash-replacement-heading+[data-dash-paged]{grid-column:1/-1;margin-top:-16px}
+#dashboard-live-panel[data-load-state="error"] #dash-message{color:var(--ita-danger);padding:12px 16px;border:1px solid var(--ita-danger);border-radius:10px;background:var(--ita-surface)}
+#dashboard-live-panel[data-load-state="loading"] #dash-output{opacity:.65}
+#dashboard-live-panel .dash-table:focus-visible{outline:2px solid var(--ita-accent);outline-offset:3px}
+@media(max-width:1100px){
+ html[data-ita-theme="a"][data-ita-view="overview"] #main #dash-output:has(>.kpi-grid){grid-template-columns:minmax(0,1fr)}
+ html[data-ita-theme="a"][data-ita-view="overview"] #main #dash-output>.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:767px){
+ html[data-ita-theme="a"][data-ita-view="overview"] #main #dash-output:has(>.kpi-grid){gap:16px}
+ html[data-ita-theme="a"][data-ita-view="overview"] #main #dash-output>.kpi-grid{gap:12px}
+ html[data-ita-theme="a"][data-ita-view="overview"] #main #dash-output .kpi{padding:16px 12px;min-height:166px}
+ html[data-ita-theme="a"][data-ita-view="overview"] #main #dash-output .kpi>strong{font-size:28px}
+ html[data-ita-theme="a"][data-ita-view="overview"] #main #dash-output>.dash-chart-card{padding:20px 12px}
+ html[data-ita-theme="a"][data-ita-view="overview"] #main #dash-filters{padding:16px 12px;gap:12px}
+ html[data-ita-theme="a"][data-ita-view="overview"] #main #dash-filters>button{width:100%}
+ html[data-ita-theme="a"][data-ita-view="overview"] #main #dash-time{font-size:12px;line-height:1.7}
+ html[data-ita-theme="a"][data-ita-view="overview"] #main #dash-refresh{flex-shrink:0}
+ html[data-ita-theme="a"][data-ita-view="overview"] #main [data-dash-paged]>.pagination-controls{font-size:12px;gap:8px}
+}

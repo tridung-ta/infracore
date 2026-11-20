@@ -401,3 +401,7 @@ Một lần gọi nhầm ita_phase02_checks.php: đây là integration có reset
 
 ### 16/11/2026 — Metadata rỗng không chứng minh không có liên kết
 Triệu chứng/rủi ro source: INFORMATION_SCHEMA chỉ hiện các bảng connection được phép thấy; runtime hạn chế có thể bỏ sót PM/business dependencies khi xóa. Chưa chứng minh host bị cấu hình như vậy. Theo gate duyệt, thêm proof direct schema/global SELECT từ connection, chặn grant không chứng minh/partial revoke và recheck trước native DELETE. Không log grant/auth clause. Grant28/deletion128x2/browser376 đạt bằng pure/fake transport; chưa DB thật. Không tổng quát thành kiểm mọi grant qua role hoặc coi mock là chứng minh DB engine/visibility thật.
+
+### 20/11/2026 — Giữ instance biểu đồ cho đến khi nhận số liệu mới
+
+Triệu chứng: làm mới Tổng quan thất bại, bảng và timestamp cũ còn nhưng chart biến mất. Phân loại: FE lifecycle. Tái hiện bằng JS trước sửa và response 503: số SVG từ 3 về 0. Nguyên nhân: load() dispose chart trước fetch. Sửa: chỉ dispose khi render response mới hoặc rời view; giữ nguyên instance khi đọc lỗi. Browser local 44 checks xác nhận instance/timestamp còn sống, nút mở lại và không ghi dữ liệu; hồi quy phân trang/3 role 44 checks đạt. Phạm vi: ECharts Tổng quan; không suy thành nguyên nhân lỗi dữ liệu host.

@@ -1617,3 +1617,9 @@ F18.TICKETPICKER02 [x] FE local: danh sách khi mở form + tự lọc từ ký 
 
 ### 16/11/2026 — F18.LIFECYCLELAYOUT01
 F18.LIFECYCLELAYOUT01 [x] FE local: rà toàn trang Vòng đời tài sản Command/Focus, surface đặc, chữ/bảng/detail/nhóm responsive. Browser mock120 + groups30 + syntax/diff/detector đạt; LIFECYCLE_LAYOUT_VERIFY_20261116.md. Không PHP/SQL/DB/host; commit chứa dòng này.
+
+### 20/11/2026 — F18.OVERVIEWLAYOUT01
+
+| Mã | Chức năng | Vùng | Trạng thái | Commit | Verify | Ghi chú |
+|---|---|---|---|---|---|---|
+| F18.OVERVIEWLAYOUT01 | Hoàn thiện toàn trang Tổng quan local | FE | [x] local | Commit chứa dòng này | Browser mock 9+44+44; JS syntax/build/detector/Smarty đạt | OVERVIEW_LOCAL_VERIFY_20261120.md; 2 mode/3 widths; không PHP/DB/host/push/upload |
