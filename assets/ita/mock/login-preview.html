@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="vi" data-bs-theme="dark" data-ita-theme="a">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>Đăng nhập — InfraCore</title><link rel="icon" href="data:,"><script src="/assets/ita/js/ita-appearance.js?v=20261027-1"></script><link rel="stylesheet" href="/assets/ita/vendor/bootstrap/5.3.8/bootstrap.min.css">
+ <link rel="stylesheet" href="/assets/ita/vendor/bootstrap-icons/1.13.1/font/bootstrap-icons.min.css">
+ <link rel="stylesheet" href="/assets/ita/css/ita-icons.css?v=20261030-1"><link rel="stylesheet" href="/assets/ita/css/ita-tokens.css?v=20261111-focus-calm1"><link rel="stylesheet" href="/assets/ita/css/ita-shell.css"><link rel="stylesheet" href="/assets/ita/css/ita-refinements.css?v=20261027-1"><link rel="stylesheet" href="/assets/ita/css/ita-focus.css?v=20261027-1"><link rel="stylesheet" href="/assets/ita/css/ita-login.css?v=20261027-1"><script src="/assets/ita/js/ita-login.js" defer></script><link rel="stylesheet" href="/assets/ita/css/ita-motion.css?v=20261111-scan1"><script src="/assets/ita/js/motion/ita-core.js?v=20261111-scan1" defer></script><script src="/assets/ita/js/motion/ita-login.js?v=20261023-12" defer></script><link rel="stylesheet" href="/assets/ita/vendor/swiper/11.2.10/swiper-bundle.csp.min.css">
+ <link rel="stylesheet" href="/assets/ita/css/ita-swiper.css?v=20261102-focus1">
+ <script src="/assets/ita/vendor/swiper/11.2.10/swiper-bundle.min.js" defer></script>
+ <script src="/assets/ita/js/ita-swiper.js?v=20261104-sync1" defer></script>
+ <link rel="stylesheet" href="/assets/ita/css/ita-experience.css?v=20261102-1">
+ <script src="/assets/ita/js/motion/ita-experience.js?v=20261102-a2" defer></script>
+ <script src="/assets/ita/js/ita-redesign.js?v=20261103-a4"></script>
+ <link rel="stylesheet" href="/assets/ita/css/ita-redesign.css?v=20261103-a4">
+ <link rel="stylesheet" href="/assets/ita/css/ita-redesign-login.css?v=20261106-blend1">
+<link rel="stylesheet" href="/assets/ita/css/ita-focus-galaxy.css?v=20261106-rim2"><link rel="stylesheet" href="/assets/ita/css/ita-command-glass.css?v=20261106-ambient1"><link rel="stylesheet" href="/assets/ita/css/ita-command-motion.css?v=20261106-ambient1"><link rel="stylesheet" href="/assets/ita/css/ita-login-background.css?v=20261111-continuity1"><link rel="stylesheet" href="/assets/ita/css/ita-login-background-motion.css?v=20261111-stage1"><script src="/assets/ita/js/motion/ita-login-circuit.js?v=20261111-pcb1" defer></script><link rel="stylesheet" href="/assets/ita/css/ita-login-circuit.css?v=20261111-pcb1"></head>
+<body class="login-page">
+ <div id="login-ambient" class="login-ambient" aria-hidden="true" inert>
+ <div class="login-ambient-parallax">
+  <svg class="login-circuit-network" viewBox="0 0 1600 1000" preserveAspectRatio="none" focusable="false">
+   <defs><mask id="login-circuit-reading-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1000"><rect class="login-circuit-mask-base" width="1600" height="1000"/><g class="login-circuit-reading-cutouts"></g></mask></defs>
+   <g mask="url(#login-circuit-reading-mask)">
+   <g class="login-circuit-board">
+    <path class="login-circuit-trace" data-duration="3.2" d="M-20 72H164L232 140H390L458 208V270"/>
+    <path class="login-circuit-trace" data-duration="3.8" d="M-20 112H144L212 180H356L406 230V300"/>
+    <path class="login-circuit-trace" data-duration="3.4" d="M-20 152H124L192 220H298L348 270V330"/>
+    <path class="login-circuit-trace" data-duration="4.1" d="M330 -20V64L386 120H548L608 180H710"/>
+    <path class="login-circuit-trace" data-duration="3.3" d="M390 -20V40L440 90H590L650 150H780"/>
+    <path class="login-circuit-trace" data-duration="3.7" d="M1620 92H1436L1368 160H1230L1162 228V314"/>
+    <path class="login-circuit-trace" data-duration="3.1" d="M1620 132H1456L1388 200H1264L1212 252V354"/>
+    <path class="login-circuit-trace" data-duration="4.0" d="M1620 172H1476L1408 240H1318L1262 296V394"/>
+    <path class="login-circuit-trace" data-duration="3.5" d="M1620 444H1512L1452 504V648L1388 712H1280"/>
+    <path class="login-circuit-trace" data-duration="3.9" d="M1620 494H1552L1492 554V688L1428 752H1330"/>
+    <path class="login-circuit-trace" data-duration="3.2" d="M1620 938H1434L1366 870H1218L1158 810H1030"/>
+    <path class="login-circuit-trace" data-duration="3.6" d="M1620 978H1414L1346 910H1188L1128 850H960"/>
+    <path class="login-circuit-trace" data-duration="4.2" d="M1240 1020V966L1180 906H1010L950 846H850"/>
+    <path class="login-circuit-trace" data-duration="3.4" d="M-20 926H164L232 858H378L438 798H550"/>
+    <path class="login-circuit-trace" data-duration="3.8" d="M-20 966H184L252 898H418L478 838H620"/>
+    <path class="login-circuit-trace" data-duration="4.0" d="M-20 526H88L144 582V706L206 768H300"/>
+   </g>
+   <g class="login-circuit-flows"></g>
+   </g>
+  </svg>
+  <svg class="login-ambient-network" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+   <defs><radialGradient id="login-ambient-reveal-gradient"><stop class="login-ambient-mask-core" offset="0"/><stop class="login-ambient-mask-edge" offset="1"/></radialGradient><mask id="login-ambient-trace-mask" class="login-ambient-trace-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><circle class="login-ambient-reveal" r="140" fill="url(#login-ambient-reveal-gradient)"/></mask></defs>
+   <g class="login-ambient-links"><path id="login-ambient-routes" d="M200 160L430 380L160 570M430 380L480 690L880 740L830 440L430 380M430 380L780 200L830 440L1120 150L1230 420L1430 330M1230 420L1250 650L880 740M830 440L1230 420"/></g>
+   <g class="login-ambient-depth"><g class="login-ambient-circuits"><path d="M830 392V300H1010V230H1120V150M878 440H1040V560H1250V650M830 488V610H690V740H880M1230 390V270H1390V180M1230 450V540H1440V710M430 350V260H610V130M430 410V540H300V690"/><circle cx="1010" cy="230" r="4"/><circle cx="1040" cy="560" r="4"/><circle cx="690" cy="610" r="4"/><circle cx="1390" cy="180" r="4"/><circle cx="1440" cy="710" r="4"/><circle cx="610" cy="130" r="4"/></g></g>
+   <g class="login-ambient-rings"><circle class="login-ambient-ring" cx="430" cy="380" r="42" style="--hub-x:430px;--hub-y:380px;--ring-delay:-1s"/><circle class="login-ambient-ring" cx="830" cy="440" r="64" style="--hub-x:830px;--hub-y:440px;--ring-delay:-3s"/><circle class="login-ambient-ring" cx="1230" cy="420" r="42" style="--hub-x:1230px;--hub-y:420px;--ring-delay:-5s"/></g>
+   <use class="login-ambient-trace-highlight" href="#login-ambient-routes" mask="url(#login-ambient-trace-mask)"/>
+   <g class="login-ambient-pointer-orbit">
+   <g class="login-ambient-core-orbit"><circle cx="830" cy="440" r="118" stroke-dasharray="80 30 12 48"/><circle class="login-ambient-orbit-point" cx="948" cy="440" r="5"/></g>
+   <g class="login-ambient-core-orbit login-ambient-core-outer"><circle cx="830" cy="440" r="156" stroke-dasharray="3 22"/><circle class="login-ambient-orbit-point" cx="674" cy="440" r="4"/></g>
+   </g>
+   <g class="login-ambient-nodes"><circle cx="200" cy="160" r="7"/><circle cx="160" cy="570" r="7"/><circle cx="480" cy="690" r="7"/><circle cx="780" cy="200" r="7"/><circle cx="1120" cy="150" r="7"/><circle cx="1430" cy="330" r="7"/><circle cx="1250" cy="650" r="7"/><circle cx="880" cy="740" r="7"/></g>
+   <g class="login-ambient-hubs"><circle cx="430" cy="380" r="30"/><circle cx="830" cy="440" r="48"/><circle cx="1230" cy="420" r="30"/></g>
+   <g class="login-ambient-devices"><path d="M413 370h34v18h-34zm17 18v8m-11 0h22M809 421h42v14h-42zm0 24h42v14h-42zm7-17h2m-2 24h2M1213 410h34v18h-34zm17 18v8m-11 0h22"/></g>
+   <g class="login-ambient-packets">
+    <g class="login-ambient-packet" style="--from-x:200px;--from-y:160px;--to-x:430px;--to-y:380px;--packet-delay:-1s"><g transform="rotate(43.7)"><circle class="login-ambient-packet-halo" r="12"/><path class="login-ambient-packet-tail" d="M-26 0H-5"/><circle r="4"/></g></g>
+    <g class="login-ambient-packet" style="--from-x:430px;--from-y:380px;--to-x:830px;--to-y:440px;--packet-delay:-4s"><g transform="rotate(8.53)"><circle class="login-ambient-packet-halo" r="12"/><path class="login-ambient-packet-tail" d="M-26 0H-5"/><circle r="4"/></g></g>
+    <g class="login-ambient-packet" style="--from-x:780px;--from-y:200px;--to-x:830px;--to-y:440px;--packet-delay:-6s"><g transform="rotate(78.23)"><circle class="login-ambient-packet-halo" r="12"/><path class="login-ambient-packet-tail" d="M-26 0H-5"/><circle r="4"/></g></g>
+    <g class="login-ambient-packet" style="--from-x:1230px;--from-y:420px;--to-x:830px;--to-y:440px;--packet-delay:-2s"><g transform="rotate(177.14)"><circle class="login-ambient-packet-halo" r="12"/><path class="login-ambient-packet-tail" d="M-26 0H-5"/><circle r="4"/></g></g>
+    <g class="login-ambient-packet" style="--from-x:1230px;--from-y:420px;--to-x:1250px;--to-y:650px;--packet-delay:-5s"><g transform="rotate(85.03)"><circle class="login-ambient-packet-halo" r="12"/><path class="login-ambient-packet-tail" d="M-26 0H-5"/><circle r="4"/></g></g>
+    <g class="login-ambient-packet" style="--from-x:480px;--from-y:690px;--to-x:880px;--to-y:740px;--packet-delay:-7s"><g transform="rotate(7.13)"><circle class="login-ambient-packet-halo" r="12"/><path class="login-ambient-packet-tail" d="M-26 0H-5"/><circle r="4"/></g></g>
+   </g>
+  </svg>
+ </div>
+ <div class="login-ambient-3d"><div class="login-ambient-3d-float"><div class="login-ambient-3d-world">
+  <div class="login-ambient-ecosystem"></div>
+  <div class="login-ambient-3d-floor"></div>
+  <div class="login-ambient-rack" style="--rack-x:-82px;--rack-z:0px"><div class="rack-face rack-front"><span></span><span></span><span></span><span></span></div><div class="rack-face rack-back"></div><div class="rack-face rack-right"></div><div class="rack-face rack-left"></div><div class="rack-face rack-top"></div><div class="rack-face rack-bottom"></div></div>
+  <div class="login-ambient-rack rack-primary" style="--rack-x:0px;--rack-z:30px"><div class="rack-face rack-front"><span></span><span></span><span></span><span></span><span></span></div><div class="rack-face rack-back"></div><div class="rack-face rack-right"></div><div class="rack-face rack-left"></div><div class="rack-face rack-top"></div><div class="rack-face rack-bottom"></div></div>
+  <div class="login-ambient-rack" style="--rack-x:82px;--rack-z:-14px"><div class="rack-face rack-front"><span></span><span></span><span></span><span></span></div><div class="rack-face rack-back"></div><div class="rack-face rack-right"></div><div class="rack-face rack-left"></div><div class="rack-face rack-top"></div><div class="rack-face rack-bottom"></div></div>
+ </div></div></div>
+ <div class="login-ambient-cursor"></div>
+</div>
+
+ <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+ <symbol id="ita-icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+ <symbol id="ita-icon-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+ <symbol id="ita-icon-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+ <symbol id="ita-icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+ <symbol id="ita-icon-transfer" viewBox="0 0 24 24"><path d="M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4"/></symbol>
+ <symbol id="ita-icon-file-transfer" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8l-5-5Zm0 0v5h5M8 12h6m-2-2 2 2-2 2m4 3h-6m2-2-2 2 2 2"/></symbol>
+ <symbol id="ita-icon-handover" viewBox="0 0 24 24"><path d="m12 3 8 4-8 4-8-4 8-4Zm-8 4v9l8 5 8-5V7m-8 4v10M8 5l8 4"/></symbol>
+ <symbol id="ita-icon-user-shield" viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><path d="M2 20v-3a6 6 0 0 1 10-4m5-2 5 2v4c0 3-5 5-5 5s-5-2-5-5v-4l5-2Zm-2 5 2 2 3-4"/></symbol>
+ <symbol id="ita-icon-audit" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9V3Zm0 9h6m-6 4h6"/></symbol>
+ <symbol id="ita-icon-key" viewBox="0 0 24 24"><circle cx="8" cy="8" r="5"/><path d="m12 12 9 9m-5-5 3-3m-1 5 3-3"/></symbol>
+ <symbol id="ita-icon-wrench" viewBox="0 0 24 24"><path d="M14 6a5 5 0 0 0-6 6l-5 5a3 3 0 0 0 4 4l5-5a5 5 0 0 0 6-6l-3 3-4-4 3-3Z"/></symbol>
+ <symbol id="ita-icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="ita-icon-chart" viewBox="0 0 24 24"><path d="M4 3v18h17M8 16v-5m5 5V6m5 10V9"/></symbol>
+ <symbol id="ita-icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+ <symbol id="ita-icon-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+ <symbol id="ita-icon-warning" viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3Zm0 6v5m0 3h.01"/></symbol>
+ <symbol id="ita-icon-network" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="6" rx="1"/><path d="M12 9v6m-7 0h14M5 15v3m14-3v3"/><rect x="2" y="18" width="6" height="4" rx="1"/><rect x="16" y="18" width="6" height="4" rx="1"/></symbol>
+ <symbol id="ita-icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="ita-icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="ita-icon-report" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8Zm0 0v5h5M8 12h8m-8 4h6"/></symbol>
+ <symbol id="ita-icon-budget" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18m-6 4h3m-3 3h3M7 13v3m-1-1h2"/></symbol>
+</svg>
+
+ <main class="login-content">
+ <section class="login-hero" aria-labelledby="login-intro-title">
+  <a class="brand" href="/admin.php?op=ita&amp;act=login"><span class="brand-mark"><svg class="ita-icon" aria-hidden="true"><use href="#ita-icon-monitor"/></svg></span><span class="brand-text">Infra<span>Core</span><small>IT OPERATIONS WORKSPACE</small></span></a>
+  <h2 id="login-intro-title">Từ từng thiết bị<br> đến cả hệ thống.</h2>
+  <p class="login-intro">Hồ sơ tài sản, bàn giao và công việc vận hành — trong một không gian làm việc theo quyền của bạn.</p>
+  <section class="ita-login-features" aria-label="Giới thiệu tính năng InfraCore" aria-roledescription="trình chiếu">
+ <div id="login-features" class="swiper ita-carousel"><div class="swiper-wrapper">
+  <article class="swiper-slide ita-feature"><svg viewBox="0 0 240 100" aria-hidden="true"><rect x="24" y="12" width="192" height="65" rx="8"/><path d="M100 77v12m40-12v12M85 89h70M50 36h65m-65 16h100"/></svg><h3>Hồ sơ tài sản tập trung</h3><p>Tra cứu thông tin, trạng thái và lịch sử thiết bị theo quyền được cấp.</p></article>
+  <article class="swiper-slide ita-feature"><svg viewBox="0 0 240 100" aria-hidden="true"><rect x="35" y="15" width="70" height="70" rx="8"/><rect x="135" y="15" width="70" height="70" rx="8"/><path d="M95 50h50m-12-12 12 12-12 12"/></svg><h3>Bàn giao có lịch sử</h3><p>Theo dõi người nhận, xác nhận và thu hồi; giữ lại từng lượt bàn giao để đối chiếu.</p></article>
+  <article class="swiper-slide ita-feature"><svg viewBox="0 0 240 100" aria-hidden="true"><path d="M40 80h160M65 80V50h25v30m20 0V30h25v50m20 0V15h25v65"/></svg><h3>Theo dõi công việc vận hành</h3><p>Theo dõi bảo trì, cảnh báo và dự báo ngân sách từ dữ liệu bạn được phép xem.</p></article>
+ </div></div>
+ <div class="ita-carousel-controls" id="login-feature-controls" hidden><button type="button" class="icon-button" id="login-feature-prev" aria-label="Tính năng trước"><i class="bi bi-arrow-left" aria-hidden="true"></i></button><button type="button" class="secondary-button" id="login-feature-pause" aria-pressed="false">Dừng trình chiếu</button><button type="button" class="icon-button" id="login-feature-next" aria-label="Tính năng tiếp theo"><i class="bi bi-arrow-right" aria-hidden="true"></i></button></div>
+</section>
+
+  <svg class="login-topology" viewBox="0 0 480 290" role="img" aria-labelledby="login-topology-title"><title id="login-topology-title">Minh họa các công việc quản lý hạ tầng, không phải dữ liệu kết nối thật</title>
+   <g class="login-topology-lines"><path d="M90 70H240V145H390M90 220H240V145M390 220H240M390 70H240"/><circle cx="240" cy="145" r="48"/></g>
+   <g class="login-topology-center"><rect x="210" y="120" width="60" height="40" rx="6"/><path d="M240 160v13m-17 0h34"/></g>
+   <g class="login-topology-device" transform="translate(35 35)"><rect width="110" height="70" rx="12"/><use href="#ita-icon-monitor" x="41" y="10" width="28" height="28"/><text x="55" y="57">Tài sản</text></g>
+   <g class="login-topology-device" transform="translate(335 35)"><rect width="110" height="70" rx="12"/><use href="#ita-icon-transfer" x="41" y="10" width="28" height="28"/><text x="55" y="57">Bàn giao</text></g>
+   <g class="login-topology-device" transform="translate(35 185)"><rect width="110" height="70" rx="12"/><use href="#ita-icon-wrench" x="41" y="10" width="28" height="28"/><text x="55" y="57">Bảo trì</text></g>
+   <g class="login-topology-device" transform="translate(335 185)"><rect width="110" height="70" rx="12"/><use href="#ita-icon-report" x="41" y="10" width="28" height="28"/><text x="55" y="57">Báo cáo</text></g>
+  </svg>
+  <p class="login-focus-note">Không gian làm việc tập trung.<br>Ít trang trí hơn, chức năng vẫn như cũ.</p>
+  <p class="login-hero-foot">Enterprise IT Asset &amp; Infrastructure Management</p>
+ </section>
+ <div class="login-form-panel">
+ <button type="button" class="secondary-button motion-toggle login-mode-toggle" data-motion-toggle aria-pressed="true">Hiệu ứng: Command</button>
+ <p class="mock-notice">MOCK · Giao diện đăng nhập, không xác thực hoặc gửi dữ liệu.</p><section class="login-card" aria-labelledby="login-title"><h1 id="login-title">Đăng nhập InfraCore</h1><p class="muted">Tiếp tục công việc trong phạm vi bạn phụ trách.</p>
+ 
+ {/if}
+ <form method="post" action="/admin.php?op=ita&amp;act=login" id="login-form">
+  <input type="hidden" name="csrf_token" value="mock-csrf-no-session">
+  <label for="username">Tên đăng nhập hoặc email</label><input class="form-control" id="username" name="username" autocomplete="username" maxlength="200" required autofocus>
+  <label for="password">Mật khẩu</label><div class="password-field"><input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required><button type="button" class="secondary-button" id="password-toggle" aria-controls="password" aria-pressed="false">Hiện</button></div>
+  <button type="submit" class="primary-button login-submit">Đăng nhập</button>
+ </form><p class="login-help muted">Chưa có quyền truy cập? Liên hệ Admin IT của bạn.</p></section><p class="login-footer muted">Hệ thống quản lý &amp; tối ưu hạ tầng CNTT</p></div></main>
+<script>document.body.dataset.mode="mock";document.getElementById("login-form").addEventListener("submit",event=>{event.preventDefault();event.stopImmediatePropagation();let note=document.getElementById("mock-login-result");if(!note){note=document.createElement("p");note.id="mock-login-result";note.className="admin-message";note.setAttribute("role","status");document.getElementById("login-form").after(note);}note.textContent="MOCK · Chỉ xem giao diện, không gửi tài khoản hoặc xác thực.";},true);</script></body></html>

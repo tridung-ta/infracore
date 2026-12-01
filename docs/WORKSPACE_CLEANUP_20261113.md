@@ -35,3 +35,11 @@ Archive có `PLAN.json`, `JOURNAL.json`, `SUMMARY.json` và cấu trúc `payload
 - Không có file tracked bị xóa trong `git diff --name-only --diff-filter=D`.
 - Không sửa runtime PHP, auth, routing, cấu hình hoặc DB. Không deploy/push.
 - Đây là dọn output và sắp xếp tài liệu tham chiếu; không khẳng định đã loại bỏ toàn bộ mã nền cũ. Các thay đổi chưa commit không liên quan của người dùng được giữ lại.
+
+
+## Dọn gói upload đã sử dụng
+Theo xác nhận của người dùng đã upload các bản cập nhật, chuyển 6 thư mục gói upload trong artifacts (90 tệp, 394.001 byte) sang D:\InfraCore-Archive\uploaded-packages-20261113. MANIFEST.json/SUMMARY.json xác nhận toàn bộ SHA-256 khớp. Giữ artifacts/source-xml-20261113 và mã nguồn gốc. Không sửa runtime, DB hoặc host; không chạy lại kiểm thử chức năng vì chỉ chuyển bản sao đóng gói.
+
+
+## Xóa bản trùng ở gốc theo yêu cầu người dùng
+Đã xóa 13 bản có hậu tố Sao chép sau khi so SHA-256 với file gốc: gitattributes, gitignore, ita-enabled, legacy-hidden, user.ini, DESIGN.md, offline.html, pm-launch.php, pm_ajax.php, PRODUCT.md, project-start.php, router.php, service-worker.js. Đã xóa UPLOAD-HUONG-DAN-43b7b54.zip đã sử dụng. Không có tracked file bị xóa; toàn bộ 13 file gốc giữ nguyên hash sau thao tác. Giữ XML kết nối host và các entrypoint gốc. Metadata chi tiết ở .tmp/removed-root-duplicates-20261113.json, không chứa nội dung cấu hình. Không thay đổi runtime nên không chạy lại test chức năng.

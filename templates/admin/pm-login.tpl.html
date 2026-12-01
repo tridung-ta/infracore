@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex, nofollow">
+	<title>Đăng nhập — DeraSoft PM</title>
+	<link rel="stylesheet" href="css/vendor/bootstrap-5.3.8/bootstrap.min.css"><link rel="stylesheet" href="css/pm-login-base.css?v=20261016-midnight1">
+<link rel="stylesheet" href="css/pmui.css?v=20261016-midnight1"><link rel="stylesheet" href="css/pmworkspace.css?v=20261016-midnight1"><link rel="stylesheet" href="css/pmreview.css?v=20261016-midnight1"><link rel="stylesheet" href="css/pmpolish.css?v=20261016-midnight1"><script src="js/pmmotion.js?v=20261015-motion1" defer></script><link rel="stylesheet" href="css/pmstudio.css?v=20261016-midnight1"></head>
+<body class="pm-app pm-login-page"><a class="pm-skip" href="#pm-main">Chuyển đến đăng nhập</a>
+	<main id="pm-main" tabindex="-1" class="layout">
+		<section class="intro">
+			<div class="brand"><span>DeraSoft</span></div>
+			<h1>Không gian làm việc tập trung.</h1>
+			<p>Quản lý dự án, nhân sự và thời gian trên một hệ thống thống nhất.</p>
+			<ul class="pm-login-capabilities" aria-label="Chức năng hệ thống">
+				<li>Dự án &amp; công việc</li><li>Chấm công &amp; chi phí</li><li>Phân bổ &amp; báo cáo</li>
+			</ul>
+		</section>
+		<section class="panel" aria-labelledby="login-title">
+			<h2 id="login-title">Đăng nhập</h2>
+			<p class="hint">Sử dụng tài khoản được cấp để tiếp tục.</p>
+			{if isset($error.message) && $error.message}
+				<div class="error" role="alert">{foreach from=$error.message item=message}{$message|escape}<br>{/foreach}</div>
+			{/if}
+			<form action="/{$aScript}" method="post" autocomplete="off">
+				<div class="field"><label for="username">Email hoặc tên đăng nhập</label><input class="form-control" id="username" name="username" type="text" required autocomplete="username"></div>
+				<div class="field"><label for="password">Mật khẩu</label><input class="form-control" id="password" name="password" type="password" required autocomplete="current-password"></div>
+				<input type="hidden" name="site" value="admin">
+				<input type="hidden" name="op" value="login">
+				<input type="hidden" name="csrf_token" value="{$loginCsrfToken|default:''|escape}">
+				<button class="btn submit" type="submit">Đăng nhập</button>
+			</form>
+			<a class="back" href="/">Quay lại trang chính</a>
+		</section>
+	</main>
+<script src="js/pmui.js?v=20261014-reminders" defer></script></body>
+</html>

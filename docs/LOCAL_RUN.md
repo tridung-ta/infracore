@@ -1,5 +1,7 @@
 # Chạy InfraCore trên Laragon — chuẩn bị 26/10/2026, CHƯA KẾT NỐI DB
 
+**Điều chỉnh được duyệt 31/10/2026:** agent được cài môi trường local sau khi đối chiếu checksum gói user cung cấp. Apache chỉ Listen `127.0.0.1:443`, không mở HTTP/cổng 80; vhost HTTPS `infracore.test` có `Require local`, `AllowOverride All`, `Options -Indexes`. MariaDB mới chỉ bind `127.0.0.1`, cổng **3307**, datadir riêng dưới `D:\laragon`, `skip-networking` tắt; tuyệt đối không dừng/gỡ/kết nối mysqld cũ ở 3306. Mọi cấu hình ứng dụng local tương lai phải ghi tường minh host `127.0.0.1`, port `3307`, không dựa cổng mặc định. Chưa tạo file private, DB ứng dụng, migration hoặc seed; vẫn chờ đúng câu xác nhận với tên DB. Hướng dẫn HTTP tùy chọn cũ bên dưới không áp dụng cho lượt dựng này.
+
 **Bổ sung28/10 — tạo tài khoản mới:** BE_GATE_14_ACCOUNT_CREATE đã duyệt source. Khi tính năng mới được rollout, runtime cần INSERT dc_users và UPDATE status của đúng tài khoản vừa tạo, ngoài login UPDATE hash/last_login. Native INSERT gồm store_id/username/fullname/email/password placeholder/password_hash/type/status; id auto_increment. Cột bắt buộc khác chỉ dùng allowlist theo gate, không đoán hoặc ALTER; unknown schema →503. Không dùng credential DDL trong app, không cấp DELETE/DDL để xử lý lỗi. Bảng đọc/ghi bên dưới là baseline trước chức năng này; không áp dụng chữ “Không INSERT” cho luồng tạo mới vừa bổ sung. Chưa cấp grants hoặc chạy DB.
 
 User tự dựng Apache + PHP8.3.x + MariaDB10.6.x và vhost HTTPS cục bộ. Đây là hướng dẫn/script **chưa chạy trên DB**. Agent chỉ được kết nối sau câu xác nhận riêng: **«Tôi xác nhận cho chạy trên DB local [tên DB]»**, thay phần trong ngoặc bằng tên thực. Xác nhận phải nêu đúng một schema. Không dùng cấu hình, credential, dump dữ liệu hoặc khóa host. Không đóng gói/upload/merge/tag7–10/push/deploy.
@@ -69,7 +71,7 @@ Không DELETE/REPLACE/TRUNCATE/LOCK TABLES/CREATE TEMPORARY TABLE trong đườn
 
 Rà36 vị trí locking SELECT tại [LOCAL_LOCK_GRANTS_REVIEW.md](LOCAL_LOCK_GRANTS_REVIEW.md). Có FOR UPDATE trên ita_departments (asset/assignment/license/import/forecast), nhưng source MariaDB10.6 kiểm SELECT_ACL cho SELECT/prepared SELECT; **chưa có căn cứ thêm UPDATE chỉ vì khóa**. Giữ SELECT-only bộ phận và kiểm với runtime Laragon thật sau xác nhận. Không áp kết luận này sang MySQL/phiên bản khác. Không thêm LOCK TABLES/UPDATE rộng để chữa lỗi chưa tái hiện.
 
-Ưu tiên cấu hình app qua Apache vhost private **ngoài Git/webroot**: ITA_DB_HOST=127.0.0.1, ITA_DB_PORT cổng local, ITA_DB_NAME tên đã xác nhận, ITA_DB_USER/PASSWORD runtime, ITA_STORE_ID=1, ITA_AUTH_KEY ngẫu nhiên local≥32 ký tự, ITA_LICENSE_KEY base64 của32 byte ngẫu nhiên test. Sinh khóa bằng công cụ local khi được giao, không dùng/reveal khóa host. Giữ khóa test để đọc ciphertext fixture; không đổi sau seed tùy tiện.
+Ưu tiên cấu hình app qua Apache vhost private **ngoài Git/webroot**: ITA_DB_HOST=127.0.0.1, ITA_DB_PORT=3307, ITA_DB_NAME tên đã xác nhận, ITA_DB_USER/PASSWORD runtime, ITA_STORE_ID=1, ITA_AUTH_KEY ngẫu nhiên local≥32 ký tự, ITA_LICENSE_KEY base64 của32 byte ngẫu nhiên test. Sinh khóa bằng công cụ local khi được giao, không dùng/reveal khóa host. Giữ khóa test để đọc ciphertext fixture; không đổi sau seed tùy tiện.
 
 ItaDb.configuration() vẫn require includes/ita_database.local.php **trước** env. Trong checkout sạch phải bảo đảm không có file host đó. Nếu chọn file này thay env, tự tạo mới local với array host/port/name/user/password/store_id/auth_key/allow_local_http; file đã gitignored, phải loại deploy. Không đọc/copy bản host đang có ở workspace khác. Không dùng default dung_infracore. Không mở endpoint phpinfo/debug để lộ env.
 
@@ -79,7 +81,7 @@ Tạo marker `.ita-enabled` tại đúng DOCUMENT_ROOT local; **không có `.ita
 
 `scripts/local/ita_local_fixture.php` không include bootstrap/config ứng dụng, không đọc ITA_DB_* và không có nhánh tạo DB/migration/reset. Mặc định `--action=plan` không đọc config/kết nối. Seed/load thực bắt buộc `--execute`, DB prefix và **đúng câu xác nhận** trước khi đọc JSON; endpoint chỉlocalhost/127.0.0.1/::1 (localhost chuẩn hóa127.0.0.1), user tuyên bố không tunnel. Guard endpoint không chứng minh vật lý nếu người dùng tự đặt tunnel. Agent vẫn phải đợi xác nhận trong chat; tham số ack không thay quyền đó.
 
-JSON riêng đặt ngoài workspace **và mọi document root**, ví dụ private directory do user chọn; ACL chỉ user local. Không commit hoặc gửi mật khẩu. Mẫu cấu trúc (placeholder, không phải config đã tạo):
+JSON riêng đặt ngoài workspace **và mọi document root**, trong phạm vi ghi được duyệt, ví dụ `D:\laragon\private`; ACL chỉ user local. Không commit hoặc gửi mật khẩu. Mẫu cấu trúc (placeholder, không phải config đã tạo):
 
 ```json
 {
@@ -88,7 +90,7 @@ JSON riêng đặt ngoài workspace **và mọi document root**, ví dụ privat
   "no_tunnel": true,
   "connection_role": "setup",
   "host": "127.0.0.1",
-  "port": 3306,
+  "port": 3307,
   "name": "infracore_local_uat",
   "user": "<setup user local>",
   "password": "<setup password local>",

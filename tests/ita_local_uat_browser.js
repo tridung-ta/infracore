@@ -1,3 +1,13 @@
+// PRECONDITIONS (user verifies manually; this test cannot inspect server DB configuration):
+// Apache vhost: ITA_DB_HOST=127.0.0.1, ITA_DB_PORT=3307, ITA_DB_NAME=c.schema, capabilities OFF.
+// HeidiSQL SELECT DATABASE(),@@port; SELECT id,username,status FROM dc_users ORDER BY id;
+// SELECT id FROM ita_departments ORDER BY id; SELECT id,department_id FROM ita_assets ORDER BY id;
+// Expected users 900001..900004: test-admin/test-manager-a/test-manager-b/test-support, status1;
+// departments1001/1002; assets3001..3006, first3 in1001, last3 in1002; total6.
+// Run baseline BEFORE L12, native-inactive AFTER baseline + L11-05a; always restore L11-05b.
+// Rerun: import clean post-L10 dump into a NEW schema, update vhost and PRIVATE test copy:
+// both c.schema and the hardcoded schema guard below, plus ack containing the new schema.
+// Obtain a new explicit user confirmation; never DROP/reset the old schema. See SQL manual README.
 async page => {
  'use strict';
  // PREPARED ONLY. User copies this file outside Git/webroot and fills test-only values.

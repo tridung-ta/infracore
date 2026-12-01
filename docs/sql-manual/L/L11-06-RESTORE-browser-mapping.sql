@@ -1,4 +1,6 @@
 -- LOCAL ONLY — MariaDB LOCAL 127.0.0.1:3307; chọn infracore_local_uat trong GUI.
+-- Phiên bắt buộc: HeidiSQL/mariadb.exe bền vững; không dùng phpMyAdmin cho Gói L.
+-- Giữ cùng connection cho A/B/C, biến SQL, SET SESSION và transaction; mất phiên thì DỪNG.
 -- Phục hồi mapping nếu browser baseline dừng giữa chừng; user chạy, agent CHƯA CHẠY.
 -- Không reset/xóa audit, không giả đây là thao tác UI hoặc fixture mới để rerun.
 -- A. TRƯỚC — chỉ đọc. Kỳ vọng đúng fixture/4user, admin900001 vẫn active.

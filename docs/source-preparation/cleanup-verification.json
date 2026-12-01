@@ -1,0 +1,34 @@
+{
+  "php_checked": 1457,
+  "php_failed": 5,
+  "failures": [
+    {
+      "path": "classes/mail/getmxrr.php",
+      "exit_code": 255,
+      "output": "Fatal error: Cannot redeclare function GetMXRR() in classes\\mail\\getmxrr.php on line 110\nStack trace:\n#0 {main}\nErrors parsing classes\\mail\\getmxrr.php\nPHP Fatal error:  Cannot redeclare function GetMXRR() in classes\\mail\\getmxrr.php on line 110\nStack trace:\n#0 {main}"
+    },
+    {
+      "path": "classes/PHPMailer1/PHPMailerAutoload.php",
+      "exit_code": 255,
+      "output": "Fatal error: __autoload() is no longer supported, use spl_autoload_register() instead in classes\\PHPMailer1\\PHPMailerAutoload.php on line 42\nStack trace:\n#0 {main}\nErrors parsing classes\\PHPMailer1\\PHPMailerAutoload.php\nPHP Fatal error:  __autoload() is no longer supported, use spl_autoload_register() instead in classes\\PHPMailer1\\PHPMailerAutoload.php on line 42\nStack trace:\n#0 {main}"
+    },
+    {
+      "path": "classes/PHPMailer1/extras/htmlfilter.php",
+      "exit_code": 255,
+      "output": "Parse error: syntax error, unexpected token \"{\" in classes\\PHPMailer1\\extras\\htmlfilter.php on line 357\nErrors parsing classes\\PHPMailer1\\extras\\htmlfilter.php\nPHP Parse error:  syntax error, unexpected token \"{\" in classes\\PHPMailer1\\extras\\htmlfilter.php on line 357"
+    },
+    {
+      "path": "classes/PHPMailer1/test_script/index.php",
+      "exit_code": 255,
+      "output": "Parse error: syntax error, unexpected token \";\", expecting \"->\" or \"?->\" or \"[\" in classes\\PHPMailer1\\test_script\\index.php on line 108\nErrors parsing classes\\PHPMailer1\\test_script\\index.php\nPHP Parse error:  syntax error, unexpected token \";\", expecting \"->\" or \"?->\" or \"[\" in classes\\PHPMailer1\\test_script\\index.php on line 108"
+    },
+    {
+      "path": "classes/PHPMailer/extras/htmlfilter.php",
+      "exit_code": 255,
+      "output": "Parse error: syntax error, unexpected token \"{\" in classes\\PHPMailer\\extras\\htmlfilter.php on line 357\nErrors parsing classes\\PHPMailer\\extras\\htmlfilter.php\nPHP Parse error:  syntax error, unexpected token \"{\" in classes\\PHPMailer\\extras\\htmlfilter.php on line 357"
+    }
+  ],
+  "preserved_file_check": "PASS",
+  "deleted_count": 23,
+  "deleted_bytes": 254459
+}

@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="vi" data-bs-theme="dark" data-ita-theme="a">
+<head><script src="/assets/ita/mock/overview-local-preview.js"></script>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="color-scheme" content="dark"><title>InfraCore — Tổng quan · MOCK local</title>
+ <meta name="ita-csrf" content="">
+ <link rel="icon" href="data:,">
+ <script src="/assets/ita/js/ita-appearance.js?v=20261027-1"></script>
+ <script src="/assets/ita/js/motion/ita-menu-scenes.js?v=20261112-scenes1"></script><script src="/assets/ita/js/ita-redesign.js?v=20261112-scenes1"></script>
+ <link rel="stylesheet" href="/assets/ita/vendor/bootstrap/5.3.8/bootstrap.min.css">
+ <link rel="stylesheet" href="/assets/ita/vendor/bootstrap-icons/1.13.1/font/bootstrap-icons.min.css">
+ <link rel="stylesheet" href="/assets/ita/css/ita-icons.css?v=20261030-1">
+ <link rel="stylesheet" href="/assets/ita/css/ita-tokens.css?v=20261111-focus-calm1">
+ <link rel="stylesheet" href="/assets/ita/css/ita-licenses.css?v=20261020-ticket1">
+ <link rel="stylesheet" href="/assets/ita/css/ita-shell.css?v=20261019-phase5-live">
+ <link rel="stylesheet" href="/assets/ita/css/ita-errors.css?v=20261022-11">
+ <script src="/assets/ita/js/ita-errors.js?v=20261022-11" defer></script>
+ <script src="/assets/ita/js/ita-permissions.js?v=20261116-role-nav" defer></script>
+ <script src="/assets/ita/js/ita-notifications.js?v=20261028-session" defer></script>
+ <link rel="stylesheet" href="/assets/ita/vendor/tom-select/2.4.3/tom-select.bootstrap5.min.css">
+ <link rel="stylesheet" href="/assets/ita/css/ita-tom-select.css?v=20261106-command1">
+ <script src="/assets/ita/vendor/tom-select/2.4.3/tom-select.complete.min.js" defer></script>
+ <script src="/assets/ita/js/ita-tom-select.js?v=20261110-stable1" defer></script>
+ <link rel="stylesheet" href="/assets/ita/css/ita-topbar-feedback.css?v=20261112-dismiss3s"><script src="/assets/ita/js/ita-operation-feedback.js?v=20261113-error1" defer></script><script src="/assets/ita/js/ita-shell.js?v=20261112-feedback1" defer></script>
+ <script src="/assets/ita/js/ita-components.js?v=20261113-error1" defer></script>
+ <link rel="stylesheet" href="/assets/ita/css/ita-refinements.css?v=20261030-ui">
+ <script src="/assets/ita/js/ita-form-guidance.js?v=20261111-live1" defer></script>
+ <script src="/assets/ita/js/ita-session-watch.js?v=20261113-delete1" defer></script>
+ <script src="/assets/ita/js/ita-admin.js?v=20261116-admin-role1" defer></script>
+ <script src="/assets/ita/js/ita-audit-view.js?v=20261116-partial-event" defer></script>
+ <script src="/assets/ita/js/ita-audit.js?v=20261027-capabilities" defer></script>
+ <link rel="stylesheet" href="/assets/ita/css/ita-admin-refine.css?v=20261029-permission-layout">
+ <script src="/assets/ita/js/ita-assets.js?v=20261110-stable1" defer></script>
+ <link rel="stylesheet" href="/assets/ita/css/ita-import-refine.css?v=20261028-import">
+ <script src="/assets/ita/js/ita-import.js?v=20261028-import" defer></script>
+ <script src="/assets/ita/js/ita-import-live.js?v=20261028-import" defer></script>
+ <script src="/assets/ita/js/ita-assignments.js?v=20261019-phase5" defer></script>
+ <script src="/assets/ita/js/ita-assignments-live.js?v=20261030-autolist" defer></script>
+ <script src="/assets/ita/js/ita-licenses.js?v=20261029-feedback4s" defer></script>
+ <script src="/assets/ita/js/ita-tickets.js?v=20261116-device-autocomplete" defer></script>
+ <link rel="stylesheet" href="/assets/ita/css/ita-tickets.css?v=20261116-device-autocomplete">
+ <link rel="stylesheet" href="/assets/ita/css/ita-motion.css?v=20261112-scenes1">
+ <script src="/assets/ita/js/motion/ita-core.js?v=20261111-scan1" defer></script>
+ <script src="/assets/ita/js/motion/ita-scroll.js?v=20261030-1" defer></script>
+ <script src="/assets/ita/js/motion/ita-tickets.js?v=20261116-device-autocomplete" defer></script>
+ <script src="/assets/ita/js/ita-lifecycle.js?v=20261116-group-frames" defer></script>
+ <script src="/assets/ita/js/ita-forecast.js?v=20261116-budget-layout" defer></script>
+ <link rel="stylesheet" href="/assets/ita/css/ita-dashboard.css?v=20261021-10">
+ <script src="/assets/ita/vendor/echarts/6.1.0/echarts.min.js" defer></script>
+ <script src="/assets/ita/js/ita-dashboard.js?v=20261120-overview1" defer></script>
+ <script src="/assets/ita/js/motion/ita-alerts.js?v=20261023-12" defer></script>
+ <script src="/assets/ita/js/motion/ita-overview.js?v=20261102-live1" defer></script>
+ <script src="/assets/ita/js/motion/ita-assets.js?v=20261029-feedback4s" defer></script>
+ <script src="/assets/ita/js/motion/ita-asset-detail.js?v=20261023-12" defer></script>
+ <script src="/assets/ita/js/motion/ita-lifecycle.js?v=20261023-12" defer></script>
+ <script src="/assets/ita/js/motion/ita-forecast.js?v=20261023-12" defer></script>
+ <link rel="stylesheet" href="/assets/ita/css/ita-network.css?v=20261026-labels">
+ <script src="/assets/ita/js/ita-network.js?v=20261023-13be" defer></script>
+ <script src="/assets/ita/js/ita-network-live.js?v=20261113-label1" defer></script>
+ <script src="/assets/ita/js/ita-network-motion.js?v=20261023-13" defer></script>
+ <script src="/assets/ita/js/ita-network-3d.js?v=20261027-themes" defer></script>
+ <link rel="stylesheet" href="/assets/ita/css/ita-focus.css?v=20261027-1">
+<script src="/assets/ita/vendor/bootstrap/5.3.8/bootstrap.bundle.min.js" defer></script>
+ <link rel="stylesheet" href="/assets/ita/vendor/swiper/11.2.10/swiper-bundle.csp.min.css">
+ <link rel="stylesheet" href="/assets/ita/css/ita-swiper.css?v=20261113-manual1">
+ <script src="/assets/ita/vendor/swiper/11.2.10/swiper-bundle.min.js" defer></script>
+ <script src="/assets/ita/js/ita-swiper.js?v=20261104-sync1" defer></script>
+ <link rel="stylesheet" href="/assets/ita/css/ita-experience.css?v=20261102-1">
+ <script src="/assets/ita/js/motion/ita-experience.js?v=20261102-a2" defer></script>
+ <link rel="stylesheet" href="/assets/ita/css/ita-redesign.css?v=20261103-a4">
+ <link rel="stylesheet" href="/assets/ita/css/ita-redesign-motion.css?v=20261102-a1">
+ <link rel="stylesheet" href="/assets/ita/css/ita-redesign-dashboard.css?v=20261106-layout1">
+ <link rel="stylesheet" href="/assets/ita/css/ita-redesign-assets.css?v=20261103-a3">
+ <link rel="stylesheet" href="/assets/ita/css/ita-redesign-tickets.css?v=20261104-heading1">
+ <link rel="stylesheet" href="/assets/ita/css/ita-redesign-pages.css?v=20261103-feedback1">
+<link rel="stylesheet" href="/assets/ita/css/ita-focus-galaxy.css?v=20261106-rim2"><link rel="stylesheet" href="/assets/ita/css/ita-command-glass.css?v=20261106-ambient1"><link rel="stylesheet" href="/assets/ita/css/ita-command-motion.css?v=20261106-ambient1"><link rel="stylesheet" href="/assets/ita/css/ita-inventory.css?v=20261104-p16"><script src="/assets/ita/js/ita-qr.js?v=20261104-p16" defer></script><script src="/assets/ita/js/ita-inventory.js?v=20261104-p16" defer></script><link rel="stylesheet" href="/assets/ita/css/ita-incident.css?v=20261105-p17"><script src="/assets/ita/js/ita-incidents.js?v=20261105-p17r2" defer></script><link rel="stylesheet" href="/assets/ita/css/ita-layout-refine.css?v=20261113-table1"><link rel="stylesheet" href="/assets/ita/css/ita-sidebar.css?v=20261110-sidebar1"><link rel="stylesheet" href="/assets/ita/css/ita-asset-search.css?v=20261110-search1"><link rel="stylesheet" href="/assets/ita/css/ita-asset-review.css?v=20261110-review1"><link rel="stylesheet" href="/assets/ita/css/ita-sidebar-auto.css?v=20261112-auto1"><script src="/assets/ita/js/ita-sidebar-auto.js?v=20261112-unfold1" defer></script><script src="/assets/ita/js/motion/ita-menu-scroll.js?v=20261112-fluid1" defer></script> <link rel="stylesheet" href="/assets/ita/css/ita-lifecycle.css?v=20261116-group-balanced">
+ <link rel="stylesheet" href="/assets/ita/css/ita-forecast.css?v=20261116-budget-layout">
+</head>
+<body data-renderer="static" data-mode="live">
+ <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+ <symbol id="ita-icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+ <symbol id="ita-icon-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+ <symbol id="ita-icon-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+ <symbol id="ita-icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+ <symbol id="ita-icon-transfer" viewBox="0 0 24 24"><path d="M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4"/></symbol>
+ <symbol id="ita-icon-file-transfer" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8l-5-5Zm0 0v5h5M8 12h6m-2-2 2 2-2 2m4 3h-6m2-2-2 2 2 2"/></symbol>
+ <symbol id="ita-icon-handover" viewBox="0 0 24 24"><path d="m12 3 8 4-8 4-8-4 8-4Zm-8 4v9l8 5 8-5V7m-8 4v10M8 5l8 4"/></symbol>
+ <symbol id="ita-icon-user-shield" viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><path d="M2 20v-3a6 6 0 0 1 10-4m5-2 5 2v4c0 3-5 5-5 5s-5-2-5-5v-4l5-2Zm-2 5 2 2 3-4"/></symbol>
+ <symbol id="ita-icon-audit" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9V3Zm0 9h6m-6 4h6"/></symbol>
+ <symbol id="ita-icon-key" viewBox="0 0 24 24"><circle cx="8" cy="8" r="5"/><path d="m12 12 9 9m-5-5 3-3m-1 5 3-3"/></symbol>
+ <symbol id="ita-icon-wrench" viewBox="0 0 24 24"><path d="M14 6a5 5 0 0 0-6 6l-5 5a3 3 0 0 0 4 4l5-5a5 5 0 0 0 6-6l-3 3-4-4 3-3Z"/></symbol>
+ <symbol id="ita-icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="ita-icon-chart" viewBox="0 0 24 24"><path d="M4 3v18h17M8 16v-5m5 5V6m5 10V9"/></symbol>
+ <symbol id="ita-icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+ <symbol id="ita-icon-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+ <symbol id="ita-icon-warning" viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3Zm0 6v5m0 3h.01"/></symbol>
+ <symbol id="ita-icon-network" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="6" rx="1"/><path d="M12 9v6m-7 0h14M5 15v3m14-3v3"/><rect x="2" y="18" width="6" height="4" rx="1"/><rect x="16" y="18" width="6" height="4" rx="1"/></symbol>
+ <symbol id="ita-icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="ita-icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="ita-icon-report" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8Zm0 0v5h5M8 12h8m-8 4h6"/></symbol>
+ <symbol id="ita-icon-budget" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18m-6 4h3m-3 3h3M7 13v3m-1-1h2"/></symbol>
+</svg>
+
+ <a class="skip-link" href="#main">Đến nội dung chính</a>
+ <button class="sidebar-backdrop" id="sidebar-backdrop" aria-label="Đóng menu" hidden></button>
+<aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+ <button type="button" id="sidebar-pin" class="icon-button" aria-label="Ghim menu điều hướng" aria-controls="sidebar" aria-expanded="false" aria-pressed="false" title="Ghim menu mở"><i class="bi bi-list" aria-hidden="true"></i></button>
+ <a href="#overview" class="brand" aria-label="InfraCore — Tổng quan"><span class="brand-mark"><i class="bi bi-pc-display" aria-hidden="true"></i></span><span class="brand-text">Infra<span>Core</span><small>IT OPERATIONS WORKSPACE</small></span></a>
+ <div class="workspace-name"><span class="workspace-logo">IC</span><span class="nav-label">Hạ tầng doanh nghiệp<small>Không gian quản trị</small></span><span class="workspace-dot" aria-hidden="true"></span></div>
+ <p class="nav-caption">KHÔNG GIAN LÀM VIỆC</p>
+ <nav class="main-nav">
+  <a href="#overview" data-view="overview" aria-current="page"><i class="bi bi-grid-1x2 nav-icon" aria-hidden="true"></i><span class="nav-label">Tổng quan</span></a>
+  <a href="#assets" data-view="assets"><i class="bi bi-pc-display nav-icon" aria-hidden="true"></i><span class="nav-label">Tài sản CNTT</span><span class="nav-count" id="nav-asset-count">—</span></a>
+  <a href="#imports" data-view="imports" id="import-nav"><i class="bi bi-file-earmark-arrow-up nav-icon" aria-hidden="true"></i><span class="nav-label">Import / Export</span><span class="nav-count">MOCK</span></a>
+  <a href="#assignments" data-view="assignments"><i class="bi bi-box-arrow-in-right nav-icon" aria-hidden="true"></i><span class="nav-label">Phân bổ &amp; thu hồi</span><span class="nav-count">MOCK</span></a>
+  <a href="#alerts" data-view="alerts"><i class="bi bi-bell nav-icon" aria-hidden="true"></i><span class="nav-label">Trung tâm cảnh báo</span><span class="nav-count warning" id="nav-alert-count">—</span></a>
+  <a href="#licenses" data-view="licenses"><i class="bi bi-key nav-icon" aria-hidden="true"></i><span class="nav-label">Phần mềm &amp; giấy phép</span></a>
+  <a href="#tickets" data-view="tickets"><i class="bi bi-tools nav-icon" aria-hidden="true"></i><span class="nav-label">Bảo trì &amp; hỗ trợ</span></a>
+  <a href="#lifecycle" data-view="lifecycle" id="lifecycle-nav"><i class="bi bi-clock-history nav-icon" aria-hidden="true"></i><span class="nav-label">Vòng đời tài sản</span></a>
+  <a href="#users" data-view="users" class="admin-only" hidden><i class="bi bi-person-lock nav-icon" aria-hidden="true"></i><span class="nav-label">Tài khoản & phân quyền</span></a>
+  <a href="#audit" data-view="audit" class="admin-only" hidden><i class="bi bi-journal-text nav-icon" aria-hidden="true"></i><span class="nav-label">Nhật ký thao tác</span></a>
+  <a id="forecast-nav" href="#forecast" data-view="forecast"><i class="bi bi-calculator nav-icon" aria-hidden="true"></i><span class="nav-label">Dự báo &amp; ngân sách</span></a>
+  <a href="#reports" data-view="reports" class="live-only"><i class="bi bi-bar-chart nav-icon" aria-hidden="true"></i><span class="nav-label">Báo cáo</span></a>
+  <a href="#network" data-view="network" id="network-nav"><i class="bi bi-diagram-3 nav-icon" aria-hidden="true"></i><span class="nav-label">Hạ tầng mạng · MOCK</span></a>
+  <a href="#inventory" data-view="inventory"><i class="bi bi-qr-code nav-icon" aria-hidden="true"></i><span class="nav-label">QR &amp; kiểm kê</span></a>
+ </nav>
+ <button type="button" class="secondary-button motion-toggle" data-motion-toggle aria-pressed="true">Hiệu ứng: Command</button>
+ <div class="sidebar-bottom"><div class="demo-status"><span class="workspace-dot" aria-hidden="true"></span><span class="nav-label" id="connection-label">Chế độ xem thử<small>Chưa kết nối hệ thống</small></span></div><div class="profile"><span class="avatar">IT</span><span class="nav-label"><span id="profile-name">Admin IT</span><small id="profile-role">Vai trò minh họa</small></span><form method="post" action="/admin.php?op=ita&amp;act=logout" class="logout-form live-only"><input type="hidden" name="csrf_token" value=""><button type="submit" class="icon-button" aria-label="Đăng xuất" title="Đăng xuất"><i class="bi bi-box-arrow-right" aria-hidden="true"></i></button></form></div></div>
+</aside>
+
+ <div class="workspace">
+  <header class="topbar">
+ <section class="topbar-feedback" aria-label="Thông báo thao tác">
+  <div id="toast" class="app-toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+  <details id="operation-history"><summary aria-label="Xem lại thông báo thao tác"><i class="bi bi-chat-left-text" aria-hidden="true"></i><span id="operation-count">0</span></summary><div class="operation-history-panel"><strong>Thông báo thao tác</strong><p>50 thông báo gần nhất trong lần mở trang này.</p><ol id="operation-history-list"></ol><button type="button" class="secondary-button" id="operation-clear">Xóa danh sách thông báo</button></div></details>
+ </section>
+ <div class="topbar-left"><button type="button" id="menu-toggle" class="icon-button" aria-label="Mở menu điều hướng" aria-controls="sidebar" aria-expanded="false"><i class="bi bi-list" aria-hidden="true"></i></button><nav aria-label="Đường dẫn"><span class="muted">Không gian làm việc</span><span class="breadcrumb-divider" aria-hidden="true">/</span><span id="breadcrumb-current">Tổng quan</span></nav></div>
+ <div class="topbar-actions"><button type="button" id="quick-guide-open" class="icon-button" data-bs-toggle="modal" data-bs-target="#ita-quick-guide" aria-label="Mở hướng dẫn sử dụng" title="Hướng dẫn sử dụng"><i class="bi bi-question-circle" aria-hidden="true"></i><span>Hướng dẫn</span></button><span class="environment"><span class="workspace-dot" aria-hidden="true"></span>PREVIEW</span><span id="dash-bell-label" class="live-only dashboard-bell-label">Cảnh báo hiệu lực: —</span><button type="button" id="notification-button" class="icon-button notification-button" aria-label="Xem cảnh báo"><i class="bi bi-bell" aria-hidden="true"></i><span class="notification-dot"></span></button><span class="avatar avatar-small" aria-label="Vai trò mẫu Admin IT">IT</span></div>
+</header>
+
+  <main id="main" tabindex="-1">
+   <div class="mock-notice"><span class="mock-label">MOCK</span> Bản xem thử giao diện · Dữ liệu minh họa, chưa kết nối database.</div>
+   <section class="page-heading"><div><h1 id="page-title">Tổng quan hạ tầng</h1><p id="page-description" class="muted">Theo dõi tài sản, nắm bắt rủi ro và chủ động vận hành.</p></div><div class="heading-meta"><span class="data-label">BỘ DỮ LIỆU MINH HỌA</span><strong>Tháng 10, 2026</strong><span class="muted">Không phải dữ liệu thời gian thực</span></div></section>
+<section id="load-error" class="load-error app-error" role="alert" aria-labelledby="load-error-title" hidden tabindex="-1">
+ <svg class="ita-icon app-error-icon" aria-hidden="true"><use href="#ita-icon-warning"/></svg>
+ <div class="app-error-copy"><h2 id="load-error-title">Chưa tải được dữ liệu</h2><p id="load-error-message">Kiểm tra kết nối rồi thử lại.</p><p id="load-error-help" class="muted">Chưa xác nhận có thay đổi dữ liệu. Không gửi lại thao tác lưu khi chưa kiểm tra.</p><div class="app-error-actions"><button type="button" class="primary-button" id="retry-button">Thử tải lại</button><a id="load-error-home" class="secondary-button" href="#overview">Về Tổng quan</a></div></div>
+</section>
+
+<div id="data-content" aria-busy="true">
+ <section id="overview-panel" aria-label="Tổng quan">
+  <div class="kpi-grid" id="kpi-grid"><article class="kpi" aria-hidden="true"><span class="skeleton-line"></span><span class="skeleton-line skeleton-value"></span><span class="skeleton-line skeleton-caption"></span></article><article class="kpi" aria-hidden="true"><span class="skeleton-line"></span><span class="skeleton-line skeleton-value"></span><span class="skeleton-line skeleton-caption"></span></article><article class="kpi" aria-hidden="true"><span class="skeleton-line"></span><span class="skeleton-line skeleton-value"></span><span class="skeleton-line skeleton-caption"></span></article><article class="kpi" aria-hidden="true"><span class="skeleton-line"></span><span class="skeleton-line skeleton-value"></span><span class="skeleton-line skeleton-caption"></span></article></div>
+  <div class="overview-grid">
+   <section class="panel distribution-panel"><div class="panel-heading"><div><h2>Phân bố tài sản</h2><p class="muted">Theo trạng thái vận hành</p></div><span class="subtle-tag">MOCK</span></div><div class="distribution-body"><div class="donut" id="status-donut" role="img" aria-label="Đang tải phân bố tài sản"><div><strong id="donut-total">—</strong><span>tài sản</span></div></div><ul class="chart-legend" id="chart-legend"></ul></div><div class="panel-footnote">Số liệu tính từ cùng bộ dữ liệu tài sản mẫu.</div></section>
+   <section class="panel department-panel"><div class="panel-heading"><div><h2>Tài sản theo bộ phận</h2><p class="muted">Phân bổ thiết bị trong doanh nghiệp</p></div><span class="subtle-tag">6 bộ phận</span></div><div id="department-bars" class="department-bars"></div></section>
+   <section class="panel attention-panel"><div class="panel-heading"><div><h2>Ưu tiên hôm nay</h2></div><span class="attention-symbol"><svg class="ita-icon" aria-hidden="true"><use href="#ita-icon-arrow"/></svg></span></div><div id="attention-summary"></div><a href="#alerts" class="text-link">Xem tất cả cảnh báo <svg class="ita-icon" aria-hidden="true"><use href="#ita-icon-arrow"/></svg></a></section>
+  </div>
+ </section>
+ <section id="alerts-panel" hidden aria-labelledby="alerts-heading"><div class="panel"><div class="panel-heading"><div><h2 id="alerts-heading">Cảnh báo cần xử lý</h2><p class="muted">Minh họa các tình huống vận hành · chưa có thao tác xử lý thật</p></div></div><div id="alert-list" class="alert-list"></div></div></section>
+ <section id="assets-panel" class="panel assets-panel" aria-labelledby="assets-heading"><div class="panel-heading"><div><h2 id="assets-heading">Danh mục tài sản</h2><p class="muted">Tra cứu và xem chi tiết thiết bị mẫu</p></div><span class="subtle-tag">Chỉ đọc · MOCK</span></div>
+  <form id="filter-form" class="asset-filters" role="search"><div class="search-field"><label for="asset-search">Tìm tài sản</label><input type="search" id="asset-search" class="form-control" placeholder="Mã, tên hoặc số seri…" autocomplete="off"></div><div><label for="department-filter">Bộ phận</label><select id="department-filter" class="form-select"><option value="">Tất cả bộ phận</option></select></div><div><label for="status-filter">Trạng thái</label><select id="status-filter" class="form-select"><option value="">Tất cả trạng thái</option><option value="in_use">Đang sử dụng</option><option value="maintenance">Bảo trì</option><option value="broken">Hỏng</option><option value="retired">Thanh lý</option></select></div><button type="reset" class="secondary-button">Đặt lại</button></form>
+  <div id="results-status" class="results-status" role="status" aria-live="polite">Đang tải danh sách tài sản mẫu…</div>
+  <div class="asset-table-wrap"><table class="asset-table"><caption class="visually-hidden">Danh sách tài sản mẫu theo bộ lọc</caption><thead><tr><th scope="col">TÀI SẢN</th><th scope="col">LOẠI THIẾT BỊ</th><th scope="col">BỘ PHẬN</th><th scope="col">TRẠNG THÁI</th><th scope="col">BẢO HÀNH ĐẾN</th><th scope="col"><span class="visually-hidden">Chi tiết</span></th></tr></thead><tbody id="asset-rows"></tbody></table></div>
+  <div id="empty-state" class="empty-state" hidden><svg class="ita-icon" aria-hidden="true"><use href="#ita-icon-search"/></svg><h3>Không tìm thấy tài sản</h3><p class="muted">Thử từ khóa khác hoặc đặt lại bộ lọc.</p><button type="button" class="secondary-button" id="clear-filters">Xóa bộ lọc</button></div>
+  <div class="table-footer"><span id="page-summary" class="muted"></span><nav aria-label="Phân trang tài sản" class="pagination-controls"><button type="button" class="secondary-button" id="previous-page">← Trước</button><span id="page-number"></span><button type="button" class="secondary-button" id="next-page">Sau →</button></nav></div>
+ </section>
+</div>
+
+   <section id="users-panel" class="admin-panel panel" hidden aria-labelledby="users-title"><div class="panel-heading"><div><h2 id="users-title">Tài khoản & phân quyền</h2><p class="muted">Tạo tài khoản mới và chọn quyền cho từng người. Giới hạn dữ liệu theo bộ phận phụ trách; sửa thông tin và đặt lại mật khẩu tài khoản do InfraCore tạo khi có quyền.</p></div></div><p id="admin-message" class="admin-message" role="status" aria-live="polite"></p><div class="admin-table-wrap"><table class="asset-table"><thead><tr><th scope="col">Tài khoản</th><th scope="col">Họ tên</th><th scope="col">Vai trò IT</th><th scope="col">Truy cập IT</th><th scope="col">Thao tác</th></tr></thead><tbody id="user-rows"></tbody></table></div><div class="table-footer"><span id="user-page-summary"></span><nav aria-label="Phân trang tài khoản" class="pagination-controls"><button type="button" class="secondary-button" id="users-previous">Trước</button><button type="button" class="secondary-button" id="users-next">Sau</button></nav></div>
+<form id="user-filters" class="scope-options" role="search" aria-label="Tìm tài khoản">
+ <div><label for="user-search">Tên đăng nhập hoặc họ tên</label><input id="user-search" type="search" class="form-control" maxlength="100" placeholder="Nhập tên cần tìm…"></div>
+ <div><label for="user-status">Trạng thái truy cập</label><select id="user-status" class="form-select"><option value="">Tất cả trạng thái</option><option value="allowed">Được truy cập IT</option><option value="not_allowed">Chưa cho phép truy cập IT</option><option value="locked">Tài khoản bị khóa</option></select></div>
+ <div><label for="user-department">Bộ phận được phân công</label><select id="user-department" class="form-select"><option value="">Tất cả bộ phận</option></select><p class="muted">Lọc bộ phận được gán trực tiếp; tài khoản toàn hệ thống không nhất thiết được gán riêng từng bộ phận.</p></div>
+ <div><button class="primary-button" type="submit">Tìm tài khoản</button> <button class="secondary-button" id="user-filter-reset" type="button">Xóa bộ lọc</button></div>
+</form>
+<button type="button" class="primary-button" id="user-create-open" hidden>Thêm tài khoản</button>
+<section id="user-profile-panel" class="access-form" hidden aria-labelledby="user-profile-title">
+ <h3 id="user-profile-title">Thông tin tài khoản</h3>
+ <p class="muted">Chỉ sửa tài khoản nhân viên được tạo từ InfraCore và có nhật ký nguồn gốc. Thông tin dùng chung với hệ thống cũ; tài khoản cũ và tài khoản quản trị nền cần quy trình riêng.</p>
+ <p id="user-profile-message" class="admin-message" role="status" aria-live="polite" hidden></p>
+ <form id="user-profile-form" hidden>
+  <div class="scope-options">
+   <div><label for="user-profile-username">Tên đăng nhập</label><input id="user-profile-username" class="form-control" minlength="3" maxlength="50" pattern="[A-Za-z0-9][A-Za-z0-9_.\-]&#123;2,49&#125;" required autocomplete="off"></div>
+   <div><label for="user-profile-fullname">Họ tên</label><input id="user-profile-fullname" class="form-control" maxlength="100" required autocomplete="off"></div>
+   <div><label for="user-profile-email">Email</label><input id="user-profile-email" type="email" class="form-control" maxlength="100" required autocomplete="off"></div>
+  </div>
+  <p class="muted">Tên đăng nhập, họ tên và email thay đổi ở tài khoản nền và có thể ảnh hưởng hệ thống cũ. Giới hạn thực phụ thuộc cấu trúc tài khoản nền.</p>
+  <div class="confirmation-actions"><button type="button" class="secondary-button" id="user-profile-cancel">Hủy</button><button type="submit" class="primary-button" id="user-profile-save">Lưu thông tin</button></div>
+ </form>
+ <form id="user-password-form" hidden>
+  <p class="muted">Mật khẩu cũ bị thay thế. Đăng nhập cũ chỉ hỗ trợ MD5 có thể không còn hoạt động; phiên InfraCore đang mở sẽ bị yêu cầu đăng nhập lại. Phiên của hệ thống cũ không tự đóng.</p>
+  <div class="scope-options">
+   <div><label for="user-password-new">Mật khẩu mới</label><input id="user-password-new" type="password" class="form-control" autocomplete="new-password" maxlength="72" required></div>
+   <div><label for="user-password-confirm">Nhập lại mật khẩu mới</label><input id="user-password-confirm" type="password" class="form-control" autocomplete="new-password" maxlength="72" required></div>
+   <div><label for="user-password-actor">Mật khẩu của bạn để xác nhận</label><input id="user-password-actor" type="password" class="form-control" autocomplete="current-password" required></div>
+  </div>
+  <p class="muted">Mật khẩu mới từ 6 ký tự, tối đa 72 byte. Không gửi mật khẩu qua chat.</p>
+  <div class="confirmation-actions"><button type="button" class="secondary-button" id="user-password-cancel">Hủy</button><button type="submit" class="primary-button" id="user-password-save">Đặt lại mật khẩu</button></div>
+ </form>
+</section>
+<form id="access-form" class="access-form" hidden><h3 id="access-title">Phân quyền tài khoản</h3>
+<fieldset id="user-create-fields" hidden>
+ <legend>Thông tin tài khoản mới</legend>
+ <p class="muted">Chọn chức năng được phép sử dụng và bộ phận phụ trách. Mật khẩu này chỉ dành cho tài khoản mới.</p>
+ <div class="scope-options">
+  <div><label for="user-create-username">Tên đăng nhập</label><input id="user-create-username" class="form-control" autocomplete="off" minlength="3" maxlength="50" pattern="[A-Za-z0-9][A-Za-z0-9_.\-]&#123;2,49&#125;" disabled><p class="muted">3–50 ký tự chữ/số, dấu chấm, gạch ngang hoặc gạch dưới; không dấu cách.</p></div>
+  <div><label for="user-create-fullname">Họ tên</label><input id="user-create-fullname" class="form-control" autocomplete="off" maxlength="100" disabled></div>
+  <div><label for="user-create-email">Email</label><input id="user-create-email" type="email" class="form-control" autocomplete="off" maxlength="100" disabled></div>
+  <div><label for="user-create-password">Mật khẩu ban đầu</label><input id="user-create-password" type="password" class="form-control" autocomplete="new-password" maxlength="72" disabled><p class="muted">6 ký tự trở lên, tối đa 72 byte; mật khẩu được hash, không hiện lại sau lưu.</p></div>
+  <div><label for="user-create-confirmation">Nhập lại mật khẩu</label><input id="user-create-confirmation" type="password" class="form-control" autocomplete="new-password" maxlength="72" disabled></div>
+ </div>
+</fieldset>
+<input type="hidden" id="access-user-id"><label for="access-role">Vai trò IT</label><select class="form-select" id="access-role"><option value="admin_it">Admin IT</option><option value="system_manager">Quản lý hệ thống</option><option value="support_technician">Hỗ trợ kỹ thuật</option></select><label class="checkbox-label"><input type="checkbox" id="access-enabled"> Cho phép truy cập IT</label><fieldset><legend>Bộ phận phụ trách</legend><p class="muted">Admin IT có phạm vi toàn hệ thống. Các vai trò khác cần chọn ít nhất một bộ phận.</p><div id="scope-options" class="scope-options"></div></fieldset><div class="confirmation-actions"><button type="button" class="secondary-button" id="access-cancel">Hủy</button><button type="submit" class="primary-button" id="access-save">Lưu quyền truy cập</button></div></form><section id="permission-preview" class="permission-preview" aria-labelledby="permission-heading" hidden>
+ <h3 id="permission-heading">MOCK · Phân quyền theo chức năng</h3><p class="muted">A dùng 1–2–3; B dùng 4–5–6; C dùng 1–2–6. Chọn từng chức năng, không tạo thêm vai trò cho mỗi tổ hợp.</p>
+ <div class="permission-toolbar"><div><label for="permission-account">Tài khoản minh họa</label><select id="permission-account" class="form-select"><option value="a">MOCK · Tài khoản A</option><option value="b">MOCK · Tài khoản B</option><option value="c" selected>MOCK · Tài khoản C</option></select></div><button type="button" id="permission-reset" class="secondary-button">Khôi phục ví dụ</button></div>
+ <div id="permission-modules" class="permission-modules"></div>
+ <div class="permission-summary"><strong id="permission-count"></strong><ul id="permission-selection"></ul></div><p id="permission-preview-message" class="admin-message" role="status" aria-live="polite"></p>
+ <p class="muted">Bản xem trước chưa lưu vào server. Phạm vi bộ phận, ràng buộc trạng thái, xác thực lại và nhật ký vẫn cần kiểm phía server; tick ô không tự cấp quyền thật. Phụ thuộc giữa các quyền sẽ được kiểm ở bước BE được duyệt.</p>
+</section>
+</section>
+
+   <section id="audit-panel" class="admin-panel panel" hidden aria-labelledby="audit-title">
+ <div class="panel-heading"><div><h2 id="audit-title">Nhật ký thao tác</h2><p class="muted">Chọn thao tác, người thực hiện và khoảng thời gian cần tra cứu.</p></div></div>
+ <form id="audit-filters" class="audit-filters" role="search">
+  <div><label for="audit-action">Thao tác cần tìm</label><select id="audit-action" class="form-select"><option value="">Tất cả thao tác</option></select></div>
+  <div><label for="audit-user">Người thực hiện</label><select id="audit-user" class="form-select"><option value="">Tất cả mọi người</option></select></div><div class="audit-people-summary"><small id="audit-people-help" class="field-guidance">Chọn theo tên, không cần nhớ mã số.</small><button id="audit-people-more" class="audit-text-button" type="button" hidden>Tải thêm tài khoản</button></div>
+  <div><label for="audit-from">Từ ngày</label><input type="date" id="audit-from" class="form-control"></div>
+  <div><label for="audit-to">Đến ngày</label><input type="date" id="audit-to" class="form-control"></div>
+  <div class="audit-filter-actions"><button class="primary-button" type="submit">Tìm nhật ký</button><button id="audit-reset" class="secondary-button" type="button">Xóa bộ lọc</button></div>
+  <div class="audit-date-shortcuts" role="group" aria-label="Khoảng thời gian nhanh"><span>Chọn nhanh:</span><button type="button" class="secondary-button" data-audit-days="1">Hôm nay</button><button type="button" class="secondary-button" data-audit-days="7">7 ngày</button><button type="button" class="secondary-button" data-audit-days="30">30 ngày</button><button type="button" class="secondary-button" data-audit-days="0">Mọi thời điểm</button></div>
+ </form>
+ <p id="audit-message" class="admin-message" role="status" aria-live="polite"></p>
+ <div class="admin-table-wrap"><table class="asset-table audit-table"><caption class="visually-hidden">Sự kiện theo bộ lọc; thời gian Việt Nam</caption><thead><tr><th scope="col">Thời gian</th><th scope="col">Người thực hiện</th><th scope="col">Thao tác</th><th scope="col">Đối tượng</th><th scope="col">Nội dung thay đổi</th></tr></thead><tbody id="audit-rows"></tbody></table></div>
+ <div class="table-footer"><span id="audit-page-summary"></span><nav aria-label="Phân trang nhật ký" class="pagination-controls"><button class="secondary-button" type="button" id="audit-previous">Trước</button><button class="secondary-button" type="button" id="audit-next">Sau</button></nav></div>
+</section>
+
+   <section id="imports-panel" class="panel import-panel" aria-labelledby="import-title" hidden>
+ <div class="panel-heading"><div><h2 id="import-title">Chuẩn bị danh sách tài sản</h2><p class="muted" id="import-mode">MOCK · Chưa đọc Excel, upload hoặc ghi dữ liệu lên hệ thống.</p></div></div>
+ <p id="import-denied" class="admin-message" role="status" hidden>Vai trò Hỗ trợ kỹ thuật không có quyền import tài sản.</p>
+ <div id="import-workspace">
+ <div class="import-tabs" role="tablist" aria-label="Các bước import"><button type="button" id="import-guide-tab" role="tab" aria-selected="true" aria-controls="import-guide">Hướng dẫn &amp; file mẫu</button><button type="button" id="import-preview-tab" role="tab" aria-selected="false" aria-controls="import-preview" tabindex="-1">Nhập tài sản</button><button type="button" id="import-export-tab" role="tab" aria-selected="false" aria-controls="import-export" tabindex="-1">Xuất tài sản</button></div>
+ <section id="import-guide" class="import-step" role="tabpanel" aria-labelledby="import-guide-tab">
+  <h3>Các cột bắt buộc trong file Excel</h3><p class="muted">Dùng mã loại và mã bộ phận đã có trong hệ thống. Không nhập ID hoặc tạo danh mục mới từ file.</p>
+  <dl class="import-columns"><div><dt>asset_code</dt><dd>Mã thiết bị duy nhất</dd></div><div><dt>category_code</dt><dd>Mã loại tài sản</dd></div><div><dt>name</dt><dd>Tên tài sản</dd></div><div><dt>serial_no</dt><dd>Số seri</dd></div><div><dt>purchase_date</dt><dd>Ngày mua, định dạng yyyy-mm-dd</dd></div><div><dt>department_code</dt><dd>Mã bộ phận trong phạm vi được cấp</dd></div><div><dt>status</dt><dd>in_use, maintenance, broken hoặc retired</dd></div></dl>
+  <p class="muted">.xlsx tối đa 5 MB và 5.000 dòng. Giữ nguyên thứ tự cột trong mẫu. Bảy cột đầu bắt buộc; các cột sau là tùy chọn. Ngày dùng yyyy-mm-dd, giá dùng dấu chấm thập phân. Thanh lý cần status_reason và quyền Admin IT. Không dùng công thức, macro hoặc liên kết ngoài.</p>
+  <button type="button" id="import-template" class="secondary-button" disabled>Tải mẫu Excel — chưa kết nối</button>
+ </section>
+ <section id="import-preview" class="import-step" role="tabpanel" aria-labelledby="import-preview-tab" hidden>
+  <div class="import-file-card"><h3>1. Chọn file cần nhập</h3><p class="muted">Chỉ nhận .xlsx, tối đa 5 MB và 5.000 dòng. Chọn file chưa nhập tài sản. Bấm Kiểm tra sẽ tải file lên và tạo lô tạm; chỉ nhập tài sản sau khi xác nhận.</p><label for="import-file">File Excel trên máy của bạn</label><input type="file" id="import-file" class="form-control" accept=".xlsx" aria-describedby="import-file-status"><p id="import-file-status" class="muted" role="status">Chưa chọn file. File không được tải lên hoặc đọc nội dung trong bản xem thử.</p><div class="import-action-row"><button type="button" id="import-upload" class="primary-button" hidden disabled>Kiểm tra &amp; xem trước file</button><button type="button" id="import-clear" class="secondary-button" disabled>Bỏ file đã chọn</button></div></div>
+  <div class="import-demo-controls"><div><label for="import-scenario">Kịch bản minh họa</label><select id="import-scenario" class="form-select"><option value="valid">Dữ liệu hợp lệ</option><option value="errors">Có lỗi từng dòng</option><option value="empty">Không có dữ liệu</option><option value="failure">Lỗi tải bản xem trước</option></select></div><button type="button" class="secondary-button" id="import-demo">Xem kịch bản MOCK</button></div>
+  <p id="import-summary" role="status" aria-live="polite" tabindex="-1">Chưa có bản xem trước. Kịch bản MOCK không được tính từ file bạn chọn.</p>
+  <div id="import-review" hidden><h3>2. Kiểm tra kết quả trước khi nhập</h3><dl class="import-review-totals"><div><dt>Tổng số dòng</dt><dd id="import-total">—</dd></div><div><dt>Hợp lệ</dt><dd id="import-valid">—</dd></div><div><dt>Cần sửa</dt><dd id="import-invalid">—</dd></div></dl><p id="import-review-help" class="import-review-help" role="status"></p><p id="import-code-help" class="muted" hidden>Nếu lỗi mã loại/bộ phận: kiểm tra category_code và department_code trong Excel. Dùng mã đang hoạt động trong hệ thống, không dùng ID hoặc tên hiển thị. Bộ phận phải nằm trong phạm vi được cấp.</p><p class="muted">Bảng chỉ hiển thị một trang kết quả. Xác nhận sẽ nhập toàn bộ lô, không chỉ các dòng đang nhìn thấy.</p>
+  <div class="admin-table-wrap"><table class="asset-table import-table"><caption class="visually-hidden">Các dòng minh họa, không phải dữ liệu file đã chọn</caption><thead><tr><th scope="col">Dòng Excel</th><th scope="col">Mã tài sản</th><th scope="col">Tên tài sản</th><th scope="col">Kết quả minh họa</th></tr></thead><tbody id="import-rows"></tbody></table></div>
+  <div class="table-footer"><span id="import-page-summary">Chưa có dòng minh họa</span><nav class="pagination-controls" aria-label="Phân trang bản xem trước"><button type="button" class="secondary-button" id="import-previous" disabled>Trước</button><button type="button" class="secondary-button" id="import-next" disabled>Sau</button></nav></div>
+  <h3>3. Xác nhận nhập cả lô</h3><p class="muted" id="import-confirm-help">Chỉ có thể xác nhận ghi khi backend đã kiểm file, quyền và trùng mã. Bản hiện tại không có thao tác ghi thật.</p><div class="import-action-row"><button type="button" id="import-confirm" class="primary-button" disabled>Xác nhận ghi DB — chưa kết nối</button><button type="button" id="import-errors" class="secondary-button" disabled>Tải Excel lỗi — chưa kết nối</button><button type="button" id="import-check" class="secondary-button" hidden disabled>Kiểm tra trạng thái lô</button></div></div>
+ </section>
+ <section id="import-export" class="import-step" role="tabpanel" aria-labelledby="import-export-tab" hidden>
+  <h3>Xuất tài sản theo bộ lọc</h3><p class="muted" id="import-export-help">Bản xuất thật cần áp dụng quyền và bộ lọc tại server. Các lựa chọn dưới đây chỉ minh họa, chưa tạo file.</p>
+  <label for="import-export-status">Trạng thái tài sản</label><select id="import-export-status" class="form-select"><option value="">Tất cả trạng thái</option><option value="in_use">Đang sử dụng</option><option value="maintenance">Bảo trì</option><option value="broken">Hỏng</option><option value="retired">Thanh lý</option></select>
+  <p class="muted">Tìm kiếm, loại, bộ phận, năm mua và bảo hành dùng bộ lọc hiện tại của danh sách tài sản; trạng thái dùng lựa chọn bên trên. Tối đa 5.000 tài sản mỗi file. Server kiểm lại quyền và bộ lọc.</p><button type="button" id="import-export-download" class="secondary-button" disabled>Xuất Excel — chưa kết nối</button>
+ </section></div>
+</section>
+
+   <section id="assignments-panel" class="panel" aria-labelledby="assignment-title" hidden>
+ <div class="panel-heading"><div><h2 id="assignment-title">Giao thiết bị &amp; thu hồi</h2><p class="muted" id="assignment-mode">MOCK · Chỉ xem trước với dữ liệu giả. Chưa ghi phân bổ, xác nhận hoặc tạo PDF.</p></div></div>
+ <div id="assignment-live" class="import-step" hidden>
+  <p id="handover-message" class="admin-message" role="status" tabindex="-1"></p>
+  <div class="assignment-controls handover-picker"><div><label for="handover-asset">Chọn thiết bị theo tên</label><select id="handover-asset" class="form-select" aria-describedby="handover-picker-help"></select></div><p class="muted" id="handover-picker-help">Danh sách tự tải khi mở trang. Bấm mũi tên để chọn mã và tên máy; dùng Trước/Sau để xem thêm. Chưa chọn thì chưa mở hồ sơ.</p><button type="button" class="secondary-button" id="handover-browse">Tải lại danh sách</button><button type="button" class="secondary-button" id="handover-reload">Tải lại hồ sơ</button></div>
+  <div class="table-footer"><span id="handover-assets-page"></span><button type="button" class="secondary-button" id="handover-assets-previous">Trước</button><button type="button" class="secondary-button" id="handover-assets-next">Sau</button></div>
+  <form id="handover-search-form" class="assignment-controls"><div><label for="handover-search">Tìm nhanh (không bắt buộc)</label><input id="handover-search" class="form-control" maxlength="100" placeholder="Lọc theo mã, tên hoặc số seri…"></div><button type="submit" class="secondary-button">Tìm thiết bị</button></form>
+  <section id="handover-record" hidden>
+   <dl class="detail-grid" id="handover-details"></dl><p id="handover-eligible" class="muted"></p>
+   <form id="handover-create" hidden>
+    <h3>Giao thiết bị</h3><div class="assignment-controls"><div><label for="handover-target-type">Bàn giao cho</label><select id="handover-target-type" class="form-select"><option value="user">Nhân viên</option><option value="department">Bộ phận</option></select></div><div id="handover-user-search-group"><label for="handover-user-search">Tìm người nhận theo tên hoặc tài khoản</label><input id="handover-user-search" class="form-control" maxlength="100"><button type="button" id="handover-user-find" class="secondary-button">Tìm người nhận</button></div></div>
+    <div class="assignment-controls"><div><label for="handover-target">Người/bộ phận nhận</label><select id="handover-target" class="form-select" required></select><div class="pagination-controls" id="handover-user-pages"><button type="button" id="handover-user-previous" class="secondary-button">Trước</button><span id="handover-user-page"></span><button type="button" id="handover-user-next" class="secondary-button">Sau</button></div></div><div><label for="handover-due">Hạn thu hồi (không bắt buộc)</label><input type="date" id="handover-due" class="form-control"></div></div>
+    <label for="handover-create-note">Ghi chú bàn giao</label><textarea id="handover-create-note" class="form-control" maxlength="4000" rows="3"></textarea><button type="submit" class="primary-button" id="handover-assign">Xác nhận giao thiết bị</button>
+   </form>
+   <section id="handover-active" hidden><h3>Lượt bàn giao đang mở</h3><p id="handover-active-text"></p><p id="handover-ack-help" class="muted"></p><button type="button" id="handover-acknowledge" class="secondary-button" hidden>Xác nhận tôi đã nhận thiết bị</button>
+    <form id="handover-return-form"><label for="handover-return-note">Lý do/tình trạng khi thu hồi</label><textarea id="handover-return-note" class="form-control" maxlength="4000" rows="3" required></textarea><button type="submit" id="handover-return" class="primary-button">Xác nhận thu hồi thiết bị</button></form>
+   </section>
+   <h3>Lịch sử phân bổ</h3><div id="handover-history"></div><div class="table-footer"><span id="handover-history-page"></span><button type="button" class="secondary-button" id="handover-history-previous">Trước</button><button type="button" class="secondary-button" id="handover-history-next">Sau</button></div>
+   <p class="muted" id="handover-pdf-help">Chọn lượt bàn giao trong lịch sử để tải biên bản PDF. Bàn giao cho bộ phận hoặc nhân viên không có quyền ITA chưa có xác nhận điện tử.</p><button type="button" class="secondary-button" id="handover-pdf" disabled>Tải PDF lượt đang mở</button>
+  </section>
+ </div>
+ <div class="import-step">
+  <div class="assignment-controls"><div><label for="assignment-scenario">Tình huống xem thử</label><select id="assignment-scenario" class="form-select"><option value="normal">Thiết bị và lịch sử minh họa</option><option value="empty">Chưa có thiết bị</option><option value="failure">Không tải được dữ liệu</option></select></div><button type="button" class="secondary-button" id="assignment-retry" hidden>Thử lại dữ liệu MOCK</button></div>
+  <p id="assignment-message" role="status" aria-live="polite">Đang tải dữ liệu minh họa…</p>
+  <div id="assignment-workspace" hidden>
+   <div class="assignment-controls"><div><label for="assignment-device">Thiết bị minh họa</label><select id="assignment-device" class="form-select"></select></div><div><label for="assignment-recipient">Hình thức nhận bàn giao</label><select id="assignment-recipient" class="form-select"><option value="employee">Nhân viên minh họa · Bộ phận IT</option><option value="department">Bộ phận IT minh họa</option></select></div></div>
+   <dl class="detail-grid" id="assignment-details"></dl>
+   <p id="assignment-eligibility" class="admin-message" role="status"></p>
+   <button type="button" class="secondary-button" id="assignment-preview">Xem nội dung bàn giao MOCK</button>
+   <section id="assignment-draft" hidden aria-labelledby="assignment-draft-title"><h3 id="assignment-draft-title">Bản xem trước bàn giao</h3><p id="assignment-draft-content"></p><p class="muted">Số biên bản, người lập, ngày giao và chữ ký sẽ lấy từ dữ liệu được backend xác thực. Chưa phát hành biên bản.</p><button type="button" class="primary-button" disabled>Lưu bàn giao — chờ kết nối</button> <button type="button" class="secondary-button" disabled>Tải PDF — chờ kết nối</button></section>
+   <h3>Lịch sử phân bổ minh họa</h3><div id="assignment-history"></div>
+   <p id="assignment-return-help" class="muted"></p><button type="button" class="secondary-button" disabled>Thu hồi thiết bị — chờ kết nối</button> <button type="button" class="secondary-button" disabled>Xác nhận đã nhận — chờ kết nối</button>
+  </div>
+ </div>
+</section>
+
+   <section id="licenses-panel" class="panel" aria-labelledby="license-title" hidden>
+ <div class="panel-heading"><div><h2 id="license-title">Phần mềm &amp; giấy phép</h2><p class="muted">Theo dõi thời hạn, số chỗ và lịch sử cấp phát. Key luôn được che khi tra cứu.</p></div><button id="license-new" type="button" class="primary-button" hidden>Thêm giấy phép</button></div>
+ <p id="license-message" class="admin-message" role="status" tabindex="-1"></p>
+ <div id="license-live" hidden>
+  <form id="license-search-form" class="assignment-controls"><div><label for="license-search">Tên phần mềm</label><input id="license-search" maxlength="100" class="form-control" type="search"></div><button class="secondary-button" type="submit">Tìm giấy phép</button></form>
+  <div class="table-scroll"><table class="license-table"><caption class="visually-hidden">Danh sách giấy phép trong hệ thống</caption><thead><tr><th>Phần mềm</th><th>Số chỗ đã cấp</th><th>Hết hạn</th><th>Cảnh báo</th><th>Thao tác</th></tr></thead><tbody id="license-rows"></tbody></table></div>
+  <div class="table-footer"><span id="license-page"></span><button id="license-prev" type="button" class="secondary-button">Trước</button><button id="license-next" type="button" class="secondary-button">Sau</button></div>
+  <section id="license-record" hidden>
+   <h3 id="license-record-title">Chi tiết giấy phép</h3><dl id="license-details" class="detail-grid"></dl>
+   <p class="muted">Giấy phép dùng chung toàn hệ thống. Chỉ Admin IT sửa danh mục và key; Quản lý hệ thống cấp theo máy/bộ phận phụ trách. Cấp theo người cần Admin IT xác minh.</p>
+   <form id="license-editor" hidden>
+    <h3>Thông tin giấy phép</h3><div class="license-fields">
+     <div><label for="license-name">Tên phần mềm</label><input id="license-name" class="form-control" required maxlength="200"></div>
+     <div><label for="license-vendor">Nhà cung cấp</label><input id="license-vendor" class="form-control" maxlength="200"></div>
+     <div><label for="license-type">Hình thức</label><select id="license-type" class="form-select"><option value="per_device">Theo máy</option><option value="per_user">Theo người</option><option value="per_department">Theo bộ phận</option></select></div>
+     <div><label for="license-seats">Tổng số chỗ</label><input id="license-seats" class="form-control" type="number" min="1" max="1000000" required></div>
+     <div><label for="license-start">Ngày bắt đầu</label><input id="license-start" class="form-control" type="date"></div>
+     <div><label for="license-expire">Ngày hết hạn</label><input id="license-expire" class="form-control" type="date"></div>
+     <div><label for="license-cost">Chi phí (VND)</label><input id="license-cost" class="form-control" type="number" min="0" step="0.01"></div>
+     <div><label for="license-status">Trạng thái</label><select id="license-status" class="form-select"><option value="active">Đang sử dụng</option><option value="inactive">Ngừng sử dụng</option></select></div>
+     <div><label for="license-key-input">Key mới (để trống giữ key cũ)</label><input id="license-key-input" class="form-control" type="password" autocomplete="off" maxlength="4000"></div>
+    </div>
+    <div class="license-override"><label><input id="license-save-over" type="checkbox"> Xác nhận giảm số chỗ xuống dưới số đã cấp</label><label for="license-save-reason">Lý do vượt mức (không nhập key)</label><textarea id="license-save-reason" class="form-control" maxlength="1000"></textarea></div>
+    <button type="submit" class="primary-button">Lưu giấy phép</button>
+   </form>
+   <form id="license-allocate"><h3>Cấp phát một chỗ</h3><p id="license-target-help" class="muted"></p><div class="assignment-controls"><div><label for="license-target">ID máy / tài khoản / bộ phận theo hình thức</label><input id="license-target" class="form-control" type="number" min="1" required></div><button type="submit" class="primary-button">Cấp phát</button></div>
+    <div id="license-allocate-override" class="license-override" hidden><label><input id="license-allocate-over" type="checkbox"> Admin IT xác nhận cấp vượt mức</label><label for="license-allocate-reason">Lý do vượt mức (không nhập key)</label><textarea id="license-allocate-reason" class="form-control" maxlength="1000"></textarea></div>
+   </form>
+   <form id="license-reveal" autocomplete="off" hidden><h3>Xem key đầy đủ</h3><p class="muted">Tối đa 5 lần trong 15 phút. Key tự ẩn sau 10 giây hoặc khi rời trang.</p><div class="assignment-controls"><div><label for="license-password">Nhập lại mật khẩu Admin IT</label><input id="license-password" class="form-control" type="password" autocomplete="current-password" required maxlength="1024"></div><button type="submit" class="secondary-button">Xác nhận &amp; xem key</button><button id="license-hide-key" type="button" class="secondary-button">Ẩn ngay</button></div><output id="license-key-output" class="license-key" hidden aria-live="polite"></output></form>
+   <h3>Lịch sử cấp phát trong phạm vi</h3><div class="table-scroll"><table class="license-table"><thead><tr><th>Đích cấp phát</th><th>Ngày cấp (UTC)</th><th>Thu hồi (UTC)</th><th>Thao tác</th></tr></thead><tbody id="license-allocations"></tbody></table></div>
+   <div class="table-footer"><span id="license-history-page"></span><button id="license-history-prev" type="button" class="secondary-button">Trước</button><button id="license-history-next" type="button" class="secondary-button">Sau</button></div>
+  </section>
+ </div>
+</section>
+
+   <section id="tickets-panel" class="panel ticket-workspace" aria-labelledby="ticket-title" hidden>
+ <div class="panel-heading ticket-heading"><div><h2 id="ticket-title">Danh sách phiếu</h2><p class="muted">Theo dõi sửa chữa và bảo trì định kỳ trong phạm vi phụ trách.</p></div><a class="secondary-button ticket-create-link" href="#ticket-create-section"><svg class="icon" aria-hidden="true"><use href="#ita-icon-wrench"></use></svg>Tạo phiếu mới</a></div>
+ <div class="ticket-body">
+ <div id="ticket-feedback" class="ticket-feedback" hidden><svg id="ticket-feedback-icon" class="icon" aria-hidden="true"><use href="#ita-icon-check"></use></svg><p id="ticket-message" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p><button id="ticket-retry" type="button" class="secondary-button" hidden>Tải lại dữ liệu</button><button id="ticket-dismiss" type="button" class="icon-button" aria-label="Đóng thông báo"><svg class="icon" aria-hidden="true"><use href="#ita-icon-close"></use></svg></button></div>
+ <div id="ticket-live" hidden>
+  <form id="ticket-filter" class="assignment-controls ticket-filters"><div><label for="ticket-filter-asset">ID thiết bị</label><input id="ticket-filter-asset" class="form-control" type="number" min="1" placeholder="Tất cả thiết bị trong phạm vi"></div><div><label for="ticket-filter-status">Trạng thái phiếu</label><select id="ticket-filter-status" class="form-select"><option value="">Tất cả trạng thái</option><option value="pending">Đang chờ xử lý</option><option value="resolved">Đã hoàn tất</option><option value="failed">Chưa khắc phục</option></select></div><button class="secondary-button" type="submit"><svg class="icon" aria-hidden="true"><use href="#ita-icon-search"></use></svg>Tải danh sách</button></form>
+  <div class="table-scroll"><table class="license-table ticket-table"><caption class="visually-hidden">Phiếu bảo trì và sửa chữa trong phạm vi truy cập</caption><thead><tr><th scope="col">Phiếu / Thiết bị</th><th scope="col">Loại / Mức độ</th><th scope="col">Trạng thái</th><th scope="col">Chi phí (VND)</th><th scope="col"><span class="visually-hidden">Thao tác</span></th></tr></thead><tbody id="ticket-rows"></tbody></table></div>
+  <div class="table-footer ticket-pagination"><span id="ticket-page"></span><div><button id="ticket-prev" type="button" class="secondary-button" aria-label="Trang phiếu trước">Trước</button><button id="ticket-next" type="button" class="secondary-button" aria-label="Trang phiếu sau">Sau</button></div></div>
+  <details id="ticket-create-section" class="ticket-create-section"><summary>Tạo phiếu mới<span class="muted">Ghi nhận sự cố hoặc lên phiếu bảo trì định kỳ</span></summary><form id="ticket-create">
+   <details id="ticket-picker" class="ticket-picker" open><summary>Chọn thiết bị</summary><div class="ticket-picker-search"><div><label for="ticket-asset-search">Mã, tên hoặc số seri thiết bị</label><input id="ticket-asset-search" class="form-control" type="search" maxlength="100" placeholder="Gõ mã, tên hoặc số seri để lọc…" autocomplete="off" aria-describedby="ticket-picker-help"></div><button id="ticket-asset-find" type="button" class="secondary-button">Tìm thiết bị</button><button id="ticket-show-all" type="button" class="secondary-button">Tất cả thiết bị</button></div><p id="ticket-picker-help" class="muted">Chọn trực tiếp trong danh sách hoặc gõ từ khóa để tự lọc theo mã, tên, số seri. Xóa từ khóa để xem lại tất cả thiết bị trong phạm vi.</p><p id="ticket-picker-status" class="muted" role="status" aria-live="polite"></p><ul id="ticket-picker-results" class="ticket-picker-results"></ul><div id="ticket-picker-pagination" class="ticket-tech-pagination" hidden><button id="ticket-picker-prev" type="button" class="secondary-button">Thiết bị trước</button><span id="ticket-picker-page" class="muted"></span><button id="ticket-picker-next" type="button" class="secondary-button">Thiết bị sau</button></div></details>
+   <input id="ticket-asset" type="hidden" value="" autocomplete="off">
+   <div id="ticket-selected-asset" class="ticket-selected-asset" hidden><div role="status" aria-live="polite"><strong id="ticket-selected-identity"></strong><span id="ticket-selected-state" class="muted"></span></div><button id="ticket-change-asset" type="button" class="secondary-button">Đổi thiết bị</button></div>
+   <div class="ticket-fields ticket-create-fields"><div><label for="ticket-type">Loại phiếu</label><select id="ticket-type" class="form-select"><option value="repair">Sửa chữa</option><option value="periodic">Bảo trì định kỳ</option></select></div><div><label for="ticket-severity">Mức độ ưu tiên</label><select id="ticket-severity" class="form-select"><option value="low">Thấp</option><option value="medium" selected>Vừa</option><option value="high">Cao</option><option value="critical">Nghiêm trọng</option></select></div></div>
+   <label for="ticket-issue">Sự cố / Nội dung bảo trì <span class="muted">(bắt buộc)</span></label><textarea id="ticket-issue" class="form-control" required maxlength="4000" rows="3" placeholder="Mô tả hiện trạng và nội dung cần xử lý…"></textarea><div class="ticket-form-footer"><p class="muted" id="ticket-create-consequence">Thiết bị sẽ chuyển sang trạng thái bảo trì khi tạo phiếu.</p><button id="ticket-create-submit" type="submit" class="primary-button" aria-describedby="ticket-create-consequence" disabled>Tạo phiếu</button></div>
+  </form></details>
+  <section id="ticket-record" class="ticket-record" tabindex="-1" aria-labelledby="ticket-record-title" hidden>
+   <header class="ticket-record-heading"><div><h3 id="ticket-record-title">Chi tiết phiếu</h3><p class="muted">Thông tin và tiến trình xử lý</p></div><button id="ticket-close-record" class="secondary-button" type="button">Đóng chi tiết</button></header>
+   <p id="ticket-ready-badge" class="ticket-ready-notice" hidden><svg class="icon" aria-hidden="true"><use href="#ita-icon-warning"></use></svg>Chờ Admin xác nhận sẵn sàng — phiếu đã hoàn tất, thiết bị chưa phân bổ.</p>
+   <div class="ticket-record-layout"><div class="ticket-summary"><dl id="ticket-details" class="detail-grid"></dl></div><div class="ticket-actions">
+    <form id="ticket-assign" hidden><h3>Người phụ trách</h3><div class="assignment-controls"><div><label for="ticket-technician">Kỹ thuật viên có quyền với thiết bị</label><select id="ticket-technician" class="form-select" required></select></div></div><div class="ticket-tech-pagination"><button id="ticket-tech-prev" type="button" class="secondary-button" aria-label="Trang kỹ thuật viên trước">Trước</button><span id="ticket-tech-page" class="muted"></span><button id="ticket-tech-next" type="button" class="secondary-button" aria-label="Trang kỹ thuật viên sau">Sau</button></div><label for="ticket-assign-note">Lý do gán / gán lại <span class="muted">(bắt buộc)</span></label><textarea id="ticket-assign-note" class="form-control" required maxlength="4000" rows="2"></textarea><button type="submit" class="secondary-button">Lưu người xử lý</button></form>
+    <form id="ticket-transition" hidden><h3>Xử lý phiếu</h3><div class="ticket-fields"><div><label for="ticket-to-status">Kết quả xử lý</label><select id="ticket-to-status" class="form-select"></select></div><div><label for="ticket-handled">Ngày xử lý (giờ Việt Nam)</label><input id="ticket-handled" class="form-control" type="date"></div><div><label for="ticket-cost">Tổng chi phí (VND)</label><input id="ticket-cost" class="form-control" inputmode="decimal" required></div></div><label for="ticket-resolution">Kết quả / Lý do mở lại <span class="muted">(bắt buộc)</span></label><textarea id="ticket-resolution" class="form-control" required maxlength="4000" rows="3"></textarea><button type="submit" class="primary-button">Cập nhật trạng thái</button></form>
+    <form id="ticket-ready" hidden><h3>Xác nhận thiết bị sẵn sàng</h3><p class="muted">Dành cho Admin IT sau khi kiểm tra thiết bị đã hoàn tất bảo trì.</p><label for="ticket-ready-reason">Kết quả kiểm tra / Lý do <span class="muted">(bắt buộc)</span></label><textarea id="ticket-ready-reason" class="form-control" required maxlength="4000" rows="3"></textarea><button type="submit" class="primary-button">Xác nhận sẵn sàng</button></form>
+    <form id="ticket-cost-form" hidden><h3>Điều chỉnh chi phí</h3><p class="muted">Chỉ Admin IT được sửa chi phí phiếu đã đóng. Mọi điều chỉnh đều được ghi nhật ký.</p><label for="ticket-correct-cost">Chi phí đúng (VND)</label><input id="ticket-correct-cost" class="form-control" inputmode="decimal" required><label for="ticket-cost-reason">Lý do điều chỉnh <span class="muted">(bắt buộc)</span></label><textarea id="ticket-cost-reason" class="form-control" required maxlength="4000" rows="2"></textarea><button type="submit" class="secondary-button">Lưu chi phí &amp; nhật ký</button></form>
+   </div></div>
+   <section class="ticket-timeline" aria-labelledby="ticket-history-title"><h3 id="ticket-history-title">Lịch sử xử lý</h3><p class="muted">Chuyển trạng thái, phân công và điều chỉnh chi phí · giờ Việt Nam</p><div id="ticket-history"></div><div class="table-footer ticket-pagination"><span id="ticket-history-page"></span><div><button id="ticket-history-prev" type="button" class="secondary-button">Trước</button><button id="ticket-history-next" type="button" class="secondary-button">Sau</button></div></div></section>
+  </section>
+  <section class="ticket-report" aria-labelledby="ticket-report-title"><div class="ticket-report-heading"><div><h3 id="ticket-report-title">Thống kê bảo trì &amp; sửa chữa</h3><p class="muted">Theo năm mở phiếu và thiết bị ở bộ lọc. Mỗi phiếu chỉ tính một lần.</p></div><form id="ticket-stat-form" class="assignment-controls"><div><label for="ticket-year">Năm mở phiếu (giờ Việt Nam)</label><input id="ticket-year" class="form-control" type="number" min="2000" max="2199" required></div><button type="submit" class="secondary-button">Xem thống kê</button></form></div><div id="ticket-statistics"><p class="ticket-report-empty muted">Chọn năm và xem thống kê để đối chiếu số phiếu, trạng thái và chi phí.</p></div><p id="ticket-stat-summary" role="status" hidden></p><nav id="ticket-stat-pagination" class="ticket-pagination" aria-label="Ph&#226;n trang th&#7889;ng k&#234;" hidden><button id="ticket-stat-prev" type="button" class="secondary-button">Tr&#432;&#7899;c</button><span id="ticket-stat-page" aria-live="polite"></span><button id="ticket-stat-next" type="button" class="secondary-button">Sau</button></nav></section>
+ </div></div>
+</section>
+
+   <section
+  id="lifecycle-panel"
+  class="panel lifecycle-panel"
+  aria-labelledby="lifecycle-heading"
+  hidden
+>
+  <div class="panel-heading lifecycle-heading">
+    <div>
+      <h2 id="lifecycle-heading">Đánh giá thiết bị</h2>
+      <p id="lifecycle-window" class="muted"></p>
+    </div>
+
+    <span id="lifecycle-mode" class="lifecycle-mode">
+      MOCK · Dữ liệu minh họa
+    </span>
+  </div>
+
+  <div class="lifecycle-body">
+    <div class="lifecycle-feedback">
+      <p id="lifecycle-message" role="status" aria-live="polite"></p>
+
+      <button
+        id="lifecycle-retry"
+        class="secondary-button"
+        type="button"
+        hidden
+      >
+        Tải lại dữ liệu
+      </button>
+    </div>
+
+    <div id="lifecycle-content" hidden>
+      <dl
+        id="lifecycle-summary"
+        class="lifecycle-summary"
+        aria-label="Tổng quan trong bộ lọc"
+        data-scroll-reveal
+      ></dl>
+
+      <form
+        id="lifecycle-filters"
+        class="lifecycle-filters"
+        role="search"
+      >
+        <div class="lifecycle-search-field">
+          <label for="lifecycle-search">Mã hoặc tên thiết bị</label>
+          <input
+            id="lifecycle-search"
+            class="form-control"
+            type="search"
+            maxlength="100"
+            placeholder="Tìm thiết bị…"
+          >
+        </div>
+
+        <div>
+          <label for="lifecycle-tier">Đánh giá</label>
+          <select id="lifecycle-tier" class="form-select">
+            <option value="">Tất cả đánh giá</option>
+            <option value="replace">Đề xuất thay thế</option>
+            <option value="watch">Theo dõi</option>
+            <option value="normal">Bình thường</option>
+            <option value="missing">Chưa đủ dữ liệu</option>
+          </select>
+        </div>
+
+        <button class="secondary-button" type="submit">
+          Áp dụng
+        </button>
+
+        <button
+          id="lifecycle-clear"
+          class="secondary-button lifecycle-clear"
+          type="button"
+        >
+          Xóa bộ lọc
+        </button>
+
+        <section
+          id="lifecycle-more-filters"
+          class="lifecycle-more-filters"
+        >
+          <h3 tabindex="-1">
+            Bộ phận &amp; loại thiết bị<span
+              id="lifecycle-filter-count"
+              class="muted"
+            ></span>
+          </h3>
+
+          <div class="lifecycle-filter-extras">
+            <div>
+              <label for="lifecycle-department">Bộ phận</label>
+              <select id="lifecycle-department" class="form-select">
+                <option value="">Tất cả bộ phận</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="lifecycle-category">Loại thiết bị</label>
+              <select id="lifecycle-category" class="form-select">
+                <option value="">Tất cả loại</option>
+              </select>
+            </div>
+
+            <p class="muted">
+              Các bộ lọc đều không bắt buộc. Chọn riêng một tiêu chí hoặc kết hợp,
+              rồi bấm Áp dụng.
+            </p>
+          </div>
+        </section>
+      </form>
+
+      <div class="lifecycle-list-note">
+        <p>
+          Ưu tiên theo điểm gốc giảm dần. Chọn <strong>Xem lý do</strong>
+          để đối chiếu đánh giá.
+        </p>
+
+        <p id="lifecycle-defaults" hidden>
+          Đang dùng giá trị mặc định.
+          <button
+            id="lifecycle-show-method"
+            type="button"
+            class="lifecycle-text-button"
+          >
+            Xem cách tính
+          </button>
+        </p>
+      </div>
+
+      <div class="table-scroll">
+        <table class="lifecycle-table lifecycle-device-table">
+          <caption class="visually-hidden">
+            Đánh giá thiết bị theo điểm thay thế, sắp xếp theo điểm gốc giảm dần.
+          </caption>
+
+          <thead>
+            <tr>
+              <th scope="col">Thiết bị</th>
+              <th scope="col">Điểm thay thế</th>
+              <th scope="col">Đánh giá</th>
+              <th scope="col">Tuổi / Tuổi thọ</th>
+              <th scope="col">Sửa chữa 12 tháng</th>
+              <th scope="col">
+                <span class="visually-hidden">Thao tác</span>
+              </th>
+            </tr>
+          </thead>
+
+          <tbody id="lifecycle-rows"></tbody>
+        </table>
+      </div>
+
+      <div class="lifecycle-pagination">
+        <span id="lifecycle-page"></span>
+
+        <div>
+          <button
+            id="lifecycle-prev"
+            class="secondary-button"
+            type="button"
+          >
+            Trước
+          </button>
+
+          <button
+            id="lifecycle-next"
+            class="secondary-button"
+            type="button"
+          >
+            Sau
+          </button>
+        </div>
+      </div>
+
+      <p id="lifecycle-scale" class="lifecycle-scale muted"></p>
+
+      <section
+        id="lifecycle-detail"
+        class="lifecycle-detail"
+        tabindex="-1"
+        aria-labelledby="lifecycle-detail-title"
+        hidden
+      >
+        <header>
+          <div>
+            <h3 id="lifecycle-detail-title">Giải thích điểm</h3>
+            <p id="lifecycle-detail-name" class="muted"></p>
+          </div>
+
+          <button
+            id="lifecycle-detail-close"
+            class="secondary-button"
+            type="button"
+          >
+            Đóng chi tiết
+          </button>
+        </header>
+
+        <div class="lifecycle-detail-overview">
+          <div class="lifecycle-total">
+            <p class="lifecycle-total-label">Tổng điểm thay thế</p>
+            <p id="lifecycle-detail-score"></p>
+          </div>
+
+          <p id="lifecycle-detail-status"></p>
+        </div>
+
+        <div
+          id="lifecycle-detail-parts"
+          class="lifecycle-detail-parts"
+        ></div>
+
+        <section class="lifecycle-detail-source">
+          <h4 tabindex="-1">Dữ liệu đối chiếu &amp; điểm gốc</h4>
+          <dl id="lifecycle-detail-values"></dl>
+        </section>
+
+        <p class="muted">
+          Điểm hiển thị làm tròn 3 chữ số. Phân loại theo điểm gốc; đề xuất
+          không tự thực hiện thanh lý hoặc mua thay thế.
+        </p>
+      </section>
+
+      <section
+        class="lifecycle-groups"
+        aria-labelledby="lifecycle-group-heading"
+      >
+        <div class="lifecycle-groups-heading">
+          <div>
+            <h3 id="lifecycle-group-heading">So sánh theo nhóm</h3>
+            <p class="muted">
+              Tuổi sử dụng và tỷ lệ thiết bị có sửa chữa trong cùng phạm vi lọc.
+            </p>
+          </div>
+
+          <div
+            class="lifecycle-group-switch"
+            role="group"
+            aria-label="Nhóm thống kê"
+          >
+            <button
+              type="button"
+              class="secondary-button"
+              data-lifecycle-group="category"
+              aria-pressed="true"
+            >
+              Loại thiết bị
+            </button>
+
+            <button
+              type="button"
+              class="secondary-button"
+              data-lifecycle-group="department"
+              aria-pressed="false"
+            >
+              Bộ phận
+            </button>
+          </div>
+        </div>
+
+        <div id="lifecycle-group-tables"></div>
+
+        <nav
+          class="lifecycle-pagination"
+          aria-label="Ph&#226;n trang nh&#243;m v&#242;ng &#273;&#7901;i"
+        >
+          <span id="lifecycle-group-page" aria-live="polite"></span>
+
+          <div>
+            <button
+              id="lifecycle-group-prev"
+              class="secondary-button"
+              type="button"
+              disabled
+            >
+              Tr&#432;&#7899;c
+            </button>
+
+            <button
+              id="lifecycle-group-next"
+              class="secondary-button"
+              type="button"
+              disabled
+            >
+              Sau
+            </button>
+          </div>
+        </nav>
+
+        <p class="lifecycle-group-help muted">
+          Tỷ lệ lỗi = thiết bị có ít nhất một phiếu sửa chữa / tổng thiết bị.
+          Tuổi trung bình chỉ tính hồ sơ có ngày mua hợp lệ.
+        </p>
+      </section>
+
+      <section id="lifecycle-method" class="lifecycle-method">
+        <h3 tabindex="-1">Cách tính &amp; phạm vi dữ liệu</h3>
+        <p id="lifecycle-cohort"></p>
+
+        <p>
+          Điểm = trọng số tuổi × tỷ lệ tuổi/tuổi thọ
+          + trọng số sửa chữa × min(số phiếu/3, 1)
+          + trọng số chi phí × (đang hỏng ? 1 : min(chi phí sửa/giá mua, 1)).
+        </p>
+
+        <p id="lifecycle-config-values"></p>
+
+        <p>
+          Phiếu sửa chữa đếm theo ngày mở trong 12 tháng, gồm mọi trạng thái;
+          mở lại vẫn là một phiếu. Chi phí là giá trị hiện tại, có thể thay đổi
+          khi điều chỉnh phiếu. Không gồm thiết bị đã thanh lý, xóa mềm hoặc
+          phần mềm. Hồ sơ thiếu dữ liệu không được gán điểm bằng 0.
+        </p>
+      </section>
+    </div>
+  </div>
+</section>
+   <section id="forecast-panel" class="panel forecast-panel" aria-labelledby="forecast-heading" hidden>
+ <div class="panel-heading"><div><h2 id="forecast-heading">Dự toán ngân sách CNTT</h2><p>Ba thành phần rõ ràng, dự phòng 10%. Kế hoạch đã lưu giữ nguyên số liệu tại thời điểm lưu.</p></div><span id="forecast-mode">MOCK · Dữ liệu minh họa</span></div>
+ <div class="forecast-body">
+  <p id="forecast-message" role="status" aria-live="polite"></p><button type="button" id="forecast-retry" class="secondary-button" hidden>Tải lại dữ liệu</button>
+  <form id="forecast-filters" class="forecast-form"><div><label for="forecast-year">Năm ngân sách</label><input id="forecast-year" class="form-control" type="number" min="2026" max="2200" required></div><div><label for="forecast-department">Bộ phận</label><select id="forecast-department" class="form-select"><option value="">Tất cả trong phạm vi</option></select></div><div><label for="forecast-category">Loại thiết bị</label><select id="forecast-category" class="form-select"><option value="">Tất cả loại</option></select></div><button class="secondary-button" type="submit">Tính dự báo hiện tại</button></form>
+  <div id="forecast-content" hidden>
+   <div id="forecast-source" class="forecast-source" role="status"></div><p id="forecast-incomplete" role="status"></p>
+   <dl id="forecast-summary" class="forecast-summary" data-scroll-reveal></dl>
+   <p class="muted forecast-scroll-hint">Bảng có thể cuộn ngang để đối chiếu đầy đủ các thành phần.</p><div class="table-scroll forecast-table-wrap" tabindex="0" role="region" aria-label="Bảng ngân sách có thể cuộn ngang"><table class="forecast-table"><caption>Ngân sách theo bộ phận và loại thiết bị · VND</caption><thead><tr><th scope="col">Bộ phận / Loại</th><th scope="col">Thay thế</th><th scope="col">Bảo trì</th><th scope="col">Mua thêm</th><th scope="col">Đối chiếu / Dữ liệu thiếu</th></tr></thead><tbody id="forecast-rows"></tbody></table></div>
+   <nav class="forecast-actions" aria-label="Ph&#226;n trang d&#242;ng ng&#226;n s&#225;ch"><button id="forecast-row-prev" type="button" class="secondary-button" disabled>Tr&#432;&#7899;c</button><span id="forecast-row-page" aria-live="polite"></span><button id="forecast-row-next" type="button" class="secondary-button" disabled>Sau</button></nav>
+   <div class="forecast-actions"><button id="forecast-xlsx" type="button" class="secondary-button">Xuất Excel</button><button id="forecast-pdf" type="button" class="secondary-button">Xuất PDF</button><span class="muted">Xuất đúng nguồn đang xem; tối đa 1.000 dòng.</span></div>
+  </div>
+  <section class="forecast-details" id="forecast-plans"><h3>Kế hoạch theo bộ phận</h3><p>Chọn một bộ phận để lưu toàn bộ các loại thiết bị của bộ phận đó. Bộ lọc loại phía trên không giới hạn snapshot khi lưu.</p><form id="forecast-plan-form" class="forecast-form"><div><label for="forecast-plan-department">Bộ phận của kế hoạch</label><select id="forecast-plan-department" class="form-select" required><option value="">Chọn bộ phận</option></select></div><div><label for="forecast-headcount">Số nhân sự tăng</label><input id="forecast-headcount" type="number" class="form-control" min="0" max="999999" required></div><div><label for="forecast-note">Ghi chú</label><input id="forecast-note" class="form-control" maxlength="2000"></div><p id="forecast-plan-state" role="status" aria-live="polite"></p><label class="forecast-confirm"><input id="forecast-confirm" type="checkbox"> Tôi xác nhận tính lại và thay snapshot của bản nháp đã lưu.</label><button class="secondary-button" id="forecast-view-plan" type="button" disabled>Xem snapshot đã lưu</button><button class="primary-button" id="forecast-save-plan" type="submit">Lưu kế hoạch mới</button></form></section>
+  <section class="forecast-details" id="forecast-config"><h3>Đơn giá &amp; định mức — Admin IT</h3><p>Thay đổi chỉ dùng cho dự báo hiện tại và lần lưu kế tiếp. Kế hoạch đã lưu giữ nguyên snapshot. Để trống là thiếu dữ liệu; không tự điền 0.</p><form id="forecast-config-form" class="forecast-form"><div><label for="forecast-config-category">Loại thiết bị</label><select id="forecast-config-category" class="form-select" required></select></div><div><label for="forecast-price">Giá thay thế (VND)</label><input id="forecast-price" class="form-control" inputmode="decimal" placeholder="Chưa cấu hình"></div><div><label for="forecast-units">Thiết bị / người</label><input id="forecast-units" class="form-control" inputmode="decimal" placeholder="Chưa cấu hình"></div><div><label for="forecast-percent">Bảo trì dự phòng (% / năm)</label><input id="forecast-percent" class="form-control" inputmode="decimal" placeholder="Chỉ dùng khi thiếu lịch sử"></div><button class="primary-button" type="submit">Lưu cấu hình</button></form></section>
+  <section class="forecast-details"><h3>Cách tính &amp; giới hạn</h3><p>Thay thế: đạt ngưỡng điểm gốc hoặc đến tuổi thọ vào cuối năm chọn; mỗi thiết bị chỉ tính một lần. Bảo trì: chi phí phiếu đã đóng của ba năm lịch hoàn chỉnh chia ba; nếu không có lịch sử, chỉ dùng tỷ lệ dự phòng do Admin cấu hình. Mua thêm: làm tròn lên số nhân sự tăng × định mức, nhân đơn giá. Dự phòng bằng 10% tổng ba thành phần.</p><p>Tiền được làm tròn 2 số lẻ ở từng dòng. Tổng khi thiếu dữ liệu chỉ là phần đã tính, không phải ngân sách hoàn chỉnh. Dự báo hiện tại dùng tập thiết bị hiện có, không phải lịch sử tồn kho hoặc kế hoạch đã chốt.</p></section>
+ </div>
+</section>
+
+   <link rel="stylesheet" href="/assets/ita/css/ita-overview-local.css?v=20261120-overview1">
+<section id="dashboard-live-panel" class="panel dashboard-live" hidden aria-label="Dashboard và báo cáo">
+ <div class="panel-heading"><div><h2 id="dash-heading">Tổng quan hạ tầng</h2><p id="dash-time" class="muted">Chưa tải số liệu</p></div><button id="dash-refresh" type="button" class="secondary-button">Làm mới</button></div>
+ <p id="dash-message" role="status" aria-live="polite"></p>
+ <form id="dash-filters" class="asset-filters"><div><label for="dash-department">Bộ phận</label><select id="dash-department" class="form-select"><option value="">Tất cả trong phạm vi</option></select></div><div id="dash-group-field"><label for="dash-group">Đối chiếu theo</label><select id="dash-group" class="form-select"><option value="category">Loại thiết bị</option><option value="department">Bộ phận</option><option value="year">Năm mua</option></select></div><div id="dash-report-field" hidden><label for="dash-report">Báo cáo</label><select id="dash-report" class="form-select"><option value="inventory">Tồn kho</option><option value="maintenance">Sắp bảo trì</option><option value="lifecycle">Vòng đời ngắn</option><option value="budget">Ngân sách</option></select></div><div id="dash-year-field" hidden><label for="dash-year">Năm ngân sách</label><input id="dash-year" class="form-control" type="number" min="2000" max="2199"></div><div id="dash-plan-field" hidden><label for="dash-plan">ID snapshot đã lưu (để trống: hiện tại)</label><input id="dash-plan" class="form-control" type="number" min="1"></div><button class="primary-button" type="submit">Áp dụng</button></form>
+ <form id="dash-alert-filters" class="asset-filters" hidden><div><label for="dash-level">Mức độ</label><select id="dash-level" class="form-select"><option value="">Tất cả</option><option value="critical">Nghiêm trọng</option><option value="warning">Cần theo dõi</option></select></div><div><label for="dash-reason">Lý do</label><select id="dash-reason" class="form-select"><option value="">Tất cả lý do</option><option value="broken">Hỏng</option><option value="maintenance_overdue">Quá hạn bảo trì</option><option value="maintenance_due">Sắp bảo trì</option><option value="warranty">Bảo hành</option><option value="awaiting_ready">Chờ sẵn sàng</option><option value="license_expiry">Hạn giấy phép</option><option value="license_overage">Vượt số chỗ</option></select></div><div><label for="dash-q">Mã hoặc tên</label><input id="dash-q" class="form-control" type="search" maxlength="100"></div><button type="submit" class="secondary-button">Lọc cảnh báo</button></form>
+ <div id="dash-output" aria-busy="false"></div>
+ <nav id="dash-pagination" class="pagination-controls" aria-label="Phân trang báo cáo" hidden><button id="dash-previous" type="button" class="secondary-button">Trước</button><span id="dash-page" aria-live="polite"></span><button id="dash-next" type="button" class="secondary-button">Sau</button></nav>
+ <div id="dash-export" hidden><p class="muted">Excel tồn kho tối đa 5.000 dòng; Excel khác 1.000; mọi PDF 500. Vượt thì từ chối, không cắt ngầm. Tải lại preview nếu số liệu đổi.</p><button type="button" id="dash-xlsx" class="secondary-button">Xuất Excel</button><button type="button" id="dash-pdf" class="secondary-button">Xuất PDF</button></div>
+</section>
+
+   <section id="network-panel" class="panel network-panel" aria-labelledby="network-heading" hidden>
+ <div class="panel-heading"><div><h2 id="network-heading">Bản đồ kết nối hạ tầng</h2><p id="network-description">MOCK · Mô hình minh họa, không quét hoặc giám sát mạng thật.</p></div><span id="network-badge" class="mock-label">MOCK</span></div>
+ <div class="network-body">
+  <p id="network-message" role="status" aria-live="polite"></p>
+   <form id="network-filters" class="network-controls"><div><label for="network-search">Tìm thiết bị mẫu</label><input id="network-search" class="form-control" type="search" maxlength="100"></div><div><label for="network-department">Bộ phận mẫu</label><select id="network-department" class="form-select"><option value="">Tất cả bộ phận</option></select></div><button class="secondary-button" type="submit">Áp dụng</button><button id="network-reset" class="secondary-button" type="button">Xóa lọc</button></form>
+  <p class="muted" id="network-limit-help">Mỗi sơ đồ tối đa 200 thiết bị và 400 liên kết. Nếu vượt giới hạn, chọn bộ phận hoặc tìm một nhóm mã/tên rồi bấm Áp dụng.</p>
+  <div id="network-content" hidden>
+
+   <p id="network-count" class="muted" aria-live="polite"></p>
+   <div class="network-controls" role="group" aria-label="Chế độ sơ đồ"><button id="network-show-2d" class="secondary-button" type="button" aria-pressed="true">Sơ đồ 2D</button><button id="network-show-3d" class="secondary-button" type="button" aria-pressed="false">Xem 3D (MOCK)</button><button id="network-rotate-left" class="secondary-button" type="button" disabled>Xoay trái</button><button id="network-rotate-right" class="secondary-button" type="button" disabled>Xoay phải</button></div><p id="network-3d-status" role="status" aria-live="polite"></p>
+   <div class="network-controls"><button id="network-flow-play" class="secondary-button" type="button">Minh họa luồng (MOCK)</button><button id="network-flow-stop" class="secondary-button" type="button" disabled>Dừng hiệu ứng</button><span class="muted">Chạy một lần, không phản ánh lưu lượng mạng.</span></div>
+   <div id="network-graph" class="network-graph" tabindex="0" role="region" aria-label="Sơ đồ mạng 2D mẫu, có thể cuộn ngang"><svg id="network-svg" viewBox="0 0 1100 500" role="group" aria-labelledby="network-svg-title"><title id="network-svg-title">MOCK · Kết nối thiết bị minh họa</title><g id="network-links"></g><g id="network-nodes"></g></svg></div>
+   <button id="network-fullscreen" class="secondary-button" type="button" aria-controls="network-3d" aria-pressed="false" disabled>Toàn màn hình 3D</button>
+   <div id="network-3d" class="network-3d" hidden><div id="network-fullscreen-controls" class="network-fullscreen-controls" role="group" aria-label="Điều khiển 3D toàn màn hình" hidden><label for="network-fullscreen-device">Chọn thiết bị</label><select id="network-fullscreen-device" class="form-select"></select><button id="network-fullscreen-left" class="secondary-button" type="button">Xoay trái</button><button id="network-fullscreen-right" class="secondary-button" type="button">Xoay phải</button><button id="network-fullscreen-exit" class="secondary-button" type="button">Thoát toàn màn hình</button></div></div>
+   <p class="muted">Chọn một thiết bị trong sơ đồ hoặc danh sách bên dưới. Trạng thái và tốc độ đều là dữ liệu giả, không phải số đo hiện tại.</p>
+   <div id="network-node-list" class="network-node-list" aria-label="Chọn thiết bị mẫu"></div>
+   <section id="network-detail" class="network-detail" aria-labelledby="network-detail-title" hidden><h3 id="network-detail-title">Thiết bị mẫu</h3><dl id="network-detail-values"></dl></section>
+   <div class="table-scroll"><table class="network-table"><caption>MOCK · Bảng đối chiếu liên kết trong bộ lọc</caption><thead><tr><th scope="col">Đầu nguồn</th><th scope="col">Đầu đích</th><th scope="col">Loại</th><th scope="col">Tốc độ mẫu</th><th scope="col">Trạng thái mẫu</th></tr></thead><tbody id="network-link-rows"></tbody></table></div>
+   <nav id="network-paging" class="network-controls" aria-label="Trang liên kết" hidden><button id="network-prev" class="secondary-button" type="button">Trước</button><span id="network-page" aria-live="polite"></span><button id="network-next" class="secondary-button" type="button">Sau</button></nav>
+   <form id="network-editor" hidden>
+    <h3>Quản lý liên kết</h3><p>Chọn hai thiết bị phần cứng trong phạm vi đang xem. Mỗi cặp có một liên kết đang sử dụng.</p>
+    <input id="network-edit-id" type="hidden"><input id="network-edit-version" type="hidden">
+    <div class="network-controls"><div><label for="network-source">Thiết bị thứ nhất</label><select id="network-source" class="form-select" required></select></div><div><label for="network-target">Thiết bị thứ hai</label><select id="network-target" class="form-select" required></select></div><div><label for="network-type">Loại liên kết</label><select id="network-type" class="form-select"><option value="ethernet">Ethernet</option><option value="fiber">Cáp quang</option><option value="wireless">Không dây</option></select></div></div>
+    <div class="network-controls"><div><label for="network-source-port">Cổng thiết bị thứ nhất</label><input id="network-source-port" class="form-control" maxlength="64"></div><div><label for="network-target-port">Cổng thiết bị thứ hai</label><input id="network-target-port" class="form-control" maxlength="64"></div><div><label for="network-capacity">Dung lượng mô tả</label><input id="network-capacity" class="form-control" maxlength="64"></div></div>
+    <label for="network-note">Ghi chú</label><textarea id="network-note" class="form-control" maxlength="1000"></textarea>
+    <div class="network-controls"><button id="network-save" class="primary-button" type="submit">Lưu liên kết</button><button id="network-new" class="secondary-button" type="button">Tạo liên kết khác</button></div>
+    <p id="network-save-message" role="status" aria-live="polite"></p>
+   </form>
+  </div>
+  <button id="network-retry" class="secondary-button" type="button" hidden>Tải lại mô hình mẫu</button>
+ </div>
+</section>
+
+   <section id="inventory-panel" class="panel" hidden aria-labelledby="inventory-title">
+ <div class="panel-heading"><div><h2 id="inventory-title">QR &amp; kiểm kê</h2><p class="muted">Mở hồ sơ nhanh, đối chiếu thiết bị theo từng đợt.</p></div></div>
+ <div class="inventory-body">
+  <p id="inventory-message" class="admin-message" role="status" tabindex="-1" hidden></p>
+  <section class="inventory-qr" aria-labelledby="inventory-qr-title"><div><h3 id="inventory-qr-title">Tem QR thiết bị</h3><p class="muted">Dùng camera điện thoại quét tem để mở hồ sơ. Người xem vẫn cần đăng nhập và có quyền.</p>
+   <form id="inventory-lookup" class="inventory-fields"><div><label for="inventory-asset-id">ID thiết bị</label><input id="inventory-asset-id" class="form-control" type="number" min="1" max="999999999" required></div><button class="secondary-button" type="submit">Xem tem &amp; hồ sơ</button></form></div>
+   <div id="inventory-label" hidden><div id="inventory-qr-image"></div><strong id="inventory-label-code"></strong><p id="inventory-label-name"></p><button type="button" class="secondary-button" id="inventory-print">In tem QR</button><button type="button" class="secondary-button" id="inventory-open-asset">Mở hồ sơ</button></div>
+  </section>
+  {if $itaIncidentsEnabled|default:false}<section class="incident-admin" aria-labelledby="incident-admin-title">
+ <h3 id="incident-admin-title">Báo sự cố từ tem QR</h3><p class="muted">Tem báo lỗi không yêu cầu tài khoản IT. Báo lỗi vào hàng chờ; chỉ khi được duyệt mới tạo phiếu bảo trì.</p>
+ <p id="incident-admin-message" role="status" tabindex="-1"></p>
+ <form id="incident-label-form" class="inventory-fields" hidden>
+  <div><label for="incident-label-id">ID thiết bị để cấp/thu hồi tem</label><input id="incident-label-id" class="form-control" type="number" min="1" max="999999999" required></div>
+  <button type="submit" class="secondary-button">Cấp tem báo sự cố mới</button><button type="button" id="incident-revoke" class="secondary-button">Thu hồi tem báo sự cố</button>
+ </form>
+ <section id="incident-new-label" hidden aria-label="Tem báo sự cố mới"><div id="incident-label-image"></div><p id="incident-label-name"></p><p>Tem mới thay thế tem báo sự cố trước. Quét tem này để báo lỗi, không mở hồ sơ công khai.</p><button id="incident-label-print" type="button" class="secondary-button">In tem báo sự cố</button></section>
+ <div id="incident-queue" hidden><button id="incident-refresh" type="button" class="secondary-button">Tải báo sự cố</button><div id="incident-rows"></div><nav class="table-footer" aria-label="Phân trang báo sự cố"><button id="incident-prev" type="button" class="secondary-button">Trước</button><span id="incident-page"></span><button id="incident-next" type="button" class="secondary-button">Sau</button></nav></div>
+</section>
+{/if}
+  <div id="inventory-stocktake"><div class="inventory-section-heading"><div><h3>Đợt kiểm kê</h3><p class="muted">Đối chiếu theo bộ phận; kết quả kiểm không tự thay đổi hồ sơ tài sản.</p></div><button type="button" class="secondary-button" id="inventory-reload">Tải lại</button></div>
+  <form id="inventory-create" class="inventory-fields" hidden><div><label for="inventory-title-input">Tên đợt</label><input id="inventory-title-input" class="form-control" maxlength="200" required></div><div><label for="inventory-department">Bộ phận</label><select id="inventory-department" class="form-select" required></select></div><div><label for="inventory-due">Hạn kiểm kê</label><input id="inventory-due" class="form-control" type="date" required></div><button type="submit" class="primary-button">Tạo đợt</button></form>
+  <div id="inventory-batches" class="inventory-batches"></div><nav class="table-footer" aria-label="Phân trang đợt kiểm kê"><button id="inventory-prev" class="secondary-button" type="button">Trước</button><span id="inventory-page"></span><button id="inventory-next" class="secondary-button" type="button">Sau</button></nav>
+  <section id="inventory-record" hidden aria-labelledby="inventory-record-title"><div class="inventory-section-heading"><div><h3 id="inventory-record-title"></h3><p id="inventory-counts" class="muted"></p></div><button id="inventory-close" type="button" class="secondary-button" hidden>Đóng đợt</button></div>
+   <form id="inventory-item-search" class="inventory-fields"><div><label for="inventory-item-query">Mã tài sản hoặc ID</label><input id="inventory-item-query" class="form-control" maxlength="64" type="search"></div><button type="submit" class="secondary-button">Tìm trong đợt</button></form>
+   <div id="inventory-items" class="inventory-items"></div><nav class="table-footer" aria-label="Phân trang thiết bị kiểm kê"><button id="inventory-items-prev" type="button" class="secondary-button">Trước</button><span id="inventory-items-page"></span><button id="inventory-items-next" type="button" class="secondary-button">Sau</button></nav>
+  </section></div>
+ </div>
+</section>
+
+  </main>
+  <footer class="app-footer"><span>InfraCore · Quản lý hạ tầng CNTT</span><span>Phiên bản giao diện 0.1</span></footer>
+ </div>
+ <dialog id="asset-dialog" aria-labelledby="dialog-title"><div class="dialog-heading"><div><h2 id="dialog-title"></h2><p class="dialog-meta">Hồ sơ tài sản · MOCK</p></div><button type="button" class="icon-button" id="close-dialog" aria-label="Đóng chi tiết"><svg class="ita-icon" aria-hidden="true"><use href="#ita-icon-close"/></svg></button></div><dl id="asset-details" class="detail-grid"></dl><p class="muted">Thông tin mẫu chỉ đọc. Thao tác cập nhật sẽ có sau khi kết nối backend.</p></dialog>
+<dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message"><div class="dialog-heading"><h2 id="confirm-title">Xác nhận thao tác</h2></div><p id="confirm-message"></p><div class="confirmation-actions"><button type="button" id="confirm-cancel" class="secondary-button" autofocus>Hủy</button><button type="button" id="confirm-accept" class="primary-button">Xác nhận</button></div></dialog>
+<dialog id="user-delete-dialog" aria-labelledby="user-delete-title" aria-describedby="user-delete-description">
+ <form id="user-delete-form">
+  <div class="dialog-heading"><h2 id="user-delete-title">Xóa vĩnh viễn tài khoản</h2></div>
+  <p id="user-delete-description">Tài khoản bị xóa khỏi DB và mất quyền đăng nhập. Không thể hoàn tác bằng nút bấm; lịch sử nghiệp vụ được giữ lại.</p>
+  <p id="user-delete-target"></p>
+  <p id="user-delete-message" class="admin-message" role="status" aria-live="polite"></p>
+  <div class="scope-options" style="grid-template-columns:minmax(0,1fr)">
+   <div><label for="user-delete-password">Mật khẩu Admin IT của bạn</label><input id="user-delete-password" type="password" class="form-control" required autocomplete="current-password"></div>
+  </div>
+  <div class="confirmation-actions"><button type="button" id="user-delete-cancel" class="secondary-button" autofocus>Hủy</button><button type="submit" id="user-delete-submit" class="primary-button">Xóa vĩnh viễn</button></div>
+ </form>
+</dialog>
+
+ <div class="modal ita-quick-guide" id="ita-quick-guide" tabindex="-1" aria-labelledby="ita-quick-guide-title" aria-hidden="true">
+ <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title fs-5" id="ita-quick-guide-title">Hướng dẫn sử dụng</h2><button type="button" class="icon-button" data-bs-dismiss="modal" aria-label="Đóng hướng dẫn"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div>
+  <div class="modal-body"><div id="quick-guide-slides" class="swiper ita-carousel"><div class="swiper-wrapper">
+   <article class="swiper-slide ita-guide-card"><i class="bi bi-search" aria-hidden="true"></i><h3>Tìm và mở hồ sơ</h3><p>Vào Tài sản CNTT, tìm theo mã hoặc tên rồi mở chi tiết. Tùy quyền, danh sách chỉ hiển thị thiết bị thuộc bộ phận bạn phụ trách.</p></article>
+   <article class="swiper-slide ita-guide-card"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i><h3>Bàn giao và thu hồi</h3><p>Nếu được cấp quyền, chọn thiết bị trong Phân bổ &amp; thu hồi, mở hồ sơ rồi chọn người hoặc bộ phận nhận. Kiểm thông tin trước khi xác nhận.</p></article>
+   <article class="swiper-slide ita-guide-card"><i class="bi bi-tools" aria-hidden="true"></i><h3>Theo dõi bảo trì</h3><p>Mở Bảo trì &amp; hỗ trợ để tìm thiết bị, xem phiếu và xử lý theo quyền được cấp. Kiểm thông báo kết quả trước khi thao tác tiếp.</p></article>
+  </div></div>
+  <div class="ita-carousel-controls"><button type="button" class="secondary-button" id="guide-prev"><i class="bi bi-arrow-left" aria-hidden="true"></i> Trước</button><span id="guide-position" role="status" aria-live="polite">1 / 3</span><button type="button" class="secondary-button" id="guide-next">Tiếp <i class="bi bi-arrow-right" aria-hidden="true"></i></button></div>
+  <section class="ita-manual" aria-labelledby="ita-manual-title">
+ <h3 id="ita-manual-title">Cẩm nang sử dụng từng bước</h3>
+ <p>Chọn chủ đề bên dưới để mở hướng dẫn. Bắt đầu với mục 1 nếu đây là lần đầu bạn dùng InfraCore. Các thao tác chỉ xuất hiện khi tài khoản có quyền tương ứng.</p>
+ <details open><summary>1. Bắt đầu: menu, quyền và chế độ xem thử</summary>
+  <ol><li>Đăng nhập bằng tài khoản được cấp. Kiểm tra tên và vai trò ở cuối menu trái.</li><li>Trên máy tính, đưa chuột hoặc dùng phím Tab vào menu để mở; bấm nút ghim nếu muốn giữ menu mở. Trên điện thoại, dùng nút mở menu rồi chọn chức năng.</li><li>Chọn <strong>Tài sản CNTT</strong> để tra thiết bị; <strong>Bảo trì &amp; hỗ trợ</strong> để xử lý sự cố; <strong>Phân bổ &amp; thu hồi</strong> để giao hoặc nhận lại máy.</li><li>Đọc nhãn chế độ ở màn hình. <strong>MOCK / xem thử</strong> là dữ liệu minh họa; thao tác mô phỏng không chứng minh dữ liệu đã lưu vào hệ thống thật. Nút “chưa kết nối” chưa sử dụng được.</li></ol>
+  <p><strong>Về quyền:</strong> Admin IT quản trị theo quyền được cấp; Quản lý hệ thống và Hỗ trợ kỹ thuật dùng các chức năng trong phạm vi được giao. Không thấy menu hoặc thiết bị? Kiểm tra bộ lọc rồi liên hệ Admin IT để kiểm tra quyền và bộ phận phụ trách.</p>
+ </details>
+ <details><summary>2. Tìm tài sản và đọc hồ sơ thiết bị</summary>
+  <ol><li>Mở <strong>Tài sản CNTT</strong>. Nhập mã hoặc tên thiết bị vào ô tìm kiếm.</li><li>Chọn thêm loại, bộ phận, trạng thái hoặc các bộ lọc cần thiết. Bỏ bớt điều kiện nếu không có kết quả.</li><li>Mở chi tiết đúng dòng; đối chiếu mã, số seri và bộ phận để tránh nhầm thiết bị trùng tên.</li><li>Xem thông tin, lịch sử phân bổ và bảo trì. Dùng phân trang để xem các dòng tiếp theo.</li></ol>
+  <p><strong>Kết quả cần thấy:</strong> hồ sơ đúng thiết bị trong phạm vi của bạn. Danh sách trống có thể do bộ lọc hoặc quyền, không đồng nghĩa hệ thống đã mất dữ liệu.</p>
+ </details>
+ <details><summary>3. Thêm, sửa và đổi trạng thái tài sản</summary>
+  <ol><li>Trong <strong>Tài sản CNTT</strong>, chọn thao tác thêm hoặc sửa nếu được cấp quyền.</li><li>Điền các trường bắt buộc trên form; dùng mã tài sản duy nhất, chọn đúng loại và bộ phận. Kiểm tra ngày mua, giá và số seri theo chứng từ.</li><li>Khi sửa, mở <strong>Xem trước thay đổi</strong> để đối chiếu. Khi đổi trạng thái, đọc yêu cầu và nhập lý do nếu màn hình yêu cầu.</li><li>Bấm <strong>Lưu tài sản</strong> một lần; đợi kết quả. Sau thông báo thành công, mở lại hồ sơ để kiểm tra.</li></ol>
+  <p><strong>Nếu báo lỗi:</strong> sửa trường được chỉ rõ. Mã bị trùng thì tra hồ sơ đã có trước khi tạo mã khác. Nếu có người vừa cập nhật, tải lại hồ sơ và đối chiếu trước khi lưu lại. Hủy hoặc đóng form không lưu thay đổi.</p>
+ </details>
+ <details><summary>4. Nhập hàng loạt bằng Excel</summary>
+  <ol><li>Mở <strong>Import / Export → Hướng dẫn &amp; file mẫu</strong>, tải mẫu của hệ thống.</li><li>Giữ nguyên thứ tự cột. Bảy cột đầu: asset_code, category_code, name, serial_no, purchase_date, department_code, status. Dùng mã loại và mã bộ phận đang có, không dùng ID hoặc tên hiển thị.</li><li>Ngày theo yyyy-mm-dd, ví dụ 2026-11-13. Trạng thái: in_use (đang sử dụng), maintenance (bảo trì), broken (hỏng), retired (thanh lý). Thanh lý cần lý do và quyền Admin IT.</li><li>Lưu .xlsx, tối đa 5 MB và 5.000 dòng; không dùng công thức, macro hoặc liên kết ngoài.</li><li>Sang <strong>Nhập tài sản</strong>, chọn file rồi bấm <strong>Kiểm tra &amp; xem trước file</strong>. Chọn file đơn thuần chưa nhập tài sản.</li><li>Đọc tổng dòng, hợp lệ và cần sửa. Nếu có lỗi, tải Excel lỗi khi có thể, sửa file gốc theo từng dòng rồi kiểm tra lại.</li><li>Đối chiếu toàn bộ lô trước khi xác nhận. Xác nhận nhập cả lô, không chỉ trang đang xem. Sau thành công, tìm lại mã tài sản trong danh sách.</li></ol>
+  <p><strong>Nếu chờ lâu hoặc mất kết nối:</strong> kiểm tra trạng thái lô trước khi nhập lại để tránh gửi lặp.</p>
+ </details>
+ <details><summary>5. Giao thiết bị, xác nhận nhận và thu hồi</summary>
+  <ol><li>Mở <strong>Phân bổ &amp; thu hồi</strong>; chọn thiết bị theo mã/tên hoặc dùng tìm nhanh.</li><li>Kiểm tra hồ sơ và thông báo đủ điều kiện. Thiết bị đang được giao hoặc đã thanh lý không thể giao tiếp.</li><li>Chọn giao cho nhân viên hoặc bộ phận; tìm và chọn đúng người/bộ phận nhận. Điền hạn thu hồi nếu có và ghi chú tình trạng.</li><li>Bấm <strong>Xác nhận giao thiết bị</strong>. Kiểm tra lượt bàn giao đang mở và lịch sử.</li><li>Người nhận có quyền phù hợp dùng <strong>Xác nhận tôi đã nhận thiết bị</strong> khi nút xuất hiện. Bàn giao cho bộ phận hoặc người không có quyền ITA chưa có xác nhận điện tử.</li><li>Khi nhận lại máy, nhập <strong>Lý do/tình trạng khi thu hồi</strong> và bấm <strong>Xác nhận thu hồi thiết bị</strong>; kiểm tra lịch sử cập nhật.</li><li>Chọn lượt bàn giao trong lịch sử để tải biên bản PDF khi có quyền.</li></ol>
+ </details>
+ <details><summary>6. Tạo và xử lý phiếu bảo trì / hỗ trợ</summary>
+  <ol><li>Mở <strong>Bảo trì &amp; hỗ trợ</strong>. Tìm và chọn thiết bị để tự điền ID; kiểm tra đúng thiết bị trước khi tạo phiếu.</li><li>Chọn sửa chữa hoặc bảo trì định kỳ, mức ưu tiên và mô tả rõ hiện trạng: lỗi gì, xảy ra khi nào, ảnh hưởng công việc ra sao.</li><li>Bấm <strong>Tạo phiếu</strong>. Thiết bị chuyển sang bảo trì khi tạo thành công.</li><li>Mở phiếu để phân công kỹ thuật viên và cập nhật nội dung xử lý theo quyền. Chọn kết quả phù hợp với tình trạng thực tế; đọc thông báo xác nhận trước khi hoàn tất.</li><li>Kiểm tra lại trạng thái phiếu, thiết bị và lịch sử bảo trì; không coi việc đóng cửa sổ là đã hoàn tất phiếu.</li></ol>
+ </details>
+ <details><summary>7. Quản lý phần mềm và giấy phép</summary>
+  <ol><li>Mở <strong>Phần mềm &amp; giấy phép</strong>, tìm tên phần mềm rồi mở chi tiết.</li><li>Đối chiếu thời hạn, tổng số chỗ, số chỗ đã cấp và cảnh báo. Khi thêm/sửa, nhập thông tin theo hợp đồng và lưu khi có quyền.</li><li>Khi cấp chỗ, chọn đúng đối tượng và kiểm tra số chỗ còn lại. Khi không còn sử dụng, thực hiện thu hồi và kiểm tra lại lịch sử.</li><li>Key được che khi tra cứu. Chỉ Admin IT được xem đầy đủ theo quyền; mỗi lần xem được ghi nhật ký. Không đưa key vào ghi chú sự cố hoặc ảnh gửi hỗ trợ.</li></ol>
+ </details>
+ <details><summary>8. Đọc cảnh báo, vòng đời và dự báo ngân sách</summary>
+  <ol><li>Mở chuông hoặc trang cảnh báo để xem thiết bị, giấy phép hoặc lịch bảo trì cần chú ý. Mở hồ sơ liên quan để kiểm tra trước khi xử lý.</li><li>Ở <strong>Vòng đời tài sản</strong>, chọn bộ lọc, xem tuổi đời và danh sách đề xuất thay thế. Đối chiếu tình trạng thực tế và lịch sử lỗi.</li><li>Ở <strong>Dự báo &amp; ngân sách</strong>, chọn năm, bộ phận và loại; kiểm tra định mức và kế hoạch mở rộng nếu được phép cấu hình.</li><li>Đọc từng khoản bảo trì, thay thế và mua thêm trước khi xuất. Dự báo là dữ liệu hỗ trợ lập kế hoạch, cần quản lý xem xét trước khi mua sắm.</li></ol>
+ </details>
+ <details><summary>9. Xuất Excel và báo cáo PDF</summary>
+  <ol><li>Chọn đúng loại báo cáo và các bộ lọc trước khi xuất. Với xuất tài sản, bộ lọc tìm kiếm/loại/bộ phận/năm mua/bảo hành lấy từ danh sách; trạng thái chọn ở tab xuất.</li><li>Bấm nút xuất Excel hoặc PDF khi được cấp quyền và đã kết nối. Xuất tài sản tối đa 5.000 dòng mỗi file; thu hẹp bộ lọc nếu vượt giới hạn.</li><li>Mở file tải về, đối chiếu tiêu đề, kỳ báo cáo, bộ phận và số liệu với bộ lọc đã chọn. Kiểm tra thư mục tải xuống hoặc thông báo của trình duyệt nếu chưa thấy file.</li></ol>
+ </details>
+ <details><summary>10. Tem QR, kiểm kê và báo sự cố</summary>
+  <ol><li>Mở <strong>QR &amp; kiểm kê</strong>, chọn thiết bị và thao tác tem có sẵn theo quyền. Đối chiếu mã/seri trước khi in và dán.</li><li>Quét tem mở hồ sơ có thể yêu cầu đăng nhập và quyền truy cập. Không dùng tem của thiết bị khác để thử ghi kết quả.</li><li>Trong đợt kiểm kê, chọn đúng bộ phận/đợt và thiết bị; ghi kết quả, tình trạng và ghi chú rồi lưu. Kiểm tra số lượng đã kiểm trước khi đóng đợt; đợt đã đóng bị khóa.</li><li>Tem báo sự cố là luồng riêng, không yêu cầu tài khoản IT. Nội dung vào hàng chờ; người có quyền phải duyệt thì mới tạo phiếu bảo trì.</li></ol>
+ </details>
+ <details><summary>11. Tài khoản, nhật ký và hạ tầng mạng</summary>
+  <p><strong>Tài khoản &amp; phân quyền:</strong> Admin IT chọn tài khoản, kiểm tra vai trò, quyền và bộ phận phụ trách trước khi lưu. Nếu người dùng bị từ chối truy cập, đối chiếu cả quyền chức năng và phạm vi bộ phận.</p>
+  <p><strong>Nhật ký thao tác:</strong> lọc theo thông tin cần tra, xem người thực hiện, thời gian và thay đổi để đối chiếu sự cố. Nhật ký không thay thế thao tác khôi phục dữ liệu.</p>
+  <p><strong>Hạ tầng mạng:</strong> đọc nhãn MOCK/kết nối trước khi sử dụng; chọn nút thiết bị để xem thông tin. Sơ đồ minh họa không có nghĩa hệ thống đang tự quét hoặc giám sát mạng thực tế.</p>
+ </details>
+ <details><summary>12. Không thao tác được? Kiểm tra theo tình huống</summary>
+  <dl><dt>Nút bị mờ / chưa kết nối</dt><dd>Đọc ghi chú trên màn hình; kiểm tra trường bắt buộc, thiết bị đã chọn, chế độ MOCK và quyền tài khoản.</dd>
+  <dt>Không có dữ liệu</dt><dd>Xóa bớt bộ lọc, kiểm tra trang hiện tại và bộ phận phụ trách. Nếu vẫn thiếu, cung cấp mã thiết bị cho Admin IT kiểm tra.</dd>
+  <dt>Không có quyền / 403</dt><dd>Liên hệ Admin IT để đối chiếu quyền và phạm vi; đổi URL không giúp cấp thêm quyền.</dd>
+  <dt>Phiên hết hạn</dt><dd>Ghi lại nội dung đang soạn nếu cần, đăng nhập lại rồi mở hồ sơ mới nhất trước khi tiếp tục.</dd>
+  <dt>Dữ liệu vừa bị thay đổi</dt><dd>Tải lại hồ sơ, đối chiếu bản hiện tại và nhập lại thay đổi cần thiết.</dd>
+  <dt>Lỗi mạng / chưa rõ đã lưu chưa</dt><dd>Kiểm tra danh sách, lịch sử hoặc trạng thái lô trước khi gửi lại. Khi cần hỗ trợ, ghi chức năng, mã thiết bị/phiếu, thời điểm và thông báo lỗi; không gửi mật khẩu hoặc key giấy phép.</dd></dl>
+ </details>
+ <p><strong>Mẹo:</strong> thông báo thao tác có thể tự ẩn sau 3 giây; mở lịch sử thông báo trên thanh trên để đọc lại trong phiên hiện tại. Mở lại cẩm nang bằng nút dấu hỏi. Dùng Tab để chuyển mục, Enter hoặc phím cách để mở/đóng chủ đề, Esc để đóng cửa sổ.</p>
+</section>
+
+  </div>
+  <div class="modal-footer"><button type="button" class="secondary-button" data-bs-dismiss="modal">Đóng hướng dẫn</button></div>
+ </div></div>
+</div>
+
+ <dialog id="asset-editor" aria-labelledby="asset-editor-title">
+  <form id="asset-edit-form">
+    <div class="dialog-heading">
+      <h2 id="asset-editor-title">Tài sản</h2>
+      <button
+        type="button"
+        class="icon-button"
+        id="asset-editor-close"
+        aria-label="Đóng form"
+      >×</button>
+    </div>
+
+    <div id="asset-edit-fields" class="asset-edit-grid"></div>
+
+    <details id="asset-edit-review" class="asset-edit-review">
+      <summary>Xem trước thay đổi</summary>
+      <p class="muted">Thông tin chỉ được cập nhật sau khi lưu thành công. Nội dung dài có thể được rút gọn trong bảng xem trước.</p>
+      <div id="asset-edit-review-content"></div>
+    </details>
+
+    <p
+      id="asset-edit-message"
+      role="status"
+      aria-live="polite"
+      tabindex="-1"
+      hidden
+    ></p>
+
+    <div class="confirmation-actions">
+      <button
+        type="button"
+        class="secondary-button"
+        id="asset-editor-cancel"
+      >Hủy</button><button
+        type="submit"
+        class="primary-button"
+        id="asset-editor-save"
+      >Lưu tài sản</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="category-editor" aria-labelledby="category-editor-title">
+  <div class="dialog-heading">
+    <h2 id="category-editor-title">Loại tài sản</h2>
+    <button
+      type="button"
+      class="icon-button"
+      id="category-close"
+      aria-label="Đóng danh mục"
+    >×</button>
+  </div>
+
+  <p class="muted">Ngừng sử dụng loại tài sản sẽ ẩn lựa chọn khi tạo mới; hồ sơ cũ được giữ nguyên.</p>
+
+  <form id="category-search-form" class="asset-tools">
+    <div>
+      <label for="category-search">Tìm mã hoặc tên loại</label>
+      <input
+        id="category-search"
+        class="form-control"
+        maxlength="100"
+        type="search"
+      >
+    </div>
+    <button type="submit" class="secondary-button">Tìm loại</button>
+  </form>
+
+  <p id="category-list-status" role="status" class="muted"></p>
+
+  <div id="category-list" class="category-list"></div>
+
+  <nav class="asset-tools" aria-label="Phân trang loại tài sản">
+    <button
+      id="category-prev"
+      type="button"
+      class="secondary-button"
+      disabled
+    >Trước</button><span
+      id="category-page"
+      aria-live="polite"
+    ></span><button
+      id="category-next"
+      type="button"
+      class="secondary-button"
+      disabled
+    >Sau</button>
+  </nav>
+
+  <form id="category-form" class="asset-edit-grid">
+    <input type="hidden" id="category-id">
+    <input type="hidden" id="category-version">
+
+    <div>
+      <label for="category-code">Mã loại</label>
+      <input
+        id="category-code"
+        class="form-control"
+        required
+        maxlength="50"
+      >
+    </div>
+
+    <div>
+      <label for="category-name">Tên loại</label>
+      <input
+        id="category-name"
+        class="form-control"
+        required
+        maxlength="150"
+      >
+    </div>
+
+    <div>
+      <label for="category-status">Trạng thái</label>
+      <select id="category-status" class="form-select">
+        <option value="active">Hoạt động</option>
+        <option value="inactive">Ngừng sử dụng</option>
+      </select>
+    </div>
+
+    <div class="confirmation-actions">
+      <button
+        type="reset"
+        class="secondary-button"
+      >Thêm loại mới</button><button
+        type="submit"
+        class="primary-button"
+        id="category-save"
+      >Lưu loại tài sản</button>
+    </div>
+  </form>
+
+  <p
+    id="category-message"
+    role="status"
+    aria-live="polite"
+    tabindex="-1"
+  ></p>
+</dialog>
+ <noscript><p class="mock-notice">Hãy bật JavaScript để dùng bản xem thử giao diện.</p></noscript>
+</body>
+</html>

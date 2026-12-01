@@ -4,9 +4,11 @@ Ngày 02/11/2026. **Agent không kết nối DB, không chạy SQL, không đọ
 
 ## Cách dùng bắt buộc
 
-Mở đúng phiên GUI và bấm chọn schema ở sidebar. Mỗi file có **A: kiểm trước chỉ đọc → B: lệnh → C: kiểm sau → D: mẫu kết quả**. Chỉ chạy từng phần sau khi đối chiếu kết quả phần trước; **không chọn tất cả/import cả thư mục**. Các SELECT kiểm trước không tự chặn các lệnh phía dưới trong phpMyAdmin/HeidiSQL.
+Gói L chỉ chạy bằng HeidiSQL hoặc mariadb.exe với phiên kết nối bền vững; chọn schema trước khi chạy (CLI chọn bằng đối số database, không dùng USE). phpMyAdmin của host không kết nối được DB local 127.0.0.1:3307: loopback đó là máy host, không phải máy bạn. Không mở tunnel hoặc public DB để né giới hạn này. Gói H chủ yếu là DDL tự commit nên dùng phpMyAdmin được. Mở đúng phiên GUI và bấm chọn schema ở sidebar. Mỗi file có **A: kiểm trước chỉ đọc → B: lệnh → C: kiểm sau → D: mẫu kết quả**. Chỉ chạy từng phần sau khi đối chiếu kết quả phần trước; **không chọn tất cả/import cả thư mục**. Các SELECT kiểm trước không tự chặn các lệnh phía dưới trong phpMyAdmin/HeidiSQL.
 
 Không có lệnh đổi schema, SOURCE hoặc DELIMITER. Tên schema không được ghi cứng trong lệnh: CREATE DATABASE cần placeholder `<<TEN_SCHEMA_LOCAL>>`; GRANT/REVOKE cần placeholder định danh `<<SCHEMA_DANG_CHON>>` lấy đúng từ kết quả `DATABASE()` vừa kiểm. Đây không phải biến SQL tự thay. Không đặt tên host vào placeholder LOCAL hoặc ngược lại.
+
+phpMyAdmin có thể tạo kết nối mới mỗi lần bấm Go: không dựa vào transaction mở dở, biến SQL hoặc SET SESSION từ lần bấm trước. Với khối DML trong phpMyAdmin (nếu sau này có), chạy trọn một lần bấm: SET SESSION cần thiết + START TRANSACTION + DML + SELECT kiểm + ROLLBACK + SELECT kiểm trạng thái đã phục hồi. Chỉ sau khi bản thử đúng mới chạy lại cùng khối với COMMIT thay ROLLBACK và SELECT kiểm dữ liệu đã lưu. Không dùng cách thử này với MyISAM, DDL, GRANT/REVOKE hoặc SET GLOBAL vì ROLLBACK không hoàn tác chúng. Gói H hiện không có DML; các khối L không phải bản phpMyAdmin và không được chia qua nhiều lần Go.
 
 Mỗi connection/tab LOCAL mới bắt đầu bằng L0-00: kiểm hostname/datadir/port rồi đặt session utf8mb4 và UTC. Giá trị session không tự lan sang tab/connection mới. Không dùng L0-00 trên HOST.
 
@@ -40,9 +42,13 @@ Seed giấy phép để `license_key_enc=NULL` có chủ ý: vẫn có giấy ph
 
 Seed dùng ngày/năm do user thay placeholder, cùng một mốc cho L10/L12. Bộ lọc ngân sách B1002/category2003, tuổi10/lifespan5, mua20triệu, lịch sử3năm*3triệu, tăng3người*1.5 →5máy, dự phòng10% cho ví dụ135.3triệu. Draft và tính toán qua UI sau khi được phép, không seed snapshot giả. Thay mốc/filter thì phải tính lại kỳ vọng.
 
+Baseline browser phải chạy **trước L12**; native-inactive chạy sau baseline, luôn khôi phục status theo L11-05b. Xuất dump sạch ngay sau L10, trước mọi login/browser/L11/L12, theo [L10-12-dump-fixture-sach.md](L/L10-12-dump-fixture-sach.md).
+
 L12 chạy **trước** bài kiểm tạo thêm asset nếu muốn dataset đúng5000; không chạy baseline browser6asset sau load. Audit fault dùng sửa asset3001 để giữ số lượng6. Có ghi thật trong browser sẽ tạo audit/revision/limiter; không tự chạy lại bằng cách reset DB.
 
 ## Gói H — HOST ONLY
+
+Rà phiên kết nối: mọi file L dùng HeidiSQL/mariadb.exe; L10/L12 và L11 transaction giữ nguyên một connection đến khi chốt. L11-01a/01b cần cùng phiên để ROLLBACK; nếu kết nối mất thì dừng và kiểm lại dữ liệu, không báo đạt. L11-03a/03b dùng `@@GLOBAL.tx_isolation`/`@@SESSION.tx_isolation`, phù hợp MariaDB 10.6; không dùng biến `transaction_isolation` của MariaDB 11.1 trở lên. `SET GLOBAL TRANSACTION ISOLATION LEVEL` là cú pháp lệnh, không phải tên biến sai. Luôn thực hiện file 03b khôi phục REPEATABLE READ, kể cả khi phép thử lỗi; kiểm connection mới sau khôi phục. Không có thay đổi SQL isolation cần sửa trong lượt này.
 
 Chỉ DB HOST **dung_infracore**, user chọn trong GUI, chỉ khi sẵn sàng deploy. H0 backup → H1 metadata → chọn đúng từng H2 còn thiếu → H3 xác minh/xử lý sai. Gói H không có seed, grant/revoke, CHECK cố ý sai, isolation hoặc load.
 
@@ -51,6 +57,21 @@ Chỉ DB HOST **dung_infracore**, user chọn trong GUI, chỉ khi sẵn sàng d
 Backup H0 chứa dữ liệu thật phải để private ngoài Git/webroot, không gửi cho agent. Nếu tạo nhầm bảng: dừng deploy/writer liên quan, giữ nguyên, ghi metadata/lỗi và **hỏi user trước xử lý ghi tiếp**; không DROP hoặc restore đè để chữa nhanh.
 
 ## Browser mới, chưa chạy
+
+### Điều kiện trước khi chạy — user tự xác nhận
+
+Kiểm cấu hình vhost thực tế: ITA_DB_HOST=127.0.0.1, ITA_DB_PORT=3307, ITA_DB_NAME đúng schema đang chọn, capabilities OFF; không gửi mật khẩu hoặc file env. Browser không thể tự chứng minh schema/port phía server từ URL HTTPS. Kiểm bằng SELECT trong HeidiSQL trên đúng phiên local, không gửi password/hash:
+
+```sql
+SELECT DATABASE() AS selected_schema, @@port AS port;
+SELECT id,username,status FROM dc_users ORDER BY id;
+SELECT id FROM ita_departments ORDER BY id;
+SELECT id,department_id FROM ita_assets ORDER BY id;
+SELECT COUNT(*) AS total FROM ita_assets;
+```
+
+Kỳ vọng: users 900001–900004 lần lượt test-admin/test-manager-a/test-manager-b/test-support, status=1; departments 1001/1002; assets 3001–3006, 3001–3003 thuộc 1001 và 3004–3006 thuộc 1002; total=6. Đối chiếu cả L10-11. Baseline trước L12; native-inactive sau baseline và L11-05a, finally L11-05b. Rerun dùng schema MỚI từ dump sạch theo hướng dẫn L10-12, không reset schema cũ.
+
 
 [tests/ita_local_uat_browser.js](../../tests/ita_local_uat_browser.js) là bài mới, không sửa `ita_phase02_browser.js`. Default guard từ chối trước mọi request. User chép ra file private trên D ngoài webroot, tự điền password test và các cờ xác nhận trong bản riêng, không commit.
 

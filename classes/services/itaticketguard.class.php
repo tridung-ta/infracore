@@ -10,17 +10,20 @@ class ItaTicketGuard
 
     public static function clear(ItaDb $db, int $storeId, int $assetId): void
     {
-        if (self::pending($db,$storeId,$assetId)) {
+        if (self::pending($db,$storeId,$assetId)) 
+        {
             throw new ItaHttpError(409,'Thiết bị còn phiếu pending. Cần xử lý phiếu trước khi giao mới, chuyển bộ phận, thanh lý, xóa hoặc rời bảo trì.');
         }
     }
 
     public static function waiting(ItaDb $db, int $storeId, array $asset): bool
     {
-        if ($asset['status']!=='maintenance' || $asset['current_user_id']!==null) {
+        if ($asset['status']!=='maintenance' || $asset['current_user_id']!==null) 
+        {
             return false;
         }
-        if ($db->fetchOne("SELECT id FROM ita_tickets WHERE store_id=? AND asset_id=? AND status='pending' LIMIT 1",'ii',[$storeId,$asset['id']])) {
+        if ($db->fetchOne("SELECT id FROM ita_tickets WHERE store_id=? AND asset_id=? AND status='pending' LIMIT 1",'ii',[$storeId,$asset['id']])) 
+        {
             return false;
         }
         $last = $db->fetchOne('SELECT t.status FROM ita_tickets t WHERE t.store_id=? AND t.asset_id=?'.self::LATEST,'ii',[$storeId,$asset['id']]);

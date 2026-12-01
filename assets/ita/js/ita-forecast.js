@@ -32,18 +32,33 @@
  function options(id,rows,blank){const n=$(id),old=n.value;window.ItaSelect?.destroy(n);n.replaceChildren(...(blank?[new Option(blank,'')]:[]),...rows.map(r=>new Option(r.name,r.id)));if([...n.options].some(o=>o.value===old))n.value=old;window.ItaSelect?.refresh();}
  function configure(data){config=data;options('forecast-department',data.departments,'Tất cả trong phạm vi');options('forecast-plan-department',data.departments,'Chọn bộ phận');options('forecast-category',data.categories,'Tất cả loại');options('forecast-config-category',data.categories,null);$('forecast-config').hidden=!data.can_configure;configFields();planFields();}
  function configFields(){const c=config?.categories.find(c=>String(c.id)===$('forecast-config-category').value);if(!c)return;for(const [id,key]of [['forecast-price','price'],['forecast-units','units_per_person'],['forecast-percent','maintenance_percent']])$(id).value=c[key]??'';}
- function planFields(){const p=selected();$('forecast-headcount').value=p?.planned_headcount_increase??'';$('forecast-note').value=p?.note??'';$('forecast-confirm').checked=false;$('forecast-view-plan').disabled=!p?.has_snapshot||busy;$('forecast-save-plan').disabled=busy||!live||p?.status==='finalized';$('forecast-headcount').disabled=p?.status==='finalized'||busy;$('forecast-note').disabled=p?.status==='finalized'||busy;$('forecast-plan-state').textContent=p?(p.status==='finalized'?'Đã chốt — chỉ đọc snapshot.':'Đã lưu bản nháp. Tính lại cần xác nhận thay snapshot.'):'Chưa có kế hoạch năm/bộ phận này.';}
+ function planFields(){const p=selected();$('forecast-headcount').value=p?.planned_headcount_increase??'';$('forecast-note').value=p?.note??'';$('forecast-confirm').checked=false;$('forecast-view-plan').disabled=!p?.has_snapshot||busy;$('forecast-save-plan').disabled=busy||!live||p?.status==='finalized';$('forecast-headcount').disabled=p?.status==='finalized'||busy;$('forecast-note').disabled=p?.status==='finalized'||busy;$('forecast-plan-state').textContent=p?(p.status==='finalized'?'Đã chốt — chỉ đọc snapshot.':'Đã lưu bản nháp. Tính lại cần xác nhận thay snapshot.'):'Chưa có kế hoạch năm/bộ phận này.';refreshPlanPresentation();}
+ function refreshPlanPresentation(){
+  const p=selected();$('forecast-save-plan').textContent=p?'Tính lại & thay snapshot':'Lưu kế hoạch mới';
+  $('forecast-confirm').closest('label').hidden=!p||p.status==='finalized';
+  for(const id of ['forecast-headcount','forecast-note','forecast-plan-department']){const field=$(id);if(field.validity.valid)field.dispatchEvent(new Event('input',{bubbles:true}));}
+ }
  function render(data){
   documentData=data;displayFilters={...filters()};$('forecast-content').hidden=false;
   $('forecast-source').textContent=(data.saved?'Snapshot đã lưu — ':'Dự báo hiện tại, chưa lưu — ')+data.year+' · '+new Date(data.as_of).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})+(data.lifecycle_config?.using_defaults?' · Ngưỡng vòng đời đang dùng giá trị mặc định.':'');
+  $('forecast-source').dataset.source=data.saved?'saved':'current';
+  const scope=node('span',[...new Set(data.rows.map(r=>r.department_name))].join(', ')||'Không có dòng dữ liệu');scope.className='forecast-source-scope';
+  scope.textContent='Phạm vi dữ liệu: '+scope.textContent+(data.saved?' · '+(data.status==='finalized'?'Đã chốt':'Bản đã lưu'):'');$('forecast-source').append(scope);
   $('forecast-incomplete').textContent=data.summary.complete?'':'Chưa đủ dữ liệu. Các tổng dưới đây chỉ gồm phần đã tính.'+(data.unassigned_assets?' Có '+data.unassigned_assets+' thiết bị chưa có bộ phận, chưa đưa vào các dòng dự toán.':'');
   const labels={replacement:'Thay thế',maintenance:'Bảo trì',growth:'Mua thêm',contingency:'Dự phòng 10%',total:data.summary.complete?'Tổng ngân sách':'Tổng phần đã tính'};
-  $('forecast-summary').replaceChildren(...Object.entries(labels).map(([k,label])=>{const d=node('div','');d.append(node('dt',label+' · VND'),node('dd',money(data.summary[k])));return d;}));
+  $('forecast-summary').replaceChildren(...[['total',labels.total],...Object.entries(labels).filter(([key])=>key!=='total')].map(([k,label])=>{
+   const d=node('div',''),missing=['replacement','maintenance','growth'].includes(k)&&data.rows.some(r=>r[k]===null);d.dataset.component=k;
+   const unknown=missing&&/^0(?:\.0+)?$/.test(String(data.summary[k]));
+   d.append(node('dt',label+' · VND'),node('dd',unknown?'Chưa đủ dữ liệu':money(data.summary[k])));
+   if(unknown)d.classList.add('forecast-unknown');
+   if(missing&&!unknown)d.append(node('small','Chỉ gồm phần đã tính'));
+   return d;
+  }));
   rowPage=1;renderRows();
  }
  function rowControls(){const total=documentData?.rows.length||0;$('forecast-row-prev').disabled=busy||rowPage<=1;$('forecast-row-next').disabled=busy||rowPage*20>=total;}
  function renderRows(){
-  $('forecast-rows').replaceChildren(...documentData.rows.slice((rowPage-1)*20,rowPage*20).map(r=>{const tr=node('tr',''),first=node('td',r.department_name);first.append(node('small',r.category_name));tr.append(first,...['replacement','maintenance','growth'].map(k=>node('td',money(r[k]))),node('td',[...r.issues,`Thiết bị: ${r.asset_count}; thay thế: ${r.replacement_count}; mua thêm: ${r.growth_quantity??'chưa xác định'}`,`Giá: ${r.inputs.price??'chưa có'}; thiết bị/người: ${r.inputs.units_per_person??'chưa có'}; bảo trì dự phòng: ${r.inputs.maintenance_percent??'chưa có'}%`].join(' · ')));return tr;}));
+  $('forecast-rows').replaceChildren(...documentData.rows.slice((rowPage-1)*20,rowPage*20).map(r=>{const tr=node('tr',''),first=node('td',r.department_name);first.append(node('small',r.category_name));tr.append(first,...['replacement','maintenance','growth'].map(k=>{const cell=node('td',money(r[k]));cell.className=r[k]===null?'forecast-cell-missing':'forecast-money';return cell;}),node('td',[...r.issues,`Thiết bị: ${r.asset_count}; thay thế: ${r.replacement_count}; mua thêm: ${r.growth_quantity??'chưa xác định'}`,`Giá: ${r.inputs.price??'chưa có'}; thiết bị/người: ${r.inputs.units_per_person??'chưa có'}; bảo trì dự phòng: ${r.inputs.maintenance_percent??'chưa có'}%`].join(' · ')));[...tr.children].forEach((cell,index)=>{cell.dataset.label=['Bộ phận / Loại','Thay thế','Bảo trì','Mua thêm','Đối chiếu / Dữ liệu thiếu'][index];});return tr;}));
   const total=documentData.rows.length;
   if(!total){const tr=node('tr',''),td=node('td','');td.textContent='Chưa có dòng ngân sách trong nguồn đang xem.';td.colSpan=5;tr.append(td);$('forecast-rows').append(tr);}
   $('forecast-row-page').textContent=`Trang ${rowPage}/${Math.max(1,Math.ceil(total/20))} · ${total} dòng`;

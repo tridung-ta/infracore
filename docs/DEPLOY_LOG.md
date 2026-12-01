@@ -1,3 +1,22 @@
+## 04/11/2026 — Phase16 QR/kiểm kê, user tự SQL và UAT host
+
+BE-GATE16 user đã duyệt. Source cố định `9b0a97ea6a6a7c2722a001f130d063e1c50d9c29`, nhánh feature/ita-phase16-qr-stocktake, nền ae08f56 tương thích bắt buộc. Gói `.tmp/host-upload-phase16-9b0a97e/infracore-phase16-qr-stocktake-9b0a97e.zip`:16runtime +6manual-sql (README và5SQL) +1handoff +2metadata;53.264byte. SHA256 `ab0fc52d9b919882fa4b26004acfc43e71e1b09ff63d8b0445f78f1be8d70d1a`. ActualZIP exactallowlist23payload/path/CRC/size/hash/manifest/SHA256SUMS đạt; Get-FileHash độc lập khớp. SQL chỉ manual-sql ngoài runtime, có hash exception review riêng; không seed/config/credential/test/mock/decoderQA/vendor mới. Gói PATCH theo yêu cầu chức năng mới, không bộ cài mới hoặc gói toàn runtime F11.5.
+
+User backup16file và Export DB; chạy từng khối01/02,04grants khi cần; chỉ upload nội dung runtime/; sau catalogue mới chạy03bootstrap nếu capability bật rồi đăng nhập lại. Không import cả thư mục. Khi rollback đã cấp quyền mới, user tự05tắt4key mới/tăng revision trước source cũ để tránh catalogue cũ503; giữ bảng/dữ liệu kiểm kê, không DROP/restoreDB đè. Hướng dẫn trong UPLOAD.txt/handOff HOST_UAT và docs/sql-manual/P16/00-README.md.
+
+Verify: PHP lint6/Smarty, service35/routes6, QRdecode12 bằng decoderQA độc lập, browser23/race4 và hồi quy auth29/asset39/assignment203/routes16/deny75 đạt local/scripted/RAM; không gọi là DB/host integration. User tự UAT SQL/grants/auth HTTP thật/phone/in vật lý/concurrency. Local http://127.0.0.1:18770/#inventory được giữ chạy, QA browser đóng. Không tạo/kết nốiDB, không migration/seed, không dùng credential/host, không agent upload/push/merge/deploy. Candidate de4f667 trước fix phiên hết hạn không dùng bàn giao; chỉ dùng9b0a97e.
+## 04/11/2026 — PATCH tiêu đề ticket ae08f56
+
+User yêu cầu chỉnh bố cục rồi gửi upload. Gói `.tmp/host-upload-ticket-heading-ae08f56/infracore-ticket-heading-ae08f56.zip`:2runtime CSS/template+2metadata,3.986byte; SHA256 `59d484701a4f120bf7c670056bed11ca83644da1b2a70dbb57205a7fbab3ce08`. Source ae08f56 cố định, cần nền c74aeae hoặc tương đương. ActualZIP exactallowlist/path/CRC/size/hash/manifest đạt, Get-FileHash độc lập khớp. Verify ticket70/70, hai mode/3width không overflow, Smarty đạt; review không finding chặn. Hướng dẫn/VERIFY/manifest cùng thư mục. Backup2file, upload nội dung runtime/, rollback2file, giữ DB/config. Không gói đầy đủ/cộng dồn F11.5; không PHP/SQL/vendor/test/mock. Chưa agent upload/DB/host/push/merge/deploy.
+## 04/11/2026 — PATCH đồng bộ mode/login c74aeae
+
+User yêu cầu bản upload. Source cố định c74aeae; gói `.tmp/host-upload-phase15-sync-c74aeae/infracore-ui-mode-sync-c74aeae.zip`,9runtime FE+2metadata,20.029byte. SHA256 `2d07c8b8e554ca50c50d4b8f45a6f561022ad13eb79aaba9176d32e1f8ef22ad`. ActualZIP exactallowlist/path/CRC/size/hash/manifest đạt; Get-FileHash độc lập khớp. Cần nền Phase15 A/Focus và patch c0efd94 tương thích đã upload; không bộ cài đầy đủ hoặc gói cộng dồn F11.5. Backup9file, upload nội dung runtime/, rollback đúng9file giữ DB/config. Hướng dẫn/manifest/VERIFY cùng thư mục. Không PHP/SQL/config/vendor/mock/test; chưa agent upload/host/DB/push/merge/deploy. Verify FE theo PHASE15_MODE_SYNC_VERIFY.
+## 03/11/2026 — PATCH bố cục và thông báo c0efd94
+
+User yêu cầu gửi phần vừa sửa. Gói `.tmp/host-upload-phase15-feedback-c0efd94/infracore-ui-feedback-c0efd94.zip`: 5 runtime FE +2metadata, 15.874byte; SHA256 `beeaac576f1e1aa3a2d840fe0e59bd03b14610fbed3843bb0318ffd2b69e1e9b`. Source c0efd94 cố định; yêu cầu nền Phase15 A/Focus16e29f8. Exact allowlist5/path/CRC/size/hash/manifest kiểm actualZIP đạt, Get-FileHash độc lập khớp. Không PHP/SQL/config/vendor/test/mock; không thay gói cộng dồn F11.5. Hướng dẫn UPLOAD.txt/VERIFY.json cùng thư mục. Backup5file, chỉ upload nội dung runtime/, rollback source giữ DB/config. Chưa agent upload/host/DB/push/merge/deploy. Verify UI theo PHASE15_ACCOUNT_NOTICE_VERIFY và PHASE15_ASSIGNMENT_ALIGNMENT_VERIFY.
+## 03/11/2026 — Gói PATCH hai sửa đổi A/Focus theo user
+
+Source cố định `16e29f845cf2f718751361f3e36ae984299e9f3f`, nền yêu cầu Phase15 A `76e6413` hoặc tương đương. Chỉ 10 file FE của hai sửa đổi: A mặc định/bỏ nút phụ và Focus Galaxy sáng. ZIP `.tmp/host-upload-phase15-20261103/infracore-phase15-A-focus-16e29f8.zip`, 16.727 byte; SHA-256 `b7c7642877aa7bd1962c666be83c27d1c87adf64afdf560540e72309eaeb4a67`. Đọc lại actual ZIP: exact allowlist10, CRC/size/hash/metadata/path đạt; Get-FileHash độc lập khớp. Không PHP/SQL/config/vendor/test/mock. Đây là PATCH có điều kiện nền theo yêu cầu gửi hai phần vừa sửa, không thay đặc tả gói CỘNG DỒN F11.5/toàn runtime. Nếu host chưa có Phase15 A thì không dùng patch. Hướng dẫn/manifest/VERIFY cùng thư mục; chỉ upload nội dung runtime/, backup10path trước, rollback source giữ DB/config. Chưa agent upload/host test/push/merge/deploy. Browser kết quả trước đóng gói ở PHASE15_FOCUS_GALAXY_VERIFY; không gọi kiểm ZIP là kiểm host.
 # Nhật ký thao tác hosting
 
 **Chỉ đạo mới26/10/2026:** user cho phép đóng gói để tự upload và kiểm trên host8.3, thay yêu cầu dừng đóng gói trước. Agent chỉ tạo/kiểm ZIP local, chưa upload/kết nốiDB hoặc đổi cấu hìnhhost. Runtime user gửi thực8.5.10 (đã chạy đúng php.exe -v), **chưa kiểm8.3**; không tự nghiệm thuDB/host/merge/tag7–10/push/deploy. Các ghi chú “chưa đóng gói” bên dưới là lịch sử trước gói kiểm này, không xóa/sửa bằng chứng cũ.
@@ -447,12 +466,22 @@ Bootstrap Icons1.13.1: allowlist cụ thể trong `PHASE14_BOOTSTRAP_ICONS_MANIF
 
 Source `df2442a9c9ba745296d4af2fca7c562a3ba91eec`, nhánh feature/ita-redesign. PHASE15_RUNTIME_INVENTORY.json là DELTA17path từ tag backup/pre-phase15-20261102, không phải manifest toàn runtime hoặc payload upload. Handoff/verify ở PHASE15_BUILD_HANDOFF.md và PHASE15_BUILD_VERIFY.md. Chưa đổi/chạy builder allowlist F11.5; khi được giao release riêng phải cập nhật17path và dựng gói CỘNG DỒN từ commit cuối +manifest toàn runtime, không uploaddelta. Không ZIP/upload/push/merge/deploy trong BUILD này; Apache/DB/host Phase15 chưa nghiệm thu.
 
+## 05/11/2026 — Gói patch Phase17 báo sự cố qua QR
+
+User cho phép tiếp tục BUILD/bàn giao; agent chỉ tạo ZIP local, không upload/deploy. Source cố định 80853fe07b2c14f88eb75cd995079cab181a68fe, nền bắt buộc Phase16 9b0a97e hoặc tương đương; không phải gói F11.5 toàn runtime.
+Gói: .tmp/host-upload-phase17-80853fe/infracore-phase17-qr-incident-80853fe.zip, 52179 byte, SHA-256 58b6c636642e93ee77a18e802d8bb073a215c9083353afbcfefa77f8ccebf1de.
+15 file runtime, 6 SQL thủ công + README, 2 hồ sơ handoff, UPLOAD.txt và 2 metadata; tổng25entry. validate_zip kiểm exact inventory từ review ngoài ZIP, CRC/body/readback/size/hash/path; Get-FileHash độc lập khớp. Không config/key/credential/seed/mock/test/log/profile/decoderQA; không sửa .htaccess.
+Chỉ upload nội dung runtime/ đúng root. User backup và tự SQL01–04 trước; SQL05 capability bootstrap sau source mới; key/env riêng và cờ mới mặc định tắt. Không mở công khai trước đủ SQL/grants/quyền/key/DNS/TLS. SQL06 chỉ rollback khi quay catalogue cũ, giữ dữ liệu. Agent chưa chạy SQL/DB/host, chưa nghiệm thu host/camera/print. Không push/merge.
+## 05/11/2026 — Gói Phase17 sau kiểm lại local, thay gói80853fe
+
+Source fix ffff74fe95b1f492c3aea9c7a834c4c989ea10e1, nền9b0a97e; 15file runtime +6SQL thủ công, không gói full F11.5. File .tmp/host-upload-phase17-ffff74f/infracore-phase17-qr-incident-ffff74f.zip,55028byte; SHA256 e2285bfd734edb9f2f9eeda719a84bc7d7e81f30f2e57caac058b2b0d5f4b80d. validate_zip exact inventory/CRC/readback/hash/path đạt, Get-FileHash độc lập khớp;26entry gồm handoff kiểm lại.
+16/16bộPHP83 khôngDB đạt,0deprecation; Phase17 rules26/service23/routes9/QR14, stocktake35+6/deny75; browser21+11 và race3 đạt sau sửa lỗi GET cũ mở khóa sau POST chưa rõ kết quả. Gói80853fe đã bị thay thế, không khuyến nghị upload bản đó.
+Chỉ user upload nội dung runtime/ sau backup và tự SQL; key/env/cờ mặc định tắt theo UPLOAD.txt. Chưa DB/host/Apache/camera/print/full-shell; không agent upload/push/merge/deploy. Giữ mọi thay đổi DEPLOY_LOG cũ, không stage toàn file.
 ## 06/11/2026 — Gói vá giao diện 13file, không upload toàn bộ
 
 User yêu cầu đúng các file đã sửa. Source f3fad0242446a8c0d33ed5e86eca568800e57d68; nền Phase17ffff74f hoặc tương đương. Gói artifacts/ita-phase17-ui-f3fad02/infracore-ui-patch-f3fad02-13files.zip,26407byte; SHA256 d59b32bbe6c3ae41e06f944bbcba26c32660911c6f3a9b30904ea8182bd2f608.13runtime/17entry,3CSS mới/10file ghi đè; không PHP/SQL/vendor/config/key/test/mock/session/log.76assetdependency dùng sẵn khớp bản nền. Validate exact inventory/CRC/readback/hash/path đạt; kiểm độc lập Gitbytes/UTF8khôngBOM và Get-FileHash khớp.
 
 Chỉ user upload nội dung runtime/: assets trước, templates sau, đúng root hiện có; không upload ZIP/metadata/handoff hoặc tạo runtime trên host. Backup trước, Ctrl+F5 và kiểm2mode/nền/dropdown/KPI/mobiletable. Không SQL. Rollback10file từ backup host,3CSS mới không được template cũ gọi có thể giữ. Xem PHASE17_UI_UPLOAD.md và UPLOAD.txt. Chưa agent upload/deploy/DB/hostUAT/push/merge. Giữ mọi working changes DEPLOY_LOG trước đó; chỉ stage entry mới này.
-
 ## 06/11/2026 — Bản vá bổ sung2file hòa nền login
 
 User chọn bỏ mảng nền vuông trong hero, giữ title/spacing. Source3c3b231fb6182dd83a2ad33e57037b0aecaab6af, áp sau gói13filef3fad02. artifacts/ita-login-blend-3c3b231/infracore-login-blend-3c3b231-2files.zip,5163byte; SHA2566ad7d2ababb6794cee011a7359fba0895569fe1200c164a45b170ce9e93f5c20. Hai runtime CSS/template +UPLOAD.txt+2metadata =5entry; validateinventory/CRC/hash/Gitbytes/UTF8khôngBOM đạt, Get-FileHash khớp. Không PHP/SQL/vendor/config/test/mock. Chỉ upload nội dung runtime/assets rồi runtime/templates vào root, backup2file trước; Ctrl+F5. Rollback bằng2file backup host. Loginblend26 và commandambient21 kiểm local đạt; chưa auth/DB/host. Không agent upload/deploy/push/merge.
@@ -462,6 +491,7 @@ User chọn bỏ mảng nền vuông trong hero, giữ title/spacing. Source3c3b
 BE-GATE18 đã duyệt phương án B. Source380cd71fd058898fa8d1608b00286855aceb0b8e, nhánh feature/ita-phase18-access-entry; agent chỉ source/test/đóng gói local, không DB/upload/deploy. Gói cộng dồn từ nền UI f3fad02 (Phase17+UI13file bắt buộc), 30runtime, không toàn hệ thống; gồm các sửa nền login sau nền này. ZIP artifacts/ita-phase18-access-380cd71/infracore-phase18-access-380cd71-30files.zip, 1.805.675byte, SHA256 524eb8fa4b9a9ef033af84cc6ae1fb20845aa4fb424fd9b7c36b920e5d26c444. Inventory/CRC/path/hash/source-byte readback và Get-FileHash độc lập đạt;32literal assetrefs được kiểm (Interfont ngoài Git theo pin builder hiện hữu).
 
 Không SQL/migration/config/mock/test/session/log/vendor trong runtime. User upload nội dung runtime vào root có sẵn rồi tự bật ITA_ACCESS_ENTRY_ENABLED trong config riêng và UAT HTTPS theo PHASE18_HOST_UAT.md. Flag mặc định tắt. Rollback tắt cờ; vô hiệu toàn bộ phiên mới trước khi restore backend cũ. Verify local policy/session65+68, browser90/18ảnh, auth756+29 và hồi quy liên quan; review lỗi redirect sai store đã giải quyết. MySQL/Apache/host UAT chưa chạy, không suy thành nghiệm thu toàn dự án. Chi tiết PHASE18_UPLOAD.md/PHASE18_BUILD_VERIFY.md.
+
 
 ## 06/11/2026 — Phase18 bố cục nhẹ, patch FE2file
 
@@ -476,3 +506,50 @@ IntroPOSTCSRF/marker30phút → credential → pending5phút → xácnhậnassig
 ### Xác minh gói Phase18 tuần tự — 06/11/2026
 
 Source8a4581a5d322eda043011c031533889537c25359; ZIP artifacts/ita-phase18-sequential/infracore-phase18-sequential-8files.zip,30.609byte, SHA256 e31a0967d84bf09a35f346f5a529ebae11f25641c962cd200f6c6d32aa2c17bd. 13entry:runtime8+3handoff+2metadata. Inventory/path/CRC/size/hash/UTF8/source-byte readback đạt, assetrefs giữ đúng nền380cd71 hoặc có trongpatch; Get-FileHash độc lập khớp. Runtime không config/SQL/test/mock/data/vendor. Chưa upload/deploy/hostUAT; sourcekhôngđổi sau verify.
+
+
+## 2026-11-11 - Cumulative update package, 26 files
+
+Fixed source ccc9348897f23d6f885f0ef3a9cbafe93bd6043f; prerequisite Phase18 base380cd71 or equivalent. ZIP: artifacts/ita-update-20261111-ccc9348/infracore-update-ccc9348-26files.zip, 1764985 bytes. SHA256 e924e29ca13552afa31bfe44b2e3280c302cc68339787371fefbff6a135403bc. 20 FE files and6 previously approved PHP files (identical to8a4581a); no SQL/config/vendor/test/mock. Inventory/CRC/hash/Git-byte checks and93asset references verified; validator74 checks, PHP lint6 files, authcontext76+82 passed. Independent review found no blocking issue. Upload contents of runtime/ only after actual host backup. Follow UPLOAD.md and HOST_UAT.md inside ZIP. Invalidate new ITA sessions before backend rollback; no DB restore. Not deployed or host/DB tested. User deploys through FileZilla. See docs/UPLOAD_UPDATE_20261111.md.
+
+## 11/11/2026 - Incremental motion upload prepared (11 FE files)
+
+Source6b1083a; baseccc9348 (previous26-file package required). ZIP artifacts/ita-motion-update-6b1083a/infracore-motion-update-6b1083a-11files.zip,25059bytes, SHA256 ff8e163df201bc1faab121b045cc5a4a4ee29273eeb3469e25d844773cd8df11. Inventory/CRC/hash/UTF8/Git-byte/dependency checks passed, independent PowerShell hash matched. No PHP/SQL/config. User backs up11actual host paths, uploads contents of runtime/ assets first/templates last, follows ZIP HOST_UAT. Rollback restores actual11-file backup; no DB restore. Not deployed or host/DB tested. See docs/UPLOAD_MOTION_UPDATE_20261111.md.
+### 2026-11-11 - Prepared a3d41a0 frontend update (not deployed)
+Artifact: artifacts/ita-focus-update-a3d41a0/infracore-focus-update-a3d41a0-11files.zip; 11 runtime FE files, base 6b1083a. CRC/hash/Git bytes/dependencies verified. No PHP/SQL/config. User deploys via FileZilla after host file backup; details docs/UPLOAD_FOCUS_UPDATE_20261111.md. No host UAT performed.
+
+
+### 2026-11-12 - Menu patch prepared, not deployed
+Artifact: artifacts/ita-menu-update-2e6b9c3/infracore-menu-update-2e6b9c3-7files.zip. Source2e6b9c3/basea3d41a0, 7 FE files, no PHP/SQL/config. CRC/hash/Git bytes/dependencies verified; see docs/UPLOAD_MENU_UPDATE_20261112.md for prerequisites, backup and rollback. User deploys via FileZilla; no host UAT performed.
+
+### 2026-11-12 - Scene update prepared, not deployed
+Artifact artifacts/ita-scenes-update-db67c59/infracore-scenes-update-db67c59-6files.zip; sourcedb67c59/base2e6b9c3. Six FE files, no PHP/SQL/config. CRC/hash/Git bytes/dependencies verified; see docs/UPLOAD_SCENES_UPDATE_20261112.md for prerequisites/backup/rollback. User deploys with FileZilla. No host UAT.
+
+### 2026-11-12 - Topbar patch prepared, not deployed
+Artifact artifacts/ita-topbar-update-38d350c/infracore-topbar-update-38d350c-7files.zip; source38d350c/basedb67c59. Seven frontend files, no PHP/SQL/config. Inventory/CRC/hash/Git bytes/dependencies verified. See docs/UPLOAD_TOPBAR_UPDATE_20261112.md for prerequisites and rollback. User deploys via FileZilla; no host UAT.
+
+### 2026-11-12 - Dismiss fix prepared, not deployed
+Artifact artifacts/ita-dismiss-fix-8047f74/infracore-dismiss-fix-8047f74-3files.zip; source8047f74/base38d350c. Three FE files, no PHP/SQL/config. CRC/hash/Git bytes/dependencies verified. See docs/UPLOAD_DISMISS_FIX_20261112.md. User uploads via FileZilla; no host UAT.
+
+### 13/11/2026 — Gói upload hướng dẫn F18.GUIDE01
+Source cố định43b7b54763dd7662f4a48c6bde1b764f125925fc. Gói artifacts/ita-guide-update-43b7b54/infracore-guide-update-43b7b54-5files.zip,13.618byte; SHA2561a69ece470e42f37e85932ed6b28d33b5f3d884fa0c1ab374191c29b44544bd6. 5runtime FE/9entry; nền Phase18 + UI/topbar đến8047f74 hoặc tương đương. CRC/inventory/hash/UTF8/Gitbytes/assetrefs/include đạt; Get-FileHash độc lập khớp. User backup file host, upload nội dung runtime assets trước/templates sau theo UPLOAD.md trong ZIP; rollback bằng backup thực tế. Không PHP/SQL/config/vendor/test/mock trong runtime; không agent upload/deploy/DB/UAT host. Giữ thay đổi DEPLOY_LOG có sẵn.
+
+
+### 13/11/2026 — Gói vá xóa tài khoản b15924f
+Người dùng yêu cầu bản upload. Đã tạo artifacts/ita-account-delete-b15924f/infracore-account-delete-b15924f-10files.zip từ commit cố định b15924fdd0cb6813cf25ea4a0f102609b9e2e3be; 10 runtime files, tổng 14 entries/38.199 byte. SHA-256 c852f522d7793abf069eb5479476693ffda2e208419d4973ff2148461e8d28a3. ZIP CRC và từng payload/hash khớp; có MANIFEST, SHA256SUMS, UPLOAD và VERIFY. Không config riêng/SQL dump/credential; không schema migration. Upload nội dung runtime vào gốc web, backup DB/source trước UAT; user deploy FileZilla. Chưa upload hoặc kiểm DB/host. Hoàn tác source không khôi phục tài khoản đã xóa.
+
+
+### 13/11/2026 — Vá tương thích dialog a0a3a58
+User gửi ảnh bảng trống. Tái hiện JS b15924f + HTML thiếu dialog: null listener, 0 hàng; sau sửa 3 hàng/bộ lọc đúng, browser 322 đạt. Đóng gói artifacts/ita-account-compat-a0a3a58/infracore-account-compat-a0a3a58-3files.zip, 3 runtime/14.769 byte; SHA-256 0c25522ce02893965e010ca14ed4447095e5afddcc52b0cbf07515c6325e8100; CRC/payload xác minh đạt. Baseline gói b15924f; không SQL/config/DB/host. User upload nội dung runtime, Ctrl+F5; rollback 3 file từ backup. Không khẳng định nguyên nhân cache cụ thể trên host đã được xác minh.
+
+
+### 13/11/2026 — Gói chỉ xác nhận mật khẩu e5a0acc
+User yêu cầu bỏ nhập tên đích, giữ mật khẩu Admin, kiểm nhiều Admin. Gói artifacts/ita-account-password-e5a0acc/infracore-account-password-e5a0acc-3files.zip: 3 runtime/14.334 byte, SHA-256 c528707fc8b2434ddd70e74a22e4d5ad0c3e118465abca6771252048c99be712. CRC/payload xác minh đạt; baseline b15924f, gồm cả fix a0a3a58. PHP 62 x 2/browser370 đạt; không SQL/PHP runtime/host. User upload runtime và Ctrl+F5, rollback 3 file backup. Chưa deploy.
+
+
+### 16/11/2026 — Đồng bộ Admin IT 878190c
+User duyệt BE-GATE ACCOUNTADMIN01. Đã tạo artifacts/ita-admin-sync-878190c/infracore-admin-sync-878190c-8files.zip từ source cố định 878190c3c09b29213d33b4981fbf0c4db37340bc; 8 runtime/12 entries/37.720 byte. SHA-256 8975cb82819ea0e083e7b69cf08983cb82656b8ea1beff638a91cd70904924e9; ZIP CRC/từng payload khớp, manifest ghi hash hiện tại và baseline cho rollback. Role create45/cap139, profile92/83, browser252 và hồi quy theo ADMIN_ROLE_MANAGEMENT_VERIFY_20261116.md đạt; review độc lập không chặn. Không migration/private config/rolloutflag/DBhost. Upload nội dung runtime vào gốc web, đủ8file, Ctrl+F5/đăng nhập lại; backup source/DB trước UAT. Sửa/reset giữ provenance/protected native. DB/FPM/grants/race/host chưa nghiệm thu; agent chưa deploy/push.
+
+
+### 16/11/2026 — Push GitHub sau hardening đã duyệt
+Đã push nhánh feature/ita-phase18-access-entry lên origin theo user yêu cầu. ls-remote xác nhận remote/local cùng 64e800c3f3fe5120d8d9cd1d25d74d44e85bdb9a, ahead/behind0/0; main vẫn78584b51490648f5e96faa0f2fbba6f14fcc8f4b, không merge/tag/deploy. Hai fix: backfill106/106 và visibility fail-closed. Quét lại139 commit/1214 text blobs không high-confidence match theo mẫu, không private paths trong tracked/new history; PHP136/JS220 syntax đạt, sourceSQL106/guard28/deletion128x2/browser376 đạt. Giữ local dirtySQL/manual/UAT không liên quan; không đưa config/XML/cache/artifact lên Git. SSL host mismatch và DB/FPM/grants/concurrency UAT vẫn riêng. Proof .tmp/prepush-audit-20261116/PUSH_RESULT.json.

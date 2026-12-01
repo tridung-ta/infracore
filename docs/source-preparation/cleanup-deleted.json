@@ -1,0 +1,140 @@
+[
+  {
+    "path": "templates_c/02215b411ff5121b20a539f00c121a4cb8e7ca01_0.file.pm-login.tpl.html.php",
+    "bytes": 4209,
+    "sha256": "7df57fdf769273058c967717b351a004dba789623642966d25e0ef89a3addace",
+    "reason": "Generated Smarty cache; source template exists"
+  },
+  {
+    "path": "templates_c/0c8f76e80a4d719057d3c60155951ff8267d4b8e_0.file.pm-allocations.tpl.html.php",
+    "bytes": 25436,
+    "sha256": "ea43a3efd15fa5d1a4f8a7b13720f7d6e28cf55e2a3cd42e35f59e17dd5d4927",
+    "reason": "Generated Smarty cache; source template exists"
+  },
+  {
+    "path": "templates_c/1ccc6cc669e85f2cfe271b53aad0dcedfc3a936b_0.file.pm-notifications.tpl.html.php",
+    "bytes": 8365,
+    "sha256": "455ca796f7c63eadcd4b12a04f26b6f9c6b95d316fb3bb79ceb99c52687c8ca6",
+    "reason": "Generated Smarty cache; source template exists"
+  },
+  {
+    "path": "templates_c/1ff98a04935602c3d15d27292ca93a04b0122185_0.file.pm-cost-actual-amount.tpl.html.php",
+    "bytes": 1540,
+    "sha256": "ae93b401f19ea222dc5020e6c4e03b33485e0e40c25779cc5831118486867bb0",
+    "reason": "Generated Smarty cache; source template exists"
+  },
+  {
+    "path": "templates_c/4b4161d4adcda2d41256b2a0a7121dc87c131132_0.file.pm-imports.tpl.html.php",
+    "bytes": 16764,
+    "sha256": "6bc4ee109f9652dc3e9db2fb1d39f4e138961c1708107a26566f8e804d83ba47",
+    "reason": "Generated Smarty cache; source template exists"
+  },
+  {
+    "path": "templates_c/4d6011d698d6169efb8bbae625f0f8bbc576dffa_0.file.pm-audit.tpl.html.php",
+    "bytes": 8463,
+    "sha256": "c482da2a3a2981d2ab900d642f6b2a16876c77eaf54db9a3e3b6eb7874dd800d",
+    "reason": "Generated Smarty cache; source template exists"
+  },
+  {
+    "path": "templates_c/50a92a09ab202bbe01c8ea042075adaa96fea6ba_0.file.pm-task-form.tpl.html.php",
+    "bytes": 5469,
+    "sha256": "7751fbd8a9b1f49b9481dd71d4e113992a5a9ad4e93d74b47c9840143b50689f",
+    "reason": "Generated Smarty cache; source template exists"
+  },
+  {
+    "path": "templates_c/637b835955c8f9da6ef77660ae256aa04fb5564c_0.file.pm-rates-panel.tpl.html.php",
+    "bytes": 6880,
+    "sha256": "1397b13dc1a64d9a26c678be29373381e5f1b473066f63c7281582e37f8e18c5",
+    "reason": "Generated Smarty cache; source template exists"
+  },
+  {
+    "path": "templates_c/72fe7801f99ef4798bd3790ecff30eed372df9b0_0.file.pm-notification-menu.tpl.html.php",
+    "bytes": 3308,
+    "sha256": "5111093b0a4d9c8bf600c4c5cd4c1e8aed9d7462892ad9ff3d10b4296a0ca5f0",
+    "reason": "Generated Smarty cache; source template exists"
+  },
+  {
+    "path": "templates_c/767e0bf632132cca2bea3d149bf0f2d388584bdb_0.file.pm-users-v2.tpl.html.php",
+    "bytes": 26316,
+    "sha256": "2800c04c86b130b5fbbc875f27e8593b5b872cdd0be6048726a6cc25f69a0db2",
+    "reason": "Generated Smarty cache; source template exists"
+  },
+  {
+    "path": "templates_c/965b4faaff922824bd881190d877dad7c850fadc_0.file.pm-navigation.tpl.html.php",
+    "bytes": 6503,
+    "sha256": "a0aecf7803461106c768e166b8e2b6d0720bc65cb41052a0d8b86b3779100759",
+    "reason": "Generated Smarty cache; source template exists"
+  },
+  {
+    "path": "templates_c/9c7b4af227c8b339a87e9e440d4464b7d4255193_0.file.pm-costs.tpl.html.php",
+    "bytes": 16565,
+    "sha256": "70ba59a7ef8b04890b1bd810bf7806cc279ebec84a0f29a895544167eef0a2c4",
+    "reason": "Generated Smarty cache; source template exists"
+  },
+  {
+    "path": "templates_c/a1814c5fcbfc6c45de3a6eda6257ccfe7ed7a532_0.file.pm-reports.tpl.html.php",
+    "bytes": 17472,
+    "sha256": "a3a735cf778147ab23739f2031393c272a9a188f12e14ecef8bcc0317bedfc06",
+    "reason": "Generated Smarty cache; source template exists"
+  },
+  {
+    "path": "templates_c/aaca5ba539bd5627d421e012284a4ee2c11747fe_0.file.pm.tpl.html.php",
+    "bytes": 23513,
+    "sha256": "fc4fb49a558ee730bf450b84fcaa319d5309dfaf98664e60121fd5b82eb2654b",
+    "reason": "Generated Smarty cache; source template exists"
+  },
+  {
+    "path": "templates_c/c06c376f2696943267c83f4d9239edeb981eb258_0.file.pm-projects.tpl.html.php",
+    "bytes": 21642,
+    "sha256": "150aa17c35b9d0ca63c213ad2711e95e0c9835a6b566a7c218b325f02da312e5",
+    "reason": "Generated Smarty cache; source template exists"
+  },
+  {
+    "path": "templates_c/e39cd7106a586610f4c2cb453046cd86e443d9ee_0.file.pm-report-weeks.tpl.html.php",
+    "bytes": 2458,
+    "sha256": "9e3a2ae4815074d0b3b2b955dda014d13c936e59ec6257fbe81a4f0012178044",
+    "reason": "Generated Smarty cache; source template exists"
+  },
+  {
+    "path": "templates_c/e5fd27f93081363eb1fe194648e3f3ef7c8e6f99_0.file.pm-project-form.tpl.html.php",
+    "bytes": 5396,
+    "sha256": "97da56631a539496230e4a0698437bdb35e5ae7974f475300eaffe0d0161384a",
+    "reason": "Generated Smarty cache; source template exists"
+  },
+  {
+    "path": "templates_c/fc753b4d46d2037a07bf1561b08f4211c1ff7707_0.file.pm-timesheets.tpl.html.php",
+    "bytes": 19297,
+    "sha256": "ce51b94055535a57794ae3657537260850ddfaccb22e299e340510405fbf0813",
+    "reason": "Generated Smarty cache; source template exists"
+  },
+  {
+    "path": "classes/PhpSpreadSheet/.DS_Store",
+    "bytes": 8207,
+    "sha256": "569768d929e536c248a39236c24633f4705fbaf4cd8006987fed46612c1c6773",
+    "reason": "OS metadata"
+  },
+  {
+    "path": "classes/PhpSpreadSheet/MyCLabs/.DS_Store",
+    "bytes": 6150,
+    "sha256": "620c8490639e4d2c91d9abb11f336d8add43520b112bd56aeffb134e89a64e52",
+    "reason": "OS metadata"
+  },
+  {
+    "path": "classes/PhpSpreadSheet/PhpOffice/.DS_Store",
+    "bytes": 6153,
+    "sha256": "f1c927a4401836a7e5a4acf3865cc7f9e260b7f2a20e139869c92ec7544a751c",
+    "reason": "OS metadata"
+  },
+  {
+    "path": "classes/PhpSpreadSheet/Psr/.DS_Store",
+    "bytes": 6152,
+    "sha256": "47c45fd4766421187e5a345890f5378e1cdc54c94f7dc1d3a3bc21b53e4ed5c1",
+    "reason": "OS metadata"
+  },
+  {
+    "path": "classes/PhpSpreadSheet/PhpOffice/PhpSpreadsheet/.DS_Store",
+    "bytes": 8201,
+    "sha256": "4a237cff68b758bc43ce16f998d07493e9c85037731e8c26683267af8f85348c",
+    "reason": "OS metadata"
+  }
+]

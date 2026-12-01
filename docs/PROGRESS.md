@@ -1618,6 +1618,21 @@ F18.TICKETPICKER02 [x] FE local: danh sách khi mở form + tự lọc từ ký 
 ### 16/11/2026 — F18.LIFECYCLELAYOUT01
 F18.LIFECYCLELAYOUT01 [x] FE local: rà toàn trang Vòng đời tài sản Command/Focus, surface đặc, chữ/bảng/detail/nhóm responsive. Browser mock120 + groups30 + syntax/diff/detector đạt; LIFECYCLE_LAYOUT_VERIFY_20261116.md. Không PHP/SQL/DB/host; commit chứa dòng này.
 
+### 16/11/2026 — F18.FORECASTLAYOUT01
+F18.FORECASTLAYOUT01 [~] FE local chờ duyệt: bố cục ngân sách/source/snapshot, luôn hiện form và sửa stale validation. Browser mock56 + rows24, syntax/diff/detector đạt; FORECAST_LAYOUT_PREVIEW_20261116.md. Không PHP/SQL/DB/host; chưa gói upload.
+
+### 16/11/2026 — UAT ghi nhận
+F18.UATFIX01 [x] FE local: menu giấy phép role mode, nhật ký absent/null, bổ sung2 CSS thiếu. Formatter/menu16 + JS syntax/diff/HTTP200 local; UAT_RECORDED_FE_FIXES_20261116.md. Host chờ upload. UATPDF01 [G] chờ duyệt phạm vi PHP shared PDF renderer; không SQL/DB/host.
+
+### 16/11/2026 — UATPDF01
+UATPDF01 [x] BE source/local theo gate đã duyệt: PDF ngân sách tách metadata/detail/tổng liền khối, giữ renderer báo cáo khác. PDF20 + unit134 + export30 + real XLSX/PDF + render4mẫu đạt; UAT_PDF_LAYOUT_VERIFY_20261116.md. Không DB/host; commit chứa dòng này.
+
+### 16/11/2026 — F18.UATPDF01
+F18.UATPDF01 [x] BE source/local: renderer ngân sách riêng, header lặp, tổng giữ liền, số tiền chuỗi chính xác; generic reports giữ path cũ. PDF20/pure134/export30/XLSX reopen + render4PDF đạt; UAT_PDF_LAYOUT_VERIFY_20261116.md. Gate được user duyệt; không SQL/DB/host.
+
+### 19/11/2026 — FIXSOURCE01
+FIXSOURCE01 [x] source/local: khôi phục service danh mục bị ghi nhầm class, guard native admin sau nạp session và đúng phương thức. Lint/bootstrap + tests17/39/69 đạt; giữ hash validation. FIXSOURCE01_VERIFY_20261119.md; user đã yêu cầu sửa phạm vi nêu trước. Không DB/HTTP/host.
+
 ### 20/11/2026 — F18.OVERVIEWLAYOUT01
 
 | Mã | Chức năng | Vùng | Trạng thái | Commit | Verify | Ghi chú |

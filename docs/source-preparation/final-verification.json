@@ -1,0 +1,21 @@
+{
+  "files_checked": 2530,
+  "php_linted": 1457,
+  "php_failures": [
+    "classes/mail/getmxrr.php",
+    "classes/PHPMailer/extras/htmlfilter.php",
+    "classes/PHPMailer1/PHPMailerAutoload.php",
+    "classes/PHPMailer1/extras/htmlfilter.php",
+    "classes/PHPMailer1/test_script/index.php"
+  ],
+  "junk_remaining": [],
+  "backup_checksums": "PASS",
+  "preserved_legacy_entrypoints": 14,
+  "sensitive_paths_ignored": "PASS",
+  "http_hidden_paths_passed": 12,
+  "worker_retirement": "PASS",
+  "limitations": [
+    "No database or hosting execution",
+    "Five legacy PHP compatibility errors retained; old features remain hidden"
+  ]
+}

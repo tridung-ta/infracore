@@ -1,8 +1,8 @@
 async(page)=>{
- const source=await (await page.request.get('http://127.0.0.1:18768/assets/ita/mock/lifecycle.json')).json(),checks=[],errors=[];
+ const source=await (await page.request.get('http://127.0.0.1:18779/assets/ita/mock/lifecycle.json')).json(),checks=[],errors=[];
  const check=(ok,label)=>{if(!ok)throw new Error(label);checks.push(label);};
  for(const role of ['admin_it','system_manager','support_technician']){
-  const context=await page.context().browser().newContext({viewport:{width:1366,height:1000}}),p=await context.newPage(),requests=[];
+  const context=await page.context().browser().newContext({serviceWorkers:'block',viewport:{width:1366,height:1000}}),p=await context.newPage(),requests=[];
   const groups=(count,prefix)=>Array.from({length:count},(_,i)=>({group_id:i+1,group_name:i===0?null:`${prefix} ${i+1} <img src=x>`,total:10,failed_assets:3,age_known:8,average_age_years:'2.25'}));
   p.on('pageerror',e=>errors.push(e.message));
   await context.route('**/*',async route=>{
@@ -20,7 +20,7 @@ async(page)=>{
    return json({...source,rows:source.rows.slice(0,1),page:1,per_page:20,total:count*10,summary:{total:count*10,age_known:count*8,average_age_years:'2.25',missing_scores:0},by_category:groups(count,'Category'),by_department:departments});
   });
   try{
-   await p.addInitScript(()=>{localStorage.setItem('ita.redesign','a');localStorage.setItem('ita.motion','on');});await p.goto('http://127.0.0.1:18768/#lifecycle');
+   await p.addInitScript(()=>{localStorage.setItem('ita.redesign','a');localStorage.setItem('ita.motion','on');});await p.goto('http://127.0.0.1:18779/#lifecycle');
    if(role==='support_technician'){await p.waitForFunction(()=>document.getElementById('lifecycle-message').textContent.includes('không có quyền'));check(requests.length===0&&await p.locator('#lifecycle-content').isHidden(),'Support does not access group report');continue;}
    await p.locator('#lifecycle-content').waitFor({state:'visible'});
    const initialReads=requests.length,summary=await p.locator('#lifecycle-summary').textContent(),rows=await p.locator('#lifecycle-rows').textContent();
@@ -38,6 +38,15 @@ async(page)=>{
    check(requests.length===initialReads&&await p.locator('#lifecycle-summary').textContent()===summary&&await p.locator('#lifecycle-rows').textContent()===rows,`${role} group paging no HTTP or summary/device changes`);
    for(const width of [1366,768,390]){await p.setViewportSize({width,height:1000});await p.locator('#lifecycle-group-next').scrollIntoViewIfNeeded();check(await p.locator('#lifecycle-group-next').evaluate(n=>{const r=n.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&document.documentElement.scrollWidth<=innerWidth;}),`${role} group pager bounds ${width}`);}
    if(role==='admin_it')await p.screenshot({path:'.playwright-cli/phase11-lifecycle-groups-390.png',fullPage:true});
+   if(role==='admin_it')for(const mode of ['command','focus']){
+    await p.evaluate(async theme=>{ItaMotion.setEnabled(theme==='command');await ItaMotion.whenThemeSettled();},mode);
+    for(const width of [1366,768,390]){
+     await p.setViewportSize({width,height:1000});
+     const value=p.locator('.lifecycle-group-wrap:not([hidden]) .lifecycle-group-value').first();
+     check(await value.evaluate((n,min)=>parseFloat(getComputedStyle(n).fontSize)>=min,width<768?22:18),`Prominent group numbers ${mode}/${width}`);
+     check(await p.locator('.lifecycle-group-wrap:not([hidden])').evaluate(n=>{const r=n.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&document.documentElement.scrollWidth<=innerWidth;}),`Group frame bounds ${mode}/${width}`);
+    }
+   }
    await p.locator('#lifecycle-search').fill('narrow');await p.locator('#lifecycle-filters button[type=submit]').click();await p.waitForFunction(()=>document.getElementById('lifecycle-group-page').textContent.includes('3 nhóm'));
    check((await p.locator('#lifecycle-group-page').textContent()).includes('Trang 1/1')&&await p.locator('#lifecycle-group-next').isDisabled(),`${role} refreshed groups reset and clamp`);
    await p.locator('#lifecycle-search').fill('none');await p.locator('#lifecycle-filters button[type=submit]').click();await p.waitForFunction(()=>document.getElementById('lifecycle-group-page').textContent.includes('0 nhóm'));

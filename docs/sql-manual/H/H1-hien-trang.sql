@@ -1,4 +1,6 @@
 -- HOST ONLY — chỉ DB HOST dung_infracore; chỉ khi user sẵn sàng deploy.
+-- phpMyAdmin dùng được cho DDL tự commit; mỗi lần Go có thể là connection mới.
+-- Không dựa vào SET SESSION/transaction từ lần Go trước; xem quy tắc README.
 -- HOST inventory chỉđọc, chọn migrationthiếu bằngmetadata
 -- Tài khoản: userHOST chỉđọc. Agent CHƯA CHẠY, không kết nối DB.
 -- Chỉ chọn và chạy từng phần A/B/C; KHÔNG import cả thư mục/cả file liên tiếp.

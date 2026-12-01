@@ -1,4 +1,6 @@
 -- LOCAL ONLY — MariaDB LOCAL 127.0.0.1:3307; dự kiến infracore_local_uat.
+-- Phiên bắt buộc: HeidiSQL/mariadb.exe bền vững; không dùng phpMyAdmin cho Gói L.
+-- Giữ cùng connection cho A/B/C, biến SQL, SET SESSION và transaction; mất phiên thì DỪNG.
 -- Chạy lại bước này trên MỖI connection/tab LOCAL mới, không áp HOST.
 -- Agent CHƯA CHẠY; không có SQL kết nối hoặc credential trong file.
 -- A. TRƯỚC — chỉ đọc, cần version10.6.x, port3307 và đúng datadir instance mới.

@@ -9,17 +9,33 @@ class ItaTicketService
         $this->actor->requireCapability('ticket.create');
         ItaPermissions::recheck($this->db,$this->actor,'ticket.create');
         $asset=(new ItaTicketObjects($this->db,$this->actor))->asset(ItaInput::positiveInt($input['asset_id'] ?? null),true);
-        if ($asset['status']==='retired') { throw new ItaHttpError(409,'Thiết bị đã thanh lý.'); }
+        if ($asset['status']==='retired') 
+            { 
+                throw new ItaHttpError(409,'Thiết bị đã thanh lý.'); 
+            }
         return $this->create($asset,$input);
     }
 
     public function save(array $input): array
     {
-        if ($this->actor->capabilitiesEnabled) { $permission=match($input['operation'] ?? ''){'create'=>'ticket.create','assign'=>'ticket.assign','transition'=>'ticket.process','cost'=>'ticket.cost','ready'=>'ticket.ready',default=>throw new ItaHttpError(422,'Thao tác không hợp lệ.')};$this->actor->requireCapability($permission); }
+        if ($this->actor->capabilitiesEnabled) 
+            { 
+                $permission=match($input['operation'] ?? '')
+                {
+                    'create'=>'ticket.create',
+                    'assign'=>'ticket.assign',
+                    'transition'=>'ticket.process',
+                    'cost'=>'ticket.cost',
+                    'ready'=>'ticket.ready',
+                    default=>throw new ItaHttpError(422,'Thao tác không hợp lệ.')
+                };
+                $this->actor->requireCapability($permission); 
+            }
         $operation = ItaInput::text($input['operation'] ?? '',12);
-        if (!in_array($operation,['create','assign','transition','cost','ready'],true)) {
-            throw new ItaHttpError(422,'Thao tác phiếu không hợp lệ.');
-        }
+        if (!in_array($operation,['create','assign','transition','cost','ready'],true)) 
+            {
+                throw new ItaHttpError(422,'Thao tác phiếu không hợp lệ.');
+            }
         $id = $operation==='create'||$operation==='ready' ? 0 : ItaInput::positiveInt($input['id'] ?? null);
         // Initial read discovers the asset only. All mutation reads are repeated under its lock.
         $initial = $id ? (new ItaTicketObjects($this->db,$this->actor))->row($id) : null;
@@ -31,30 +47,40 @@ class ItaTicketService
             if ($asset['status']==='retired' && $operation!=='cost') {
                 throw new ItaHttpError(409,'Thiết bị đã thanh lý, không thể xử lý phiếu.');
             }
-            if ($operation==='ready') {
-                $this->ready($asset,$input);$result=['asset_id'=>$assetId];
-            } elseif ($operation==='create') {
-                $result=['id'=>$this->create($asset,$input),'asset_id'=>$assetId];
-            } else {
-                $ticket = $this->db->fetchOne('SELECT * FROM ita_tickets WHERE store_id=? AND id=? AND asset_id=? FOR UPDATE','iii',[$this->actor->storeId,$id,$assetId]);
-                if (!$ticket || !hash_equals(ItaAssetService::version($ticket),ItaInput::text($input['version'] ?? '',64))) {
-                    throw new ItaHttpError(409,'Phiếu đã thay đổi. Hãy tải lại trước khi lưu.');
-                }
-                if ($operation!=='cost' && $this->db->fetchOne("SELECT id FROM ita_tickets WHERE store_id=? AND asset_id=? AND status='pending' AND id<>? LIMIT 1 FOR UPDATE",'iii',[$this->actor->storeId,$assetId,$id])) {
-                    throw new ItaHttpError(409,'Thiết bị đã có phiếu pending khác. Hãy đối chiếu các phiếu trước khi xử lý hoặc mở lại.');
-                }
-                $this->change($operation,$ticket,$asset,$input);$result=['id'=>$id,'asset_id'=>$assetId];
-            }
-            $this->db->commit();
-            return $result;
-        } catch (Throwable $error) {
-            $this->db->rollBack();
-            if ($error instanceof mysqli_sql_exception && in_array((int) $error->getCode(),[1062,1205,1213],true)) {
-                throw new ItaHttpError(409,'Có thao tác đồng thời. Hãy tải lại phiếu để kiểm tra.');
-            }
-            throw $error;
-        }
-    }
+            if ($operation==='ready') 
+                {
+                    $this->ready($asset,$input);$result=['asset_id'=>$assetId];
+                } 
+                elseif ($operation==='create')
+                    {
+                        $result=['id'=>$this->create($asset,$input),'asset_id'=>$assetId];
+                    } 
+                    else 
+                        {
+                            $ticket = $this->db->fetchOne('SELECT * FROM ita_tickets WHERE store_id=? AND id=? AND asset_id=? FOR UPDATE','iii',[$this->actor->storeId,$id,$assetId]);
+                            if (!$ticket || !hash_equals(ItaAssetService::version($ticket),ItaInput::text($input['version'] ?? '',64))) 
+                                {
+                                    throw new ItaHttpError(409,'Phiếu đã thay đổi. Hãy tải lại trước khi lưu.');
+                                }
+                                if ($operation!=='cost' && $this->db->fetchOne("SELECT id FROM ita_tickets WHERE store_id=? AND asset_id=? AND status='pending' AND id<>? LIMIT 1 FOR UPDATE",'iii',[$this->actor->storeId,$assetId,$id])) 
+                                {
+                                    throw new ItaHttpError(409,'Thiết bị đã có phiếu pending khác. Hãy đối chiếu các phiếu trước khi xử lý hoặc mở lại.');
+                                }
+                                $this->change($operation,$ticket,$asset,$input);$result=['id'=>$id,'asset_id'=>$assetId];
+                        }
+                        $this->db->commit();
+                        return $result;
+                        } 
+                        catch (Throwable $error) 
+                        {
+                            $this->db->rollBack();
+                            if ($error instanceof mysqli_sql_exception && in_array((int) $error->getCode(),[1062,1205,1213],true)) 
+                                {
+                                    throw new ItaHttpError(409,'Có thao tác đồng thời. Hãy tải lại phiếu để kiểm tra.');
+                                }
+                                throw $error;
+                                }
+                                }
 
     private function lockActor(): void
     {

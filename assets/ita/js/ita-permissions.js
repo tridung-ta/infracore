@@ -27,7 +27,11 @@
  }
  const maintenance=()=>enabled()?can('report.maintenance')&&!can('report.read')&&!can('dashboard.read'):window.itaLiveContext?.user?.role==='support_technician';
  function navigation(){
-  if(!enabled())return;
+  if(!enabled()){
+   const user=window.itaLiveContext?.user,link=document.querySelector('[data-view="licenses"]');
+   if(document.body.dataset.mode==='live'&&user&&link)link.hidden=!['admin_it','system_manager'].includes(user.role);
+   return;
+  }
   const routes={inventory:can('asset.read'),overview:can('dashboard.read')||maintenance(),assets:can('asset.read'),imports:can('import.read')||can('asset.export'),assignments:can('assignment.read'),alerts:can('alert.read'),licenses:can('license.read'),tickets:can('ticket.read'),lifecycle:can('lifecycle.read'),users:can('access.read'),audit:can('audit.read'),forecast:can('forecast.read'),reports:can('report.read'),network:can('network.read')};
   document.querySelectorAll('[data-view]').forEach(link=>{if(Object.hasOwn(routes,link.dataset.view))link.hidden=!routes[link.dataset.view];});
   const view=location.hash.slice(1)||'overview';if(view==='overview'&&!routes.overview){const first=Object.keys(routes).find(key=>routes[key]);if(first){location.hash=first;return;}}
